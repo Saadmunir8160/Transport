@@ -2047,7 +2047,28 @@ export class SuperAdminDashboardComponent implements OnInit {
   }
 
   exportVehicles() {
-    alert('Exporting vehicles to CSV...');
+    if (!this.filteredVehicles || this.filteredVehicles.length === 0) {
+      alert('No vehicles to export.');
+      return;
+    }
+    const headers = ['Vehicle ID', 'Registration No.', 'Vehicle Type', 'Organization', 'Capacity', 'Driver', 'Status'];
+    const rows = this.filteredVehicles.map((v: any) => [
+      'VEH-' + (v.vehicleId || v.id),
+      `"${v.registrationNumber || v.vehicleNumber || 'Unregistered'}"`,
+      `"${v.vehicleType || 'Bus'}"`,
+      `"${v.organizationName || 'N/A'}"`,
+      v.capacity || 0,
+      `"${v.driverName || 'Unassigned'}"`,
+      v.status || 'Active'
+    ]);
+    const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `vehicles_export_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   // Cross-Org Routes
@@ -2086,7 +2107,29 @@ export class SuperAdminDashboardComponent implements OnInit {
   }
 
   exportRoutes() {
-    alert('Exporting routes to CSV...');
+    if (!this.filteredRoutes || this.filteredRoutes.length === 0) {
+      alert('No routes to export.');
+      return;
+    }
+    const headers = ['Route ID', 'Route Name', 'Start Point', 'End Point', 'Organization', 'Distance (km)', 'Fare (PKR)', 'Status'];
+    const rows = this.filteredRoutes.map((r: any) => [
+      'RT-' + (r.routeId || r.id),
+      `"${r.routeName || (r.startLocation + ' to ' + r.endLocation)}"`,
+      `"${r.startLocation || 'N/A'}"`,
+      `"${r.endLocation || 'N/A'}"`,
+      `"${r.organizationName || 'N/A'}"`,
+      r.distance || 0,
+      r.baseFare || 0,
+      r.status || 'Active'
+    ]);
+    const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `routes_export_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   // Cross-Org Trips (Live)
@@ -2157,7 +2200,30 @@ export class SuperAdminDashboardComponent implements OnInit {
   }
 
   exportTrips() {
-    alert('Exporting live trips to CSV...');
+    if (!this.filteredTrips || this.filteredTrips.length === 0) {
+      alert('No trips to export.');
+      return;
+    }
+    const headers = ['Trip ID', 'Organization', 'Route', 'Departure Time', 'Driver', 'Vehicle', 'Status', 'Booked Seats', 'Capacity'];
+    const rows = this.filteredTrips.map((t: any) => [
+      'TRP-' + (t.tripId || t.id),
+      `"${t.organizationName || 'N/A'}"`,
+      `"${t.routeName || 'N/A'}"`,
+      `"${t.departureTime || (t.travelDate ? new Date(t.travelDate).toLocaleTimeString() : 'N/A')}"`,
+      `"${t.driverName || 'N/A'}"`,
+      `"${t.vehicleRegistration || t.vehicleNumber || 'N/A'}"`,
+      `"${t.status || 'Scheduled'}"`,
+      t.bookedSeats || 0,
+      t.totalCapacity || 30
+    ]);
+    const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `live_trips_export_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   // Cross-Org Bookings
@@ -2214,7 +2280,31 @@ export class SuperAdminDashboardComponent implements OnInit {
   }
 
   exportBookings() {
-    alert('Exporting platform booking report to CSV...');
+    if (!this.filteredBookings || this.filteredBookings.length === 0) {
+      alert('No bookings to export.');
+      return;
+    }
+    const headers = ['Booking Ref', 'Passenger Name', 'Phone', 'Organization', 'Route', 'Seat', 'Amount (PKR)', 'Status', 'Payment Status', 'Date'];
+    const rows = this.filteredBookings.map((b: any) => [
+      `"${b.bookingReference || ('BK-' + (b.bookingId || b.id))}"`,
+      `"${b.passengerName || 'N/A'}"`,
+      `"${b.passengerPhone || 'N/A'}"`,
+      `"${b.organizationName || 'N/A'}"`,
+      `"${b.routeName || 'N/A'}"`,
+      `"${b.seatNumber || 'N/A'}"`,
+      b.totalAmount || 0,
+      `"${b.status || 'Confirmed'}"`,
+      `"${b.paymentStatus || 'Paid'}"`,
+      `"${b.bookingDate ? new Date(b.bookingDate).toLocaleDateString() : 'N/A'}"`
+    ]);
+    const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `bookings_export_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   ngOnDestroy() {
