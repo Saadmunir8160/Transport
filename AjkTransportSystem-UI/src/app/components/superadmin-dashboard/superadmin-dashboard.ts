@@ -2419,6 +2419,41 @@ export class SuperAdminDashboardComponent implements OnInit {
     URL.revokeObjectURL(url);
   }
 
+  // ==========================================
+  // DRIVER ACTION MODALS (PROFILE & HISTORY)
+  // ==========================================
+  showDriverProfileModal: boolean = false;
+  showDriverHistoryModal: boolean = false;
+  selectedDriverDetails: any = null;
+  driverMockTrips: any[] = [];
+
+  openDriverProfile(driver: any) {
+    this.selectedDriverDetails = driver;
+    this.showDriverProfileModal = true;
+  }
+
+  closeDriverProfile() {
+    this.showDriverProfileModal = false;
+    this.selectedDriverDetails = null;
+  }
+
+  openDriverTripHistory(driver: any) {
+    this.selectedDriverDetails = driver;
+    this.driverMockTrips = [
+      { tripId: 'TRP-9481', route: 'Muzaffarabad ➔ Rawalpindi', date: '2026-11-28', status: 'Completed', passengers: 32, fareCollected: 48000 },
+      { tripId: 'TRP-9312', route: 'Rawalpindi ➔ Muzaffarabad', date: '2026-11-27', status: 'Completed', passengers: 28, fareCollected: 42000 },
+      { tripId: 'TRP-9150', route: 'Muzaffarabad ➔ Kohala ➔ Murree', date: '2026-11-26', status: 'Completed', passengers: 30, fareCollected: 45000 },
+      { tripId: 'TRP-8920', route: 'Bagh ➔ Rawalpindi Express', date: '2026-11-24', status: 'Completed', passengers: 25, fareCollected: 37500 }
+    ];
+    this.showDriverHistoryModal = true;
+  }
+
+  closeDriverTripHistory() {
+    this.showDriverHistoryModal = false;
+    this.selectedDriverDetails = null;
+    this.driverMockTrips = [];
+  }
+
   // Cross-Org Vehicles
   crossOrgVehicles: any[] = [];
   filteredVehicles: any[] = [];
