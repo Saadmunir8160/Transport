@@ -2895,6 +2895,12 @@ export class SuperAdminDashboardComponent implements OnInit {
     this.capacity = capacityMap[this.vehicleType] || 0;
   }
 
+  selectVehicleType(type: string) {
+    this.vehicleType = type;
+    this.activeCustomDropdown = null;
+    this.onVehicleTypeChange();
+  }
+
   calculateDistance() {
     if (!this.startPoint || !this.endPoint) {
       this.distance = 0;
