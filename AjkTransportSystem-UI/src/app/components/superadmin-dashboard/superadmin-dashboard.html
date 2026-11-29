@@ -6003,8 +6003,12 @@
               <span class="cmd-item-shortcut" *ngIf="item.shortcut">{{ item.shortcut }}</span>
             </button>
           </div>
-          <div class="cmd-empty" *ngIf="cmdFilteredItems.length === 0">
-            No results found.
+          <div class="cmd-empty" *ngIf="cmdFilteredItems.length === 0" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 36px 20px; text-align: center; width: 100%; color: #94A3B8;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.6; margin-bottom: 8px;">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>No results found.</span>
           </div>
         </div>
         <div class="cmd-palette-footer">

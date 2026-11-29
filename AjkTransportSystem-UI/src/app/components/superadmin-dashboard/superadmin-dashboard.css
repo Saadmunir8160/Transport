@@ -880,6 +880,19 @@ select option:hover {
   color: #7F8EA6;
 }
 
+.cmd-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px;
+  text-align: center;
+  color: #94A3B8;
+  font-size: 0.875rem;
+  font-weight: 500;
+  width: 100%;
+}
+
 .cmd-palette-footer {
   display: flex;
   gap: 16px;
