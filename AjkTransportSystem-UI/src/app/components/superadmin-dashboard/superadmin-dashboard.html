@@ -3227,23 +3227,23 @@
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 14px;">
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start;">
                 <div>
-                  <label style="display: block; font-size: 11px; font-weight: 600; color: #64748B; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px;">Max Seats / Booking</label>
+                  <label style="display: flex; align-items: flex-end; font-size: 11px; font-weight: 600; color: #64748B; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px; height: 30px; line-height: 1.25;">Max Seats / Booking</label>
                   <input type="number" [(ngModel)]="systemSettings.booking.maxSeatsPerBooking"
-                    style="width: 100%; height: 36px; padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 13px; color: #0F172A; background: #F8FAFC;">
+                    style="width: 100%; height: 38px; padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 13px; color: #0F172A; background: #F8FAFC; box-sizing: border-box;">
                 </div>
                 <div>
-                  <label style="display: block; font-size: 11px; font-weight: 600; color: #64748B; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px;">Seat Hold Timeout (min)</label>
+                  <label style="display: flex; align-items: flex-end; font-size: 11px; font-weight: 600; color: #64748B; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px; height: 30px; line-height: 1.25;">Seat Hold Timeout (Min)</label>
                   <input type="number" [(ngModel)]="systemSettings.booking.seatHoldTimeoutMinutes"
-                    style="width: 100%; height: 36px; padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 13px; color: #0F172A; background: #F8FAFC;">
+                    style="width: 100%; height: 38px; padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 13px; color: #0F172A; background: #F8FAFC; box-sizing: border-box;">
                 </div>
               </div>
 
               <div>
-                <label style="display: block; font-size: 11px; font-weight: 600; color: #64748B; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px;">Cancel Window (min before departure)</label>
+                <label style="display: block; font-size: 11px; font-weight: 600; color: #64748B; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px;">Cancel Window (Min Before Departure)</label>
                 <input type="number" [(ngModel)]="systemSettings.booking.cancellationWindowMinutes"
-                  style="width: 100%; height: 36px; padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 13px; color: #0F172A; background: #F8FAFC;">
+                  style="width: 100%; height: 38px; padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 13px; color: #0F172A; background: #F8FAFC; box-sizing: border-box;">
               </div>
 
               <div style="display: flex; align-items: center; gap: 8px; padding-top: 4px;">
@@ -3310,16 +3310,16 @@
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 14px;">
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start;">
                 <div>
-                  <label style="display: block; font-size: 11px; font-weight: 600; color: #64748B; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px;">Sync Interval (min)</label>
+                  <label style="display: flex; align-items: flex-end; font-size: 11px; font-weight: 600; color: #64748B; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px; height: 30px; line-height: 1.25;">Sync Interval (Min)</label>
                   <input type="number" [(ngModel)]="systemSettings.offline.syncIntervalMinutes"
-                    style="width: 100%; height: 36px; padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 13px; color: #0F172A; background: #F8FAFC;">
+                    style="width: 100%; height: 38px; padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 13px; color: #0F172A; background: #F8FAFC; box-sizing: border-box;">
                 </div>
                 <div>
-                  <label style="display: block; font-size: 11px; font-weight: 600; color: #64748B; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px;">Max Offline Age (hours)</label>
+                  <label style="display: flex; align-items: flex-end; font-size: 11px; font-weight: 600; color: #64748B; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 0.5px; height: 30px; line-height: 1.25;">Max Offline Age (Hours)</label>
                   <input type="number" [(ngModel)]="systemSettings.offline.maxOfflineDataAgeHours"
-                    style="width: 100%; height: 36px; padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 13px; color: #0F172A; background: #F8FAFC;">
+                    style="width: 100%; height: 38px; padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 13px; color: #0F172A; background: #F8FAFC; box-sizing: border-box;">
                 </div>
               </div>
 
