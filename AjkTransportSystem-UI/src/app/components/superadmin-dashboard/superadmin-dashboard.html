@@ -4198,19 +4198,19 @@
               <div *ngIf="activeCustomDropdown === 'driverOrg'" 
                 style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); z-index: 1000; max-height: 220px; overflow-y: auto;">
                 <div (click)="selectDriverOrg('')" 
-                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500; transition: background 0.15s;"
+                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500; transition: all 0.15s;"
                   [style.background]="driverOrgFilter === '' ? '#0F172A' : '#FFFFFF'"
                   [style.color]="driverOrgFilter === '' ? '#FFFFFF' : '#0F172A'"
-                  onmouseover="if(this.style.background !== 'rgb(15, 23, 42)') { this.style.background='#F1F5F9'; }"
-                  onmouseout="if(this.style.background !== 'rgb(15, 23, 42)') { this.style.background='#FFFFFF'; }">
+                  onmouseover="this.style.background='#0F172A'; this.style.color='#FFFFFF';"
+                  onmouseout="if(!this.getAttribute('data-selected')) { this.style.background=(this.getAttribute('data-val') === '' ? '#0F172A' : '#FFFFFF'); this.style.color=(this.getAttribute('data-val') === '' ? '#FFFFFF' : '#0F172A'); }">
                   All Organizations
                 </div>
                 <div *ngFor="let org of organizations" (click)="selectDriverOrg(org.name || org.organizationName)"
-                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500; transition: background 0.15s;"
+                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500; transition: all 0.15s;"
                   [style.background]="driverOrgFilter === (org.name || org.organizationName) ? '#0F172A' : '#FFFFFF'"
                   [style.color]="driverOrgFilter === (org.name || org.organizationName) ? '#FFFFFF' : '#0F172A'"
-                  onmouseover="if(this.style.background !== 'rgb(15, 23, 42)') { this.style.background='#F1F5F9'; }"
-                  onmouseout="if(this.style.background !== 'rgb(15, 23, 42)') { this.style.background='#FFFFFF'; }">
+                  onmouseover="this.style.background='#0F172A'; this.style.color='#FFFFFF';"
+                  onmouseout="this.style.background=(driverOrgFilter === (org.name || org.organizationName) ? '#0F172A' : '#FFFFFF'); this.style.color=(driverOrgFilter === (org.name || org.organizationName) ? '#FFFFFF' : '#0F172A');">
                   {{ org.name || org.organizationName }}
                 </div>
               </div>
@@ -4229,11 +4229,11 @@
                 style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); z-index: 1000;">
                 <div *ngFor="let s of [{label:'All Statuses', val:''}, {label:'Active', val:'Active'}, {label:'Inactive', val:'Inactive'}]"
                   (click)="selectDriverStatus(s.val)"
-                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500;"
+                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500; transition: all 0.15s;"
                   [style.background]="driverStatusFilter === s.val ? '#0F172A' : '#FFFFFF'"
                   [style.color]="driverStatusFilter === s.val ? '#FFFFFF' : '#0F172A'"
-                  onmouseover="if(this.style.background !== 'rgb(15, 23, 42)') { this.style.background='#F1F5F9'; }"
-                  onmouseout="if(this.style.background !== 'rgb(15, 23, 42)') { this.style.background='#FFFFFF'; }">
+                  onmouseover="this.style.background='#0F172A'; this.style.color='#FFFFFF';"
+                  onmouseout="this.style.background=(driverStatusFilter === s.val ? '#0F172A' : '#FFFFFF'); this.style.color=(driverStatusFilter === s.val ? '#FFFFFF' : '#0F172A');">
                   {{ s.label }}
                 </div>
               </div>
@@ -4254,11 +4254,11 @@
                 style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); z-index: 1000;">
                 <div *ngFor="let exp of [{label:'Any Time', val:''}, {label:'Expired', val:'expired'}, {label:'Expires in < 30 days', val:'30days'}, {label:'Valid (> 30 days)', val:'valid'}]"
                   (click)="selectDriverExpiry(exp.val)"
-                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500;"
+                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500; transition: all 0.15s;"
                   [style.background]="driverExpiryFilter === exp.val ? '#0F172A' : '#FFFFFF'"
                   [style.color]="driverExpiryFilter === exp.val ? '#FFFFFF' : '#0F172A'"
-                  onmouseover="if(this.style.background !== 'rgb(15, 23, 42)') { this.style.background='#F1F5F9'; }"
-                  onmouseout="if(this.style.background !== 'rgb(15, 23, 42)') { this.style.background='#FFFFFF'; }">
+                  onmouseover="this.style.background='#0F172A'; this.style.color='#FFFFFF';"
+                  onmouseout="this.style.background=(driverExpiryFilter === exp.val ? '#0F172A' : '#FFFFFF'); this.style.color=(driverExpiryFilter === exp.val ? '#FFFFFF' : '#0F172A');">
                   {{ exp.label }}
                 </div>
               </div>
@@ -4277,11 +4277,11 @@
                 style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); z-index: 1000;">
                 <div *ngFor="let at of [{label:'Any', val:''}, {label:'Currently on Trip', val:'yes'}, {label:'Idle', val:'no'}]"
                   (click)="selectDriverActiveTrip(at.val)"
-                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500;"
+                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500; transition: all 0.15s;"
                   [style.background]="driverActiveTripFilter === at.val ? '#0F172A' : '#FFFFFF'"
                   [style.color]="driverActiveTripFilter === at.val ? '#FFFFFF' : '#0F172A'"
-                  onmouseover="if(this.style.background !== 'rgb(15, 23, 42)') { this.style.background='#F1F5F9'; }"
-                  onmouseout="if(this.style.background !== 'rgb(15, 23, 42)') { this.style.background='#FFFFFF'; }">
+                  onmouseover="this.style.background='#0F172A'; this.style.color='#FFFFFF';"
+                  onmouseout="this.style.background=(driverActiveTripFilter === at.val ? '#0F172A' : '#FFFFFF'); this.style.color=(driverActiveTripFilter === at.val ? '#FFFFFF' : '#0F172A');">
                   {{ at.label }}
                 </div>
               </div>
