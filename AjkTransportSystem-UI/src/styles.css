@@ -9,22 +9,22 @@
 @import './styles-responsive.css';
 
 :root {
-  /* Modern Enterprise SaaS Design Tokens */
-  --primary-blue: #2457D6;
-  --primary: #2457D6;           /* Primary Blue */
-  --primary-hover: #1D46B0;     /* Darker Blue Hover */
-  --primary-active: #17388E;    /* Active State */
-  --primary-light: #EEF3FD;     /* Subtle Blue Background */
+  /* Modern Enterprise SaaS Design Tokens - Monochrome Black & White Standard */
+  --primary-blue: #0F172A;
+  --primary: #0F172A;           /* Primary Black */
+  --primary-hover: #1E293B;     /* Dark Charcoal Hover */
+  --primary-active: #000000;    /* Pure Black Active State */
+  --primary-light: #F8FAFC;     /* Off-White Background */
   --primary-contrast: #FFFFFF;
 
-  --sidebar-navy: #101B31;      /* Sidebar Navy */
-  --navy-dark: #101B31;         /* Deep Navy Shell */
-  --navy-surface: #192744;      /* Elevated Navy */
-  --navy-border: #233557;       /* Border in Navy Shell */
+  --sidebar-navy: #0F172A;      /* Pure Deep Slate/Black */
+  --navy-dark: #090D16;         /* Deepest Shell */
+  --navy-surface: #1E293B;      /* Elevated Slate */
+  --navy-border: #334155;       /* Slate Border */
 
-  --secondary: #2457D6;
-  --secondary-hover: #1D46B0;
-  --secondary-light: #EEF3FD;
+  --secondary: #0F172A;
+  --secondary-hover: #1E293B;
+  --secondary-light: #F1F5F9;
 
   --accent: #C27A12;            /* Warning Amber */
   --accent-light: #FEF3C7;
@@ -218,13 +218,13 @@ input::placeholder, textarea::placeholder {
 }
 
 input:hover, select:hover, textarea:hover {
-  border-color: #94A3B8;
+  border-color: #0F172A;
 }
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(13, 118, 110, 0.15);
+  border-color: #0F172A;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.12);
   background-color: #FFFFFF;
 }
 
@@ -235,14 +235,22 @@ input:disabled, select:disabled, textarea:disabled {
   opacity: 0.75;
 }
 
-select option {
-  background-color: #FFFFFF;
-  color: #0F172A;
+select {
+  accent-color: #0F172A !important;
 }
 
-select option:checked {
-  background-color: #0F172A;
-  color: #FFFFFF;
+select option {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  padding: 8px 12px;
+}
+
+select option:checked,
+select option:hover,
+select option:focus {
+  background-color: #0F172A !important;
+  background: #0F172A !important;
+  color: #FFFFFF !important;
 }
 
 /* ==========================================================================
