@@ -237,7 +237,7 @@ input:disabled, select:disabled, textarea:disabled {
 
 select {
   accent-color: #0F172A !important;
-  color-scheme: light !important;
+  color-scheme: dark !important;
 }
 
 select option {
@@ -250,7 +250,14 @@ select option:hover,
 select option:focus,
 select option:active,
 select option:checked {
-  background: #0F172A linear-gradient(0deg, #0F172A 0%, #0F172A 100%) !important;
+  background: #0F172A !important;
+  background-color: #0F172A !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 10px 100px #0F172A inset !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+::selection {
   background-color: #0F172A !important;
   color: #FFFFFF !important;
 }

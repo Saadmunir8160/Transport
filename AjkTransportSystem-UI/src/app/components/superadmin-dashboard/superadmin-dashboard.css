@@ -602,15 +602,24 @@
   background: #FFFFFF;
 }
 
+select {
+  color-scheme: dark !important;
+}
+
 select option {
   background-color: #FFFFFF !important;
   color: #0F172A !important;
 }
 
 select option:checked,
-select option:hover {
+select option:hover,
+select option:focus,
+select option:active {
+  background: #0F172A !important;
   background-color: #0F172A !important;
   color: #FFFFFF !important;
+  box-shadow: 0 0 10px 100px #0F172A inset !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }
 
 .form-group input:focus,
