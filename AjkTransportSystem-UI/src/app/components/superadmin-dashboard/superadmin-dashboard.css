@@ -4114,9 +4114,24 @@ select option:active {
   cursor: pointer !important;
   transition: all 0.15s ease !important;
 }
-.time-toggle-btn.active, .time-toggle-btn:hover {
+.custom-dd-item {
+  padding: 8px 12px;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  border-bottom: 1px solid #F1F5F9;
+  font-weight: 500;
+  background: #FFFFFF;
+  color: #0F172A;
+  transition: all 0.15s ease;
+}
+.custom-dd-item:hover {
   background: #0F172A !important;
   color: #FFFFFF !important;
+}
+.custom-dd-item.selected {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
 }
 
 .live-pulse-badge {

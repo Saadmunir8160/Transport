@@ -4180,7 +4180,7 @@
           </button>
         </div>
 
-        <div class="chart-card" style="padding: 14px 20px; margin-bottom: 20px; border: 1px solid #E2E8F0;" (click)="$event.stopPropagation()">
+        <div class="chart-card" style="padding: 14px 20px; margin-bottom: 20px; border: 1px solid #E2E8F0; overflow: visible !important; position: relative; z-index: 50;" (click)="$event.stopPropagation()">
           <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
             
             <!-- Custom Organization Dropdown (100% Black & White) -->
@@ -4196,21 +4196,13 @@
               
               <!-- Dropdown Menu -->
               <div *ngIf="activeCustomDropdown === 'driverOrg'" 
-                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); z-index: 1000; max-height: 220px; overflow-y: auto;">
-                <div (click)="selectDriverOrg('')" 
-                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500; transition: all 0.15s;"
-                  [style.background]="driverOrgFilter === '' ? '#0F172A' : '#FFFFFF'"
-                  [style.color]="driverOrgFilter === '' ? '#FFFFFF' : '#0F172A'"
-                  onmouseover="this.style.background='#0F172A'; this.style.color='#FFFFFF';"
-                  onmouseout="if(!this.getAttribute('data-selected')) { this.style.background=(this.getAttribute('data-val') === '' ? '#0F172A' : '#FFFFFF'); this.style.color=(this.getAttribute('data-val') === '' ? '#FFFFFF' : '#0F172A'); }">
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; max-height: 220px; overflow-y: auto;">
+                <div class="custom-dd-item" [class.selected]="driverOrgFilter === ''" (click)="selectDriverOrg('')">
                   All Organizations
                 </div>
-                <div *ngFor="let org of organizations" (click)="selectDriverOrg(org.name || org.organizationName)"
-                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500; transition: all 0.15s;"
-                  [style.background]="driverOrgFilter === (org.name || org.organizationName) ? '#0F172A' : '#FFFFFF'"
-                  [style.color]="driverOrgFilter === (org.name || org.organizationName) ? '#FFFFFF' : '#0F172A'"
-                  onmouseover="this.style.background='#0F172A'; this.style.color='#FFFFFF';"
-                  onmouseout="this.style.background=(driverOrgFilter === (org.name || org.organizationName) ? '#0F172A' : '#FFFFFF'); this.style.color=(driverOrgFilter === (org.name || org.organizationName) ? '#FFFFFF' : '#0F172A');">
+                <div class="custom-dd-item" *ngFor="let org of organizations" 
+                  [class.selected]="driverOrgFilter === (org.name || org.organizationName)"
+                  (click)="selectDriverOrg(org.name || org.organizationName)">
                   {{ org.name || org.organizationName }}
                 </div>
               </div>
@@ -4226,14 +4218,10 @@
               </button>
               
               <div *ngIf="activeCustomDropdown === 'driverStatus'"
-                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); z-index: 1000;">
-                <div *ngFor="let s of [{label:'All Statuses', val:''}, {label:'Active', val:'Active'}, {label:'Inactive', val:'Inactive'}]"
-                  (click)="selectDriverStatus(s.val)"
-                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500; transition: all 0.15s;"
-                  [style.background]="driverStatusFilter === s.val ? '#0F172A' : '#FFFFFF'"
-                  [style.color]="driverStatusFilter === s.val ? '#FFFFFF' : '#0F172A'"
-                  onmouseover="this.style.background='#0F172A'; this.style.color='#FFFFFF';"
-                  onmouseout="this.style.background=(driverStatusFilter === s.val ? '#0F172A' : '#FFFFFF'); this.style.color=(driverStatusFilter === s.val ? '#FFFFFF' : '#0F172A');">
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000;">
+                <div class="custom-dd-item" *ngFor="let s of [{label:'All Statuses', val:''}, {label:'Active', val:'Active'}, {label:'Inactive', val:'Inactive'}]"
+                  [class.selected]="driverStatusFilter === s.val"
+                  (click)="selectDriverStatus(s.val)">
                   {{ s.label }}
                 </div>
               </div>
@@ -4251,14 +4239,10 @@
               </button>
 
               <div *ngIf="activeCustomDropdown === 'driverExpiry'"
-                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); z-index: 1000;">
-                <div *ngFor="let exp of [{label:'Any Time', val:''}, {label:'Expired', val:'expired'}, {label:'Expires in < 30 days', val:'30days'}, {label:'Valid (> 30 days)', val:'valid'}]"
-                  (click)="selectDriverExpiry(exp.val)"
-                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500; transition: all 0.15s;"
-                  [style.background]="driverExpiryFilter === exp.val ? '#0F172A' : '#FFFFFF'"
-                  [style.color]="driverExpiryFilter === exp.val ? '#FFFFFF' : '#0F172A'"
-                  onmouseover="this.style.background='#0F172A'; this.style.color='#FFFFFF';"
-                  onmouseout="this.style.background=(driverExpiryFilter === exp.val ? '#0F172A' : '#FFFFFF'); this.style.color=(driverExpiryFilter === exp.val ? '#FFFFFF' : '#0F172A');">
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000;">
+                <div class="custom-dd-item" *ngFor="let exp of [{label:'Any Time', val:''}, {label:'Expired', val:'expired'}, {label:'Expires in < 30 days', val:'30days'}, {label:'Valid (> 30 days)', val:'valid'}]"
+                  [class.selected]="driverExpiryFilter === exp.val"
+                  (click)="selectDriverExpiry(exp.val)">
                   {{ exp.label }}
                 </div>
               </div>
@@ -4274,14 +4258,10 @@
               </button>
 
               <div *ngIf="activeCustomDropdown === 'driverActiveTrip'"
-                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); z-index: 1000;">
-                <div *ngFor="let at of [{label:'Any', val:''}, {label:'Currently on Trip', val:'yes'}, {label:'Idle', val:'no'}]"
-                  (click)="selectDriverActiveTrip(at.val)"
-                  style="padding: 8px 12px; font-size: 0.8125rem; cursor: pointer; border-bottom: 1px solid #F1F5F9; font-weight: 500; transition: all 0.15s;"
-                  [style.background]="driverActiveTripFilter === at.val ? '#0F172A' : '#FFFFFF'"
-                  [style.color]="driverActiveTripFilter === at.val ? '#FFFFFF' : '#0F172A'"
-                  onmouseover="this.style.background='#0F172A'; this.style.color='#FFFFFF';"
-                  onmouseout="this.style.background=(driverActiveTripFilter === at.val ? '#0F172A' : '#FFFFFF'); this.style.color=(driverActiveTripFilter === at.val ? '#FFFFFF' : '#0F172A');">
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000;">
+                <div class="custom-dd-item" *ngFor="let at of [{label:'Any', val:''}, {label:'Currently on Trip', val:'yes'}, {label:'Idle', val:'no'}]"
+                  [class.selected]="driverActiveTripFilter === at.val"
+                  (click)="selectDriverActiveTrip(at.val)">
                   {{ at.label }}
                 </div>
               </div>
