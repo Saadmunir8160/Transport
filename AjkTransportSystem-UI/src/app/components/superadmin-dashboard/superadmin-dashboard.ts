@@ -2660,6 +2660,30 @@ export class SuperAdminDashboardComponent implements OnInit {
   tripRefreshCountdown: number = 30;
   tripRefreshInterval: any;
 
+  selectTripOrg(val: string) {
+    this.tripOrgFilter = val;
+    this.activeCustomDropdown = null;
+    this.filterTrips();
+  }
+
+  selectTripStatus(val: string) {
+    this.tripStatusFilter = val;
+    this.activeCustomDropdown = null;
+    this.filterTrips();
+  }
+
+  selectTripRoute(val: string) {
+    this.tripRouteFilter = val;
+    this.activeCustomDropdown = null;
+    this.filterTrips();
+  }
+
+  selectTripDate(val: string) {
+    this.tripDateFilter = val;
+    this.activeCustomDropdown = null;
+    this.filterTrips();
+  }
+
   loadCrossOrgTrips() {
     this.superAdminService.getCrossOrgTrips().subscribe(data => {
       this.crossOrgTrips = data;
@@ -2752,6 +2776,30 @@ export class SuperAdminDashboardComponent implements OnInit {
   bookingPaymentFilter: string = '';
   bookingDateFilter: string = 'all';
   bookingPassengerSearch: string = '';
+
+  selectBookingOrg(val: string) {
+    this.bookingOrgFilter = val;
+    this.activeCustomDropdown = null;
+    this.filterBookings();
+  }
+
+  selectBookingDate(val: string) {
+    this.bookingDateFilter = val;
+    this.activeCustomDropdown = null;
+    this.filterBookings();
+  }
+
+  selectBookingStatus(val: string) {
+    this.bookingStatusFilter = val;
+    this.activeCustomDropdown = null;
+    this.filterBookings();
+  }
+
+  selectBookingPayment(val: string) {
+    this.bookingPaymentFilter = val;
+    this.activeCustomDropdown = null;
+    this.filterBookings();
+  }
 
   loadCrossOrgBookings() {
     this.superAdminService.getCrossOrgBookings().subscribe(data => {

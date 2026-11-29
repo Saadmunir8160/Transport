@@ -4846,47 +4846,103 @@
         </div>
 
         <!-- Filter Bar -->
-        <div class="chart-card" style="padding: 14px 20px; margin-bottom: 20px; border: 1px solid #E2E8F0;">
+        <div class="chart-card" style="padding: 14px 20px; margin-bottom: 20px; border: 1px solid #E2E8F0; overflow: visible !important; position: relative; z-index: 40;">
           <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
-            <div style="flex: 1; min-width: 150px;">
+            <!-- Custom Organization Dropdown -->
+            <div style="flex: 1; min-width: 150px; position: relative;">
               <label
                 style="display: block; font-size: 0.775rem; color: #0F172A; margin-bottom: 4px; font-weight: 600;">Organization</label>
-              <select [(ngModel)]="tripOrgFilter" (change)="filterTrips()" class="form-input"
-                style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #E2E8F0; font-size: 0.8125rem;">
-                <option value="">All Organizations</option>
-                <option *ngFor="let org of organizations" [value]="org.name || org.organizationName">{{ org.name || org.organizationName }}
-                </option>
-              </select>
+              <button type="button" (click)="toggleCustomDropdown('tripOrg', $event)"
+                style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 0.8125rem; font-weight: 500; cursor: pointer; text-align: left;">
+                <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                  {{ tripOrgFilter || 'All Organizations' }}
+                </span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div *ngIf="activeCustomDropdown === 'tripOrg'"
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; max-height: 220px; overflow-y: auto;">
+                <div class="custom-dd-item" [class.selected]="tripOrgFilter === ''" (click)="selectTripOrg('')">
+                  All Organizations
+                </div>
+                <div class="custom-dd-item" *ngFor="let org of organizations"
+                  [class.selected]="tripOrgFilter === (org.name || org.organizationName)"
+                  (click)="selectTripOrg(org.name || org.organizationName)">
+                  {{ org.name || org.organizationName }}
+                </div>
+              </div>
             </div>
-            <div style="flex: 1; min-width: 150px;">
+
+            <!-- Custom Status Dropdown -->
+            <div style="flex: 1; min-width: 150px; position: relative;">
               <label
                 style="display: block; font-size: 0.775rem; color: #0F172A; margin-bottom: 4px; font-weight: 600;">Status</label>
-              <select [(ngModel)]="tripStatusFilter" (change)="filterTrips()" class="form-input"
-                style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #E2E8F0; font-size: 0.8125rem;">
-                <option value="">All Statuses</option>
-                <option value="Scheduled">Scheduled</option>
-                <option value="Active">Active</option>
-                <option value="Completed">Completed</option>
-                <option value="Cancelled">Cancelled</option>
-              </select>
+              <button type="button" (click)="toggleCustomDropdown('tripStatus', $event)"
+                style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 0.8125rem; font-weight: 500; cursor: pointer; text-align: left;">
+                <span>{{ tripStatusFilter || 'All Statuses' }}</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div *ngIf="activeCustomDropdown === 'tripStatus'"
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; max-height: 220px; overflow-y: auto;">
+                <div class="custom-dd-item" [class.selected]="tripStatusFilter === ''" (click)="selectTripStatus('')">
+                  All Statuses
+                </div>
+                <div class="custom-dd-item" [class.selected]="tripStatusFilter === 'Scheduled'" (click)="selectTripStatus('Scheduled')">
+                  Scheduled
+                </div>
+                <div class="custom-dd-item" [class.selected]="tripStatusFilter === 'Active'" (click)="selectTripStatus('Active')">
+                  Active
+                </div>
+                <div class="custom-dd-item" [class.selected]="tripStatusFilter === 'Completed'" (click)="selectTripStatus('Completed')">
+                  Completed
+                </div>
+                <div class="custom-dd-item" [class.selected]="tripStatusFilter === 'Cancelled'" (click)="selectTripStatus('Cancelled')">
+                  Cancelled
+                </div>
+              </div>
             </div>
-            <div style="flex: 1; min-width: 150px;">
+
+            <!-- Custom Route Dropdown -->
+            <div style="flex: 1; min-width: 150px; position: relative;">
               <label
                 style="display: block; font-size: 0.775rem; color: #0F172A; margin-bottom: 4px; font-weight: 600;">Route</label>
-              <select [(ngModel)]="tripRouteFilter" (change)="filterTrips()" class="form-input"
-                style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #E2E8F0; font-size: 0.8125rem;">
-                <option value="">All Routes</option>
-                <option *ngFor="let route of getDistinctTripRoutes()" [value]="route">{{ route }}</option>
-              </select>
+              <button type="button" (click)="toggleCustomDropdown('tripRoute', $event)"
+                style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 0.8125rem; font-weight: 500; cursor: pointer; text-align: left;">
+                <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                  {{ tripRouteFilter || 'All Routes' }}
+                </span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div *ngIf="activeCustomDropdown === 'tripRoute'"
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; max-height: 220px; overflow-y: auto;">
+                <div class="custom-dd-item" [class.selected]="tripRouteFilter === ''" (click)="selectTripRoute('')">
+                  All Routes
+                </div>
+                <div class="custom-dd-item" *ngFor="let route of getDistinctTripRoutes()"
+                  [class.selected]="tripRouteFilter === route"
+                  (click)="selectTripRoute(route)">
+                  {{ route }}
+                </div>
+              </div>
             </div>
-            <div style="flex: 1; min-width: 150px;">
+
+            <!-- Custom Date Range Dropdown -->
+            <div style="flex: 1; min-width: 150px; position: relative;">
               <label
                 style="display: block; font-size: 0.775rem; color: #0F172A; margin-bottom: 4px; font-weight: 600;">Date Range</label>
-              <select [(ngModel)]="tripDateFilter" (change)="filterTrips()" class="form-input"
-                style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #E2E8F0; font-size: 0.8125rem;">
-                <option value="today">Today Only</option>
-                <option value="all">All Time</option>
-              </select>
+              <button type="button" (click)="toggleCustomDropdown('tripDate', $event)"
+                style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 0.8125rem; font-weight: 500; cursor: pointer; text-align: left;">
+                <span>{{ tripDateFilter === 'all' ? 'All Time' : 'Today Only' }}</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div *ngIf="activeCustomDropdown === 'tripDate'"
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; max-height: 220px; overflow-y: auto;">
+                <div class="custom-dd-item" [class.selected]="tripDateFilter === 'today'" (click)="selectTripDate('today')">
+                  Today Only
+                </div>
+                <div class="custom-dd-item" [class.selected]="tripDateFilter === 'all'" (click)="selectTripDate('all')">
+                  All Time
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -5020,56 +5076,113 @@
         </div>
 
         <!-- Filter Bar -->
-        <div class="chart-card" style="padding: 14px 20px; margin-bottom: 20px; border: 1px solid #E2E8F0;">
+        <div class="chart-card" style="padding: 14px 20px; margin-bottom: 20px; border: 1px solid #E2E8F0; overflow: visible !important; position: relative; z-index: 40;">
           <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
-            <div style="flex: 1; min-width: 140px;">
+            <!-- Custom Organization Dropdown -->
+            <div style="flex: 1; min-width: 140px; position: relative;">
               <label
                 style="display: block; font-size: 0.775rem; color: #0F172A; margin-bottom: 4px; font-weight: 600;">Organization</label>
-              <select [(ngModel)]="bookingOrgFilter" (change)="filterBookings()" class="form-input"
-                style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #E2E8F0; font-size: 0.8125rem;">
-                <option value="">All Organizations</option>
-                <option *ngFor="let org of organizations" [value]="org.name || org.organizationName">{{ org.name || org.organizationName }}
-                </option>
-              </select>
+              <button type="button" (click)="toggleCustomDropdown('bookingOrg', $event)"
+                style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 0.8125rem; font-weight: 500; cursor: pointer; text-align: left;">
+                <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                  {{ bookingOrgFilter || 'All Organizations' }}
+                </span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div *ngIf="activeCustomDropdown === 'bookingOrg'"
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; max-height: 220px; overflow-y: auto;">
+                <div class="custom-dd-item" [class.selected]="bookingOrgFilter === ''" (click)="selectBookingOrg('')">
+                  All Organizations
+                </div>
+                <div class="custom-dd-item" *ngFor="let org of organizations"
+                  [class.selected]="bookingOrgFilter === (org.name || org.organizationName)"
+                  (click)="selectBookingOrg(org.name || org.organizationName)">
+                  {{ org.name || org.organizationName }}
+                </div>
+              </div>
             </div>
-            <div style="flex: 1; min-width: 140px;">
+
+            <!-- Custom Date Range Dropdown -->
+            <div style="flex: 1; min-width: 140px; position: relative;">
               <label
                 style="display: block; font-size: 0.775rem; color: #0F172A; margin-bottom: 4px; font-weight: 600;">Date Range</label>
-              <select [(ngModel)]="bookingDateFilter" (change)="filterBookings()" class="form-input"
-                style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #E2E8F0; font-size: 0.8125rem;">
-                <option value="all">All Time</option>
-                <option value="today">Today</option>
-                <option value="week">Last 7 Days</option>
-                <option value="month">Last 30 Days</option>
-              </select>
+              <button type="button" (click)="toggleCustomDropdown('bookingDate', $event)"
+                style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 0.8125rem; font-weight: 500; cursor: pointer; text-align: left;">
+                <span>{{ bookingDateFilter === 'all' ? 'All Time' : (bookingDateFilter === 'today' ? 'Today' : (bookingDateFilter === 'week' ? 'Last 7 Days' : 'Last 30 Days')) }}</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div *ngIf="activeCustomDropdown === 'bookingDate'"
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; max-height: 220px; overflow-y: auto;">
+                <div class="custom-dd-item" [class.selected]="bookingDateFilter === 'all'" (click)="selectBookingDate('all')">
+                  All Time
+                </div>
+                <div class="custom-dd-item" [class.selected]="bookingDateFilter === 'today'" (click)="selectBookingDate('today')">
+                  Today
+                </div>
+                <div class="custom-dd-item" [class.selected]="bookingDateFilter === 'week'" (click)="selectBookingDate('week')">
+                  Last 7 Days
+                </div>
+                <div class="custom-dd-item" [class.selected]="bookingDateFilter === 'month'" (click)="selectBookingDate('month')">
+                  Last 30 Days
+                </div>
+              </div>
             </div>
-            <div style="flex: 1; min-width: 120px;">
+
+            <!-- Custom Status Dropdown -->
+            <div style="flex: 1; min-width: 120px; position: relative;">
               <label
                 style="display: block; font-size: 0.775rem; color: #0F172A; margin-bottom: 4px; font-weight: 600;">Status</label>
-              <select [(ngModel)]="bookingStatusFilter" (change)="filterBookings()" class="form-input"
-                style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #E2E8F0; font-size: 0.8125rem;">
-                <option value="">All Statuses</option>
-                <option value="Confirmed">Confirmed</option>
-                <option value="Pending">Pending</option>
-                <option value="Cancelled">Cancelled</option>
-              </select>
+              <button type="button" (click)="toggleCustomDropdown('bookingStatus', $event)"
+                style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 0.8125rem; font-weight: 500; cursor: pointer; text-align: left;">
+                <span>{{ bookingStatusFilter || 'All Statuses' }}</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div *ngIf="activeCustomDropdown === 'bookingStatus'"
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; max-height: 220px; overflow-y: auto;">
+                <div class="custom-dd-item" [class.selected]="bookingStatusFilter === ''" (click)="selectBookingStatus('')">
+                  All Statuses
+                </div>
+                <div class="custom-dd-item" [class.selected]="bookingStatusFilter === 'Confirmed'" (click)="selectBookingStatus('Confirmed')">
+                  Confirmed
+                </div>
+                <div class="custom-dd-item" [class.selected]="bookingStatusFilter === 'Pending'" (click)="selectBookingStatus('Pending')">
+                  Pending
+                </div>
+                <div class="custom-dd-item" [class.selected]="bookingStatusFilter === 'Cancelled'" (click)="selectBookingStatus('Cancelled')">
+                  Cancelled
+                </div>
+              </div>
             </div>
-            <div style="flex: 1; min-width: 120px;">
+
+            <!-- Custom Payment Dropdown -->
+            <div style="flex: 1; min-width: 120px; position: relative;">
               <label
                 style="display: block; font-size: 0.775rem; color: #0F172A; margin-bottom: 4px; font-weight: 600;">Payment</label>
-              <select [(ngModel)]="bookingPaymentFilter" (change)="filterBookings()" class="form-input"
-                style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #E2E8F0; font-size: 0.8125rem;">
-                <option value="">All Payments</option>
-                <option value="Paid">Paid</option>
-                <option value="Pending">Pending</option>
-              </select>
+              <button type="button" (click)="toggleCustomDropdown('bookingPayment', $event)"
+                style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 6px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 0.8125rem; font-weight: 500; cursor: pointer; text-align: left;">
+                <span>{{ bookingPaymentFilter || 'All Payments' }}</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div *ngIf="activeCustomDropdown === 'bookingPayment'"
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; max-height: 220px; overflow-y: auto;">
+                <div class="custom-dd-item" [class.selected]="bookingPaymentFilter === ''" (click)="selectBookingPayment('')">
+                  All Payments
+                </div>
+                <div class="custom-dd-item" [class.selected]="bookingPaymentFilter === 'Paid'" (click)="selectBookingPayment('Paid')">
+                  Paid
+                </div>
+                <div class="custom-dd-item" [class.selected]="bookingPaymentFilter === 'Pending'" (click)="selectBookingPayment('Pending')">
+                  Pending
+                </div>
+              </div>
             </div>
+
             <div style="flex: 1.5; min-width: 170px;">
               <label
                 style="display: block; font-size: 0.775rem; color: #0F172A; margin-bottom: 4px; font-weight: 600;">Search Passenger</label>
               <input type="text" [(ngModel)]="bookingPassengerSearch" (input)="filterBookings()"
                 placeholder="Name or Ticket Code..." class="form-input"
-                style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #E2E8F0; font-size: 0.8125rem;">
+                style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #CBD5E1; font-size: 0.8125rem;">
             </div>
           </div>
         </div>
