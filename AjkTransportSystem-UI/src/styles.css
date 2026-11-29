@@ -235,6 +235,16 @@ input:disabled, select:disabled, textarea:disabled {
   opacity: 0.75;
 }
 
+select option {
+  background-color: #FFFFFF;
+  color: #0F172A;
+}
+
+select option:checked {
+  background-color: #0F172A;
+  color: #FFFFFF;
+}
+
 /* ==========================================================================
    Buttons & Interactive Actions
    ========================================================================== */
