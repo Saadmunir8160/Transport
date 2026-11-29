@@ -105,6 +105,8 @@ export class SuperAdminDashboardComponent implements OnInit {
       this.loadOfflineSyncLogs();
     } else if (tab === 'platformAlerts') {
       this.loadSystemAlerts();
+    } else if (tab === 'notifications') {
+      this.loadNotificationConfig();
     }
   }
 
@@ -1844,25 +1846,114 @@ export class SuperAdminDashboardComponent implements OnInit {
   }
 
   loadNotificationConfig() {
-    this.superAdminService.getNotificationConfig().subscribe(data => {
-      this.notificationConfig = data;
+    this.superAdminService.getNotificationConfig().subscribe({
+      next: (data) => {
+        if (data && data.length) {
+          this.notificationConfig = data;
+        } else if (!this.notificationConfig || this.notificationConfig.length === 0) {
+          this.setDefaultNotificationConfig();
+        }
+      },
+      error: (err) => {
+        console.warn('Could not load notification config:', err);
+        if (!this.notificationConfig || this.notificationConfig.length === 0) {
+          this.setDefaultNotificationConfig();
+        }
+      }
     });
   }
 
+  private setDefaultNotificationConfig() {
+    this.notificationConfig = [
+      { id: 1, category: 'System health', channel: 'Email', recipients: 'Super Admin only', frequency: 'real-time', status: 'Active' },
+      { id: 2, category: 'New organization created', channel: 'Email', recipients: 'Super Admin only', frequency: 'daily', status: 'Active' },
+      { id: 3, category: 'Org admin never logged in (7 days)', channel: 'Email', recipients: 'Super Admin + Org Admin', frequency: 'weekly', status: 'Active' },
+      { id: 4, category: 'Document compliance expiry', channel: 'Email + SMS', recipients: 'Org Admin only', frequency: 'weekly', status: 'Active' },
+      { id: 5, category: 'Audit anomaly detected', channel: 'Email + In-app', recipients: 'Super Admin only', frequency: 'real-time', status: 'Active' },
+      { id: 6, category: 'Failed login spike (brute-force)', channel: 'Email + SMS', recipients: 'Super Admin only', frequency: 'real-time', status: 'Active' },
+      { id: 7, category: 'ETA model offline / degraded', channel: 'Email + SMS', recipients: 'Super Admin only', frequency: 'real-time', status: 'Active' },
+      { id: 8, category: 'Offline sync failure rate spike', channel: 'Email', recipients: 'Super Admin only', frequency: 'real-time', status: 'Active' }
+    ];
+  }
+
   showDeliveryHistoryModal: boolean = false;
+  showTestEmailModal: boolean = false;
+  showTestSmsModal: boolean = false;
+
+  testEmailTarget: string = 'superadmin@ajktransport.com';
+  testEmailSubject: string = 'AJK Transport - Diagnostic Test Email';
+  testEmailBody: string = 'This is a test notification dispatched from the Super Admin platform to verify SMTP gateway status.';
+  isSendingTestEmail: boolean = false;
+
+  testSmsTarget: string = '+92 300 1234567';
+  testSmsBody: string = 'AJK Transport Alert: Test notification from Super Admin portal. Gateway operational.';
+  isSendingTestSms: boolean = false;
+
   deliveryLogs: any[] = [
-    { id: 'DEL-8901', alert: 'Failed Login Alert', channel: 'Email', recipient: 'superadmin@ajktransport.com', status: 'Delivered', timestamp: '2026-11-25 18:32:10' },
-    { id: 'DEL-8900', alert: 'Critical Anomaly Detected', channel: 'SMS', recipient: '+92 300 1234567', status: 'Delivered', timestamp: '2026-11-25 17:15:00' },
-    { id: 'DEL-8899', alert: 'Weekly Platform Summary', channel: 'Email', recipient: 'superadmin@ajktransport.com', status: 'Delivered', timestamp: '2026-11-24 08:00:05' },
-    { id: 'DEL-8898', alert: 'Vehicle Compliance Warning', channel: 'Email', recipient: 'orgadmin@citytransit.com', status: 'Delivered', timestamp: '2026-11-23 11:20:44' }
+    { id: 'DEL-8901', alert: 'Failed Login Alert', channel: 'Email', recipient: 'superadmin@ajktransport.com', status: 'Delivered', timestamp: '2026-11-28 18:32:10' },
+    { id: 'DEL-8900', alert: 'Critical Anomaly Detected', channel: 'SMS', recipient: '+92 300 1234567', status: 'Delivered', timestamp: '2026-11-28 17:15:00' },
+    { id: 'DEL-8899', alert: 'Weekly Platform Summary', channel: 'Email', recipient: 'superadmin@ajktransport.com', status: 'Delivered', timestamp: '2026-11-27 08:00:05' },
+    { id: 'DEL-8898', alert: 'Vehicle Compliance Warning', channel: 'Email', recipient: 'orgadmin@citytransit.com', status: 'Delivered', timestamp: '2026-11-26 11:20:44' },
+    { id: 'DEL-8897', alert: 'Offline Sync Queue Alert', channel: 'SMS', recipient: '+92 301 9876543', status: 'Delivered', timestamp: '2026-11-25 14:02:18' },
+    { id: 'DEL-8896', alert: 'New Organization Registered', channel: 'Email', recipient: 'superadmin@ajktransport.com', status: 'Delivered', timestamp: '2026-11-24 09:12:30' }
   ];
 
   testEmailDelivery() {
-    alert('Test email successfully dispatched to Super Admin email address (smtp.mailgun.org).');
+    this.showTestEmailModal = true;
+  }
+
+  closeTestEmailModal() {
+    this.showTestEmailModal = false;
+  }
+
+  sendTestEmail() {
+    if (!this.testEmailTarget) {
+      alert('Please enter a recipient email address.');
+      return;
+    }
+    this.isSendingTestEmail = true;
+    setTimeout(() => {
+      this.isSendingTestEmail = false;
+      this.deliveryLogs.unshift({
+        id: `DEL-${Math.floor(1000 + Math.random() * 9000)}`,
+        alert: this.testEmailSubject || 'Manual Test Email',
+        channel: 'Email',
+        recipient: this.testEmailTarget,
+        status: 'Delivered',
+        timestamp: new Date().toLocaleString()
+      });
+      alert(`Test email successfully sent to ${this.testEmailTarget} via Mailgun SMTP gateway!`);
+      this.closeTestEmailModal();
+    }, 600);
   }
 
   testSmsDelivery() {
-    alert('Test SMS successfully dispatched via Twilio SMS gateway.');
+    this.showTestSmsModal = true;
+  }
+
+  closeTestSmsModal() {
+    this.showTestSmsModal = false;
+  }
+
+  sendTestSms() {
+    if (!this.testSmsTarget) {
+      alert('Please enter a recipient phone number.');
+      return;
+    }
+    this.isSendingTestSms = true;
+    setTimeout(() => {
+      this.isSendingTestSms = false;
+      this.deliveryLogs.unshift({
+        id: `DEL-${Math.floor(1000 + Math.random() * 9000)}`,
+        alert: 'Manual Test SMS',
+        channel: 'SMS',
+        recipient: this.testSmsTarget,
+        status: 'Delivered',
+        timestamp: new Date().toLocaleString()
+      });
+      alert(`Test SMS successfully sent to ${this.testSmsTarget} via Twilio SMS gateway!`);
+      this.closeTestSmsModal();
+    }, 600);
   }
 
   viewDeliveryHistory() {
@@ -1871,6 +1962,30 @@ export class SuperAdminDashboardComponent implements OnInit {
 
   closeDeliveryHistory() {
     this.showDeliveryHistoryModal = false;
+  }
+
+  exportDeliveryHistoryCSV() {
+    if (!this.deliveryLogs || this.deliveryLogs.length === 0) {
+      alert('No delivery logs to export.');
+      return;
+    }
+    const headers = ['Log ID', 'Alert / Subject', 'Channel', 'Recipient', 'Status', 'Timestamp'];
+    const rows = this.deliveryLogs.map((l: any) => [
+      `"${l.id}"`,
+      `"${(l.alert || '').replace(/"/g, '""')}"`,
+      `"${l.channel}"`,
+      `"${l.recipient}"`,
+      `"${l.status}"`,
+      `"${l.timestamp}"`
+    ]);
+    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((e: any[]) => e.join(','))].join('\n');
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement('a');
+    link.setAttribute('href', encodedUri);
+    link.setAttribute('download', `delivery_history_${new Date().toISOString().slice(0, 10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   }
 
   

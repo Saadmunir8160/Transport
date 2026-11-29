@@ -45,8 +45,8 @@ export class SuperAdminService {
   getEtaModelMonitor(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/eta-monitor`, { headers: this.getHeaders() }); }
   getSystemSettings(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/settings`, { headers: this.getHeaders() }); }
   updateSystemSettings(p?: any): Observable<any> { return this.http.post(`${this.apiUrl}/settings`, p, { headers: this.getHeaders() }); }
-  getNotificationConfig(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/notif-config`, { headers: this.getHeaders() }); }
-  getMyProfile(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/profile`, { headers: this.getHeaders() }); }
+  getNotificationConfig(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/notification-config`, { headers: this.getHeaders() }); }
+  getMyProfile(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/my-profile`, { headers: this.getHeaders() }); }
   getActiveSessions(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/sessions`, { headers: this.getHeaders() }); }
   revokeSession(sessionId: any): Observable<any> { return this.http.post(`${this.apiUrl}/sessions/${sessionId}/revoke`, {}, { headers: this.getHeaders() }); }
   banSessionIp(sessionId: any): Observable<any> { return this.http.post(`${this.apiUrl}/sessions/${sessionId}/ban-ip`, {}, { headers: this.getHeaders() }); }
