@@ -2443,7 +2443,7 @@
               <select [(ngModel)]="analyticsOrgFilter"
                 style="width: 100%; height: 36px; padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 13px; color: #0F172A; background: #F8FAFC;">
                 <option value="">All Organizations</option>
-                <option *ngFor="let org of organizations" [value]="org.organizationName">{{ org.organizationName }}</option>
+                <option *ngFor="let org of organizations" [value]="org.name || org.organizationName">{{ org.name || org.organizationName }}</option>
               </select>
             </div>
             <div style="min-width: 160px;">
@@ -2784,7 +2784,7 @@
                 <select [(ngModel)]="reportOrg"
                   style="width: 100%; height: 38px; padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; background: #F8FAFC; font-size: 13px; color: #0F172A;">
                   <option value="">All Organizations</option>
-                  <option *ngFor="let org of organizations" [value]="org.organizationName">{{ org.organizationName }}</option>
+                  <option *ngFor="let org of organizations" [value]="org.name || org.organizationName">{{ org.name || org.organizationName }}</option>
                 </select>
               </div>
             </div>
@@ -3913,7 +3913,7 @@
                 style="padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 0.8125rem; color: #0F172A; background: #FFFFFF; outline: none; cursor: pointer;">
                 <option value="">All Organizations</option>
                 <option value="System">System (Super Admins)</option>
-                <option *ngFor="let org of organizations" [value]="org.organizationName">{{ org.organizationName }}</option>
+                <option *ngFor="let org of organizations" [value]="org.name || org.organizationName">{{ org.name || org.organizationName }}</option>
               </select>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
@@ -4043,7 +4043,7 @@
               <select [(ngModel)]="driverOrgFilter" (change)="filterDrivers()" class="form-input"
                 style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #E2E8F0; font-size: 0.8125rem;">
                 <option value="">All Organizations</option>
-                <option *ngFor="let org of organizations" [value]="org.organizationName">{{ org.organizationName }}
+                <option *ngFor="let org of organizations" [value]="org.name || org.organizationName">{{ org.name || org.organizationName }}
                 </option>
               </select>
             </div>
@@ -4241,7 +4241,7 @@
               <select [(ngModel)]="vehicleOrgFilter" (change)="filterVehicles()"
                 style="padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px; min-width: 150px;">
                 <option value="">All Organizations</option>
-                <option *ngFor="let org of organizations" [value]="org.organizationName">{{ org.organizationName }}
+                <option *ngFor="let org of organizations" [value]="org.name || org.organizationName">{{ org.name || org.organizationName }}
                 </option>
               </select>
             </div>
@@ -4361,7 +4361,7 @@
               <select [(ngModel)]="routeOrgFilter" (change)="filterRoutes()"
                 style="padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px; min-width: 150px;">
                 <option value="">All Organizations</option>
-                <option *ngFor="let org of organizations" [value]="org.organizationName">{{ org.organizationName }}
+                <option *ngFor="let org of organizations" [value]="org.name || org.organizationName">{{ org.name || org.organizationName }}
                 </option>
               </select>
             </div>
@@ -4548,7 +4548,7 @@
               <select [(ngModel)]="tripOrgFilter" (change)="filterTrips()" class="form-input"
                 style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #E2E8F0; font-size: 0.8125rem;">
                 <option value="">All Organizations</option>
-                <option *ngFor="let org of organizations" [value]="org.organizationName">{{ org.organizationName }}
+                <option *ngFor="let org of organizations" [value]="org.name || org.organizationName">{{ org.name || org.organizationName }}
                 </option>
               </select>
             </div>
@@ -4722,7 +4722,7 @@
               <select [(ngModel)]="bookingOrgFilter" (change)="filterBookings()" class="form-input"
                 style="width: 100%; padding: 6px 10px; border-radius: 6px; border: 1px solid #E2E8F0; font-size: 0.8125rem;">
                 <option value="">All Organizations</option>
-                <option *ngFor="let org of organizations" [value]="org.organizationName">{{ org.organizationName }}
+                <option *ngFor="let org of organizations" [value]="org.name || org.organizationName">{{ org.name || org.organizationName }}
                 </option>
               </select>
             </div>

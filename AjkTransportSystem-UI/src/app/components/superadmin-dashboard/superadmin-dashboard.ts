@@ -89,6 +89,16 @@ export class SuperAdminDashboardComponent implements OnInit {
     }
     if (tab === 'dashboard') {
       setTimeout(() => this.loadChartAnalytics(), 150);
+    } else if (tab === 'drivers' || tab === 'crossOrgDrivers') {
+      this.loadCrossOrgDrivers();
+    } else if (tab === 'vehicles' || tab === 'crossOrgVehicles') {
+      this.loadCrossOrgVehicles();
+    } else if (tab === 'routes' || tab === 'crossOrgRoutes') {
+      this.loadCrossOrgRoutes();
+    } else if (tab === 'liveTrips' || tab === 'crossOrgTrips') {
+      this.loadCrossOrgTrips();
+    } else if (tab === 'bookings' || tab === 'crossOrgBookings') {
+      this.loadCrossOrgBookings();
     }
   }
 
@@ -380,6 +390,11 @@ export class SuperAdminDashboardComponent implements OnInit {
     this.loadActiveSessions();
     this.loadRoutes();
     this.loadVehicles();
+    this.loadCrossOrgDrivers();
+    this.loadCrossOrgVehicles();
+    this.loadCrossOrgRoutes();
+    this.loadCrossOrgTrips();
+    this.loadCrossOrgBookings();
     this.loadTimings();
     this.loadFares();
     this.loadFeedbacks();
