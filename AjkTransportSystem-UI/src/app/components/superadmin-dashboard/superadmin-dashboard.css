@@ -979,14 +979,14 @@
 
 /* Read-Only Banner */
 .org-readonly-banner {
-  background: linear-gradient(90deg, #FFFBEB 0%, #FEF3C7 100%);
-  border-bottom: 1px solid #FDE68A;
+  background: #0F172A;
+  border-bottom: 1px solid #1E293B;
   padding: 14px 3rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #B45309;
-  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.05);
+  color: #F8FAFC;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
 }
 
 .banner-content {
@@ -995,28 +995,30 @@
   gap: 12px;
   font-size: 0.9375rem;
   font-weight: 500;
+  color: #F8FAFC;
 }
 
 .banner-content svg {
-  color: #D97706;
+  color: #CBD5E1;
 }
 
 .btn-exit-view {
   background: #ffffff;
-  border: 1px solid #FCD34D;
-  color: #B45309;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
   padding: 8px 16px;
   border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(217, 119, 6, 0.05);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .btn-exit-view:hover {
-  background: #FFFBEB;
-  border-color: #FBBF24;
+  background: #F1F5F9;
+  border-color: #94A3B8;
+  color: #000000;
   transform: translateY(-1px);
 }
 

@@ -1348,17 +1348,17 @@
               style="background: #ffffff; border: 1px solid #CBD5E1; color: #334155; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9375rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">View
               org dashboard</button>
             <button
-              style="background: #0D766E; border: none; color: #ffffff; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9375rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(13, 118, 110, 0.2);">Edit
+              style="background: #0F172A; border: 1px solid #0F172A; color: #ffffff; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9375rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);">Edit
               info</button>
           </div>
         </div>
 
         <!-- Detail Header -->
         <div class="detail-header-card"
-          style="background: #ffffff; border: 1px solid var(--border-color, #E3E8EF); border-left: 4px solid var(--accent, #2DD4BF); border-radius: 12px; padding: 24px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 16px rgba(0,0,0,0.02); transition: transform 0.2s;">
+          style="background: #ffffff; border: 1px solid #E2E8F0; border-left: 4px solid #0F172A; border-radius: 12px; padding: 24px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: transform 0.2s;">
           <div style="display: flex; align-items: center; gap: 16px;">
             <div class="logo-initial"
-              style="width: 64px; height: 64px; border-radius: 12px; font-size: 1.75rem; background: #F1F5F9; color: #334155; display: flex; align-items: center; justify-content: center; font-weight: 700;">
+              style="width: 64px; height: 64px; border-radius: 12px; font-size: 1.75rem; background: #F1F5F9; color: #0F172A; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #E2E8F0;">
               {{ selectedOrgDetails.name.charAt(0) }}</div>
             <div>
               <h2
@@ -1369,9 +1369,9 @@
               </h2>
               <div style="color: #64748B; font-size: 0.9375rem; margin-top: 8px; display: flex; gap: 20px;">
                 <span><strong style="color: #475569;">ID:</strong> <span class="font-mono text-link"
-                    style="color: #0D766E; font-weight: 600;">{{ selectedOrgDetails.id }}</span></span>
+                    style="color: #0F172A; font-weight: 600;">{{ selectedOrgDetails.id }}</span></span>
                 <span><strong style="color: #475569;">Subdomain:</strong> <span class="font-mono text-link"
-                    style="color: #0D766E; font-weight: 600;">{{ selectedOrgDetails.subdomain
+                    style="color: #0F172A; font-weight: 600;">{{ selectedOrgDetails.subdomain
                     }}.transport-system.com</span></span>
                 <span><strong style="color: #475569;">Created:</strong> {{ selectedOrgDetails.createdAt |
                   date:'mediumDate' }}</span>
@@ -1430,12 +1430,13 @@
 
         <style>
           .tab-item.active {
-            color: var(--accent, #2DD4BF) !important;
-            border-bottom-color: var(--accent, #2DD4BF) !important;
+            color: #0F172A !important;
+            border-bottom-color: #0F172A !important;
+            font-weight: 700 !important;
           }
 
           .tab-item:hover {
-            color: #1E293B !important;
+            color: #0F172A !important;
           }
 
           .qa-btn-styled {
@@ -1464,7 +1465,7 @@
               style="margin: 0 0 20px 0; font-size: 1.125rem; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 8px;">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                style="color: var(--accent, #2DD4BF);">
+                style="color: #0F172A;">
                 <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
                 <circle cx="12" cy="7" r="4" />
               </svg>
@@ -1490,7 +1491,7 @@
               style="margin: 0 0 20px 0; font-size: 1.125rem; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 8px;">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                style="color: var(--accent, #2DD4BF);">
+                style="color: #0F172A;">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
                 <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
@@ -1500,7 +1501,7 @@
             </h3>
             <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
               <div
-                style="width: 48px; height: 48px; border-radius: 50%; background: #F1F5F9; color: var(--accent, #2DD4BF); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.25rem;">
+                style="width: 48px; height: 48px; border-radius: 50%; background: #F1F5F9; color: #0F172A; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.25rem; border: 1px solid #E2E8F0;">
                 {{ (selectedOrgDetails.adminName || 'U').charAt(0).toUpperCase() }}
               </div>
               <div style="display: flex; flex-direction: column;">
@@ -1518,19 +1519,19 @@
               style="margin: 0 0 20px 0; font-size: 1.125rem; font-weight: 700; color: #0F172A; display: flex; align-items: center; gap: 8px;">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                style="color: var(--accent, #2DD4BF);">
+                style="color: #0F172A;">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               </svg>
               Document Compliance
             </h3>
             <div
-              style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; margin-bottom: auto;">
+              style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; margin-bottom: auto;">
               <div style="display: flex; align-items: center; gap: 12px;">
                 <span class="status-chip healthy"
-                  style="background: #10B981; color: white; border: none;">Verified</span>
-                <span style="font-size: 0.9375rem; font-weight: 600; color: #065F46;">All clear</span>
+                  style="background: #0F172A; color: #FFFFFF; border: none; font-weight: 600;">Verified</span>
+                <span style="font-size: 0.9375rem; font-weight: 600; color: #0F172A;">All clear</span>
               </div>
-              <span style="font-size: 0.875rem; color: #047857; line-height: 1.5;">All legal documents are up to date
+              <span style="font-size: 0.875rem; color: #475569; line-height: 1.5;">All legal documents are up to date
                 and verified by the system.</span>
             </div>
           </div>
