@@ -31,6 +31,7 @@ export class SuperAdminService {
   onboardOrganization(p?: any): Observable<any> { return this.http.post(`${this.apiUrl}/organizations/onboard`, p, { headers: this.getHeaders() }); }
   toggleOrganizationStatus(orgId: any): Observable<any> { return this.http.post(`${this.apiUrl}/organizations/${orgId}/toggle-status`, {}, { headers: this.getHeaders() }); }
   resetAdminPassword(adminId: any): Observable<any> { return this.http.post(`${this.apiUrl}/transport-admins/${adminId}/reset-password`, {}, { headers: this.getHeaders() }); }
+  getTransportAdmins(): Observable<any> { return this.http.get(`${this.apiUrl}/transport-admins`, { headers: this.getHeaders() }); }
   toggleAdminStatus(adminId: any): Observable<any> { return this.http.post(`${this.apiUrl}/transport-admins/${adminId}/toggle-status`, {}, { headers: this.getHeaders() }); }
   transferAdmin(adminId: any, newOrgId: any): Observable<any> { return this.http.put(`${this.apiUrl}/transport-admins/${adminId}/transfer?newOrgId=${newOrgId}`, {}, { headers: this.getHeaders() }); }
   createTransportAdmin(p?: any): Observable<any> { return this.http.post(`${this.apiUrl}/transport-admins`, p, { headers: this.getHeaders() }); }

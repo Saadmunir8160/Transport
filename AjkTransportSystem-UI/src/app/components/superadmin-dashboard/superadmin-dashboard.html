@@ -1770,11 +1770,11 @@
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
-            <input type="text" placeholder="Search by name or email...">
+            <input type="text" [(ngModel)]="adminSearchText" (ngModelChange)="filterAdmins()" placeholder="Search by name or email...">
           </div>
-          <select [(ngModel)]="adminOrgFilter" (change)="filterAdmins()" class="filter-select">
+          <select [(ngModel)]="adminOrgFilter" (change)="filterAdmins()" class="filter-select" style="min-width: 170px !important; max-width: 220px !important;">
             <option value="">Organization: All</option>
-            <option *ngFor="let org of organizations" [value]="org.id">{{ org.name }}</option>
+            <option *ngFor="let org of organizations" [value]="org.organizationId || org.id">{{ org.name }}</option>
           </select>
           <select [(ngModel)]="adminStatusFilter" (change)="filterAdmins()" class="filter-select">
             <option value="">Status: All</option>

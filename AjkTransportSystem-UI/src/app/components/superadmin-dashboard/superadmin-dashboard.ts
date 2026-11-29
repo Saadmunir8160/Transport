@@ -891,11 +891,13 @@ export class SuperAdminDashboardComponent implements OnInit {
           return dateB - dateA;
         });
         this.applyOrgFilters();
+        this.loadTransportAdmins();
       },
       error: () => {
         this.mockData.getOrganizations().subscribe(data => {
           this.organizations = data;
           this.applyOrgFilters();
+          this.loadTransportAdmins();
         });
       }
     });
@@ -1126,29 +1128,62 @@ export class SuperAdminDashboardComponent implements OnInit {
   }
 
   filteredTransportAdmins: any[] = [];
+  adminSearchText: string = '';
   adminOrgFilter: string = '';
   adminStatusFilter: string = '';
   adminLoginFilter: string = '';
 
   loadTransportAdmins() {
+    this.superAdminService.getTransportAdmins().subscribe({
+      next: (apiAdmins: any[]) => {
+        if (apiAdmins && apiAdmins.length > 0) {
+          this.transportAdmins = apiAdmins.map((ta: any) => ({
+            userId: ta.userId,
+            name: ta.name,
+            email: ta.email,
+            phone: ta.phone || '+92 300 0000000',
+            organizationId: ta.organizationId,
+            organizationName: ta.organizationName,
+            status: ta.status || 'Active',
+            lastLogin: ta.lastLogin
+          }));
+        } else {
+          // Fallback to building list from organizations if API returns empty
+          this.fallbackBuildAdminsFromOrgs();
+        }
+        this.filterAdmins();
+      },
+      error: () => {
+        this.fallbackBuildAdminsFromOrgs();
+        this.filterAdmins();
+      }
+    });
+  }
+
+  private fallbackBuildAdminsFromOrgs() {
     this.transportAdmins = this.organizations.map((org, i) => ({
       userId: `USR-${100 + i}`,
       name: org.adminName || `Admin ${i+1}`,
       email: `admin${i+1}@${org.subdomain || 'org'}.com`,
       phone: `+92 300 123456${i}`,
-      organizationId: org.id,
+      organizationId: org.organizationId || org.id,
       organizationName: org.name,
-      status: org.status,
+      status: org.status || 'Active',
       lastLogin: org.lastActivity
     })).filter(ta => ta.name !== 'Unassigned');
-    this.filterAdmins();
   }
 
   filterAdmins() {
     this.filteredTransportAdmins = this.transportAdmins.filter(ta => {
       let match = true;
+      if (this.adminSearchText) {
+        const query = this.adminSearchText.toLowerCase();
+        const nameMatch = ta.name?.toLowerCase().includes(query);
+        const emailMatch = ta.email?.toLowerCase().includes(query);
+        match = match && (nameMatch || emailMatch);
+      }
       if (this.adminOrgFilter) {
-        match = match && ta.organizationId == this.adminOrgFilter;
+        match = match && (ta.organizationId == this.adminOrgFilter || ta.organizationName == this.adminOrgFilter);
       }
       if (this.adminStatusFilter) {
         match = match && ta.status === this.adminStatusFilter;
