@@ -332,6 +332,8 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   isGuest: boolean = false;
 
   ngOnInit() {
+    this.checkLiveBusBreak();
+    this.breakCheckInterval = setInterval(() => this.checkLiveBusBreak(), 2500);
     const user = JSON.parse(localStorage.getItem('user') || '{}');
     // Sirf tab Passenger maano agar logged in user ka role Passenger ho
     if (!user || !user.userId || user.role !== 'Passenger') {
@@ -1051,6 +1053,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    if (this.breakCheckInterval) clearInterval(this.breakCheckInterval);
     if (this.mapSimInterval) clearInterval(this.mapSimInterval);
     if (this.liveMap) this.liveMap.remove();
   }
@@ -1306,6 +1309,64 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
         }
       }
     });
+  }
+
+  // ==========================================
+  // PASSENGER ISLAMIC TRAVEL & BREAK SYNC
+  // ==========================================
+  showPassengerDuaModal: boolean = false;
+  isPassengerDuaAudioPlaying: boolean = false;
+  duaTextArabic: string = 'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ، وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ';
+  duaTextUrdu: string = 'پاک ہے وہ ذات جس نے اس (سواری) کو ہمارے قابو میں کر دیا حالانکہ ہم اسے قابو میں لانے والے نہ تھے، اور بے شک ہم اپنے رب ہی کی طرف لوٹ کر جانے والے ہیں۔';
+
+  activeBusBreak: any = null;
+  breakCheckInterval: any = null;
+
+  openPassengerDua() {
+    this.showPassengerDuaModal = true;
+    this.playPassengerDuaAudio();
+  }
+
+  closePassengerDua() {
+    this.stopPassengerDuaAudio();
+    this.showPassengerDuaModal = false;
+  }
+
+  playPassengerDuaAudio() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      this.isPassengerDuaAudioPlaying = true;
+      const utterance = new SpeechSynthesisUtterance('Subhanallazi sakhara lana haza wama kunna lahu muqrinin. Wa inna ila rabbina lamunqalibun.');
+      utterance.rate = 0.85;
+      utterance.pitch = 1.0;
+      utterance.onend = () => {
+        this.isPassengerDuaAudioPlaying = false;
+      };
+      utterance.onerror = () => {
+        this.isPassengerDuaAudioPlaying = false;
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  stopPassengerDuaAudio() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    this.isPassengerDuaAudioPlaying = false;
+  }
+
+  checkLiveBusBreak() {
+    const raw = localStorage.getItem('active_bus_break');
+    if (raw) {
+      try {
+        this.activeBusBreak = JSON.parse(raw);
+      } catch (e) {
+        this.activeBusBreak = null;
+      }
+    } else {
+      this.activeBusBreak = null;
+    }
   }
 }
 

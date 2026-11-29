@@ -1420,12 +1420,53 @@
         <!-- Modern Compact Road Advisory Banner -->
         <div class="track-advisory-banner">
           <div class="advisory-icon-box">
-            <span>&#9888;&#65039;</span>
+            <span>⚠️</span>
           </div>
           <div class="advisory-text">
             <h4>Road Advisory: Mountain Weather &amp; Traffic</h4>
             <p>Rain reported near Kohala sector. Driver is operating with high caution. Journey buffer +10 mins estimated.</p>
           </div>
+        </div>
+
+        <!-- ISLAMIC SAFAR DUA & LIVE BUS BREAK BANNERS (BLACK & WHITE THEME) -->
+        <div style="margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
+          
+          <!-- Safar Ki Dua Action Pill -->
+          <div style="background: #FFFFFF; border: 1.5px solid #0F172A; border-radius: 12px; padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="font-size: 1.5rem;">🕌</span>
+              <div>
+                <h4 style="margin: 0; font-size: 1rem; font-weight: 800; color: #0F172A;">دعائے سفر (Safar Ki Dua)</h4>
+                <p style="margin: 2px 0 0 0; font-size: 0.85rem; color: #64748B;">Safar shuru karne se pehle Safar ki Masnoon Dua parhein ya sunein.</p>
+              </div>
+            </div>
+            <button (click)="openPassengerDua()" style="background: #0F172A; color: #FFFFFF; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 0.88rem;">
+              🔊 Safar Ki Dua Parhein / Sunein
+            </button>
+          </div>
+
+          <!-- Live Break Stoppage Alert Banner (Appears when Driver stops for Namaz or Meal) -->
+          <div *ngIf="activeBusBreak" style="background: #0F172A; color: #FFFFFF; border-radius: 12px; padding: 1.2rem 1.4rem; border: 2px solid #334155; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; animation: pulse 2s infinite;">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <span style="font-size: 2rem;">{{ activeBusBreak.type === 'namaz' ? '🕌' : '🍽️' }}</span>
+              <div>
+                <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94A3B8;">
+                  Gari {{ activeBusBreak.type === 'namaz' ? 'Namaz' : 'Khana Peena' }} ke liye ruki hui hai
+                </div>
+                <h3 style="margin: 2px 0 4px 0; font-size: 1.2rem; font-weight: 800; color: #FFFFFF;">
+                  {{ activeBusBreak.type === 'namaz' ? 'Namaz Break: ' + activeBusBreak.prayerName : 'Meal & Refreshment Stop' }}
+                </h3>
+                <div style="font-size: 0.88rem; color: #E2E8F0;">
+                  Location: <strong>{{ activeBusBreak.hotelName }}</strong> &middot; Duration: <strong>{{ activeBusBreak.totalMinutes }} Mins</strong>
+                </div>
+              </div>
+            </div>
+            <div style="text-align: right; background: #1E293B; padding: 0.6rem 1.2rem; border-radius: 8px; border: 1px solid #475569;">
+              <div style="font-size: 0.75rem; color: #94A3B8; text-transform: uppercase;">Expected Departure</div>
+              <div style="font-size: 1.3rem; font-weight: 800; color: #FFFFFF;">{{ activeBusBreak.expectedResumeTime }}</div>
+            </div>
+          </div>
+
         </div>
 
         <!-- Tracking Layout -->
@@ -2442,6 +2483,49 @@
               </button>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- PASSENGER SAFAR DUA MODAL (BLACK & WHITE)      -->
+      <!-- ============================================== -->
+      <div *ngIf="showPassengerDuaModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 1rem;">
+        <div style="background: #FFFFFF; width: 100%; max-width: 520px; border-radius: 16px; border: 2px solid #0F172A; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden;">
+          
+          <div style="background: #0F172A; color: #FFFFFF; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 1.4rem;">🕌</span>
+              <div>
+                <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #FFFFFF;">دعائے سفر (Safar Ki Dua)</h3>
+                <div style="font-size: 0.8rem; color: #94A3B8;">AJK Transport Safe Travel Protocol</div>
+              </div>
+            </div>
+            <button (click)="closePassengerDua()" style="background: transparent; border: none; color: #FFFFFF; font-size: 1.25rem; cursor: pointer;">✕</button>
+          </div>
+
+          <div style="padding: 1.75rem 1.5rem; text-align: center;">
+            <div style="font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 1.55rem; line-height: 2.3rem; color: #0F172A; font-weight: 700; margin-bottom: 1.25rem; direction: rtl;">
+              {{ duaTextArabic }}
+            </div>
+            
+            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 1rem; color: #334155; font-size: 0.95rem; line-height: 1.6rem; text-align: right; direction: rtl; margin-bottom: 1.5rem;">
+              <strong>ترجمہ: </strong> {{ duaTextUrdu }}
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; justify-content: center;">
+              <button (click)="isPassengerDuaAudioPlaying ? stopPassengerDuaAudio() : playPassengerDuaAudio()" style="background: #0F172A; color: #FFFFFF; border: none; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.95rem;">
+                <span>{{ isPassengerDuaAudioPlaying ? '⏹️ Stop Recitation' : '🔊 Play Audio Recitation' }}</span>
+              </button>
+              <button (click)="closePassengerDua()" style="background: #FFFFFF; color: #0F172A; border: 1px solid #0F172A; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem;">
+                Ameen / Close
+              </button>
+            </div>
+          </div>
+
+          <div style="background: #F1F5F9; padding: 0.75rem 1.5rem; text-align: center; font-size: 0.8rem; color: #64748B; border-top: 1px solid #E2E8F0;">
+            اللہ تعالیٰ آپ کے سفر کو مبارک اور محفوظ فرمائے!
+          </div>
+
         </div>
       </div>
     </div>

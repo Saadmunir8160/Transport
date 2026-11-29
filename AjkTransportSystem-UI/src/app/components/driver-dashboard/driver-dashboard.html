@@ -604,7 +604,7 @@
             <div class="card-body" style="padding-top: 1rem;">
               <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
                 <div>
-                  <div style="font-weight: 600; color: #0f172a;">{{ activeTripData.origin }} âž” {{ activeTripData.destination }}</div>
+                  <div style="font-weight: 600; color: #0f172a;">{{ activeTripData.origin }} ➔ {{ activeTripData.destination }}</div>
                   <div style="color: #64748b; font-size: 0.9rem;">Vehicle: {{ activeTripData.vehicleRegistration }}</div>
                 </div>
                 <div style="text-align: right;">
@@ -612,6 +612,79 @@
                   <div style="color: #64748b; font-size: 0.9rem;">Actual: {{ activeTripData.actualDepartureTime }}</div>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <!-- SMART ISLAMIC TRAVEL PROTOCOLS & SMART BREAK BAR -->
+          <div class="enterprise-card" style="border: 1px solid #0F172A; background: #FFFFFF;">
+            <div class="card-header border-bottom" style="display: flex; justify-content: space-between; align-items: center;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <h3 class="card-title" style="margin: 0; font-size: 1rem; color: #0F172A;">Islamic Travel & Stoppage Controls</h3>
+              </div>
+              <button class="btn btn-secondary" style="border: 1px solid #0F172A; color: #0F172A; font-weight: 600; padding: 0.35rem 0.8rem; font-size: 0.85rem;" (click)="openSafarDuaModal()">
+                🔊 Recite / Broadcast Safar Dua
+              </button>
+            </div>
+            <div class="card-body" style="padding: 1.25rem;">
+              
+              <!-- Active Break Countdown Banner if running -->
+              <div *ngIf="activeBreakType" style="margin-bottom: 1.25rem; padding: 1rem 1.25rem; background: #0F172A; color: #FFFFFF; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                  <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94A3B8;">Bus Stopped &middot; {{ activeBreakType === 'namaz' ? 'Namaz Break (' + breakPrayerName + ')' : 'Meal & Refreshment Break' }}</div>
+                  <div style="font-size: 1.1rem; font-weight: 700; color: #FFFFFF; margin-top: 2px;">{{ breakHotelName }}</div>
+                  <div style="font-size: 0.85rem; color: #E2E8F0;">Passengers notified. Please resume journey on time.</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                  <div style="text-align: center; background: #1E293B; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid #334155;">
+                    <div style="font-size: 0.75rem; color: #94A3B8;">REMAINING TIME</div>
+                    <div style="font-size: 1.4rem; font-weight: 800; font-family: monospace; color: #FFFFFF;">{{ getFormattedBreakTimer() }}</div>
+                  </div>
+                  <button class="btn btn-secondary" style="background: #FFFFFF; color: #0F172A; font-weight: 700; border: none; padding: 0.6rem 1rem;" (click)="endSmartBreak()">
+                    Resume Journey
+                  </button>
+                </div>
+              </div>
+
+              <!-- Action Buttons Row -->
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+                <!-- Namaz Break trigger -->
+                <div style="border: 1px solid #E2E8F0; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between;">
+                  <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                      <span style="font-weight: 700; color: #0F172A; font-size: 0.95rem;">🕌 Prayer / Namaz Break</span>
+                      <span style="font-size: 0.75rem; background: #0F172A; color: #FFFFFF; padding: 2px 8px; border-radius: 12px; font-weight: 600;">Asr 04:45 PM</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: #64748B; margin: 0.4rem 0 0.8rem 0;">Stop at mosque for congregation prayer (Standard: 15-20 mins).</p>
+                  </div>
+                  <button class="btn btn-secondary" style="width: 100%; border: 1px solid #0F172A; color: #0F172A; font-weight: 600;" (click)="openBreakModal('namaz')">
+                    Stop for Namaz
+                  </button>
+                </div>
+
+                <!-- Food / Refreshment Break trigger -->
+                <div style="border: 1px solid #E2E8F0; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between;">
+                  <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                      <span style="font-weight: 700; color: #0F172A; font-size: 0.95rem;">🍽️ Meal & Hotel Break</span>
+                      <span style="font-size: 0.75rem; border: 1px solid #64748B; color: #0F172A; padding: 2px 8px; border-radius: 12px; font-weight: 600;">Family Rest Area</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: #64748B; margin: 0.4rem 0 0.8rem 0;">Stop at certified clean hotel for tea, lunch/dinner (25 mins).</p>
+                  </div>
+                  <button class="btn btn-secondary" style="width: 100%; border: 1px solid #0F172A; color: #0F172A; font-weight: 600;" (click)="openBreakModal('meal')">
+                    Stop for Food / Hotel
+                  </button>
+                </div>
+              </div>
+
+              <!-- Prayer Schedule on Route -->
+              <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #E2E8F0; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+                <span style="font-size: 0.8rem; font-weight: 700; color: #64748B; text-transform: uppercase;">Route Prayer Timings:</span>
+                <span *ngFor="let prayer of todayPrayerSchedule" style="font-size: 0.8rem; padding: 3px 8px; border-radius: 4px; border: 1px solid #CBD5E1; color: #0F172A; font-weight: 600;" [style.background]="prayer.alertActive ? '#0F172A' : '#F8FAFC'" [style.color]="prayer.alertActive ? '#FFFFFF' : '#0F172A'">
+                  {{ prayer.name }}: {{ prayer.time }}
+                </span>
+              </div>
+
             </div>
           </div>
 
@@ -2454,6 +2527,115 @@
           <div style="padding: 0.8rem 1.5rem; background: #0B1120; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #94A3B8;">
             <span>📶 Offline Cache: <strong>Synchronized</strong></span>
             <span>Total Verified: <strong style="color: #34D399;">{{ scannedHistory.length }}</strong></span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- SAFAR KI DUA BROADCAST MODAL (BLACK & WHITE)  -->
+      <!-- ============================================== -->
+      <div *ngIf="showSafarDuaModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 1rem;">
+        <div style="background: #FFFFFF; width: 100%; max-width: 520px; border-radius: 16px; border: 2px solid #0F172A; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden;">
+          
+          <div style="background: #0F172A; color: #FFFFFF; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 1.4rem;">🕌</span>
+              <div>
+                <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #FFFFFF;">دعائے سفر (Safar Ki Dua)</h3>
+                <div style="font-size: 0.8rem; color: #94A3B8;">Sunnah Protocol &middot; Passenger Safety Broadcast</div>
+              </div>
+            </div>
+            <button (click)="closeSafarDuaModal()" style="background: transparent; border: none; color: #FFFFFF; font-size: 1.25rem; cursor: pointer;">✕</button>
+          </div>
+
+          <div style="padding: 1.75rem 1.5rem; text-align: center;">
+            <div style="font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 1.55rem; line-height: 2.3rem; color: #0F172A; font-weight: 700; margin-bottom: 1.25rem; direction: rtl;">
+              {{ duaTextArabic }}
+            </div>
+            
+            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 1rem; color: #334155; font-size: 0.95rem; line-height: 1.6rem; text-align: right; direction: rtl; margin-bottom: 1.5rem;">
+              <strong>ترجمہ: </strong> {{ duaTextUrdu }}
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; justify-content: center;">
+              <button (click)="isDuaAudioPlaying ? stopSafarDuaAudio() : playSafarDuaAudio()" style="background: #0F172A; color: #FFFFFF; border: none; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.95rem;">
+                <span>{{ isDuaAudioPlaying ? '⏹️ Stop Recitation' : '🔊 Play / Broadcast Audio' }}</span>
+              </button>
+              <button (click)="closeSafarDuaModal()" style="background: #FFFFFF; color: #0F172A; border: 1px solid #0F172A; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem;">
+                Understood & Close
+              </button>
+            </div>
+          </div>
+
+          <div style="background: #F1F5F9; padding: 0.75rem 1.5rem; text-align: center; font-size: 0.8rem; color: #64748B; border-top: 1px solid #E2E8F0;">
+            ✓ Automatically sent to all boarded passengers on this trip
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- SMART BREAK SELECTOR MODAL (BLACK & WHITE)     -->
+      <!-- ============================================== -->
+      <div *ngIf="showBreakModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 1rem;">
+        <div style="background: #FFFFFF; width: 100%; max-width: 500px; border-radius: 16px; border: 2px solid #0F172A; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden;">
+          
+          <div style="background: #0F172A; color: #FFFFFF; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 1.3rem;">{{ activeBreakType === 'namaz' ? '🕌' : '🍽️' }}</span>
+              <div>
+                <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #FFFFFF;">
+                  {{ activeBreakType === 'namaz' ? 'Initiate Namaz Break' : 'Initiate Meal / Hotel Break' }}
+                </h3>
+                <div style="font-size: 0.8rem; color: #94A3B8;">Automatic Passenger Notification & Countdown</div>
+              </div>
+            </div>
+            <button (click)="closeBreakModal()" style="background: transparent; border: none; color: #FFFFFF; font-size: 1.25rem; cursor: pointer;">✕</button>
+          </div>
+
+          <div style="padding: 1.5rem;">
+            
+            <div *ngIf="activeBreakType === 'namaz'" style="margin-bottom: 1.2rem;">
+              <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #0F172A; margin-bottom: 0.4rem;">Select Prayer:</label>
+              <select [(ngModel)]="breakPrayerName" style="width: 100%; padding: 0.65rem 0.8rem; border-radius: 8px; border: 1px solid #CBD5E1; color: #0F172A; font-weight: 600; outline: none;">
+                <option value="Fajr">Fajr (فجر)</option>
+                <option value="Zuhr">Zuhr (ظہر)</option>
+                <option value="Asr">Asr (عصر)</option>
+                <option value="Maghrib">Maghrib (مغرب)</option>
+                <option value="Isha">Isha (عشاء)</option>
+              </select>
+            </div>
+
+            <div style="margin-bottom: 1.2rem;">
+              <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #0F172A; margin-bottom: 0.4rem;">
+                {{ activeBreakType === 'namaz' ? 'Mosque / Location Name:' : 'Select Verified Hotel / Restaurant:' }}
+              </label>
+              <select [(ngModel)]="breakHotelName" style="width: 100%; padding: 0.65rem 0.8rem; border-radius: 8px; border: 1px solid #CBD5E1; color: #0F172A; font-weight: 600; outline: none;">
+                <option *ngFor="let stop of recommendedRestStops" [value]="stop.name + ' (' + stop.km + ')'">
+                  {{ stop.name }} &middot; {{ stop.km }} &middot; ⭐ {{ stop.rating }}
+                </option>
+              </select>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+              <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #0F172A; margin-bottom: 0.4rem;">Break Duration (Minutes):</label>
+              <div style="display: flex; gap: 0.5rem;">
+                <button type="button" *ngFor="let mins of [10, 15, 20, 25, 30]" (click)="breakDurationMinutes = mins" style="flex: 1; padding: 0.5rem; border-radius: 6px; font-weight: 700; font-size: 0.9rem; cursor: pointer; border: 1px solid #0F172A;" [style.background]="breakDurationMinutes === mins ? '#0F172A' : '#FFFFFF'" [style.color]="breakDurationMinutes === mins ? '#FFFFFF' : '#0F172A'">
+                  {{ mins }}m
+                </button>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem;">
+              <button (click)="startSmartBreak()" style="flex: 2; background: #0F172A; color: #FFFFFF; border: none; padding: 0.85rem; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 1rem;">
+                Confirm & Stop Bus
+              </button>
+              <button (click)="closeBreakModal()" style="flex: 1; background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; padding: 0.85rem; border-radius: 8px; font-weight: 700; cursor: pointer;">
+                Cancel
+              </button>
+            </div>
+
           </div>
 
         </div>

@@ -136,6 +136,7 @@ export class DriverDashboardComponent implements OnInit {
       this.driverService.startTrip(this.startTripData.tripId).subscribe({
         next: () => {
           this.setActiveTab('active_trip');
+          this.openSafarDuaModal();
         },
         error: (err) => alert("Failed to start trip: " + err.message)
       });
@@ -150,6 +151,7 @@ export class DriverDashboardComponent implements OnInit {
       localStorage.setItem('cached_home', JSON.stringify(hData));
       
       this.setActiveTab('active_trip');
+      this.openSafarDuaModal();
     }
   }
 
@@ -1009,5 +1011,125 @@ export class DriverDashboardComponent implements OnInit {
   formatNoteType(type: string): string {
     if (!type) return '';
     return type.replace(/([A-Z])/g, ' $1').trim();
+  }
+
+  // ==========================================
+  // ISLAMIC TRAVEL PROTOCOLS & SMART BREAKS
+  // ==========================================
+  showSafarDuaModal: boolean = false;
+  isDuaAudioPlaying: boolean = false;
+  duaAudioSpeech: SpeechSynthesisUtterance | null = null;
+  duaTextArabic: string = 'سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ، وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ';
+  duaTextUrdu: string = 'پاک ہے وہ ذات جس نے اس (سواری) کو ہمارے قابو میں کر دیا حالانکہ ہم اسے قابو میں لانے والے نہ تھے، اور بے شک ہم اپنے رب ہی کی طرف لوٹ کر جانے والے ہیں۔';
+
+  // Smart Breaks State
+  showBreakModal: boolean = false;
+  activeBreakType: 'namaz' | 'meal' | 'general' | null = null;
+  breakDurationMinutes: number = 20;
+  breakRemainingSeconds: number = 0;
+  breakTimerInterval: any = null;
+  breakHotelName: string = 'Bismillah Highway Family Restaurant & Jamia Masjid';
+  breakPrayerName: string = 'Asr';
+
+  // Verified Halal / Family Rest Stops
+  recommendedRestStops: any[] = [
+    { name: 'Al-Madina Highway Rest & Hotel', km: '3.2 km away', prayerFacility: true, cleanWashrooms: true, rating: 4.8 },
+    { name: 'Taj Mahal Mountain Dining & Mosque', km: '8.5 km away', prayerFacility: true, cleanWashrooms: true, rating: 4.7 },
+    { name: 'Kashmir Valley Family Restaurant', km: '14.0 km away', prayerFacility: true, cleanWashrooms: true, rating: 4.9 }
+  ];
+
+  // Daily Prayer Times for Route
+  todayPrayerSchedule: any[] = [
+    { name: 'Fajr', time: '05:20 AM', status: 'Passed' },
+    { name: 'Zuhr', time: '01:15 PM', status: 'Passed' },
+    { name: 'Asr', time: '04:45 PM', status: 'Upcoming', alertActive: true },
+    { name: 'Maghrib', time: '06:10 PM', status: 'Upcoming', alertActive: false },
+    { name: 'Isha', time: '07:45 PM', status: 'Upcoming', alertActive: false }
+  ];
+
+  openSafarDuaModal() {
+    this.showSafarDuaModal = true;
+    this.playSafarDuaAudio();
+  }
+
+  closeSafarDuaModal() {
+    this.stopSafarDuaAudio();
+    this.showSafarDuaModal = false;
+  }
+
+  playSafarDuaAudio() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      this.isDuaAudioPlaying = true;
+      const utterance = new SpeechSynthesisUtterance('Subhanallazi sakhara lana haza wama kunna lahu muqrinin. Wa inna ila rabbina lamunqalibun.');
+      utterance.rate = 0.85;
+      utterance.pitch = 1.0;
+      utterance.onend = () => {
+        this.isDuaAudioPlaying = false;
+      };
+      utterance.onerror = () => {
+        this.isDuaAudioPlaying = false;
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  stopSafarDuaAudio() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    this.isDuaAudioPlaying = false;
+  }
+
+  openBreakModal(type: 'namaz' | 'meal') {
+    this.activeBreakType = type;
+    this.breakDurationMinutes = type === 'namaz' ? 15 : 25;
+    this.showBreakModal = true;
+  }
+
+  closeBreakModal() {
+    this.showBreakModal = false;
+  }
+
+  startSmartBreak() {
+    this.breakRemainingSeconds = this.breakDurationMinutes * 60;
+    this.showBreakModal = false;
+
+    // Broadcast break state to local storage for passenger sync
+    const breakPayload = {
+      active: true,
+      type: this.activeBreakType,
+      prayerName: this.breakPrayerName,
+      hotelName: this.breakHotelName,
+      totalMinutes: this.breakDurationMinutes,
+      startTime: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      expectedResumeTime: new Date(Date.now() + this.breakDurationMinutes * 60000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+    localStorage.setItem('active_bus_break', JSON.stringify(breakPayload));
+
+    if (this.breakTimerInterval) clearInterval(this.breakTimerInterval);
+    this.breakTimerInterval = setInterval(() => {
+      if (this.breakRemainingSeconds > 0) {
+        this.breakRemainingSeconds--;
+      } else {
+        this.endSmartBreak();
+      }
+    }, 1000);
+  }
+
+  endSmartBreak() {
+    if (this.breakTimerInterval) {
+      clearInterval(this.breakTimerInterval);
+      this.breakTimerInterval = null;
+    }
+    this.activeBreakType = null;
+    this.breakRemainingSeconds = 0;
+    localStorage.removeItem('active_bus_break');
+  }
+
+  getFormattedBreakTimer(): string {
+    const mins = Math.floor(this.breakRemainingSeconds / 60);
+    const secs = this.breakRemainingSeconds % 60;
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   }
 }
