@@ -24,9 +24,9 @@ export class SuperAdminService {
   getCrossOrgTrips(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/trips`, { headers: this.getHeaders() }); }
   getCrossOrgBookings(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/bookings`, { headers: this.getHeaders() }); }
   
-  getSystemAlerts(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/alerts`, { headers: this.getHeaders() }); }
-  getSystemHealth(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/health`, { headers: this.getHeaders() }); }
-  getOfflineSyncLogs(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/sync-logs`, { headers: this.getHeaders() }); }
+  getSystemAlerts(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/system-alerts`, { headers: this.getHeaders() }); }
+  getSystemHealth(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/system-health`, { headers: this.getHeaders() }); }
+  getOfflineSyncLogs(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/offline-sync`, { headers: this.getHeaders() }); }
   getChartAnalytics(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/chart-analytics`, { headers: this.getHeaders() }); }
   onboardOrganization(p?: any): Observable<any> { return this.http.post(`${this.apiUrl}/organizations/onboard`, p, { headers: this.getHeaders() }); }
   toggleOrganizationStatus(orgId: any): Observable<any> { return this.http.post(`${this.apiUrl}/organizations/${orgId}/toggle-status`, {}, { headers: this.getHeaders() }); }
