@@ -5241,7 +5241,7 @@
 
       <div *ngIf="activeTab === 'routes'">
         <!-- Add New Route Card -->
-        <div class="content-card" style="padding: 0; overflow: hidden; margin-bottom: 24px; border: 1px solid #E2E8F0; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+        <div class="content-card" style="padding: 0; overflow: visible !important; position: relative; z-index: 40; margin-bottom: 24px; border: 1px solid #E2E8F0; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
           <div style="padding: 16px 24px; border-bottom: 1px solid #F1F5F9; background: #FFFFFF;">
             <h2 style="font-size: 1.05rem; font-weight: 700; color: #0F172A; margin: 0; display: flex; align-items: center; gap: 8px;">
               Add New Route
@@ -5251,58 +5251,65 @@
 
           <form (ngSubmit)="addRoute()" style="padding: 20px 24px;">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
-              <div class="form-group" style="margin: 0;">
+              
+              <!-- Custom Route Name Dropdown -->
+              <div class="form-group" style="margin: 0; position: relative;">
                 <label style="display: block; font-size: 0.8125rem; font-weight: 600; color: #0F172A; margin-bottom: 6px;">Route Name *</label>
-                <select [(ngModel)]="routeName" name="routeName" required
-                  style="width: 100%; height: 38px; padding: 0 12px; font-size: 0.875rem; border: 1px solid #E2E8F0; border-radius: 6px; outline: none; background: #FFFFFF; color: #0F172A; box-sizing: border-box; cursor: pointer;">
-                  <option value="">Select Route Name</option>
-                  <option value="Express">Express</option>
-                  <option value="Direct">Direct</option>
-                  <option value="Line">Line</option>
-                  <option value="Route">Route</option>
-                  <option value="Special">Special</option>
-                  <option value="Deluxe">Deluxe</option>
-                  <option value="Economy">Economy</option>
-                  <option value="VIP">VIP</option>
-                </select>
+                <button type="button" (click)="toggleCustomDropdown('routeName', $event)"
+                  style="width: 100%; height: 38px; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; font-size: 0.875rem; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; background: #FFFFFF; color: #0F172A; box-sizing: border-box; cursor: pointer; text-align: left;">
+                  <span>{{ routeName ? routeName : 'Select Route Name' }}</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+
+                <div *ngIf="activeCustomDropdown === 'routeName'"
+                  style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; max-height: 220px; overflow-y: auto;">
+                  <div class="custom-dd-item" [class.selected]="routeName === ''" (click)="selectRouteName('')">
+                    Select Route Name
+                  </div>
+                  <div class="custom-dd-item" *ngFor="let name of routeNamesList" [class.selected]="routeName === name" (click)="selectRouteName(name)">
+                    {{ name }}
+                  </div>
+                </div>
               </div>
-              <div class="form-group" style="margin: 0;">
+
+              <!-- Custom Start Point Dropdown -->
+              <div class="form-group" style="margin: 0; position: relative;">
                 <label style="display: block; font-size: 0.8125rem; font-weight: 600; color: #0F172A; margin-bottom: 6px;">Start Point *</label>
-                <select [(ngModel)]="startPoint" name="startPoint" (change)="calculateDistance()" required
-                  style="width: 100%; height: 38px; padding: 0 12px; font-size: 0.875rem; border: 1px solid #E2E8F0; border-radius: 6px; outline: none; background: #FFFFFF; color: #0F172A; box-sizing: border-box; cursor: pointer;">
-                  <option value="">Select Start City</option>
-                  <option value="Muzaffarabad">Muzaffarabad</option>
-                  <option value="Mirpur">Mirpur</option>
-                  <option value="Rawalakot">Rawalakot</option>
-                  <option value="Kotli">Kotli</option>
-                  <option value="Bagh">Bagh</option>
-                  <option value="Bhimber">Bhimber</option>
-                  <option value="Neelum">Neelum</option>
-                  <option value="Hattian">Hattian</option>
-                  <option value="Haveli">Haveli</option>
-                  <option value="Sudhnoti">Sudhnoti</option>
-                  <option value="Rawalpindi">Rawalpindi</option>
-                  <option value="Islamabad">Islamabad</option>
-                </select>
+                <button type="button" (click)="toggleCustomDropdown('startPoint', $event)"
+                  style="width: 100%; height: 38px; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; font-size: 0.875rem; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; background: #FFFFFF; color: #0F172A; box-sizing: border-box; cursor: pointer; text-align: left;">
+                  <span>{{ startPoint ? startPoint : 'Select Start City' }}</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+
+                <div *ngIf="activeCustomDropdown === 'startPoint'"
+                  style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; max-height: 220px; overflow-y: auto;">
+                  <div class="custom-dd-item" [class.selected]="startPoint === ''" (click)="selectStartPoint('')">
+                    Select Start City
+                  </div>
+                  <div class="custom-dd-item" *ngFor="let city of routeCitiesList" [class.selected]="startPoint === city" (click)="selectStartPoint(city)">
+                    {{ city }}
+                  </div>
+                </div>
               </div>
-              <div class="form-group" style="margin: 0;">
+
+              <!-- Custom End Point Dropdown -->
+              <div class="form-group" style="margin: 0; position: relative;">
                 <label style="display: block; font-size: 0.8125rem; font-weight: 600; color: #0F172A; margin-bottom: 6px;">End Point *</label>
-                <select [(ngModel)]="endPoint" name="endPoint" (change)="calculateDistance()" required
-                  style="width: 100%; height: 38px; padding: 0 12px; font-size: 0.875rem; border: 1px solid #E2E8F0; border-radius: 6px; outline: none; background: #FFFFFF; color: #0F172A; box-sizing: border-box; cursor: pointer;">
-                  <option value="">Select End City</option>
-                  <option value="Muzaffarabad">Muzaffarabad</option>
-                  <option value="Mirpur">Mirpur</option>
-                  <option value="Rawalakot">Rawalakot</option>
-                  <option value="Kotli">Kotli</option>
-                  <option value="Bagh">Bagh</option>
-                  <option value="Bhimber">Bhimber</option>
-                  <option value="Neelum">Neelum</option>
-                  <option value="Hattian">Hattian</option>
-                  <option value="Haveli">Haveli</option>
-                  <option value="Sudhnoti">Sudhnoti</option>
-                  <option value="Rawalpindi">Rawalpindi</option>
-                  <option value="Islamabad">Islamabad</option>
-                </select>
+                <button type="button" (click)="toggleCustomDropdown('endPoint', $event)"
+                  style="width: 100%; height: 38px; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; font-size: 0.875rem; border: 1px solid #CBD5E1; border-radius: 6px; outline: none; background: #FFFFFF; color: #0F172A; box-sizing: border-box; cursor: pointer; text-align: left;">
+                  <span>{{ endPoint ? endPoint : 'Select End City' }}</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+
+                <div *ngIf="activeCustomDropdown === 'endPoint'"
+                  style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; max-height: 220px; overflow-y: auto;">
+                  <div class="custom-dd-item" [class.selected]="endPoint === ''" (click)="selectEndPoint('')">
+                    Select End City
+                  </div>
+                  <div class="custom-dd-item" *ngFor="let city of routeCitiesList" [class.selected]="endPoint === city" (click)="selectEndPoint(city)">
+                    {{ city }}
+                  </div>
+                </div>
               </div>
               <div class="form-group" style="margin: 0;">
                 <label style="display: block; font-size: 0.8125rem; font-weight: 600; color: #0F172A; margin-bottom: 6px;">Distance (km)</label>

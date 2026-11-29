@@ -2901,6 +2901,26 @@ export class SuperAdminDashboardComponent implements OnInit {
     this.onVehicleTypeChange();
   }
 
+  routeNamesList: string[] = ['Express', 'Direct', 'Line', 'Route', 'Special', 'Deluxe', 'Economy', 'VIP'];
+  routeCitiesList: string[] = ['Muzaffarabad', 'Mirpur', 'Rawalakot', 'Kotli', 'Bagh', 'Bhimber', 'Neelum', 'Hattian', 'Haveli', 'Sudhnoti', 'Rawalpindi', 'Islamabad'];
+
+  selectRouteName(name: string) {
+    this.routeName = name;
+    this.activeCustomDropdown = null;
+  }
+
+  selectStartPoint(city: string) {
+    this.startPoint = city;
+    this.activeCustomDropdown = null;
+    this.calculateDistance();
+  }
+
+  selectEndPoint(city: string) {
+    this.endPoint = city;
+    this.activeCustomDropdown = null;
+    this.calculateDistance();
+  }
+
   calculateDistance() {
     if (!this.startPoint || !this.endPoint) {
       this.distance = 0;
