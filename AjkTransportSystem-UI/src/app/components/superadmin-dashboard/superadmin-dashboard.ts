@@ -2344,6 +2344,42 @@ export class SuperAdminDashboardComponent implements OnInit {
   driverExpiryFilter: string = '';
   driverActiveTripFilter: string = '';
 
+  // Custom Dropdown Menus (100% Black & White, No Browser Blue Hover)
+  activeCustomDropdown: string | null = null;
+
+  toggleCustomDropdown(menuKey: string, event?: Event) {
+    if (event) event.stopPropagation();
+    this.activeCustomDropdown = this.activeCustomDropdown === menuKey ? null : menuKey;
+  }
+
+  closeCustomDropdowns() {
+    this.activeCustomDropdown = null;
+  }
+
+  selectDriverOrg(val: string) {
+    this.driverOrgFilter = val;
+    this.activeCustomDropdown = null;
+    this.filterDrivers();
+  }
+
+  selectDriverStatus(val: string) {
+    this.driverStatusFilter = val;
+    this.activeCustomDropdown = null;
+    this.filterDrivers();
+  }
+
+  selectDriverExpiry(val: string) {
+    this.driverExpiryFilter = val;
+    this.activeCustomDropdown = null;
+    this.filterDrivers();
+  }
+
+  selectDriverActiveTrip(val: string) {
+    this.driverActiveTripFilter = val;
+    this.activeCustomDropdown = null;
+    this.filterDrivers();
+  }
+
   loadCrossOrgDrivers() {
     this.superAdminService.getCrossOrgDrivers().subscribe(data => {
       this.crossOrgDrivers = data;
