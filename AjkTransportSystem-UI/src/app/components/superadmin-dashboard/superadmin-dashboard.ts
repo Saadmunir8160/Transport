@@ -2246,13 +2246,13 @@ export class SuperAdminDashboardComponent implements OnInit {
     this.filteredBookings = this.crossOrgBookings.filter(b => {
       let match = true;
       if (this.bookingOrgFilter) {
-        match = match && b.organizationName === this.bookingOrgFilter;
+        match = match && (b.organizationName === this.bookingOrgFilter || b.organizationId == this.bookingOrgFilter);
       }
       if (this.bookingStatusFilter) {
         match = match && b.status === this.bookingStatusFilter;
       }
       if (this.bookingPaymentFilter) {
-        match = match && b.paymentStatus === this.bookingPaymentFilter;
+        match = match && (b.paymentStatus === this.bookingPaymentFilter || (this.bookingPaymentFilter === 'Paid' && b.status === 'Confirmed'));
       }
       if (this.bookingDateFilter !== 'all') {
         const bookingDate = new Date(b.bookingDate);
@@ -2284,15 +2284,15 @@ export class SuperAdminDashboardComponent implements OnInit {
       alert('No bookings to export.');
       return;
     }
-    const headers = ['Booking Ref', 'Passenger Name', 'Phone', 'Organization', 'Route', 'Seat', 'Amount (PKR)', 'Status', 'Payment Status', 'Date'];
+    const headers = ['Booking Ref', 'Ticket Code', 'Passenger Name', 'Organization', 'Route', 'Seat', 'Amount (PKR)', 'Status', 'Payment Status', 'Date'];
     const rows = this.filteredBookings.map((b: any) => [
       `"${b.bookingReference || ('BK-' + (b.bookingId || b.id))}"`,
+      `"${b.ticketCode || 'N/A'}"`,
       `"${b.passengerName || 'N/A'}"`,
-      `"${b.passengerPhone || 'N/A'}"`,
       `"${b.organizationName || 'N/A'}"`,
       `"${b.routeName || 'N/A'}"`,
-      `"${b.seatNumber || 'N/A'}"`,
-      b.totalAmount || 0,
+      `"${b.seat || b.seatNumber || 'N/A'}"`,
+      b.totalFare || b.totalAmount || 0,
       `"${b.status || 'Confirmed'}"`,
       `"${b.paymentStatus || 'Paid'}"`,
       `"${b.bookingDate ? new Date(b.bookingDate).toLocaleDateString() : 'N/A'}"`
@@ -2302,7 +2302,7 @@ export class SuperAdminDashboardComponent implements OnInit {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `bookings_export_${new Date().toISOString().split('T')[0]}.csv`;
+    a.download = `bookings_report_${new Date().toISOString().split('T')[0]}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
