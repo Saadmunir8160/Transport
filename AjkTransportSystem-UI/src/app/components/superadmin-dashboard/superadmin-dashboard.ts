@@ -1989,8 +1989,140 @@ export class SuperAdminDashboardComponent implements OnInit {
   }
 
   
+  showSaveProfileConfirmModal: boolean = false;
+  isSavingProfile: boolean = false;
+
   updateProfile() {
-    alert('Profile information updated successfully.');
+    this.showSaveProfileConfirmModal = true;
+  }
+
+  cancelSaveProfile() {
+    this.showSaveProfileConfirmModal = false;
+  }
+
+  confirmSaveProfile() {
+    this.isSavingProfile = true;
+    setTimeout(() => {
+      this.isSavingProfile = false;
+      this.showSaveProfileConfirmModal = false;
+
+      // Persist profile to localStorage
+      if (this.myProfile) {
+        localStorage.setItem('superadmin_profile', JSON.stringify(this.myProfile));
+        const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+        currentUser.name = this.myProfile.name || currentUser.name;
+        currentUser.email = this.myProfile.email || currentUser.email;
+        if (this.myProfile.profileImage) {
+          currentUser.profileImage = this.myProfile.profileImage;
+        }
+        localStorage.setItem('user', JSON.stringify(currentUser));
+        this.userName = this.myProfile.name;
+      }
+
+      // Download / Save profile card image directly to Gallery / Device
+      this.downloadProfileBadgeImage();
+
+      alert('Profile successfully updated and profile snapshot saved to gallery/downloads!');
+    }, 600);
+  }
+
+  onProfileImageSelected(event: any) {
+    const file = event.target?.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        if (!this.myProfile) this.myProfile = {};
+        this.myProfile.profileImage = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  downloadProfileBadgeImage() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 600;
+    canvas.height = 360;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Background
+    ctx.fillStyle = '#0F172A';
+    ctx.fillRect(0, 0, 600, 360);
+
+    // Inner Card
+    ctx.fillStyle = '#1E293B';
+    ctx.roundRect ? ctx.roundRect(20, 20, 560, 320, 12) : ctx.fillRect(20, 20, 560, 320);
+    ctx.fill();
+
+    // Border
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Header badge
+    ctx.fillStyle = '#10B981';
+    ctx.beginPath();
+    ctx.arc(60, 60, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = 'bold 22px system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText(this.myProfile?.name || 'Super Admin', 80, 68);
+
+    ctx.font = '14px system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = '#94A3B8';
+    ctx.fillText('Role: System Administrator • Platform Head', 80, 95);
+
+    // Separator line
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(40, 125);
+    ctx.lineTo(560, 125);
+    ctx.stroke();
+
+    // Profile Details
+    ctx.font = 'bold 13px system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = '#64748B';
+    ctx.fillText('EMAIL ADDRESS', 40, 160);
+    ctx.font = '15px system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = '#F8FAFC';
+    ctx.fillText(this.myProfile?.email || 'superadmin@ajk.gov', 40, 185);
+
+    ctx.font = 'bold 13px system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = '#64748B';
+    ctx.fillText('PHONE NUMBER', 340, 160);
+    ctx.font = '15px system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = '#F8FAFC';
+    ctx.fillText(this.myProfile?.phone || '+92 5822 920000', 340, 185);
+
+    ctx.font = 'bold 13px system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = '#64748B';
+    ctx.fillText('STATUS', 40, 235);
+    ctx.font = 'bold 14px system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = '#10B981';
+    ctx.fillText('ACTIVE & VERIFIED (2FA PROTECTED)', 40, 260);
+
+    ctx.font = 'bold 13px system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = '#64748B';
+    ctx.fillText('SAVED ON', 340, 235);
+    ctx.font = '14px system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = '#CBD5E1';
+    ctx.fillText(new Date().toLocaleString(), 340, 260);
+
+    // Watermark
+    ctx.font = '12px system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = '#64748B';
+    ctx.fillText('AJK Smart Transport Management System • Official Profile ID Card', 40, 315);
+
+    // Save image to gallery / downloads
+    const dataUrl = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = `superadmin_profile_${(this.myProfile?.name || 'admin').toLowerCase().replace(/\s+/g, '_')}_${new Date().toISOString().slice(0, 10)}.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   }
 
   setup2FA() {

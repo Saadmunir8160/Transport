@@ -3773,11 +3773,19 @@
             <!-- Monochrome Hero Card with Profile Avatar & Active Badge -->
             <div class="content-card" style="margin: 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 20px; display: flex; align-items: center; justify-content: space-between;">
               <div style="display: flex; align-items: center; gap: 14px;">
-                <div style="width: 52px; height: 52px; border-radius: 50%; background: #F1F5F9; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: center; color: #0F172A;">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
+                <div style="position: relative; cursor: pointer;" (click)="profileFileInput.click()" title="Click to upload profile photo">
+                  <div *ngIf="!myProfile?.profileImage" style="width: 52px; height: 52px; border-radius: 50%; background: #F1F5F9; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: center; color: #0F172A; overflow: hidden;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  </div>
+                  <img *ngIf="myProfile?.profileImage" [src]="myProfile.profileImage" alt="Profile"
+                    style="width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid #E2E8F0;">
+                  <span style="position: absolute; bottom: -2px; right: -2px; width: 18px; height: 18px; background: #0F172A; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; border: 2px solid #FFFFFF;">
+                    📷
+                  </span>
+                  <input #profileFileInput type="file" accept="image/*" (change)="onProfileImageSelected($event)" style="display: none;">
                 </div>
                 <div>
                   <h2 style="margin: 0; font-size: 16px; font-weight: 700; color: #0F172A;">{{ myProfile.name || 'Super Admin' }}</h2>
@@ -3971,6 +3979,43 @@
 
           </div>
 
+        </div>
+
+        <!-- Save Profile Confirmation Modal (Popup: Yes / No) -->
+        <div *ngIf="showSaveProfileConfirmModal" class="modal-backdrop" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px;">
+          <div style="background: #FFFFFF; border-radius: 10px; width: 100%; max-width: 440px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); border: 1px solid #E2E8F0; overflow: hidden;">
+            <div style="padding: 18px 20px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                  <polyline points="17 21 17 13 7 13 7 21" />
+                  <polyline points="7 3 7 8 15 8" />
+                </svg>
+                <h3 style="margin: 0; font-size: 14px; font-weight: 700; color: #0F172A;">Save Profile & Export ID Card</h3>
+              </div>
+              <button (click)="cancelSaveProfile()" style="background: transparent; border: none; cursor: pointer; color: #64748B; padding: 4px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+              </button>
+            </div>
+            <div style="padding: 20px; font-size: 13px; color: #334155; line-height: 1.5;">
+              <p style="margin: 0 0 10px 0; font-weight: 600; color: #0F172A;">
+                Kya aap profile update karke is profile card ko device/gallery mein save karna chahte hain?
+              </p>
+              <p style="margin: 0; color: #64748B; font-size: 12px;">
+                Yes par click karne se profile save ho jayegi aur official profile ID badge image aapki gallery/device mein download ho jayegi.
+              </p>
+            </div>
+            <div style="padding: 12px 20px; border-top: 1px solid #E2E8F0; display: flex; justify-content: flex-end; gap: 10px; background: #FAFAFA;">
+              <button (click)="cancelSaveProfile()" style="padding: 7px 18px; border-radius: 6px; font-size: 12px; font-weight: 600; background: #FFFFFF; color: #64748B; border: 1px solid #CBD5E1; cursor: pointer;">
+                No
+              </button>
+              <button (click)="confirmSaveProfile()" [disabled]="isSavingProfile" style="padding: 7px 20px; border-radius: 6px; font-size: 12px; font-weight: 600; background: #0F172A; color: #FFFFFF; border: none; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                <span>{{ isSavingProfile ? 'Saving...' : 'Yes, Save' }}</span>
+              </button>
+            </div>
+          </div>
         </div>
 
       </div>
