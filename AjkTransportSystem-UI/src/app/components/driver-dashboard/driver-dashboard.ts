@@ -1047,6 +1047,8 @@ export class DriverDashboardComponent implements OnInit {
     { name: 'Isha', time: '07:45 PM', status: 'Upcoming', alertActive: false }
   ];
 
+  driverDuaAudioElement: HTMLAudioElement | null = null;
+
   openSafarDuaModal() {
     this.showSafarDuaModal = true;
     this.playSafarDuaAudio();
@@ -1058,23 +1060,68 @@ export class DriverDashboardComponent implements OnInit {
   }
 
   playSafarDuaAudio() {
+    this.stopSafarDuaAudio();
+    this.isDuaAudioPlaying = true;
+
+    // 1. High-quality authentic MP3 recitation of Surah Az-Zukhruf (Verses 13-14)
+    try {
+      if (!this.driverDuaAudioElement) {
+        this.driverDuaAudioElement = new Audio();
+      }
+      this.driverDuaAudioElement.src = 'https://everyayah.com/data/Alafasy_128kbps/043013.mp3';
+      this.driverDuaAudioElement.playbackRate = 1.0;
+      
+      const playPromise = this.driverDuaAudioElement.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          if (this.driverDuaAudioElement) {
+            this.driverDuaAudioElement.onended = () => {
+              if (this.driverDuaAudioElement && this.isDuaAudioPlaying) {
+                this.driverDuaAudioElement.src = 'https://everyayah.com/data/Alafasy_128kbps/043014.mp3';
+                this.driverDuaAudioElement.play().catch(() => {
+                  this.isDuaAudioPlaying = false;
+                });
+                this.driverDuaAudioElement.onended = () => {
+                  this.isDuaAudioPlaying = false;
+                };
+              }
+            };
+          }
+        }).catch(() => {
+          this.playDriverSynthesizedDua();
+        });
+      }
+    } catch {
+      this.playDriverSynthesizedDua();
+    }
+  }
+
+  playDriverSynthesizedDua() {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       this.isDuaAudioPlaying = true;
-      const utterance = new SpeechSynthesisUtterance('Subhanallazi sakhara lana haza wama kunna lahu muqrinin. Wa inna ila rabbina lamunqalibun.');
-      utterance.rate = 0.85;
+      const utterance = new SpeechSynthesisUtterance('سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ، وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ');
+      utterance.lang = 'ar-SA';
+      utterance.rate = 0.8;
       utterance.pitch = 1.0;
-      utterance.onend = () => {
-        this.isDuaAudioPlaying = false;
-      };
-      utterance.onerror = () => {
-        this.isDuaAudioPlaying = false;
-      };
+
+      const voices = window.speechSynthesis.getVoices();
+      const arabicVoice = voices.find(v => v.lang.startsWith('ar') || v.name.includes('Arabic'));
+      if (arabicVoice) {
+        utterance.voice = arabicVoice;
+      }
+
+      utterance.onend = () => { this.isDuaAudioPlaying = false; };
+      utterance.onerror = () => { this.isDuaAudioPlaying = false; };
       window.speechSynthesis.speak(utterance);
     }
   }
 
   stopSafarDuaAudio() {
+    if (this.driverDuaAudioElement) {
+      this.driverDuaAudioElement.pause();
+      this.driverDuaAudioElement.currentTime = 0;
+    }
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }

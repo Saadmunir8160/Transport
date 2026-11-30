@@ -1349,6 +1349,8 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   activeBusBreak: any = null;
   breakCheckInterval: any = null;
 
+  passengerDuaAudioElement: HTMLAudioElement | null = null;
+
   openPassengerDua() {
     this.showPassengerDuaModal = true;
     this.playPassengerDuaAudio();
@@ -1360,23 +1362,72 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   }
 
   playPassengerDuaAudio() {
+    this.stopPassengerDuaAudio();
+    this.isPassengerDuaAudioPlaying = true;
+
+    // 1. First priority: High-quality authentic MP3 recitation of Surah Az-Zukhruf (Verses 13-14)
+    try {
+      if (!this.passengerDuaAudioElement) {
+        this.passengerDuaAudioElement = new Audio();
+      }
+      // Official Quran.com / EveryAyah authentic Mishary Alafasy high-bitrate recitation of 043013.mp3 & 043014.mp3
+      this.passengerDuaAudioElement.src = 'https://everyayah.com/data/Alafasy_128kbps/043013.mp3';
+      this.passengerDuaAudioElement.playbackRate = 1.0;
+      
+      const playPromise = this.passengerDuaAudioElement.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          // When verse 13 finishes, seamlessly play verse 14
+          if (this.passengerDuaAudioElement) {
+            this.passengerDuaAudioElement.onended = () => {
+              if (this.passengerDuaAudioElement && this.isPassengerDuaAudioPlaying) {
+                this.passengerDuaAudioElement.src = 'https://everyayah.com/data/Alafasy_128kbps/043014.mp3';
+                this.passengerDuaAudioElement.play().catch(() => {
+                  this.isPassengerDuaAudioPlaying = false;
+                });
+                this.passengerDuaAudioElement.onended = () => {
+                  this.isPassengerDuaAudioPlaying = false;
+                };
+              }
+            };
+          }
+        }).catch(() => {
+          // Fallback to high-quality Arabic vocal synthesizer if network or offline
+          this.playSynthesizedDua();
+        });
+      }
+    } catch {
+      this.playSynthesizedDua();
+    }
+  }
+
+  playSynthesizedDua() {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       this.isPassengerDuaAudioPlaying = true;
-      const utterance = new SpeechSynthesisUtterance('Subhanallazi sakhara lana haza wama kunna lahu muqrinin. Wa inna ila rabbina lamunqalibun.');
-      utterance.rate = 0.85;
+      // Exact Tashkeel Arabic for natural Tajweed phonetics
+      const utterance = new SpeechSynthesisUtterance('سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ، وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ');
+      utterance.lang = 'ar-SA';
+      utterance.rate = 0.8;
       utterance.pitch = 1.0;
-      utterance.onend = () => {
-        this.isPassengerDuaAudioPlaying = false;
-      };
-      utterance.onerror = () => {
-        this.isPassengerDuaAudioPlaying = false;
-      };
+
+      const voices = window.speechSynthesis.getVoices();
+      const arabicVoice = voices.find(v => v.lang.startsWith('ar') || v.name.includes('Arabic'));
+      if (arabicVoice) {
+        utterance.voice = arabicVoice;
+      }
+
+      utterance.onend = () => { this.isPassengerDuaAudioPlaying = false; };
+      utterance.onerror = () => { this.isPassengerDuaAudioPlaying = false; };
       window.speechSynthesis.speak(utterance);
     }
   }
 
   stopPassengerDuaAudio() {
+    if (this.passengerDuaAudioElement) {
+      this.passengerDuaAudioElement.pause();
+      this.passengerDuaAudioElement.currentTime = 0;
+    }
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
