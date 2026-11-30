@@ -1,4 +1,4 @@
-<div class="passenger-wrapper">
+<div class="passenger-wrapper" (click)="closeCustomDropdowns()">
   <!-- Mobile Backdrop Overlay -->
   <div class="mobile-backdrop" [class.active]="sidebarActive" (click)="sidebarActive = false"></div>
 
@@ -376,16 +376,23 @@
             </div>
 
             <!-- Passengers -->
-            <div class="p-field-group">
+            <div class="p-field-group" style="position: relative;">
               <label class="p-field-label">Passengers</label>
-              <div class="p-input-container">
+              <div class="p-input-container" (click)="toggleCustomDropdown('passengerCount', $event)" style="cursor: pointer;">
                 <span class="p-input-pin">👥</span>
-                <select [(ngModel)]="passengerCount" class="p-modern-select">
-                  <option value="1">1 Passenger</option>
-                  <option value="2">2 Passengers</option>
-                  <option value="3">3 Passengers</option>
-                  <option value="4">4 Passengers</option>
-                </select>
+                <div style="flex: 1; font-size: 0.95rem; font-weight: 600; color: #0F172A; user-select: none;">
+                  {{ passengerCount }} {{ passengerCount === 1 ? 'Passenger' : 'Passengers' }}
+                </div>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5" style="margin-right: 4px;">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </div>
+              <div *ngIf="activeCustomDropdown === 'passengerCount'"
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                <div class="custom-dd-item" [class.selected]="passengerCount === 1" (click)="selectPassengerCount(1)">1 Passenger</div>
+                <div class="custom-dd-item" [class.selected]="passengerCount === 2" (click)="selectPassengerCount(2)">2 Passengers</div>
+                <div class="custom-dd-item" [class.selected]="passengerCount === 3" (click)="selectPassengerCount(3)">3 Passengers</div>
+                <div class="custom-dd-item" [class.selected]="passengerCount === 4" (click)="selectPassengerCount(4)">4 Passengers</div>
               </div>
             </div>
           </div>
@@ -399,26 +406,42 @@
           </div>
 
           <!-- Optional Filters Collapsible -->
-          <div class="p-optional-filters-row" *ngIf="showFilters">
-            <div class="p-filter-item">
+          <div class="p-optional-filters-row" *ngIf="showFilters" style="overflow: visible !important;">
+            <div class="p-filter-item" style="position: relative;">
               <label>Departure Time</label>
-              <select [(ngModel)]="filterTimeRange" class="p-sub-select">
-                <option value="all">Any Time</option>
-                <option value="morning">Morning (6 AM - 12 PM)</option>
-                <option value="afternoon">Afternoon (12 PM - 6 PM)</option>
-                <option value="evening">Evening (6 PM - 10 PM)</option>
-              </select>
+              <button type="button" (click)="toggleCustomDropdown('filterTimeRange', $event)"
+                style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: left;">
+                <span>
+                  {{ filterTimeRange === 'morning' ? 'Morning (6 AM - 12 PM)' : 
+                     filterTimeRange === 'afternoon' ? 'Afternoon (12 PM - 6 PM)' : 
+                     filterTimeRange === 'evening' ? 'Evening (6 PM - 10 PM)' : 'Any Time' }}
+                </span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div *ngIf="activeCustomDropdown === 'filterTimeRange'"
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; min-width: 200px; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                <div class="custom-dd-item" [class.selected]="filterTimeRange === 'all'" (click)="selectFilterTimeRange('all')">Any Time</div>
+                <div class="custom-dd-item" [class.selected]="filterTimeRange === 'morning'" (click)="selectFilterTimeRange('morning')">Morning (6 AM - 12 PM)</div>
+                <div class="custom-dd-item" [class.selected]="filterTimeRange === 'afternoon'" (click)="selectFilterTimeRange('afternoon')">Afternoon (12 PM - 6 PM)</div>
+                <div class="custom-dd-item" [class.selected]="filterTimeRange === 'evening'" (click)="selectFilterTimeRange('evening')">Evening (6 PM - 10 PM)</div>
+              </div>
             </div>
             
-            <div class="p-filter-item">
+            <div class="p-filter-item" style="position: relative;">
               <label>Vehicle Type</label>
-              <select [(ngModel)]="filterVehicleType" class="p-sub-select">
-                <option value="all">Any Vehicle</option>
-                <option value="Bus">Bus</option>
-                <option value="Minibus">Minibus</option>
-                <option value="Coaster">Coaster</option>
-                <option value="Sumo">Sumo</option>
-              </select>
+              <button type="button" (click)="toggleCustomDropdown('filterVehicleType', $event)"
+                style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: left;">
+                <span>{{ filterVehicleType === 'all' ? 'Any Vehicle' : filterVehicleType }}</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div *ngIf="activeCustomDropdown === 'filterVehicleType'"
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; min-width: 160px; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                <div class="custom-dd-item" [class.selected]="filterVehicleType === 'all'" (click)="selectFilterVehicleType('all')">Any Vehicle</div>
+                <div class="custom-dd-item" [class.selected]="filterVehicleType === 'Bus'" (click)="selectFilterVehicleType('Bus')">Bus</div>
+                <div class="custom-dd-item" [class.selected]="filterVehicleType === 'Minibus'" (click)="selectFilterVehicleType('Minibus')">Minibus</div>
+                <div class="custom-dd-item" [class.selected]="filterVehicleType === 'Coaster'" (click)="selectFilterVehicleType('Coaster')">Coaster</div>
+                <div class="custom-dd-item" [class.selected]="filterVehicleType === 'Sumo'" (click)="selectFilterVehicleType('Sumo')">Sumo</div>
+              </div>
             </div>
 
             <div class="p-filter-item p-toggle-item">
@@ -449,25 +472,31 @@
           </div>
 
           <!-- Sort & Filter Chips -->
-          <div class="sort-filter-bar">
-                        <div class="sort-dropdown">
-              <div class="sort-icon-box">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <div class="sort-filter-bar" style="overflow: visible !important;">
+            <div class="sort-dropdown" style="position: relative; overflow: visible !important;">
+              <div class="sort-icon-box" style="color: #0F172A;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="m7 15 5 5 5-5"/>
                   <path d="m7 9 5-5 5-5"/>
                   <path d="M12 4v16"/>
                 </svg>
               </div>
-              <div class="sort-select-wrapper">
-                <select [(ngModel)]="sortOption" class="sort-custom-select">
-                  <option value="earliest">Earliest departure</option>
-                  <option value="lowest_fare">Lowest fare</option>
-                  <option value="most_seats">Most seats available</option>
-                  <option value="shortest">Shortest duration</option>
-                </select>
-                <svg class="dropdown-chevron" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <div class="sort-select-wrapper" (click)="toggleCustomDropdown('sortOption', $event)" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-width: 170px;">
+                <span style="font-size: 0.85rem; font-weight: 600; color: #0F172A; user-select: none;">
+                  {{ sortOption === 'lowest_fare' ? 'Lowest fare' :
+                     sortOption === 'most_seats' ? 'Most seats available' :
+                     sortOption === 'shortest' ? 'Shortest duration' : 'Earliest departure' }}
+                </span>
+                <svg class="dropdown-chevron" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="m6 9 6 6 6-6"/>
                 </svg>
+              </div>
+              <div *ngIf="activeCustomDropdown === 'sortOption'"
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; min-width: 190px; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                <div class="custom-dd-item" [class.selected]="sortOption === 'earliest'" (click)="selectSortOption('earliest')">Earliest departure</div>
+                <div class="custom-dd-item" [class.selected]="sortOption === 'lowest_fare'" (click)="selectSortOption('lowest_fare')">Lowest fare</div>
+                <div class="custom-dd-item" [class.selected]="sortOption === 'most_seats'" (click)="selectSortOption('most_seats')">Most seats available</div>
+                <div class="custom-dd-item" [class.selected]="sortOption === 'shortest'" (click)="selectSortOption('shortest')">Shortest duration</div>
               </div>
             </div>
             
@@ -1960,13 +1989,19 @@
               </div>
 
               <!-- Section 3: Preferences -->
-              <div class="form-group" style="margin-bottom: 1.5rem;">
+              <div class="form-group" style="margin-bottom: 1.5rem; position: relative;">
                 <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 700; font-size: 0.8rem;">Language Preference</label>
-                <select [(ngModel)]="regLanguage" name="regLanguage" class="form-control" style="width: 100%; height: 42px; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; background: white; font-size: 0.875rem; color: #0F172A; box-sizing: border-box;">
-                  <option value="English">English</option>
-                  <option value="Urdu">Urdu (اردو)</option>
-                  <option value="Hindi">Hindi (हिंदी)</option>
-                </select>
+                <button type="button" (click)="toggleCustomDropdown('regLanguage', $event)"
+                  style="width: 100%; height: 42px; display: flex; justify-content: space-between; align-items: center; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; background: white; font-size: 0.875rem; color: #0F172A; font-weight: 600; cursor: pointer; text-align: left;">
+                  <span>{{ regLanguage === 'Urdu' ? 'Urdu (اردو)' : (regLanguage === 'Hindi' ? 'Hindi (हिंदी)' : 'English') }}</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div *ngIf="activeCustomDropdown === 'regLanguage'"
+                  style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                  <div class="custom-dd-item" [class.selected]="regLanguage === 'English'" (click)="selectRegLanguage('English')">English</div>
+                  <div class="custom-dd-item" [class.selected]="regLanguage === 'Urdu'" (click)="selectRegLanguage('Urdu')">Urdu (اردو)</div>
+                  <div class="custom-dd-item" [class.selected]="regLanguage === 'Hindi'" (click)="selectRegLanguage('Hindi')">Hindi (हिंदी)</div>
+                </div>
               </div>
 
               <!-- Submit Button -->
@@ -2102,21 +2137,33 @@
                 </div>
               </div>
               <div class="pcard-body">
-                <div class="pform-grid">
-                  <div class="pform-group">
+                <div class="pform-grid" style="overflow: visible !important;">
+                  <div class="pform-group" style="position: relative;">
                     <label>Preferred Language</label>
-                    <select class="pform-select">
-                      <option value="en">English (Default)</option>
-                      <option value="ur">Urdu (اردو)</option>
-                    </select>
+                    <button type="button" (click)="toggleCustomDropdown('prefLanguage', $event)"
+                      style="width: 100%; height: 42px; display: flex; justify-content: space-between; align-items: center; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; background: white; font-size: 0.875rem; color: #0F172A; font-weight: 600; cursor: pointer; text-align: left;">
+                      <span>{{ prefLanguage === 'ur' ? 'Urdu (اردو)' : 'English (Default)' }}</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div *ngIf="activeCustomDropdown === 'prefLanguage'"
+                      style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                      <div class="custom-dd-item" [class.selected]="prefLanguage === 'en'" (click)="selectPrefLanguage('en')">English (Default)</div>
+                      <div class="custom-dd-item" [class.selected]="prefLanguage === 'ur'" (click)="selectPrefLanguage('ur')">Urdu (اردو)</div>
+                    </div>
                   </div>
-                  <div class="pform-group">
+                  <div class="pform-group" style="position: relative;">
                     <label>Preferred Seat Type</label>
-                    <select class="pform-select">
-                      <option value="window">Window Seat</option>
-                      <option value="aisle">Aisle Seat</option>
-                      <option value="any">Any Seat (First Available)</option>
-                    </select>
+                    <button type="button" (click)="toggleCustomDropdown('prefSeatType', $event)"
+                      style="width: 100%; height: 42px; display: flex; justify-content: space-between; align-items: center; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; background: white; font-size: 0.875rem; color: #0F172A; font-weight: 600; cursor: pointer; text-align: left;">
+                      <span>{{ prefSeatType === 'aisle' ? 'Aisle Seat' : (prefSeatType === 'any' ? 'Any Seat (First Available)' : 'Window Seat') }}</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div *ngIf="activeCustomDropdown === 'prefSeatType'"
+                      style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                      <div class="custom-dd-item" [class.selected]="prefSeatType === 'window'" (click)="selectPrefSeatType('window')">Window Seat</div>
+                      <div class="custom-dd-item" [class.selected]="prefSeatType === 'aisle'" (click)="selectPrefSeatType('aisle')">Aisle Seat</div>
+                      <div class="custom-dd-item" [class.selected]="prefSeatType === 'any'" (click)="selectPrefSeatType('any')">Any Seat (First Available)</div>
+                    </div>
                   </div>
                 </div>
 
@@ -2247,17 +2294,30 @@
               <p>Fill out the form below. Our support team reviews all requests within 24 hours.</p>
             </div>
             
-            <div class="cmp-form-group">
+            <div class="cmp-form-group" style="position: relative;">
               <label>Issue Category <span class="req-star">*</span></label>
-              <select [(ngModel)]="newComplaint.category" class="cmp-input">
-                <option value="">-- Select Category --</option>
-                <option value="driver behaviour">Driver Behaviour / Misconduct</option>
-                <option value="vehicle condition">Vehicle Condition / AC Failure</option>
-                <option value="booking issue">Booking or Seat Allocation Issue</option>
-                <option value="route problem">Route Delay or Deviation</option>
-                <option value="payment issue">Payment / Overcharge Query</option>
-                <option value="other">Other Inquiry</option>
-              </select>
+              <button type="button" (click)="toggleCustomDropdown('complaintCategory', $event)"
+                class="cmp-input" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; background: #FFFFFF;">
+                <span>
+                  {{ newComplaint.category === 'driver behaviour' ? 'Driver Behaviour / Misconduct' :
+                     newComplaint.category === 'vehicle condition' ? 'Vehicle Condition / AC Failure' :
+                     newComplaint.category === 'booking issue' ? 'Booking or Seat Allocation Issue' :
+                     newComplaint.category === 'route problem' ? 'Route Delay or Deviation' :
+                     newComplaint.category === 'payment issue' ? 'Payment / Overcharge Query' :
+                     newComplaint.category === 'other' ? 'Other Inquiry' : '-- Select Category --' }}
+                </span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div *ngIf="activeCustomDropdown === 'complaintCategory'"
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                <div class="custom-dd-item" [class.selected]="newComplaint.category === ''" (click)="selectComplaintCategory('')">-- Select Category --</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.category === 'driver behaviour'" (click)="selectComplaintCategory('driver behaviour')">Driver Behaviour / Misconduct</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.category === 'vehicle condition'" (click)="selectComplaintCategory('vehicle condition')">Vehicle Condition / AC Failure</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.category === 'booking issue'" (click)="selectComplaintCategory('booking issue')">Booking or Seat Allocation Issue</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.category === 'route problem'" (click)="selectComplaintCategory('route problem')">Route Delay or Deviation</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.category === 'payment issue'" (click)="selectComplaintCategory('payment issue')">Payment / Overcharge Query</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.category === 'other'" (click)="selectComplaintCategory('other')">Other Inquiry</div>
+              </div>
             </div>
 
             <div class="cmp-form-group">
@@ -2270,14 +2330,24 @@
               <textarea [(ngModel)]="newComplaint.description" rows="4" placeholder="Describe what happened with route, vehicle, or timings (min 20 characters)..." class="cmp-input cmp-textarea"></textarea>
             </div>
 
-            <div class="cmp-form-group">
+            <div class="cmp-form-group" style="position: relative;">
               <label>Preferred Resolution</label>
-              <select [(ngModel)]="newComplaint.resolution" class="cmp-input">
-                <option value="">-- Select Preferred Resolution --</option>
-                <option value="refund">Fare Refund / Credit</option>
-                <option value="apology">Official Apology &amp; Driver Reprimand</option>
-                <option value="other">Follow-up Call / Inspection</option>
-              </select>
+              <button type="button" (click)="toggleCustomDropdown('complaintResolution', $event)"
+                class="cmp-input" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; background: #FFFFFF;">
+                <span>
+                  {{ newComplaint.resolution === 'refund' ? 'Fare Refund / Credit' :
+                     newComplaint.resolution === 'apology' ? 'Official Apology & Driver Reprimand' :
+                     newComplaint.resolution === 'other' ? 'Follow-up Call / Inspection' : '-- Select Preferred Resolution --' }}
+                </span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div *ngIf="activeCustomDropdown === 'complaintResolution'"
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                <div class="custom-dd-item" [class.selected]="newComplaint.resolution === ''" (click)="selectComplaintResolution('')">-- Select Preferred Resolution --</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.resolution === 'refund'" (click)="selectComplaintResolution('refund')">Fare Refund / Credit</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.resolution === 'apology'" (click)="selectComplaintResolution('apology')">Official Apology &amp; Driver Reprimand</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.resolution === 'other'" (click)="selectComplaintResolution('other')">Follow-up Call / Inspection</div>
+              </div>
             </div>
 
             <div class="cmp-form-group">
@@ -2741,14 +2811,20 @@
                 In case of accident, landslide blockage, medical emergency, or vehicle breakdown in the Kashmir mountains, trigger this alarm to dispatch coordinates to Rescue 1122.
               </p>
 
-              <div style="margin-bottom: 1.2rem;">
+              <div style="margin-bottom: 1.2rem; position: relative;">
                 <label style="display: block; font-weight: 700; color: #1E293B; font-size: 0.85rem; margin-bottom: 0.4rem;">Type of Emergency</label>
-                <select [(ngModel)]="sosEmergencyType" style="width: 100%; padding: 0.85rem; border: 2px solid #CBD5E1; border-radius: 12px; font-weight: 600; font-size: 0.95rem; outline: none;">
-                  <option value="Breakdown / Landslide Trap">Breakdown / Landslide Trap</option>
-                  <option value="Accident / Collision">Accident / Collision</option>
-                  <option value="Medical Emergency / First Aid">Medical Emergency / First Aid</option>
-                  <option value="Security / Route Threat">Security / Route Threat</option>
-                </select>
+                <button type="button" (click)="toggleCustomDropdown('sosEmergencyType', $event)"
+                  style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.85rem; border: 2px solid #CBD5E1; border-radius: 12px; font-weight: 600; font-size: 0.95rem; background: #FFFFFF; color: #0F172A; cursor: pointer; text-align: left;">
+                  <span>{{ sosEmergencyType || 'Breakdown / Landslide Trap' }}</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div *ngIf="activeCustomDropdown === 'sosEmergencyType'"
+                  style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                  <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Breakdown / Landslide Trap'" (click)="selectSosEmergencyType('Breakdown / Landslide Trap')">Breakdown / Landslide Trap</div>
+                  <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Accident / Collision'" (click)="selectSosEmergencyType('Accident / Collision')">Accident / Collision</div>
+                  <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Medical Emergency / First Aid'" (click)="selectSosEmergencyType('Medical Emergency / First Aid')">Medical Emergency / First Aid</div>
+                  <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Security / Route Threat'" (click)="selectSosEmergencyType('Security / Route Threat')">Security / Route Threat</div>
+                </div>
               </div>
 
               <div style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem;">

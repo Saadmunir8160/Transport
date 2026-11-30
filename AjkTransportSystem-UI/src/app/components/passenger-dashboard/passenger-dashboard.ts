@@ -1450,7 +1450,74 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
       this.activeBusBreak = null;
     }
   }
+
+  // Custom B&W Dropdowns State & Handlers
+  activeCustomDropdown: string | null = null;
+
+  toggleCustomDropdown(key: string, event?: Event) {
+    if (event) {
+      event.stopPropagation();
+    }
+    this.activeCustomDropdown = this.activeCustomDropdown === key ? null : key;
+  }
+
+  closeCustomDropdowns() {
+    this.activeCustomDropdown = null;
+  }
+
+  selectPassengerCount(count: number) {
+    this.passengerCount = count;
+    this.activeCustomDropdown = null;
+  }
+
+  selectFilterTimeRange(range: string) {
+    this.filterTimeRange = range;
+    this.activeCustomDropdown = null;
+  }
+
+  selectFilterVehicleType(type: string) {
+    this.filterVehicleType = type;
+    this.activeCustomDropdown = null;
+  }
+
+  selectSortOption(sort: string) {
+    this.sortOption = sort;
+    this.activeCustomDropdown = null;
+  }
+
+  selectComplaintCategory(cat: string) {
+    this.newComplaint.category = cat;
+    this.activeCustomDropdown = null;
+  }
+
+  selectComplaintResolution(res: string) {
+    this.newComplaint.resolution = res;
+    this.activeCustomDropdown = null;
+  }
+
+  selectSosEmergencyType(type: string) {
+    this.sosEmergencyType = type;
+    this.activeCustomDropdown = null;
+  }
+
+  selectRegLanguage(lang: string) {
+    this.regLanguage = lang;
+    this.activeCustomDropdown = null;
+  }
+
+  prefLanguage: string = 'en';
+
+  selectPrefLanguage(lang: string) {
+    this.prefLanguage = lang;
+    this.activeCustomDropdown = null;
+  }
+
+  selectPrefSeatType(seat: string) {
+    this.prefSeatType = seat;
+    this.activeCustomDropdown = null;
+  }
 }
+
 
 
 
