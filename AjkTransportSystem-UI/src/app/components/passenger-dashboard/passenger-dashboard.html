@@ -748,7 +748,7 @@
         </div>
 
       </div>
-            <!-- Seat Selection Tab (Clean Monochrome Ticket Suite) -->
+            <!-- Seat Selection Tab (Clean Monochrome Ticket Suite with 3-Step Flow) -->
       <div *ngIf="activeTab === 'seat-selection' && selectedTrip" class="ss-page-wrapper">
         
         <!-- Ticket Header Banner Container -->
@@ -772,101 +772,226 @@
               <p class="tk-brand-sub">Travel Smart</p>
             </div>
 
-            <!-- Steps -->
+            <!-- Steps (Clickable to switch between completed steps) -->
             <div class="tk-steps-list">
-              <div class="tk-step-item tk-step-active">
+              <div class="tk-step-item" [class.tk-step-active]="bookingStep === 1" (click)="goToStep(1)" style="cursor: pointer;">
                 <span class="tk-step-num">1</span>
                 <span class="tk-step-text">Select Seats</span>
               </div>
-              <div class="tk-step-item">
+              <div class="tk-step-item" [class.tk-step-active]="bookingStep === 2" (click)="goToStep(2)" [style.cursor]="selectedSeats.length > 0 ? 'pointer' : 'not-allowed'">
                 <span class="tk-step-num">2</span>
                 <span class="tk-step-text">Review</span>
               </div>
-              <div class="tk-step-item">
+              <div class="tk-step-item" [class.tk-step-active]="bookingStep === 3" (click)="goToStep(3)" [style.cursor]="selectedSeats.length > 0 && passengerName ? 'pointer' : 'not-allowed'">
                 <span class="tk-step-num">3</span>
                 <span class="tk-step-text">Payment</span>
               </div>
             </div>
           </div>
 
-          <!-- Middle Wing: Seat Map Grid & Legend -->
+          <!-- Middle Wing: Content changes dynamically based on Step 1, 2, or 3 -->
           <div class="tk-mid-wing">
-            <div class="tk-mid-header">
-              <div class="tk-chair-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/>
-                  <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v5Z"/>
-                  <path d="M5 18v3"/>
-                  <path d="M19 18v3"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="tk-mid-title">Select Your Seats</h3>
-                <p class="tk-mid-sub">Please select up to {{ passengerCount }} seat(s).</p>
-              </div>
-            </div>
-
-            <div class="tk-bus-layout-body">
-              <!-- Driver Bar -->
-              <div class="ss-driver-row">
-                <div class="ss-driver-badge">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <path d="m4.93 4.93 4.24 4.24"/>
-                    <path d="m14.83 9.17 4.24-4.24"/>
-                    <path d="M12 12v9"/>
+            
+            <!-- STEP 1 CONTENT: Seat Selection -->
+            <div *ngIf="bookingStep === 1">
+              <div class="tk-mid-header">
+                <div class="tk-chair-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/>
+                    <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v5Z"/>
+                    <path d="M5 18v3"/>
+                    <path d="M19 18v3"/>
                   </svg>
-                  <span>DRIVER</span>
+                </div>
+                <div>
+                  <h3 class="tk-mid-title">Select Your Seats</h3>
+                  <p class="tk-mid-sub">Please select up to {{ passengerCount }} seat(s).</p>
                 </div>
               </div>
 
-              <!-- Seats Rows Grid -->
-              <div class="ss-seats-matrix">
-                <div class="ss-seat-row" *ngFor="let row of seatMap">
-                  <ng-container *ngFor="let seat of row">
-                    <div 
-                      class="ss-seat-box" 
-                      *ngIf="seat"
-                      [ngClass]="{
-                        'seat-available': seat.status === 'available',
-                        'seat-held': seat.status === 'held',
-                        'seat-booked': seat.status === 'booked',
-                        'seat-selected': isSelected(seat)
-                      }"
-                      (click)="toggleSeat(seat)"
-                      [title]="'Seat ' + seat.id + ' (' + seat.status + ')'"
-                    >
-                      <span class="ss-seat-num">{{ seat.id }}</span>
-                    </div>
+              <div class="tk-bus-layout-body">
+                <!-- Driver Bar -->
+                <div class="ss-driver-row">
+                  <div class="ss-driver-badge">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="m4.93 4.93 4.24 4.24"/>
+                      <path d="m14.83 9.17 4.24-4.24"/>
+                      <path d="M12 12v9"/>
+                    </svg>
+                    <span>DRIVER</span>
+                  </div>
+                </div>
 
-                    <div class="ss-aisle-gap" *ngIf="!seat"></div>
-                  </ng-container>
-                </div>
-              </div>
+                <!-- Seats Rows Grid -->
+                <div class="ss-seats-matrix">
+                  <div class="ss-seat-row" *ngFor="let row of seatMap">
+                    <ng-container *ngFor="let seat of row">
+                      <div 
+                        class="ss-seat-box" 
+                        *ngIf="seat"
+                        [ngClass]="{
+                          'seat-available': seat.status === 'available',
+                          'seat-held': seat.status === 'held',
+                          'seat-booked': seat.status === 'booked',
+                          'seat-selected': isSelected(seat)
+                        }"
+                        (click)="toggleSeat(seat)"
+                        [title]="'Seat ' + seat.id + ' (' + seat.status + ')'"
+                      >
+                        <span class="ss-seat-num">{{ seat.id }}</span>
+                      </div>
 
-              <!-- Monochrome Legend -->
-              <div class="ss-legend-row" style="margin-top: 18px;">
-                <div class="ss-legend-item">
-                  <span class="legend-indicator ind-available"></span>
-                  <span>Available</span>
+                      <div class="ss-aisle-gap" *ngIf="!seat"></div>
+                    </ng-container>
+                  </div>
                 </div>
-                <div class="ss-legend-item">
-                  <span class="legend-indicator ind-held"></span>
-                  <span>Held (10m)</span>
-                </div>
-                <div class="ss-legend-item">
-                  <span class="legend-indicator ind-booked">✕</span>
-                  <span>Booked</span>
-                </div>
-                <div class="ss-legend-item">
-                  <span class="legend-indicator ind-yours"></span>
-                  <span>Yours</span>
+
+                <!-- Monochrome Legend -->
+                <div class="ss-legend-row" style="margin-top: 18px;">
+                  <div class="ss-legend-item">
+                    <span class="legend-indicator ind-available"></span>
+                    <span>Available</span>
+                  </div>
+                  <div class="ss-legend-item">
+                    <span class="legend-indicator ind-held"></span>
+                    <span>Held (10m)</span>
+                  </div>
+                  <div class="ss-legend-item">
+                    <span class="legend-indicator ind-booked">✕</span>
+                    <span>Booked</span>
+                  </div>
+                  <div class="ss-legend-item">
+                    <span class="legend-indicator ind-yours"></span>
+                    <span>Yours</span>
+                  </div>
                 </div>
               </div>
             </div>
+
+            <!-- STEP 2 CONTENT: Review Passenger Information -->
+            <div *ngIf="bookingStep === 2">
+              <div class="tk-mid-header">
+                <div class="tk-chair-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="tk-mid-title">Review & Passenger Info</h3>
+                  <p class="tk-mid-sub">Enter passenger details for this ticket.</p>
+                </div>
+              </div>
+
+              <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px;">
+                <div class="co-form-row-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+                  <div class="co-field-group">
+                    <label class="co-field-label">Full Name <span style="color: #EF4444;">*</span></label>
+                    <input type="text" [(ngModel)]="passengerName" placeholder="Enter full name" class="co-input">
+                  </div>
+                  
+                  <div class="co-field-group">
+                    <label class="co-field-label">Phone Number <span style="color: #EF4444;">*</span></label>
+                    <input type="text" [(ngModel)]="passengerPhone" placeholder="03XXXXXXXXX" class="co-input">
+                  </div>
+
+                  <div class="co-field-group" style="grid-column: span 2;">
+                    <label class="co-field-label">Govt ID / CNIC <span style="font-weight: 400; color: #94A3B8;">(Optional)</span></label>
+                    <input type="text" [(ngModel)]="passengerId" placeholder="CNIC or Passport Number" class="co-input">
+                  </div>
+                </div>
+
+                <div style="margin-top: 18px; padding: 12px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px;">
+                  <div style="font-size: 0.8rem; font-weight: 700; color: #0F172A; margin-bottom: 4px;">Assigned Seats:</div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <span *ngFor="let s of selectedSeats" style="background: #0F172A; color: #FFFFFF; padding: 3px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">
+                      Seat {{ s.id }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3 CONTENT: Payment Method -->
+            <div *ngIf="bookingStep === 3">
+              <div class="tk-mid-header">
+                <div class="tk-chair-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="tk-mid-title">Select Payment Method</h3>
+                  <p class="tk-mid-sub">Choose your preferred payment gateway.</p>
+                </div>
+              </div>
+
+              <div class="co-payment-list">
+                <!-- Easypaisa Mobile Account -->
+                <label class="co-payment-item" [class.payment-item-active]="paymentMethod === 'Easypaisa'">
+                  <div class="co-radio-wrap">
+                    <input type="radio" name="payment" value="Easypaisa" [(ngModel)]="paymentMethod" class="co-radio-circle">
+                    <span class="co-pay-brand-icon icon-mono-wallet">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                    </span>
+                  </div>
+                  <div class="co-pay-info">
+                    <div class="co-pay-title">Easypaisa Mobile Account</div>
+                    <div class="co-pay-sub">Instant debit via registered Telenor/Easypaisa wallet</div>
+                  </div>
+                  <div class="co-fee-badge badge-mono-fee">0% Fee</div>
+                </label>
+
+                <!-- JazzCash Wallet -->
+                <label class="co-payment-item" [class.payment-item-active]="paymentMethod === 'JazzCash'">
+                  <div class="co-radio-wrap">
+                    <input type="radio" name="payment" value="JazzCash" [(ngModel)]="paymentMethod" class="co-radio-circle">
+                    <span class="co-pay-brand-icon icon-mono-wallet">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                    </span>
+                  </div>
+                  <div class="co-pay-info">
+                    <div class="co-pay-title">JazzCash Wallet</div>
+                    <div class="co-pay-sub">Direct MPIN verification on Jazz account</div>
+                  </div>
+                  <div class="co-fee-badge badge-mono-fee">Instant</div>
+                </label>
+
+                <!-- Debit / Credit Card -->
+                <label class="co-payment-item" [class.payment-item-active]="paymentMethod === 'Card'">
+                  <div class="co-radio-wrap">
+                    <input type="radio" name="payment" value="Card" [(ngModel)]="paymentMethod" class="co-radio-circle">
+                    <span class="co-pay-brand-icon icon-mono-wallet">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                    </span>
+                  </div>
+                  <div class="co-pay-info">
+                    <div class="co-pay-title">Debit / Credit Card</div>
+                    <div class="co-pay-sub">Visa, Mastercard, PayPak (3D Secure)</div>
+                  </div>
+                  <div class="co-fee-badge badge-mono-fee">Global</div>
+                </label>
+
+                <!-- Raast Instant Pay -->
+                <label class="co-payment-item" [class.payment-item-active]="paymentMethod === 'Raast'">
+                  <div class="co-radio-wrap">
+                    <input type="radio" name="payment" value="Raast" [(ngModel)]="paymentMethod" class="co-radio-circle">
+                    <span class="co-pay-brand-icon icon-mono-wallet">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </span>
+                  </div>
+                  <div class="co-pay-info">
+                    <div class="co-pay-title">Raast Instant Pay / Direct Bank</div>
+                    <div class="co-pay-sub">Zero-fee instant transfer via Pakistani banks</div>
+                  </div>
+                  <div class="co-fee-badge badge-mono-fee">Direct</div>
+                </label>
+              </div>
+            </div>
+
           </div>
 
-          <!-- Right Wing: Selection Summary & Action -->
+          <!-- Right Wing: Selection Summary & Step-Aware Action Button -->
           <div class="tk-right-wing">
             <div class="tk-right-header">
               <span class="tk-cal-icon">
@@ -912,20 +1037,54 @@
               <span class="tk-total-price">Rs. {{ selectedSeats.length * selectedTrip.fare }}</span>
             </div>
 
-            <!-- Monochrome Action Button -->
+            <!-- STEP 1 Action: Review -->
             <button 
-              class="tk-action-button"
+              *ngIf="bookingStep === 1"
+              class="tk-action-button btn-ready"
               [disabled]="selectedSeats.length !== passengerCount"
               [ngClass]="{'btn-ready': selectedSeats.length === passengerCount, 'btn-pending': selectedSeats.length !== passengerCount}"
-              (click)="goToCheckout()"
+              (click)="goToReview()"
             >
-              <span *ngIf="selectedSeats.length === 0">Book Your Seat →</span>
-              <span *ngIf="selectedSeats.length > 0 && selectedSeats.length < passengerCount">Select {{ passengerCount - selectedSeats.length }} more seat(s)</span>
-              <span *ngIf="selectedSeats.length === passengerCount">Book Your Seat →</span>
-              <span *ngIf="selectedSeats.length > passengerCount">Remove {{ selectedSeats.length - passengerCount }} seat(s)</span>
+              <span *ngIf="selectedSeats.length === 0">Select {{ passengerCount }} Seat(s)</span>
+              <span *ngIf="selectedSeats.length > 0 && selectedSeats.length < passengerCount">Select {{ passengerCount - selectedSeats.length }} more</span>
+              <span *ngIf="selectedSeats.length === passengerCount">Proceed to Review →</span>
             </button>
 
-            <div class="tk-timer-notice">
+            <!-- STEP 2 Action: Payment -->
+            <div *ngIf="bookingStep === 2" style="display: flex; flex-direction: column; gap: 8px;">
+              <button 
+                class="tk-action-button btn-ready"
+                (click)="goToPayment()"
+              >
+                Proceed to Payment →
+              </button>
+              <button 
+                type="button" 
+                (click)="goToStep(1)"
+                style="background: transparent; border: 1px solid #CBD5E1; color: #0F172A; padding: 8px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer;"
+              >
+                ← Back to Seats
+              </button>
+            </div>
+
+            <!-- STEP 3 Action: Confirm Payment -->
+            <div *ngIf="bookingStep === 3" style="display: flex; flex-direction: column; gap: 8px;">
+              <button 
+                class="tk-action-button btn-ready"
+                (click)="confirmPayment()"
+              >
+                Pay Rs. {{ (selectedTrip.fare * selectedSeats.length) + 50 }}
+              </button>
+              <button 
+                type="button" 
+                (click)="goToStep(2)"
+                style="background: transparent; border: 1px solid #CBD5E1; color: #0F172A; padding: 8px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer;"
+              >
+                ← Back to Details
+              </button>
+            </div>
+
+            <div class="tk-timer-notice" style="margin-top: 10px;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"/>
                 <polyline points="12 6 12 12 16 14"/>

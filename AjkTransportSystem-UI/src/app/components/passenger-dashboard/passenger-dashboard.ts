@@ -487,17 +487,44 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     }
   }
 
-  goToCheckout() {
+  bookingStep: number = 1; // 1 = Select Seats, 2 = Review, 3 = Payment
+
+  goToReview() {
     if (this.isGuest) {
       alert('Please sign in or create an account to confirm your seat booking.');
       this.router.navigate(['/login']);
       return;
     }
-    this.activeTab = 'checkout';
+    if (this.selectedSeats.length === 0) {
+      alert('Please select at least 1 seat.');
+      return;
+    }
+    this.bookingStep = 2;
     this.holdTimeLeft = 600;
-    setInterval(() => {
-      if (this.holdTimeLeft > 0) this.holdTimeLeft--;
-    }, 1000);
+  }
+
+  goToPayment() {
+    if (!this.passengerName || !this.passengerPhone) {
+      alert('Please fill in Passenger Full Name and Phone Number.');
+      return;
+    }
+    this.bookingStep = 3;
+  }
+
+  goToStep(step: number) {
+    if (step === 1) {
+      this.bookingStep = 1;
+    } else if (step === 2) {
+      if (this.selectedSeats.length > 0) this.bookingStep = 2;
+    } else if (step === 3) {
+      if (this.selectedSeats.length > 0 && this.passengerName && this.passengerPhone) {
+        this.bookingStep = 3;
+      }
+    }
+  }
+
+  goToCheckout() {
+    this.goToReview();
   }
 
 
