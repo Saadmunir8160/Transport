@@ -618,8 +618,8 @@ body {
   letter-spacing: 0.05em;
 }
 
-.badge.live { background: #dcfce7; color: #15803d; }
-.badge.ai-eta { background: #e0e7ff; color: #4338ca; }
+.badge.live { background: #0F172A; color: #FFFFFF; }
+.badge.ai-eta { background: #F1F5F9; color: #0F172A; border: 1px solid #CBD5E1; }
 
 /* Dashboard Cards */
 .alert-banner {
@@ -2352,10 +2352,10 @@ body {
   letter-spacing: 0.5px;
 }
 
-.bc-status.upcoming { background: #e0e7ff; color: #4338ca; }
-.bc-status.active { background: #dcfce7; color: #15803d; }
-.bc-status.completed { background: #f1f5f9; color: #475569; }
-.bc-status.cancelled { background: #fee2e2; color: #b91c1c; }
+.bc-status.upcoming { background: #0F172A; color: #FFFFFF; }
+.bc-status.active { background: #0F172A; color: #FFFFFF; }
+.bc-status.completed { background: #F1F5F9; color: #0F172A; border: 1px solid #CBD5E1; }
+.bc-status.cancelled { background: #64748B; color: #FFFFFF; }
 
 .bc-alert {
   padding: 1rem 1.5rem;
@@ -5487,18 +5487,19 @@ details[open] .td-summary-link .td-arrow {
 }
 
 .inv-status-chip.completed {
-  background: #DCFCE7;
-  color: #15803D;
+  background: #0F172A;
+  color: #FFFFFF;
 }
 
 .inv-status-chip.cancelled {
-  background: #FEE2E2;
-  color: #B91C1C;
+  background: #64748B;
+  color: #FFFFFF;
 }
 
 .inv-status-chip.upcoming, .inv-status-chip.active {
-  background: #DBEAFE;
-  color: #1D4ED8;
+  background: #F1F5F9;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
 }
 
 .invoice-info-grid {
@@ -6125,7 +6126,7 @@ details[open] .td-summary-link .td-arrow {
 }
 
 .status-summary-card {
-  border-left: 4px solid #2457D6;
+  border-left: 4px solid #0F172A;
 }
 
 .status-card-header {
@@ -6138,13 +6139,13 @@ details[open] .td-summary-link .td-arrow {
 .sc-title {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #94A3B8;
+  color: #64748B;
   letter-spacing: 0.5px;
 }
 
 .sc-delay-badge {
-  background: #DCFCE7;
-  color: #15803D;
+  background: #0F172A;
+  color: #FFFFFF;
   padding: 0.2rem 0.55rem;
   border-radius: 10px;
   font-size: 0.68rem;
@@ -6378,13 +6379,13 @@ details[open] .td-summary-link .td-arrow {
 }
 
 .wmc-condition-badge {
-  background: #E0F2FE;
-  color: #0369A1;
+  background: #F1F5F9;
+  color: #0F172A;
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.78rem;
   font-weight: 700;
-  border: 1px solid #BAE6FD;
+  border: 1px solid #CBD5E1;
 }
 
 .wmc-status-badge {
@@ -6395,24 +6396,27 @@ details[open] .td-summary-link .td-arrow {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  background: #F8FAFC;
+  color: #0F172A;
+  border: 1px solid #0F172A;
 }
 
 .wmc-status-badge.safe {
-  background: #DCFCE7;
-  color: #15803D;
-  border: 1px solid #BBF7D0;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #0F172A;
 }
 
 .wmc-status-badge.warning {
-  background: #FEF3C7;
-  color: #B45309;
-  border: 1px solid #FDE68A;
+  background: #F1F5F9;
+  color: #0F172A;
+  border: 1px solid #0F172A;
 }
 
 .wmc-status-badge.danger {
-  background: #FEE2E2;
-  color: #B91C1C;
-  border: 1px solid #FECDD3;
+  background: #0F172A;
+  color: #FFFFFF;
+  border: 1px solid #0F172A;
 }
 
 .wmc-metrics-grid {
@@ -6435,7 +6439,7 @@ details[open] .td-summary-link .td-arrow {
 .m-lbl {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #94A3B8;
+  color: #64748B;
   letter-spacing: 0.5px;
 }
 
@@ -6450,27 +6454,27 @@ details[open] .td-summary-link .td-arrow {
 }
 
 .wind-val {
-  color: #D97706;
+  color: #0F172A;
 }
 
 .hazard-val {
-  color: #10B981;
+  color: #0F172A;
 }
 
 .wmc-highway-advisory {
-  background: #F0FDF4;
-  border: 1px solid #BBF7D0;
-  border-left: 4px solid #10B981;
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-left: 4px solid #0F172A;
   border-radius: 10px;
   padding: 0.85rem 1.25rem;
   margin-top: 1.5rem;
   font-size: 0.82rem;
-  color: #166534;
+  color: #0F172A;
   line-height: 1.45;
 }
 
 .wmc-highway-advisory strong {
-  color: #15803D;
+  color: #0F172A;
 }
 
 /* Profile / Account Settings Redesign - Modular Card Grid */
@@ -6546,15 +6550,15 @@ details[open] .td-summary-link .td-arrow {
 }
 
 .ptb-badge.role {
-  background: #F8FAFC;
-  color: #1D4ED8;
-  border: 1px solid #BFDBFE;
+  background: #F1F5F9;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
 }
 
 .ptb-badge.verified {
-  background: #DCFCE7;
-  color: #15803D;
-  border: 1px solid #BBF7D0;
+  background: #0F172A;
+  color: #FFFFFF;
+  border: 1px solid #0F172A;
 }
 
 .ptb-stats {
