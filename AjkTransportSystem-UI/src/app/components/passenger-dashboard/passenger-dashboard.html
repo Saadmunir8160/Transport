@@ -884,44 +884,57 @@
         </div>
 
       </div>
-            <!-- Checkout Tab (Exact Screenshot Redesign) -->
+            <!-- Checkout Tab (Clean Unified Elegant Layout) -->
       <div *ngIf="activeTab === 'checkout' && selectedTrip" class="co-page-wrapper">
-        
-        <!-- Back to seat selection REMOVED as requested -->
 
         <div class="co-main-grid">
           
-          <!-- Left Column: Passenger Details & Payment Method Cards -->
-          <div class="co-left-col">
+          <!-- Unified Left Card: Passenger Details + Payment Method Merged Seamlessly -->
+          <div class="co-card co-merged-card">
             
-            <!-- 1. Passenger Details Card -->
-            <div class="co-card">
-              <div class="co-card-header">
-                <h3 class="co-card-title">Passenger Details</h3>
-                <span class="co-edit-link">Edit</span>
+            <!-- Section 1: Passenger Details -->
+            <div class="co-section-block">
+              <div class="co-card-header" style="margin-bottom: 14px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span class="co-step-badge">1</span>
+                  <h3 class="co-card-title">Passenger Information</h3>
+                </div>
+                <span class="co-edit-link" style="color: #64748B;">Contact info for ticket</span>
               </div>
               
-              <div class="co-form-stack">
+              <div class="co-form-row-grid">
                 <div class="co-field-group">
-                  <label class="co-field-label">Full Name</label>
+                  <label class="co-field-label">Full Name <span style="color: #EF4444;">*</span></label>
                   <input type="text" [(ngModel)]="passengerName" placeholder="Enter full name" class="co-input">
                 </div>
                 
                 <div class="co-field-group">
-                  <label class="co-field-label">Phone Number</label>
+                  <label class="co-field-label">Phone Number <span style="color: #EF4444;">*</span></label>
                   <input type="text" [(ngModel)]="passengerPhone" placeholder="03XXXXXXXXX" class="co-input">
                 </div>
-                
-                <div class="co-field-group">
-                  <label class="co-field-label">Govt ID (Optional)</label>
-                  <input type="text" [(ngModel)]="passengerId" placeholder="CNIC or Passport" class="co-input">
+
+                <div class="co-field-group" style="grid-column: span 2;">
+                  <label class="co-field-label">Govt ID / CNIC <span style="font-weight: 400; color: #94A3B8;">(Optional)</span></label>
+                  <input type="text" [(ngModel)]="passengerId" placeholder="CNIC or Passport Number" class="co-input">
                 </div>
               </div>
             </div>
 
-            <!-- 2. Payment Method Card -->
-            <div class="co-card">
-              <h3 class="co-card-title co-title-pad">Payment Method</h3>
+            <!-- Subtle Section Divider -->
+            <div class="co-section-divider"></div>
+
+            <!-- Section 2: Payment Method -->
+            <div class="co-section-block">
+              <div class="co-card-header" style="margin-bottom: 14px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span class="co-step-badge">2</span>
+                  <h3 class="co-card-title">Payment Method</h3>
+                </div>
+                <span style="font-size: 0.75rem; color: #16A34A; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  Instant Verification
+                </span>
+              </div>
               
               <div class="co-payment-list">
                 
@@ -976,7 +989,7 @@
                   <div class="co-fee-badge badge-mono-fee">Global</div>
                 </label>
 
-                <!-- 4th Method: Raast & Bank Transfer (100% Equal 4 Options) -->
+                <!-- 4th Method: Raast & Bank Transfer -->
                 <label class="co-payment-item" [class.payment-item-active]="paymentMethod === 'Raast'">
                   <div class="co-radio-wrap">
                     <input type="radio" name="payment" value="Raast" [(ngModel)]="paymentMethod" class="co-radio-circle">
@@ -998,7 +1011,7 @@
 
           </div>
 
-          <!-- Right Column: Order Summary Card (Matching Screenshot) -->
+          <!-- Right Column: Order Summary Card -->
           <div class="co-right-col">
             <div class="co-card co-summary-card">
               
@@ -1040,7 +1053,7 @@
                 </div>
               </div>
 
-              <!-- Gradient Blue/Teal Pay Action Button -->
+              <!-- Action Pay Button -->
               <button class="co-pay-btn" (click)="confirmPayment()">
                 Pay Rs. {{ (selectedTrip.fare * (selectedSeats.length || passengerCount)) + 50 }}
               </button>
