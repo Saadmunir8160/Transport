@@ -748,22 +748,66 @@
         </div>
 
       </div>
-            <!-- Seat Selection Tab (Professional Redesign) -->
+            <!-- Seat Selection Tab (Clean Monochrome Ticket Suite) -->
       <div *ngIf="activeTab === 'seat-selection' && selectedTrip" class="ss-page-wrapper">
         
-        <!-- Back to Trip Details REMOVED as requested -->
-
-        <div class="ss-main-grid">
+        <!-- Ticket Header Banner Container -->
+        <div class="tk-ticket-container">
           
-          <!-- Left Card: Clean Bus Seat Map -->
-          <div class="ss-card ss-map-card">
-            <h2 class="ss-title">Select your seats</h2>
-            <p class="ss-subtitle">Please select up to {{ passengerCount }} seat(s).</p>
-            
-            <!-- Bus Chassis Container -->
-            <div class="ss-bus-chassis">
-              
-              <!-- Driver Cabin Front -->
+          <!-- Left Wing: Brand & Step Navigation -->
+          <div class="tk-left-wing">
+            <div class="tk-brand-block">
+              <div class="tk-bus-icon-wrap">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 6v6"/>
+                  <path d="M15 6v6"/>
+                  <path d="M2 12h19.6"/>
+                  <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.6-.2-1.1-.5-1.5-.7-1-2.2-1.5-3.5-1.5H5c-1.3 0-2.8.5-3.5 1.5-.3.4-.5.9-.5 1.5 0 .4.1.8.2 1.2.3 1.1.8 2.8.8 2.8h3"/>
+                  <circle cx="7" cy="18" r="2"/>
+                  <path d="M9 18h5"/>
+                  <circle cx="16" cy="18" r="2"/>
+                </svg>
+              </div>
+              <h3 class="tk-brand-title">Bus Ticket</h3>
+              <p class="tk-brand-sub">Travel Smart</p>
+            </div>
+
+            <!-- Steps -->
+            <div class="tk-steps-list">
+              <div class="tk-step-item tk-step-active">
+                <span class="tk-step-num">1</span>
+                <span class="tk-step-text">Select Seats</span>
+              </div>
+              <div class="tk-step-item">
+                <span class="tk-step-num">2</span>
+                <span class="tk-step-text">Review</span>
+              </div>
+              <div class="tk-step-item">
+                <span class="tk-step-num">3</span>
+                <span class="tk-step-text">Payment</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Wing: Seat Map Grid & Legend -->
+          <div class="tk-mid-wing">
+            <div class="tk-mid-header">
+              <div class="tk-chair-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/>
+                  <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v5Z"/>
+                  <path d="M5 18v3"/>
+                  <path d="M19 18v3"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="tk-mid-title">Select Your Seats</h3>
+                <p class="tk-mid-sub">Please select up to {{ passengerCount }} seat(s).</p>
+              </div>
+            </div>
+
+            <div class="tk-bus-layout-body">
+              <!-- Driver Bar -->
               <div class="ss-driver-row">
                 <div class="ss-driver-badge">
                   <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -775,14 +819,11 @@
                   <span>DRIVER</span>
                 </div>
               </div>
-              
-              <div class="ss-dash-divider"></div>
 
               <!-- Seats Rows Grid -->
               <div class="ss-seats-matrix">
                 <div class="ss-seat-row" *ngFor="let row of seatMap">
                   <ng-container *ngFor="let seat of row">
-                    <!-- Seat Cell -->
                     <div 
                       class="ss-seat-box" 
                       *ngIf="seat"
@@ -798,89 +839,102 @@
                       <span class="ss-seat-num">{{ seat.id }}</span>
                     </div>
 
-                    <!-- Aisle Center Gap -->
                     <div class="ss-aisle-gap" *ngIf="!seat"></div>
                   </ng-container>
                 </div>
               </div>
-            </div>
-            
-            <!-- Seat Status Legend -->
-            <div class="ss-legend-row">
-              <div class="ss-legend-item">
-                <span class="legend-indicator ind-available"></span>
-                <span>Available</span>
-              </div>
-              <div class="ss-legend-item">
-                <span class="legend-indicator ind-held"></span>
-                <span>Held (10m)</span>
-              </div>
-              <div class="ss-legend-item">
-                <span class="legend-indicator ind-booked">✕</span>
-                <span>Booked</span>
-              </div>
-              <div class="ss-legend-item">
-                <span class="legend-indicator ind-yours"></span>
-                <span>Yours</span>
+
+              <!-- Monochrome Legend -->
+              <div class="ss-legend-row" style="margin-top: 18px;">
+                <div class="ss-legend-item">
+                  <span class="legend-indicator ind-available"></span>
+                  <span>Available</span>
+                </div>
+                <div class="ss-legend-item">
+                  <span class="legend-indicator ind-held"></span>
+                  <span>Held (10m)</span>
+                </div>
+                <div class="ss-legend-item">
+                  <span class="legend-indicator ind-booked">✕</span>
+                  <span>Booked</span>
+                </div>
+                <div class="ss-legend-item">
+                  <span class="legend-indicator ind-yours"></span>
+                  <span>Yours</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Right Card: Selection Summary & Checkout -->
-          <div class="ss-card ss-summary-card">
-            <h3 class="ss-summary-title">Selection Summary</h3>
-            
-            <div class="ss-summary-info-box">
-              <div class="info-row">
-                <span class="info-label">Route:</span>
-                <span class="info-val">{{ selectedTrip.routeName }}</span>
+          <!-- Right Wing: Selection Summary & Action -->
+          <div class="tk-right-wing">
+            <div class="tk-right-header">
+              <span class="tk-cal-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                  <line x1="16" x2="16" y1="2" y2="6"/>
+                  <line x1="8" x2="8" y1="2" y2="6"/>
+                  <line x1="3" x2="21" y1="10" y2="10"/>
+                </svg>
+              </span>
+              <h3 class="tk-summary-title">Selection Summary</h3>
+            </div>
+
+            <!-- Route & Date Meta -->
+            <div class="tk-meta-box">
+              <div class="tk-meta-row">
+                <span class="tk-m-lbl">Route:</span>
+                <span class="tk-m-val">{{ selectedTrip.routeName }}</span>
               </div>
-              <div class="info-row">
-                <span class="info-label">Date:</span>
-                <span class="info-val">{{ selectedTrip.travelDate | date:'MMM d, yyyy' }}</span>
+              <div class="tk-meta-row">
+                <span class="tk-m-lbl">Date:</span>
+                <span class="tk-m-val">{{ selectedTrip.travelDate | date:'MMM d, yyyy' }}</span>
               </div>
             </div>
-            
-            <!-- Selected Seats List -->
-            <div class="ss-seats-selected-section">
-              <h4 class="ss-selected-heading">Selected Seats ({{ selectedSeats.length }} / {{ passengerCount }})</h4>
-              
-              <div class="ss-empty-seats" *ngIf="selectedSeats.length === 0">
-                <p>No seats selected yet. Click on available seats in the map.</p>
-              </div>
 
-              <div class="ss-seats-list" *ngIf="selectedSeats.length > 0">
-                <div class="ss-selected-seat-row" *ngFor="let seat of selectedSeats">
-                  <div>
-                    <div class="seat-title">Seat {{ seat.id }}</div>
-                    <div class="seat-type-sub">{{ seat.type || 'Standard' }}</div>
-                  </div>
-                  <div class="seat-fare-val">Rs. {{ selectedTrip.fare }}</div>
+            <!-- Selected Seats Dynamic List -->
+            <div class="tk-selected-area">
+              <div class="tk-seats-count">Selected Seats ({{ selectedSeats.length }} / {{ passengerCount }})</div>
+              <p class="tk-empty-note" *ngIf="selectedSeats.length === 0">No seats selected yet. Click on available seats in the map.</p>
+              
+              <div class="tk-seat-pills-list" *ngIf="selectedSeats.length > 0">
+                <div class="tk-seat-chip" *ngFor="let seat of selectedSeats">
+                  <span>Seat {{ seat.id }}</span>
+                  <strong>Rs. {{ selectedTrip.fare }}</strong>
                 </div>
               </div>
             </div>
 
-            <!-- Total Fare -->
-            <div class="ss-total-row">
-              <span class="total-title">Total Fare</span>
-              <span class="total-val">Rs. {{ selectedSeats.length * selectedTrip.fare }}</span>
+            <!-- Total Fare Row -->
+            <div class="tk-fare-divider"></div>
+            <div class="tk-total-block">
+              <span class="tk-total-txt">Total Fare</span>
+              <span class="tk-total-price">Rs. {{ selectedSeats.length * selectedTrip.fare }}</span>
             </div>
 
-            <!-- Dynamic Action Button (Validating seats count) -->
+            <!-- Monochrome Action Button -->
             <button 
-              class="ss-action-btn"
+              class="tk-action-button"
               [disabled]="selectedSeats.length !== passengerCount"
               [ngClass]="{'btn-ready': selectedSeats.length === passengerCount, 'btn-pending': selectedSeats.length !== passengerCount}"
               (click)="goToCheckout()"
             >
-              <span *ngIf="selectedSeats.length === 0">Select {{ passengerCount }} seat(s)</span>
+              <span *ngIf="selectedSeats.length === 0">Book Your Seat →</span>
               <span *ngIf="selectedSeats.length > 0 && selectedSeats.length < passengerCount">Select {{ passengerCount - selectedSeats.length }} more seat(s)</span>
-              <span *ngIf="selectedSeats.length === passengerCount">Proceed to Checkout →</span>
+              <span *ngIf="selectedSeats.length === passengerCount">Book Your Seat →</span>
               <span *ngIf="selectedSeats.length > passengerCount">Remove {{ selectedSeats.length - passengerCount }} seat(s)</span>
             </button>
 
-            <p class="ss-hold-notice">Seats are held for 10 minutes upon selection.</p>
+            <div class="tk-timer-notice">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>Seats are held for 10 minutes upon selection.</span>
+            </div>
+
           </div>
+
         </div>
 
       </div>

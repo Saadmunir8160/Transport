@@ -4352,79 +4352,309 @@ details[open] .td-summary-link .td-arrow {
 }
 
 /* ==========================================================================
-   SEAT SELECTION TAB (EQUAL CARD SIZES + MODERN BUS ILLUSTRATION BACKGROUND)
+   SEAT SELECTION TAB (MONOCHROME BLACK & WHITE TICKET SUITE)
    ========================================================================== */
 
 .ss-page-wrapper {
-  max-width: 980px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 0.5rem 0 3rem 0;
+  padding: 1rem 0 3rem 0;
 }
 
-/* 1:1 Equal Sized 2-Column Grid with stretch alignment */
-.ss-main-grid {
+/* Master Ticket Container (Unified Banner look) */
+.tk-ticket-container {
   display: grid;
-  grid-template-columns: 1fr 1fr; /* Exactly equal sizes */
-  gap: 20px;
-  align-items: stretch; /* Both cards match in full height */
+  grid-template-columns: 220px 1.4fr 1.05fr;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  align-items: stretch;
 }
 
-@media (max-width: 860px) {
-  .ss-main-grid {
+@media (max-width: 960px) {
+  .tk-ticket-container {
     grid-template-columns: 1fr;
   }
 }
 
-.ss-card {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 14px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  padding: 24px;
+/* 1. Left Wing: Brand & Steps (Solid Black Monochrome Theme) */
+.tk-left-wing {
+  background: #0F172A; /* Solid Rich Black */
+  color: #FFFFFF;
+  padding: 28px 22px;
   display: flex;
   flex-direction: column;
-  position: relative;
-  overflow: hidden;
+  justify-content: space-between;
 }
 
-/* Left Card: Select Your Seats (with Elegant Subtle Bus Background) */
-.ss-map-card {
-  background-color: #FFFFFF;
-  /* Premium modern SVG bus blueprint background */
-  background-image: 
-    radial-gradient(circle at 100% 100%, rgba(36, 87, 214, 0.03) 0, rgba(36, 87, 214, 0.03) 140px, transparent 140px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' width='180' height='180' opacity='0.05'%3E%3Cpath fill='%232457D6' d='M40 20C25 20 15 32 15 48v104c0 14 10 26 25 26h120c15 0 25-12 25-26V48c0-16-10-28-25-28H40zm10 20h100c6 0 10 4 10 10v30H40V50c0-6 4-10 10-10zm-10 60h120v40H40v-40zm15 60c7 0 12 5 12 12s-5 12-12 12-12-5-12-12 5-12 12-12zm90 0c7 0 12 5 12 12s-5 12-12 12-12-5-12-12 5-12 12-12z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: bottom right;
-  background-size: auto, 160px;
+.tk-brand-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
-.ss-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #182230;
-  margin: 0 0 4px 0;
-  text-align: center;
+.tk-bus-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
 }
 
-.ss-subtitle {
+.tk-brand-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.tk-brand-sub {
+  margin: 0;
   font-size: 0.75rem;
-  color: #718096;
-  margin: 0 0 18px 0;
-  text-align: center;
+  color: #94A3B8;
 }
 
-/* Bus Body / Chassis */
-.ss-bus-chassis {
-  background: rgba(248, 250, 252, 0.85);
-  backdrop-filter: blur(2px);
-  border: 2px solid #E2E8F0;
-  border-radius: 28px 28px 16px 16px;
+/* Step Navigation */
+.tk-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.tk-step-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #94A3B8;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.tk-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #94A3B8;
+}
+
+.tk-step-active {
+  color: #FFFFFF;
+}
+
+.tk-step-active .tk-step-num {
+  background: #FFFFFF;
+  color: #0F172A;
+  border-color: #FFFFFF;
+}
+
+/* 2. Middle Wing: Seat Map */
+.tk-mid-wing {
+  background: #FFFFFF;
+  padding: 24px 28px;
+  border-right: 1px dashed #CBD5E1;
+  display: flex;
+  flex-direction: column;
+}
+
+.tk-mid-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tk-chair-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tk-mid-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.tk-mid-sub {
+  margin: 2px 0 0 0;
+  font-size: 0.75rem;
+  color: #64748B;
+}
+
+.tk-bus-layout-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
   padding: 16px 20px 20px 20px;
+}
+
+/* 3. Right Wing: Selection Summary */
+.tk-right-wing {
+  background: #FFFFFF;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tk-right-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tk-cal-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #0F172A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tk-summary-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.tk-meta-box {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.tk-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.tk-m-lbl {
+  color: #64748B;
+  font-weight: 500;
+}
+
+.tk-m-val {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.tk-selected-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+
+.tk-seats-count {
+  font-size: 0.775rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 6px;
+}
+
+.tk-empty-note {
+  font-size: 0.75rem;
+  color: #94A3B8;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.tk-seat-pills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tk-seat-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: #0F172A;
+}
+
+.tk-fare-divider {
+  height: 1px;
+  background: #E2E8F0;
+  margin: 10px 0;
+}
+
+.tk-total-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.tk-total-txt {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.tk-total-price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.tk-action-button {
   width: 100%;
-  max-width: 250px;
-  margin: 0 auto 16px auto;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.02);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  margin-bottom: 8px;
+}
+
+.tk-timer-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.6875rem;
+  color: #64748B;
+  text-align: center;
 }
 
 .ss-driver-row {
@@ -4515,9 +4745,9 @@ details[open] .td-summary-link .td-arrow {
 
 .seat-selected {
   background: #0F172A !important;
-  border: 1.5px solid #1D46B0 !important;
+  border: 1.5px solid #0F172A !important;
   color: #FFFFFF !important;
-  box-shadow: 0 2px 6px rgba(36, 87, 214, 0.35);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.4);
   transform: translateY(-1px);
 }
 
@@ -4571,7 +4801,7 @@ details[open] .td-summary-link .td-arrow {
 
 .ind-yours {
   background: #0F172A;
-  border: 1.5px solid #1D46B0;
+  border: 1.5px solid #0F172A;
 }
 
 /* Right Card: Selection Summary (Matching Equal Sizing) */
