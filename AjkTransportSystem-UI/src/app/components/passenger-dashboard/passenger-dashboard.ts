@@ -803,6 +803,10 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     }
   ];
 
+  getOpenComplaintsCount(): number {
+    return this.myComplaints.filter(c => c.status === 'open' || c.status === 'in progress').length;
+  }
+
   newComplaint = {
     category: '',
     bookingRef: '',

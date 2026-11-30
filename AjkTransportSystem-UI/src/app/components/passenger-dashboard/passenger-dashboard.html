@@ -2232,15 +2232,15 @@
             <p class="cmp-subtitle">Submit and monitor resolution status for your bookings, drivers, or journey feedback.</p>
           </div>
           <div class="cmp-stats-pill">
-            <span class="cmp-stat-item"><strong>{{ myComplaints.length }}</strong> Total</span>
+            <span class="cmp-stat-badge-total"><strong>{{ myComplaints.length }}</strong> Total</span>
             <span class="cmp-stat-sep">/</span>
-            <span class="cmp-stat-item"><strong>1</strong> Open</span>
+            <span class="cmp-stat-badge-open"><strong>{{ getOpenComplaintsCount() }}</strong> Open</span>
           </div>
         </div>
 
         <div class="complaints-layout">
           
-          <!-- Submit New Complaint Form Card -->
+          <!-- Left: Submit New Complaint Form Card -->
           <div class="submit-card">
             <div class="submit-card-header">
               <h3>Submit a Grievance</h3>
@@ -2307,8 +2307,8 @@
             </button>
           </div>
 
-          <!-- My Complaints History List -->
-          <div class="my-complaints">
+          <!-- Right: Past Grievances Equal Card -->
+          <div class="my-complaints-card">
             <div class="my-complaints-header">
               <h3>Past Grievances</h3>
               <p>Track responses and status from transport authorities</p>
