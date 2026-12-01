@@ -116,6 +116,10 @@ builder.Services.AddDbContext<AppDbContext>(options =>
             errorNumbersToAdd: null);
     }));
 
+// Clean Architecture: Register Generic Repository & Unit of Work Services
+builder.Services.AddScoped(typeof(AjkTransportSystem.API.Repositories.IRepository<>), typeof(AjkTransportSystem.API.Repositories.Repository<>));
+builder.Services.AddScoped<AjkTransportSystem.API.Repositories.IUnitOfWork, AjkTransportSystem.API.Repositories.UnitOfWork>();
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
