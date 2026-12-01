@@ -64,6 +64,123 @@ table {
    PAGE-SPECIFIC MOBILE RESPONSIVE ADAPTATIONS
    ========================================================================== */
 
+/* Universal Android & Mobile Text Scaling + Safe Overflow Prevention */
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, p, span, div, label {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  /* Fluid typography to eliminate text clipping on Android */
+  h1 { font-size: clamp(1.4rem, 5vw, 1.85rem) !important; line-height: 1.25 !important; }
+  h2 { font-size: clamp(1.2rem, 4.5vw, 1.5rem) !important; line-height: 1.3 !important; }
+  h3 { font-size: clamp(1.05rem, 4vw, 1.25rem) !important; line-height: 1.35 !important; }
+  
+  /* Ticket Selection Banner Mobile Stacking */
+  .tk-ticket-container {
+    grid-template-columns: 1fr !important;
+    border-radius: 12px !important;
+  }
+  .tk-left-wing {
+    padding: 18px 16px !important;
+  }
+  .tk-steps-list {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    margin-top: 14px !important;
+  }
+  .tk-mid-wing {
+    padding: 16px 14px !important;
+    border-right: none !important;
+    border-bottom: 1px dashed #CBD5E1 !important;
+  }
+  .tk-summary-wing {
+    padding: 18px 16px !important;
+  }
+  .ss-seats-matrix {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+  .ss-seat-box {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.65rem !important;
+  }
+
+  /* Checkout Unified Card on Mobile */
+  .co-checkout-container {
+    grid-template-columns: 1fr !important;
+  }
+  .co-split-card {
+    padding: 16px !important;
+  }
+
+  /* Registration Split Card Mobile */
+  .split-register-card {
+    grid-template-columns: 1fr !important;
+  }
+  .reg-feature-panel {
+    display: none !important; /* Hide left decor panel on narrow mobile */
+  }
+  .reg-form-panel {
+    padding: 20px 16px !important;
+  }
+
+  /* Live GPS Tracking & Timeline */
+  .live-tracking-panel {
+    grid-template-columns: 1fr !important;
+  }
+  .tracking-map-box {
+    height: 320px !important;
+  }
+  .tracking-side-stack {
+    height: auto !important;
+  }
+
+  /* Weather Tab Responsive Stacking */
+  .weather-district-nav {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap !important;
+    display: flex !important;
+    gap: 8px !important;
+    padding-bottom: 8px !important;
+  }
+  .weather-district-nav::-webkit-scrollbar {
+    display: none !important;
+  }
+  .wmc-metrics-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .wmc-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  /* Search & Filter Rows */
+  .p-modern-search-card,
+  .p-search-fields-row {
+    grid-template-columns: 1fr !important;
+  }
+  .p-optional-filters-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .sort-filter-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+}
+
+
 /* 1. Landing Page (Home) */
 @media (max-width: 768px) {
   .navbar {
