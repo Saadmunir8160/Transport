@@ -24,9 +24,12 @@ export class SuperAdminLoginComponent {
     this.authService.login({ email: this.email, password: this.password })
       .subscribe({
         next: (res) => {
-          if (res.role === 'SuperAdmin') {
+          // the API answers { token, user: { role, ... } } (same handling as the passenger login)
+          const user = res.user ? res.user : res;
+          if (user.role === 'SuperAdmin') {
             const userData = {
-              ...res,
+              ...user,
+              token: res.token,
               loginTime: new Date().getTime()
             };
             localStorage.setItem('user', JSON.stringify(userData));

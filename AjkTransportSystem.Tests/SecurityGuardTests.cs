@@ -30,6 +30,14 @@ namespace AjkTransportSystem.Tests
         }
 
         [Fact]
+        public void SuperAdminController_RequiresSuperAdmin()
+        {
+            var authorize = typeof(SuperAdminController).GetCustomAttribute<AuthorizeAttribute>();
+            Assert.NotNull(authorize);
+            Assert.Equal("SuperAdmin", authorize!.Roles);
+        }
+
+        [Fact]
         public void LiveTrackingHub_RequiresSignedInUser()
         {
             Assert.NotNull(typeof(LiveTrackingHub).GetCustomAttribute<AuthorizeAttribute>());

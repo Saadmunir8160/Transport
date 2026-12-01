@@ -12,7 +12,7 @@ namespace AjkTransportSystem.API.Controllers
 {
     [Route("api/admin")]
     [ApiController]
-    // [Authorize(Roles = "SuperAdmin")] // Uncomment when auth is fully tested
+    [Authorize(Roles = "SuperAdmin")] // was commented out: every superadmin action was open to anyone
     public class SuperAdminController : ControllerBase
     {
         private readonly AppDbContext _context;

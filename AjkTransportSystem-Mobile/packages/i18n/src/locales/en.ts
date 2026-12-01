@@ -439,7 +439,7 @@ export const en = {
   },
   form: {
     phone: 'Mobile number',
-    phoneHint: 'We will send a code to this number',
+    phoneHint: 'Your driver can call you on this number',
     phoneInvalid: 'Enter a valid mobile number, e.g. 03XX XXXXXXX',
     password: 'Password',
     passwordError: 'Use at least 8 characters',

@@ -26,8 +26,8 @@ export const CATEGORY_ICON: Record<RideCategory, IconName> = {
   car_ac: 'carAc',
 };
 
-/** Short, readable ride reference from its id, e.g. AM-7F18C2 - the admin shows the same. */
-export const bookingId = (id: string) => `AM-${id.slice(-6).toUpperCase()}`;
+/** Short, readable ride reference from its id, e.g. AJ-7F18C2 - the admin shows the same. */
+export const bookingId = (id: string) => `AJ-${id.slice(-6).toUpperCase()}`;
 
 export function CategoryCard({
   category,

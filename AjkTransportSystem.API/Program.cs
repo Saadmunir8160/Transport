@@ -40,27 +40,26 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowConfiguredOrigins", policy =>
     {
-        policy.WithOrigins(allowedOrigins)
+        // One check for both: SetIsOriginAllowed replaces the WithOrigins list, so the
+        // configured origins must be part of it (before, only *.vercel.app passed).
+        policy.SetIsOriginAllowed(origin =>
+              {
+                  if (string.IsNullOrWhiteSpace(origin)) return false;
+                  if (allowedOrigins.Contains(origin.TrimEnd('/'), StringComparer.OrdinalIgnoreCase)) return true;
+                  if (!allowVercelPreviews) return false;
+                  try
+                  {
+                      var uri = new Uri(origin);
+                      return uri.Host.EndsWith(".vercel.app", StringComparison.OrdinalIgnoreCase);
+                  }
+                  catch
+                  {
+                      return false;
+                  }
+              })
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
-
-        if (allowVercelPreviews)
-        {
-            policy.SetIsOriginAllowed(origin =>
-            {
-                if (string.IsNullOrWhiteSpace(origin)) return false;
-                try
-                {
-                    var uri = new Uri(origin);
-                    return uri.Host.EndsWith(".vercel.app", StringComparison.OrdinalIgnoreCase);
-                }
-                catch
-                {
-                    return false;
-                }
-            });
-        }
     });
 });
 

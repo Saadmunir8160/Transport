@@ -440,7 +440,7 @@ export const ur: Messages = {
   },
   form: {
     phone: 'موبائل نمبر',
-    phoneHint: 'ہم اس نمبر پر کوڈ بھیجیں گے',
+    phoneHint: 'آپ کا ڈرائیور اس نمبر پر آپ کو کال کر سکتا ہے',
     phoneInvalid: 'درست موبائل نمبر لکھیں، مثلاً 03XX XXXXXXX',
     password: 'پاس ورڈ',
     passwordError: 'کم از کم 8 حروف استعمال کریں',

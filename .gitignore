@@ -41,3 +41,6 @@ appsettings*.Production.json
 appsettings*.local.json
 secrets.json
 AjkTransportSystem.API/appsettings.Development.json
+
+# private uploads (driver document photos) - never commit
+AjkTransportSystem.API/App_Data/
