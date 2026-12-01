@@ -95,7 +95,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             OnMessageReceived = context =>
             {
                 var accessToken = context.Request.Query["access_token"];
-                if (!string.IsNullOrEmpty(accessToken) && context.HttpContext.Request.Path.StartsWithSegments("/hubs"))
+                var path = context.HttpContext.Request.Path;
+                if (!string.IsNullOrEmpty(accessToken) && (path.StartsWithSegments("/hubs") || path.StartsWithSegments("/m/hubs")))
                 {
                     context.Token = accessToken;
                 }
@@ -132,6 +133,22 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // Clean Architecture: Register Generic Repository & Unit of Work Services
 builder.Services.AddScoped(typeof(AjkTransportSystem.API.Repositories.IRepository<>), typeof(AjkTransportSystem.API.Repositories.Repository<>));
 builder.Services.AddScoped<AjkTransportSystem.API.Repositories.IUnitOfWork, AjkTransportSystem.API.Repositories.UnitOfWork>();
+
+// Ride-hailing module for the AJK Transport Android app (AjkTransportSystem.API/Mobile, routes under /m/api)
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RoadNetwork>();
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RideTimers>();
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RideRealtime>();
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RideNotifier>();
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RideAudit>();
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.DriverLocationService>();
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RideDispatch>();
+builder.Services.AddScoped<AjkTransportSystem.API.Mobile.Services.SettingsService>();
+builder.Services.AddScoped<AjkTransportSystem.API.Mobile.Services.CityService>();
+builder.Services.AddScoped<AjkTransportSystem.API.Mobile.Services.PaymentService>();
+builder.Services.AddScoped<AjkTransportSystem.API.Mobile.Services.RideViews>();
+builder.Services.AddScoped<AjkTransportSystem.API.Mobile.Services.RideService>();
+builder.Services.AddScoped<AjkTransportSystem.API.Mobile.Services.AppAuthService>();
+builder.Services.AddHostedService<AjkTransportSystem.API.Mobile.Services.RideStartup>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -340,6 +357,7 @@ app.UseMiddleware<AjkTransportSystem.API.Middleware.SessionValidationMiddleware>
 app.UseMiddleware<AjkTransportSystem.API.Middleware.AuditLoggingMiddleware>();
 app.MapControllers();
 app.MapHub<LiveTrackingHub>("/hubs/tracking");
+app.MapHub<AjkTransportSystem.API.Mobile.Services.RideHub>("/m/hubs/rides");
 
 app.Run();
 

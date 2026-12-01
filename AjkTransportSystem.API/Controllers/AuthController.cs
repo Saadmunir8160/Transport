@@ -327,6 +327,13 @@ namespace AjkTransportSystem.API.Controllers
                     return Unauthorized(new { message = "Invalid credentials" });
                 }
 
+                // replace an old unsalted hash with the salted one now that the password is known
+                if (AuthService.NeedsUpgrade(user.PasswordHash))
+                {
+                    user.PasswordHash = AuthService.HashPassword(dto.Password);
+                    _context.SaveChanges();
+                }
+
                 // Check inactive organization
                 if (user.OrganizationId != null)
                 {

@@ -68,6 +68,29 @@ namespace AjkTransportSystem.API.Data
             modelBuilder.Entity<RouteStop>()
                 .Property(rs => rs.FareFromStart)
                 .HasPrecision(18, 2);
+
+            // Ride-hailing tables for the Android app (Mobile/Entities.cs)
+            Mobile.MobileModel.Configure(modelBuilder);
         }
+
+        // Ride-hailing (Android app): platform-wide, no tenant filter
+        public DbSet<Mobile.RideCity> RideCities { get; set; }
+        public DbSet<Mobile.RidePlace> RidePlaces { get; set; }
+        public DbSet<Mobile.RideRoad> RideRoads { get; set; }
+        public DbSet<Mobile.RideFare> RideFares { get; set; }
+        public DbSet<Mobile.RideSetting> RideSettings { get; set; }
+        public DbSet<Mobile.DriverProfile> DriverProfiles { get; set; }
+        public DbSet<Mobile.DriverDocument> DriverDocuments { get; set; }
+        public DbSet<Mobile.RideQuote> RideQuotes { get; set; }
+        public DbSet<Mobile.Ride> Rides { get; set; }
+        public DbSet<Mobile.RideDriverMark> RideDriverMarks { get; set; }
+        public DbSet<Mobile.RideBid> RideBids { get; set; }
+        public DbSet<Mobile.RidePayment> RidePayments { get; set; }
+        public DbSet<Mobile.RideReview> RideReviews { get; set; }
+        public DbSet<Mobile.RideComplaint> RideComplaints { get; set; }
+        public DbSet<Mobile.AppNotification> AppNotifications { get; set; }
+        public DbSet<Mobile.AppSession> AppSessions { get; set; }
+        public DbSet<Mobile.AppVerification> AppVerifications { get; set; }
+        public DbSet<Mobile.AppUserPreference> AppUserPreferences { get; set; }
     }
 }
