@@ -317,7 +317,7 @@ app.Use((context, next) =>
     return next();
 });
 
-// Fort-Knox Enterprise Security Middlewares (OWASP Protection & Anti-Brute-Force Rate Limiting)
+// Security & rate limiting middlewares
 app.UseMiddleware<AjkTransportSystem.API.Middleware.SecurityHeadersMiddleware>();
 app.UseMiddleware<AjkTransportSystem.API.Middleware.RateLimitingMiddleware>();
 

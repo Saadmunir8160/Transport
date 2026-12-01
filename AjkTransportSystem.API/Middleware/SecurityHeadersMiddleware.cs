@@ -1,9 +1,6 @@
 namespace AjkTransportSystem.API.Middleware;
 
-/// <summary>
-/// OWASP Fort-Knox Security Headers Middleware.
-/// Protects against XSS, Clickjacking, MIME Sniffing, and Cross-Site Leaks.
-/// </summary>
+// Security headers for response protection
 public class SecurityHeadersMiddleware
 {
     private readonly RequestDelegate _next;

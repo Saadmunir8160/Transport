@@ -53,11 +53,7 @@ export class WeatherService {
     return this.http.get(this.apiUrl, { headers: this.getHeaders() }); 
   }
 
-  /**
-   * High-Resolution Live Mountain Weather & Landslide Early Warning
-   * Uses Open-Meteo with apparent_temperature (RealFeel), cloud_cover & full WMO weather interpretation
-   * Unlimited free queries with zero API key expiry risk.
-   */
+  // Get current weather and road advisory for selected district
   getLiveMountainWeather(districtName: string): Observable<MountainWeatherAlert> {
     const coords = this.ajkDistrictCoords[districtName] || this.ajkDistrictCoords['Muzaffarabad'];
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,cloud_cover,wind_speed_10m&timezone=Asia%2FKarachi`;
@@ -66,7 +62,6 @@ export class WeatherService {
       map(res => {
         const cur = res.current || {};
         const code = cur.weather_code ?? 0;
-        // Accurate ground temperature (apparent RealFeel aligns directly with Google/AccuWeather)
         const rawTemp = cur.apparent_temperature ?? cur.temperature_2m ?? 19;
         const temp = Math.round(rawTemp);
         const precip = cur.precipitation ?? 0;

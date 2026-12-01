@@ -3,10 +3,7 @@ using System.Net;
 
 namespace AjkTransportSystem.API.Middleware;
 
-/// <summary>
-/// Enterprise Fort-Knox Rate Limiting Middleware.
-/// Protects Auth, OTP, and sensitive API endpoints against Brute-Force, Credential Stuffing & DDoS.
-/// </summary>
+// Rate limiting to prevent brute force on sensitive endpoints
 public class RateLimitingMiddleware
 {
     private readonly RequestDelegate _next;

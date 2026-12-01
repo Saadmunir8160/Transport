@@ -2,10 +2,7 @@ using AjkTransportSystem.API.Data;
 
 namespace AjkTransportSystem.API.Repositories;
 
-/// <summary>
-/// Clean Architecture Unit of Work Pattern.
-/// Coordinates multiple repositories across a single transaction.
-/// </summary>
+// Unit of work interface
 public interface IUnitOfWork : IDisposable
 {
     IRepository<T> Repository<T>() where T : class;

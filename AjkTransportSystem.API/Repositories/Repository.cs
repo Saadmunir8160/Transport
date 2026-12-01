@@ -4,9 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AjkTransportSystem.API.Repositories;
 
-/// <summary>
-/// Clean Architecture Generic Repository Implementation.
-/// </summary>
 public class Repository<T> : IRepository<T> where T : class
 {
     protected readonly AppDbContext _context;

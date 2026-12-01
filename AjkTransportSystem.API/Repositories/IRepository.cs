@@ -2,10 +2,7 @@ using System.Linq.Expressions;
 
 namespace AjkTransportSystem.API.Repositories;
 
-/// <summary>
-/// Clean Architecture Generic Repository Contract.
-/// Decouples Business/Use-Case logic from EF Core DbContext.
-/// </summary>
+// Generic repository interface
 public interface IRepository<T> where T : class
 {
     Task<T?> GetByIdAsync(int id);
