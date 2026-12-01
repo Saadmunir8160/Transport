@@ -67,7 +67,7 @@ export class MyBookingsComponent implements OnInit {
             <body>
               <div class="ticket">
                 <div class="header">
-                  <h1>🚌 AJK TRANSPORT SYSTEM</h1>
+                  <h1>AJK Transport</h1>
                   <p>Bus Ticket</p>
                 </div>
                 <div class="row"><span class="label">Booking ID:</span><span>#${ticket.bookingId}</span></div>
@@ -86,7 +86,7 @@ export class MyBookingsComponent implements OnInit {
                   <p style="font-size: 12px;">${ticket.qrCode}</p>
                 </div>
                 <p style="text-align: center; margin-top: 20px; font-size: 12px;">Thank you for choosing AJK Transport! Safe Journey!</p>
-                <button onclick="window.print()" style="width: 100%; padding: 10px; background: #2563eb; color: white; border: none; cursor: pointer; margin-top: 20px;">Print Ticket</button>
+                <button onclick="window.print()" style="width: 100%; padding: 10px; background: #0F766E; color: white; border: none; cursor: pointer; margin-top: 20px;">Print Ticket</button>
               </div>
             </body>
           </html>

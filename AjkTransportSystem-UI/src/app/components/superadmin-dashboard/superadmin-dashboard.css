@@ -3,9 +3,9 @@
   align-items: center;
   gap: 8px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: #FFFFFF !important;
-  letter-spacing: 0.2px;
+  letter-spacing: normal;
 }
 .sbrand-icon {
   font-size: 16px;
@@ -92,7 +92,7 @@
 
 .brand-name {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: #FFFFFF !important;
   line-height: 1.2;
 }
@@ -115,7 +115,7 @@
   gap: 10px;
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(0,0,0,0.02);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .scope-card:hover {
@@ -184,15 +184,15 @@
   background: transparent !important;
   border-radius: 6px;
   font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
   color: #8FA2BF !important;
   margin-top: 14px;
   margin-bottom: 4px;
   padding: 6px 10px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
   gap: 8px;
   flex-shrink: 0;
 }
@@ -259,7 +259,7 @@
   font-size: 13.5px;
   font-weight: 500;
   font-family: inherit;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
   position: relative;
   margin-bottom: 3px;
 }
@@ -375,9 +375,9 @@
   height: 24px;
   border-radius: 50%;
   background: #1E293B !important;
-  color: #38BDF8 !important;
+  color: #5EEAD4 !important;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -393,9 +393,9 @@
 
 .profile-name {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   color: #F1F5F9 !important;
-  letter-spacing: 0.3px;
+  letter-spacing: normal;
 }
 
 .profile-email {
@@ -415,7 +415,7 @@
   padding: 6px;
   border-radius: 6px;
   background: rgba(239, 68, 68, 0.1) !important;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 .profile-card:hover .logout-icon-btn {
   color: #F87171 !important;
@@ -430,7 +430,7 @@
   justify-content: center;
   padding: 4px;
   border-radius: 4px;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 .profile-card:hover .logout-icon-btn {
   color: #F87171 !important;
@@ -442,7 +442,7 @@
 .main-content {
   flex: 1;
   margin-left: 264px;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
   display: flex;
   flex-direction: column;
 }
@@ -464,7 +464,7 @@
   font-size: 1.5rem;
   color: #2a3547;
   margin: 0;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .user-section {
@@ -485,7 +485,7 @@
   color: white;
   font-weight: 600;
   font-size: 1rem;
-  box-shadow: 0 4px 9px rgba(93, 135, 255, 0.35);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 /* Content Area */
@@ -509,7 +509,7 @@
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
   border: 1px solid #e5eaef;
 }
 
@@ -532,7 +532,7 @@
 .stat-info h3 {
   font-size: 1.75rem;
   margin: 0;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   color: #2a3547;
 }
@@ -598,7 +598,7 @@
   border-radius: 6px;
   font-size: 0.875rem;
   color: #0F172A;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   background: #FFFFFF;
 }
 
@@ -643,7 +643,7 @@ select option:active {
   border-radius: 6px !important;
   border: 1px solid #0F172A !important;
   cursor: pointer !important;
-  transition: all 0.2s ease !important;
+  transition: color 0.2s ease !important, background-color 0.2s ease !important, border-color 0.2s ease !important, box-shadow 0.2s ease !important, opacity 0.2s ease !important, transform 0.2s ease !important;
   font-weight: 600 !important;
   font-size: 0.8125rem !important;
 }
@@ -831,11 +831,11 @@ select option:active {
 
 .cmd-group-label {
   font-size: 0.75rem;
-  text-transform: uppercase;
+  text-transform: none;
   color: #7F8EA6;
   font-weight: 600;
   padding: 8px 20px;
-  letter-spacing: 0.5px;
+  letter-spacing: normal;
 }
 
 .cmd-item {
@@ -849,7 +849,7 @@ select option:active {
   cursor: pointer;
   gap: 12px;
   color: #A0ABC0;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
 }
 
 .cmd-item.selected, .cmd-item:hover {
@@ -869,7 +869,7 @@ select option:active {
 
 .cmd-item.selected .cmd-item-icon {
   background: rgba(45, 212, 191, 0.2);
-  color: #2DD4BF;
+  color: #5EEAD4;
 }
 
 .cmd-item-text {
@@ -975,7 +975,7 @@ select option:active {
   color: var(--text-muted, #6b7280);
   cursor: pointer;
   font-size: 0.9rem;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
 }
 
 .cmd-palette-btn:hover {
@@ -1002,7 +1002,7 @@ select option:active {
   justify-content: center;
   padding: 8px;
   border-radius: 50%;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
 }
 
 .theme-toggle-btn:hover {
@@ -1044,7 +1044,7 @@ select option:active {
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
@@ -1090,29 +1090,29 @@ select option:active {
   flex-direction: column;
   gap: 8px;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
 }
 .kpi-card:hover {
-  border-left-color: var(--accent, #2DD4BF);
-  border-top-color: var(--accent, #2DD4BF);
-  border-right-color: var(--accent, #2DD4BF);
-  border-bottom-color: var(--accent, #2DD4BF);
-  background: linear-gradient(to right, rgba(45, 212, 191, 0.05), rgba(45, 212, 191, 0.01));
+  border-left-color: var(--accent, #5EEAD4);
+  border-top-color: var(--accent, #5EEAD4);
+  border-right-color: var(--accent, #5EEAD4);
+  border-bottom-color: var(--accent, #5EEAD4);
+  background: rgba(45, 212, 191, 0.05);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(45, 212, 191, 0.1);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 .kpi-label {
   font-size: 0.75rem;
   color: var(--text-muted, #5B6B82);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  text-transform: none;
+  letter-spacing: normal;
   font-weight: 600;
 }
 .kpi-value {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-color, #0E1A2B);
   font-feature-settings: "tnum";
   font-variant-numeric: tabular-nums;
@@ -1147,17 +1147,17 @@ select option:active {
   border-top: 4px solid #CBD5E1;
   border-radius: 14px;
   padding: 16px;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
 }
 .chart-card:hover {
-  border-top-color: var(--accent, #2DD4BF);
-  border-left-color: var(--accent, #2DD4BF);
-  border-right-color: var(--accent, #2DD4BF);
-  border-bottom-color: var(--accent, #2DD4BF);
-  background: linear-gradient(to bottom, rgba(45, 212, 191, 0.03), transparent);
-  box-shadow: 0 4px 16px rgba(45, 212, 191, 0.08);
+  border-top-color: var(--accent, #5EEAD4);
+  border-left-color: var(--accent, #5EEAD4);
+  border-right-color: var(--accent, #5EEAD4);
+  border-bottom-color: var(--accent, #5EEAD4);
+  background: rgba(45, 212, 191, 0.03);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   transform: translateY(-2px);
 }
 .chart-card h3 {
@@ -1195,7 +1195,7 @@ select option:active {
 }
 .mini-bar {
   height: 100%;
-  background: var(--accent, #2DD4BF);
+  background: var(--accent, #5EEAD4);
   border-radius: 4px;
 }
 
@@ -1234,7 +1234,7 @@ select option:active {
   padding-bottom: 0;
 }
 .alert-count {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.1rem;
   width: 24px;
   text-align: center;
@@ -1248,7 +1248,7 @@ select option:active {
 }
 .alert-row a {
   font-size: 0.875rem;
-  color: var(--accent, #2DD4BF);
+  color: var(--accent, #5EEAD4);
   cursor: pointer;
   font-weight: 500;
 }
@@ -1271,11 +1271,11 @@ select option:active {
   cursor: pointer;
   text-align: left;
   margin-bottom: 8px;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
 }
 .qa-btn:hover {
   background: white;
-  border-color: var(--accent, #2DD4BF);
+  border-color: var(--accent, #5EEAD4);
 }
 
 /* Organizations / Table Page Layout */
@@ -1298,7 +1298,7 @@ select option:active {
   width: 100% !important;
   max-width: none !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02) !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important, background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important, border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important, box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important, opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important, transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
   position: relative !important;
 }
 
@@ -1319,8 +1319,8 @@ select option:active {
   font-size: 0.78rem !important;
   color: #64748B !important;
   font-weight: 600 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.03em !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
 }
 
 .summary-chip .chip-icon-box {
@@ -1333,8 +1333,8 @@ select option:active {
 }
 
 .summary-chip .chip-icon-box.total {
-  background: #EFF6FF !important;
-  color: #2563EB !important;
+  background: #F0FDFA !important;
+  color: #0F766E !important;
 }
 
 .summary-chip .chip-icon-box.active {
@@ -1350,7 +1350,7 @@ select option:active {
 
 .summary-chip .chip-value {
   font-size: 1.6rem !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   color: #0F172A !important;
   line-height: 1.2 !important;
   margin-bottom: 4px !important;
@@ -1395,7 +1395,7 @@ select option:active {
   flex: 1 1 auto !important;
   min-width: 140px !important;
   height: 32px !important;
-  transition: all 0.2s ease !important;
+  transition: color 0.2s ease !important, background-color 0.2s ease !important, border-color 0.2s ease !important, box-shadow 0.2s ease !important, opacity 0.2s ease !important, transform 0.2s ease !important;
 }
 .filter-search:focus-within {
   border-color: #0F172A !important;
@@ -1429,7 +1429,7 @@ select option:active {
   outline: none !important;
   cursor: pointer !important;
   flex-shrink: 0 !important;
-  transition: all 0.2s ease !important;
+  transition: color 0.2s ease !important, background-color 0.2s ease !important, border-color 0.2s ease !important, box-shadow 0.2s ease !important, opacity 0.2s ease !important, transform 0.2s ease !important;
 }
 .filter-select:focus, .filter-select:hover {
   border-color: #0F172A !important;
@@ -1447,7 +1447,7 @@ select option:active {
   height: 32px !important;
   width: auto !important;
   flex-shrink: 0 !important;
-  transition: all 0.2s ease !important;
+  transition: color 0.2s ease !important, background-color 0.2s ease !important, border-color 0.2s ease !important, box-shadow 0.2s ease !important, opacity 0.2s ease !important, transform 0.2s ease !important;
 }
 .date-range-picker:focus-within {
   border-color: #0F172A !important;
@@ -1490,10 +1490,10 @@ select option:active {
 .data-table th {
   padding: 7px 8px !important;
   font-size: 0.68rem !important;
-  text-transform: uppercase !important;
+  text-transform: none !important;
   color: #475569 !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.04em !important;
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
   border-bottom: 2px solid #E2E8F0 !important;
   background: #F8FAFC !important;
   white-space: nowrap !important;
@@ -1533,7 +1533,7 @@ select option:active {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   color: #0F172A !important;
   font-size: 0.72rem !important;
   flex-shrink: 0 !important;
@@ -1568,7 +1568,7 @@ select option:active {
   font-weight: 600 !important;
   cursor: pointer !important;
   color: #334155 !important;
-  transition: all 0.15s ease !important;
+  transition: color 0.15s ease !important, background-color 0.15s ease !important, border-color 0.15s ease !important, box-shadow 0.15s ease !important, opacity 0.15s ease !important, transform 0.15s ease !important;
 }
 .btn-action-view:hover {
   background: #E2E8F0 !important;
@@ -1583,7 +1583,7 @@ select option:active {
   font-weight: 600 !important;
   cursor: pointer !important;
   color: #DC2626 !important;
-  transition: all 0.15s ease !important;
+  transition: color 0.15s ease !important, background-color 0.15s ease !important, border-color 0.15s ease !important, box-shadow 0.15s ease !important, opacity 0.15s ease !important, transform 0.15s ease !important;
 }
 .btn-action-delete:hover {
   background: #FCA5A5 !important;
@@ -1626,7 +1626,7 @@ select option:active {
   color: var(--text-color, #0E1A2B);
   cursor: pointer;
 }
-.dropdown-menu button:hover { background: #F8FAFC; color: var(--accent, #2DD4BF); }
+.dropdown-menu button:hover { background: #F8FAFC; color: var(--accent, #5EEAD4); }
 
 .pagination-bar {
   display: flex;
@@ -1652,7 +1652,7 @@ select option:active {
   align-items: center;
   gap: 6px;
   color: #334155;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 .pagination-controls button:hover:not(:disabled) {
   background: #F1F5F9;
@@ -1722,7 +1722,7 @@ select option:active {
   border-radius: 6px;
   color: #0F172A !important;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   padding: 0;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
@@ -1794,17 +1794,17 @@ select option:active {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #EEF3FD;
+  background: #F0FDFA;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #2457D6;
-  border: 1px solid #D6E4FC;
+  color: #0F766E;
+  border: 1px solid #CCFBF1;
 }
 
 .profile-title-text {
   font-size: 1.75rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #182230;
   line-height: 1.2;
   margin: 0;
@@ -1817,7 +1817,7 @@ select option:active {
 }
 
 .save-profile-btn {
-  background: #2457D6;
+  background: #0F766E;
   color: #FFFFFF;
   border: none;
   border-radius: 8px;
@@ -1828,14 +1828,14 @@ select option:active {
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(36, 87, 214, 0.25);
-  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .save-profile-btn:hover {
   background: #1D46B0;
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(36, 87, 214, 0.35);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .profile-grid-container {
@@ -1859,7 +1859,7 @@ select option:active {
 
 /* Blue Hero Banner */
 .profile-hero-card {
-  background: linear-gradient(135deg, #1A44B0 0%, #2457D6 50%, #2962FF 100%);
+  background: #0F766E;
   border-radius: 14px;
   padding: 22px 24px;
   display: flex;
@@ -1867,7 +1867,7 @@ select option:active {
   gap: 18px;
   color: #FFFFFF;
   position: relative;
-  box-shadow: 0 10px 24px -6px rgba(36, 87, 214, 0.4);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .hero-avatar {
@@ -1888,7 +1888,7 @@ select option:active {
 
 .hero-name {
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #FFFFFF;
   margin: 0;
   line-height: 1.2;
@@ -1907,7 +1907,7 @@ select option:active {
   padding: 5px 12px;
   border-radius: 20px;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1919,7 +1919,7 @@ select option:active {
   height: 7px;
   border-radius: 50%;
   background: #34D399;
-  box-shadow: 0 0 8px #34D399;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 /* General Section Card */
@@ -1933,7 +1933,7 @@ select option:active {
 
 .section-card-title {
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0 0 20px 0;
   display: flex;
@@ -1967,20 +1967,20 @@ select option:active {
   padding: 4px 10px;
   border-radius: 20px;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
 .dot-green {
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .view-all-link {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #2457D6;
+  color: #0F766E;
   cursor: pointer;
   text-decoration: none;
   transition: color 0.15s;
@@ -2031,7 +2031,7 @@ select option:active {
   font-size: 0.875rem;
   color: #182230;
   font-family: inherit;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .custom-input:focus, .custom-select:focus {
@@ -2053,11 +2053,11 @@ select option:active {
 }
 
 .input-password-box .custom-input.pwd-masked {
-  background: #EEF3FD;
-  border-color: #D6E4FC;
+  background: #F0FDFA;
+  border-color: #CCFBF1;
   color: #182230;
-  letter-spacing: 2px;
-  font-weight: 700;
+  letter-spacing: normal;
+  font-weight: 600;
 }
 
 .pwd-eye-icon {
@@ -2067,7 +2067,7 @@ select option:active {
 }
 
 .update-pwd-btn {
-  background: #2457D6;
+  background: #0F766E;
   color: #FFFFFF;
   border: none;
   border-radius: 8px;
@@ -2080,8 +2080,8 @@ select option:active {
   gap: 8px;
   cursor: pointer;
   margin-top: 6px;
-  box-shadow: 0 2px 8px rgba(36, 87, 214, 0.25);
-  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .update-pwd-btn:hover {
@@ -2101,12 +2101,12 @@ select option:active {
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  background: #EEF3FD;
+  background: #F0FDFA;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid #D6E4FC;
+  border: 1px solid #CCFBF1;
 }
 
 .twofa-desc-wrap {
@@ -2150,13 +2150,13 @@ select option:active {
   align-items: center;
   justify-content: center;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 600;
   flex-shrink: 0;
 }
 
 .totp-name {
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
 }
 
@@ -2177,14 +2177,14 @@ select option:active {
   display: flex;
   align-items: center;
   gap: 6px;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
   flex-shrink: 0;
 }
 
 .setup-2fa-outline-btn:hover {
-  border-color: #2457D6;
-  color: #2457D6;
-  background: #EEF3FD;
+  border-color: #0F766E;
+  color: #0F766E;
+  background: #F0FDFA;
 }
 
 /* Security Activity Styling */
@@ -2199,12 +2199,12 @@ select option:active {
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  background: #EEF3FD;
+  background: #F0FDFA;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid #D6E4FC;
+  border: 1px solid #CCFBF1;
 }
 
 .sec-info-rows {
@@ -2230,7 +2230,7 @@ select option:active {
 
 .sec-label {
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
 }
 
@@ -2245,16 +2245,16 @@ select option:active {
   padding: 2px 8px;
   border-radius: 12px;
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .sec-chip-blue {
-  background: #EEF3FD;
-  color: #2457D6;
+  background: #F0FDFA;
+  color: #0F766E;
   padding: 2px 8px;
   border-radius: 12px;
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .download-audit-btn {
@@ -2271,7 +2271,7 @@ select option:active {
   justify-content: center;
   gap: 8px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
 }
 
 .download-audit-btn:hover {
@@ -2297,12 +2297,12 @@ select option:active {
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: #EEF3FD;
+  background: #F0FDFA;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid #D6E4FC;
+  border: 1px solid #CCFBF1;
 }
 
 .session-details {
@@ -2317,7 +2317,7 @@ select option:active {
 
 .session-device-name {
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
 }
 
@@ -2325,10 +2325,10 @@ select option:active {
   background: #DCFCE7;
   color: #166534;
   font-size: 0.6875rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 2px 8px;
   border-radius: 12px;
-  letter-spacing: 0.5px;
+  letter-spacing: normal;
 }
 
 .session-meta {
@@ -2370,7 +2370,7 @@ select option:active {
 
 .dash-title {
   font-size: 1.6rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #182230;
   margin: 0;
   line-height: 1.2;
@@ -2399,7 +2399,7 @@ select option:active {
   color: #64748B;
   border-radius: 6px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 }
 
 .time-toggle-btn.active {
@@ -2426,12 +2426,12 @@ select option:active {
   height: 8px;
   border-radius: 50%;
   background: #0F9F6E;
-  box-shadow: 0 0 8px #0F9F6E;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   display: inline-block;
 }
 
 .export-csv-btn {
-  background: #2457D6;
+  background: #0F766E;
   color: #FFFFFF;
   border: none;
   border-radius: 8px;
@@ -2442,8 +2442,8 @@ select option:active {
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(36, 87, 214, 0.25);
-  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
 }
 
 .export-csv-btn:hover {
@@ -2466,13 +2466,13 @@ select option:active {
   flex-direction: column;
   gap: 12px;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 1px 3px rgba(0,0,0,0.02);
 }
 
 .dash-kpi-card:hover {
-  border-color: #2457D6;
-  box-shadow: 0 4px 14px rgba(36, 87, 214, 0.08);
+  border-color: #0F766E;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   transform: translateY(-2px);
 }
 
@@ -2484,10 +2484,10 @@ select option:active {
 
 .kpi-card-label {
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #718096;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .kpi-icon-box {
@@ -2499,9 +2499,9 @@ select option:active {
   justify-content: center;
 }
 
-.blue-soft { background: #EEF3FD; }
+.blue-soft { background: #F0FDFA; }
 .green-soft { background: #EDFBF5; }
-.purple-soft { background: #F5F3FF; }
+.purple-soft { background: #F0FDFA; }
 .teal-soft { background: #E6F4F1; }
 .amber-soft { background: #FEF8E7; }
 .cyan-soft { background: #E0F2FE; }
@@ -2515,24 +2515,24 @@ select option:active {
 
 .kpi-huge-number {
   font-size: 1.75rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #182230;
   line-height: 1;
 }
 
 .kpi-pill-badge {
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 3px 8px;
   border-radius: 12px;
   white-space: nowrap;
 }
 
-.blue-pill { background: #EEF3FD; color: #2457D6; }
+.blue-pill { background: #F0FDFA; color: #0F766E; }
 .green-pill { background: #EDFBF5; color: #0F9F6E; }
-.purple-pill { background: #F5F3FF; color: #7C3AED; }
-.cyan-pill { background: #E0F2FE; color: #0284C7; }
-.green-solid-pill { background: #0F9F6E; color: #FFFFFF; font-weight: 700; }
+.purple-pill { background: #F0FDFA; color: #0F766E; }
+.cyan-pill { background: #E0F2FE; color: #0F766E; }
+.green-solid-pill { background: #0F9F6E; color: #FFFFFF; font-weight: 600; }
 
 .kpi-meta-sub {
   font-size: 0.6875rem;
@@ -2542,7 +2542,7 @@ select option:active {
 
 .kpi-trend-text {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .green-trend { color: #0F9F6E; }
 
@@ -2571,7 +2571,7 @@ select option:active {
 
 .highlighted-amber-card {
   border: 2px solid #F59E0B !important;
-  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.08) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .chart-card-top {
@@ -2583,7 +2583,7 @@ select option:active {
 
 .chart-title {
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0;
 }
@@ -2595,19 +2595,19 @@ select option:active {
 }
 
 .chart-badge-blue {
-  background: #EEF3FD;
-  color: #2457D6;
+  background: #F0FDFA;
+  color: #0F766E;
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 2px 8px;
   border-radius: 6px;
 }
 
 .chart-badge-purple {
-  background: #F5F3FF;
-  color: #7C3AED;
+  background: #F0FDFA;
+  color: #0F766E;
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 2px 8px;
   border-radius: 6px;
 }
@@ -2616,7 +2616,7 @@ select option:active {
   background: #FEF8E7;
   color: #C27A12;
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 2px 8px;
   border-radius: 6px;
 }
@@ -2625,7 +2625,7 @@ select option:active {
   background: #FDF2F2;
   color: #D14343;
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 2px 8px;
   border-radius: 6px;
 }
@@ -2659,7 +2659,7 @@ select option:active {
   background: #FEF8E7;
   color: #C27A12;
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -2671,12 +2671,12 @@ select option:active {
 
 .legend-pill {
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 3px 8px;
   border-radius: 6px;
 }
 
-.blue-legend { background: #EEF3FD; color: #2457D6; }
+.blue-legend { background: #F0FDFA; color: #0F766E; }
 .orange-legend { background: #FEF8E7; color: #D97706; }
 
 /* TOP ORGS RANKED LIST */
@@ -2708,7 +2708,7 @@ select option:active {
   align-items: center;
   justify-content: center;
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .rank-badge.gold { background: #FEF3C7; color: #B45309; }
@@ -2723,7 +2723,7 @@ select option:active {
 
 .org-trip-val {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #475569;
 }
 
@@ -2790,7 +2790,7 @@ select option:active {
   align-items: center;
   justify-content: center;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 600;
   flex-shrink: 0;
 }
 
@@ -2814,7 +2814,7 @@ select option:active {
   background: #FEE2E2;
   color: #DC2626;
   font-size: 0.625rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 1px 5px;
   border-radius: 4px;
 }
@@ -2823,7 +2823,7 @@ select option:active {
   background: #FEF3C7;
   color: #D97706;
   font-size: 0.625rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 1px 5px;
   border-radius: 4px;
 }
@@ -2832,7 +2832,7 @@ select option:active {
   background: #DCFCE7;
   color: #166534;
   font-size: 0.625rem;
-  font-weight: 800;
+  font-weight: 600;
   padding: 1px 5px;
   border-radius: 4px;
 }
@@ -2848,11 +2848,11 @@ select option:active {
   border: 1px solid #CBD5E1;
   color: #334155;
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 4px 10px;
   border-radius: 6px;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s, transform 0.15s;
 }
 
 .alert-action-outline-btn:hover {
@@ -2878,12 +2878,12 @@ select option:active {
   border: 1px solid #E2E8F0;
   border-radius: 8px;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s, transform 0.15s;
 }
 
 .qa-action-row:hover {
   background: #FFFFFF;
-  border-color: #2457D6;
+  border-color: #0F766E;
   transform: translateX(2px);
   box-shadow: 0 2px 6px rgba(0,0,0,0.03);
 }
@@ -2904,14 +2904,14 @@ select option:active {
   flex-shrink: 0;
 }
 
-.blue-sq { background: #EEF3FD; }
-.purple-sq { background: #F5F3FF; }
+.blue-sq { background: #F0FDFA; }
+.purple-sq { background: #F0FDFA; }
 .gray-sq { background: #F1F5F9; }
 .green-sq { background: #EDFBF5; }
 
 .qa-action-name {
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
 }
 
@@ -2947,7 +2947,7 @@ select option:active {
 
 .settings-main-title {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0;
 }
@@ -2971,8 +2971,8 @@ select option:active {
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(15, 159, 110, 0.2);
-  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .settings-save-all-btn:hover {
@@ -3017,7 +3017,7 @@ select option:active {
 
 .setting-card-title {
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin-top: 0;
   margin-bottom: 14px;
@@ -3083,7 +3083,7 @@ select option:active {
 .setting-checkbox {
   width: 14px;
   height: 14px;
-  accent-color: #2457D6;
+  accent-color: #0F766E;
   cursor: pointer;
 }
 
@@ -3154,7 +3154,7 @@ select option:active {
   align-items: center;
   gap: 8px;
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #1E293B;
   margin: 0 0 8px 0;
 }
@@ -3205,13 +3205,13 @@ select option:active {
   align-items: center;
   gap: 8px;
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0;
 }
 
 .access-log-title .lock-icon {
-  stroke: #2457D6;
+  stroke: #0F766E;
 }
 
 .access-log-subtitle {
@@ -3234,12 +3234,12 @@ select option:active {
 .access-table th {
   padding: 12px 18px;
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #4A5568;
-  letter-spacing: 0.04em;
+  letter-spacing: normal;
   background: #FFFFFF;
   border-bottom: 1px solid #EDF2F7;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .access-table td {
@@ -3260,7 +3260,7 @@ select option:active {
 
 .col-user .user-name {
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
 }
 
@@ -3280,8 +3280,8 @@ select option:active {
   padding: 3px 8px;
   border-radius: 4px;
   font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: normal;
 }
 
 .badge-success {
@@ -3340,7 +3340,7 @@ select option:active {
   font-weight: 600;
   cursor: pointer;
   text-align: center;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 }
 
 .action-btn-block:hover {
@@ -3358,7 +3358,7 @@ select option:active {
   font-weight: 500;
   cursor: pointer;
   text-align: center;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 }
 
 .action-btn-outline:hover {
@@ -3398,13 +3398,13 @@ select option:active {
   align-items: center;
   gap: 8px;
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0;
 }
 
 .anomaly-title .warning-icon {
-  stroke: #2457D6;
+  stroke: #0F766E;
 }
 
 .anomaly-subtitle {
@@ -3419,9 +3419,9 @@ select option:active {
   border: 1px solid #FECACA;
   padding: 4px 10px;
   border-radius: 20px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.6875rem;
-  letter-spacing: 0.05em;
+  letter-spacing: normal;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -3449,12 +3449,12 @@ select option:active {
 .anomaly-table th {
   padding: 12px 18px;
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #4A5568;
-  letter-spacing: 0.04em;
+  letter-spacing: normal;
   background: #FFFFFF;
   border-bottom: 1px solid #EDF2F7;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .anomaly-table td {
@@ -3481,8 +3481,8 @@ select option:active {
   padding: 3px 8px;
   border-radius: 4px;
   font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-weight: 600;
+  letter-spacing: normal;
 }
 
 .sev-critical {
@@ -3544,12 +3544,12 @@ select option:active {
 
 .dot-red {
   background: #DC2626;
-  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
 }
 
 .dot-amber {
   background: #F59E0B;
-  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
 }
 
 .dot-green {
@@ -3577,19 +3577,19 @@ select option:active {
 .btn-investigate {
   width: 100%;
   padding: 4px 6px; /* Compact size */
-  background: #EFF6FF;
-  color: #2457D6;
+  background: #F0FDFA;
+  color: #0F766E;
   border: 1px solid #BFDBFE;
   border-radius: 5px;
   font-size: 0.6875rem;
   font-weight: 600;
   cursor: pointer;
   text-align: center;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 }
 
 .btn-investigate:hover {
-  background: #DBEAFE;
+  background: #CCFBF1;
 }
 
 .btn-block-entity {
@@ -3603,7 +3603,7 @@ select option:active {
   font-weight: 600;
   cursor: pointer;
   text-align: center;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 }
 
 .btn-block-entity:hover {
@@ -3621,7 +3621,7 @@ select option:active {
   font-weight: 500;
   cursor: pointer;
   text-align: center;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 }
 
 .btn-clean-outline:hover {
@@ -3651,7 +3651,7 @@ select option:active {
   border-radius: 6px !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
   cursor: pointer !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important, background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important, border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important, box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important, opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important, transform 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
   padding: 0 !important;
 }
 
@@ -3668,10 +3668,10 @@ select option:active {
 }
 
 .floating-action-btn.view-btn:hover {
-  border-color: #2563EB !important;
+  border-color: #0F766E !important;
 }
 .floating-action-btn.view-btn:hover svg {
-  stroke: #2563EB !important;
+  stroke: #0F766E !important;
 }
 
 .floating-action-btn.delete-btn:hover {
@@ -3704,7 +3704,7 @@ select option:active {
 
 .wizard-page-title {
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
   margin: 4px 0 2px 0;
   letter-spacing: -0.01em;
@@ -3729,7 +3729,7 @@ select option:active {
   color: #334155;
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 }
 .btn-wizard-back:hover {
   background: #F8FAFC;
@@ -3767,20 +3767,20 @@ select option:active {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: #EFF6FF;
-  border: 1px solid #DBEAFE;
-  color: #1D4ED8;
+  background: #F0FDFA;
+  border: 1px solid #CCFBF1;
+  color: #0F766E;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.85rem;
   flex-shrink: 0;
 }
 
 .step-title {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
   margin: 0;
   line-height: 1.2;
@@ -3823,7 +3823,7 @@ select option:active {
 
 .required-star {
   color: #EF4444;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .wizard-form-group input,
@@ -3836,15 +3836,15 @@ select option:active {
   font-size: 0.825rem;
   color: #1E293B;
   outline: none;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   width: 100%;
 }
 
 .wizard-form-group input:focus,
 .wizard-form-group select:focus {
-  border-color: #2563EB;
+  border-color: #0F766E;
   background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
 }
 
 .subdomain-input-wrap {
@@ -3899,15 +3899,15 @@ select option:active {
 .preview-label {
   font-size: 0.72rem;
   font-weight: 600;
-  text-transform: uppercase;
+  text-transform: none;
   color: #64748B;
-  letter-spacing: 0.04em;
+  letter-spacing: normal;
   margin-bottom: 4px;
 }
 .preview-url {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.85rem;
-  color: #2563EB;
+  color: #0F766E;
   margin-bottom: 4px;
 }
 .preview-note {
@@ -3933,7 +3933,7 @@ select option:active {
   color: #334155;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 }
 .btn-gen-pwd:hover {
   background: #E2E8F0;
@@ -3982,7 +3982,7 @@ select option:active {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 }
 .btn-wizard-cancel:hover {
   background: #E2E8F0;
@@ -4002,7 +4002,7 @@ select option:active {
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 }
 .btn-wizard-submit:hover {
   background: #1E293B;
@@ -4031,7 +4031,7 @@ select option:active {
   border: 1px solid #E2E8F0 !important;
   border-radius: 10px !important;
   box-shadow: 0 1px 3px rgba(0,0,0,0.03) !important;
-  transition: all 0.2s ease !important;
+  transition: color 0.2s ease !important, background-color 0.2s ease !important, border-color 0.2s ease !important, box-shadow 0.2s ease !important, opacity 0.2s ease !important, transform 0.2s ease !important;
 }
 .dash-kpi-card:hover {
   border-color: #0F172A !important;
@@ -4051,13 +4051,13 @@ select option:active {
 .kpi-card-label {
   color: #64748B !important;
   font-size: 0.72rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.04em !important;
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
 }
 
 .kpi-huge-number {
   color: #0F172A !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
 }
 
 .kpi-pill-badge {
@@ -4089,7 +4089,7 @@ select option:active {
   gap: 6px !important;
   white-space: nowrap !important;
   box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important;
-  transition: all 0.15s ease !important;
+  transition: color 0.15s ease !important, background-color 0.15s ease !important, border-color 0.15s ease !important, box-shadow 0.15s ease !important, opacity 0.15s ease !important, transform 0.15s ease !important;
 }
 .export-csv-btn:hover {
   background: #334155 !important;
@@ -4112,7 +4112,7 @@ select option:active {
   font-weight: 600 !important;
   color: #64748B !important;
   cursor: pointer !important;
-  transition: all 0.15s ease !important;
+  transition: color 0.15s ease !important, background-color 0.15s ease !important, border-color 0.15s ease !important, box-shadow 0.15s ease !important, opacity 0.15s ease !important, transform 0.15s ease !important;
 }
 .custom-dd-item {
   padding: 8px 12px;
@@ -4122,7 +4122,7 @@ select option:active {
   font-weight: 500;
   background: #FFFFFF;
   color: #0F172A;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
 }
 .custom-dd-item:hover {
   background: #0F172A !important;
@@ -4199,7 +4199,7 @@ select option:active {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
   cursor: pointer !important;
   white-space: nowrap !important;
-  transition: all 0.15s ease !important;
+  transition: color 0.15s ease !important, background-color 0.15s ease !important, border-color 0.15s ease !important, box-shadow 0.15s ease !important, opacity 0.15s ease !important, transform 0.15s ease !important;
 }
 
 .btn-refresh-status:hover {

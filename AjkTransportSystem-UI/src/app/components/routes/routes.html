@@ -1,25 +1,25 @@
 <div class="card">
-  <h2>Routes Management</h2>
+  <h2>Routes management</h2>
   
   <form (ngSubmit)="addRoute()" class="mt-4">
     <div class="form-group" style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
       <div style="flex: 1; min-width: 200px;">
-        <label class="form-label">Route Name</label>
+        <label class="form-label">Route name</label>
         <input [(ngModel)]="routeName" name="routeName" class="input-field" placeholder="Route Name" required>
       </div>
       <div style="flex: 1; min-width: 200px;">
-        <label class="form-label">Start Point</label>
+        <label class="form-label">Start point</label>
         <input [(ngModel)]="startPoint" name="startPoint" class="input-field" placeholder="Start Point" required>
       </div>
       <div style="flex: 1; min-width: 200px;">
-        <label class="form-label">End Point</label>
+        <label class="form-label">End point</label>
         <input [(ngModel)]="endPoint" name="endPoint" class="input-field" placeholder="End Point" required>
       </div>
       <div style="flex: 1; min-width: 150px;">
         <label class="form-label">Distance (km)</label>
         <input [(ngModel)]="distance" name="distance" type="number" class="input-field" placeholder="Distance" required>
       </div>
-      <button type="submit" class="btn btn-primary" style="height: 48px;">Add Route</button>
+      <button type="submit" class="btn btn-primary" style="height: 48px;">Add route</button>
     </div>
   </form>
 

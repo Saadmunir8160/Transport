@@ -33,7 +33,7 @@ export class AdminLoginComponent {
               loginTime: new Date().getTime()
             };
             localStorage.setItem('user', JSON.stringify(userData));
-            this.message = 'Login successful!';
+            this.message = 'Login successful';
 
             if (user.role === 'SuperAdmin') {
               this.router.navigate(['/superadmin']);
@@ -46,7 +46,7 @@ export class AdminLoginComponent {
           }
         },
         error: (err) => {
-          this.message = 'Invalid admin credentials!';
+          this.message = 'Invalid admin credentials';
           this.loading = false;
         }
       });

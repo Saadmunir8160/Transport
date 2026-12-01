@@ -1,14 +1,14 @@
-.ra { display: flex; flex-direction: column; gap: 16px; color: var(--text-main); }
+﻿.ra { display: flex; flex-direction: column; gap: 16px; color: var(--text-main); }
 .ra-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-end; }
 .ra-head h2 { margin: 0 0 4px; font-size: 1.35rem; }
 .muted { color: var(--text-muted); }
-.warn { color: var(--accent); font-weight: 600; }
+.warn { color: var(--warning-text); font-weight: 600; }
 .small { font-size: 0.8rem; }
 .pre { white-space: pre-wrap; }
 
 .ra-kpis { display: flex; flex-wrap: wrap; gap: 8px; }
 .kpi { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 12px; font-size: 0.78rem; color: var(--text-muted); min-width: 110px; }
-.kpi span { display: block; font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
+.kpi span { display: block; font-size: 1.25rem; font-weight: 600; color: var(--text-main); }
 
 .ra-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border-color); }
 .ra-tabs button { border: 0; background: transparent; padding: 10px 14px; font-weight: 600; color: var(--text-muted); border-bottom: 2px solid transparent; cursor: pointer; }
@@ -41,9 +41,9 @@ dl { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; margin: 0; 
 dt { color: var(--text-muted); }
 dd { margin: 0; }
 
-.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; text-transform: capitalize; background: var(--bg-muted); color: var(--text-main); }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; text-transform: capitalize; background: var(--bg-muted); color: var(--text-main); }
 .badge[data-s='approved'], .badge[data-s='paid'], .badge[data-s='completed'], .badge[data-s='resolved'] { background: var(--primary); color: var(--primary-contrast); }
-.badge[data-s='pending'], .badge[data-s='searching'], .badge[data-s='open'], .badge[data-s='in_review'] { background: var(--accent-light); color: var(--accent); }
+.badge[data-s='pending'], .badge[data-s='searching'], .badge[data-s='open'], .badge[data-s='in_review'] { background: var(--warning-bg); color: var(--warning-text); }
 .badge[data-s='rejected'], .badge[data-s='suspended'], .badge[data-s='failed'], .badge[data-s='cancelled'], .badge[data-s='no_driver'] { background: #FEE2E2; color: #991B1B; }
 
 .docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }

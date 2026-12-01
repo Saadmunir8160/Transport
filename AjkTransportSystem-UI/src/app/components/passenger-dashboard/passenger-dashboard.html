@@ -3,7 +3,7 @@
   <div class="mobile-backdrop" [class.active]="sidebarActive" (click)="sidebarActive = false"></div>
 
   <!-- Mobile Menu Toggle -->
-  <button class="mobile-menu-toggle" (click)="toggleSidebar()">☰</button>
+  <button class="mobile-menu-toggle" (click)="toggleSidebar()"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg></button>
 
   <!-- Sidebar -->
   <div class="sidebar" [class.active]="sidebarActive">
@@ -20,8 +20,8 @@
           </svg>
         </div>
         <div class="brand-text">
-          <div class="brand-name">Smart Transport</div>
-          <div class="brand-role">Passenger Portal</div>
+          <div class="brand-name">AJK Transport</div>
+          <div class="brand-role">Passenger portal</div>
         </div>
       </div>
     </div>
@@ -38,7 +38,7 @@
           <rect x="14" y="14" width="7" height="7"></rect>
           <rect x="3" y="14" width="7" height="7"></rect>
         </svg>
-        <span class="group-title">DISCOVER</span>
+        <span class="group-title">Discover</span>
         <svg class="group-chevron" [class.collapsed]="!isGroupExpanded('Discover')" xmlns="http://www.w3.org/2000/svg"
           width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
@@ -71,7 +71,7 @@
           <line x1="16" y1="17" x2="8" y2="17" />
           <polyline points="10 9 9 9 8 9" />
         </svg>
-        <span class="group-title">BOOKING FLOW</span>
+        <span class="group-title">Booking flow</span>
         <svg class="group-chevron" [class.collapsed]="!isGroupExpanded('Booking flow')" xmlns="http://www.w3.org/2000/svg"
           width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
@@ -104,7 +104,7 @@
           <path d="M16 6h.01" />
           <path d="M12 6h.01" />
         </svg>
-        <span class="group-title">MY BOOKINGS</span>
+        <span class="group-title">My bookings</span>
         <svg class="group-chevron" [class.collapsed]="!isGroupExpanded('My bookings')"
           xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -140,7 +140,7 @@
           <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
           <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
         </svg>
-        <span class="group-title">CARGO & SAFETY</span>
+        <span class="group-title">Cargo & safety</span>
         <svg class="group-chevron" [class.collapsed]="!isGroupExpanded('Cargo & Services')" xmlns="http://www.w3.org/2000/svg"
           width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round">
@@ -150,12 +150,12 @@
       <div class="nav-group-items" [class.hidden]="!isGroupExpanded('Cargo & Services')">
         <button class="nav-item" [class.active]="activeTab === 'cargo-tracking'" (click)="setActiveTab('cargo-tracking')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          <span class="item-label">Cargo / Luggage</span>
+          <span class="item-label">Cargo / luggage</span>
           <span class="nav-badge" style="background:#0F172A;">Express</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'weather-advisories'" (click)="setActiveTab('weather-advisories')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-          <span class="item-label">Mountain Weather</span>
+          <span class="item-label">Mountain weather</span>
           <span class="nav-badge" style="background:#0F172A;">Live</span>
         </button>
       </div>
@@ -170,7 +170,7 @@
           <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
           <path d="M16 3.13a4 4 0 0 1 0 7.75" />
         </svg>
-        <span class="group-title">ACCOUNT</span>
+        <span class="group-title">Account</span>
         <svg class="group-chevron" [class.collapsed]="!isGroupExpanded('Account')"
           xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -213,7 +213,7 @@
       <div class="profile-card" *ngIf="isGuest" routerLink="/login" title="Sign In / Register">
         <div class="avatar-sa">?</div>
         <div class="profile-info">
-          <div class="profile-name">Sign In / Register</div>
+          <div class="profile-name">Sign in / register</div>
           <div class="profile-email">Unlock full bookings</div>
         </div>
         <div class="logout-icon-btn login-action" title="Sign In">
@@ -261,8 +261,8 @@
         <!-- 2. Upcoming Trip Card -->
         <div class="p-upcoming-card" *ngIf="upcomingTrip">
           <div class="upcoming-header">
-            <h3 class="upcoming-title">Upcoming Trip</h3>
-            <span class="p-status-pill pill-on-time">ON TIME</span>
+            <h3 class="upcoming-title">Upcoming trip</h3>
+            <span class="p-status-pill pill-on-time">On time</span>
           </div>
           <div class="upcoming-body">
             <h2 class="trip-route-name">{{ upcomingTrip.routeName }}</h2>
@@ -273,11 +273,11 @@
                 <span class="metric-value">{{ upcomingTrip.travelDate | date:'MMM d, yyyy' }} at {{ upcomingTrip.departureTime }}</span>
               </div>
               <div class="metric-item">
-                <span class="metric-label">Seat Number</span>
+                <span class="metric-label">Seat number</span>
                 <span class="metric-value">{{ upcomingTrip.seatNumber }}</span>
               </div>
               <div class="metric-item">
-                <span class="metric-label">Boarding Stop</span>
+                <span class="metric-label">Boarding stop</span>
                 <span class="metric-value">{{ upcomingTrip.boardingStop }}</span>
               </div>
               <div class="metric-item">
@@ -295,13 +295,13 @@
 
         <!-- 3. Quick Search Box -->
         <div class="p-quick-search-card">
-          <h3 class="quick-search-title">Quick Search</h3>
+          <h3 class="quick-search-title">Quick search</h3>
           <div class="quick-search-row">
             <div class="p-input-box">
               <input type="text" [(ngModel)]="searchFrom" placeholder="Origin stop (e.g. Muzaffarabad)" class="p-clean-input">
             </div>
             <div class="p-swap-btn" (click)="swapSearchStops()">
-              <span>⇄</span>
+              <span><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>
             </div>
             <div class="p-input-box">
               <input type="text" [(ngModel)]="searchTo" placeholder="Destination stop" class="p-clean-input">
@@ -310,14 +310,14 @@
               <input type="date" [(ngModel)]="searchDate" class="p-clean-input">
             </div>
             <button class="p-btn-search-trips" (click)="setActiveTab('search'); searchRoutes()">
-              Search Trips
+              Search trips
             </button>
           </div>
         </div>
 
         <!-- 4. Recent Routes -->
         <div class="p-recent-section" *ngIf="recentRoutes && recentRoutes.length > 0">
-          <h3 class="recent-heading">Recent Routes</h3>
+          <h3 class="recent-heading">Recent routes</h3>
           <div class="p-recent-grid">
             <div class="p-recent-card" *ngFor="let route of recentRoutes" (click)="searchFrom = route.startPoint; searchTo = route.endPoint; setActiveTab('search'); searchRoutes()">
               <div class="recent-clock-icon">
@@ -343,7 +343,7 @@
           <div class="p-card-header">
             <div>
               <h2 class="p-search-title">Find your next journey</h2>
-              <span class="p-badge-ai">AI OPTIMIZED</span>
+              <span class="p-badge-ai">AI optimized</span>
             </div>
           </div>
           
@@ -352,7 +352,7 @@
             <div class="p-field-group">
               <label class="p-field-label">Origin</label>
               <div class="p-input-container">
-                <span class="p-input-pin">📍</span>
+                <span class="p-input-pin"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
                 <input type="text" [(ngModel)]="searchFrom" list="cities-from" placeholder="Where from?" class="p-modern-input">
               </div>
             </div>
@@ -361,16 +361,16 @@
             <div class="p-field-group">
               <label class="p-field-label">Destination</label>
               <div class="p-input-container">
-                <span class="p-input-pin">🎯</span>
+                <span class="p-input-pin"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
                 <input type="text" [(ngModel)]="searchTo" list="cities-to" placeholder="Where to?" class="p-modern-input">
               </div>
             </div>
 
             <!-- Travel Date -->
             <div class="p-field-group">
-              <label class="p-field-label">Travel Date</label>
+              <label class="p-field-label">Travel date</label>
               <div class="p-input-container">
-                <span class="p-input-pin">📅</span>
+                <span class="p-input-pin"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span>
                 <input type="date" [(ngModel)]="searchDate" class="p-modern-input">
               </div>
             </div>
@@ -379,7 +379,7 @@
             <div class="p-field-group" style="position: relative;">
               <label class="p-field-label">Passengers</label>
               <div class="p-input-container" (click)="toggleCustomDropdown('passengerCount', $event)" style="cursor: pointer;">
-                <span class="p-input-pin">👥</span>
+                <span class="p-input-pin"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
                 <div style="flex: 1; font-size: 0.95rem; font-weight: 600; color: #0F172A; user-select: none;">
                   {{ passengerCount }} {{ passengerCount === 1 ? 'Passenger' : 'Passengers' }}
                 </div>
@@ -389,10 +389,10 @@
               </div>
               <div *ngIf="activeCustomDropdown === 'passengerCount'"
                 style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
-                <div class="custom-dd-item" [class.selected]="passengerCount === 1" (click)="selectPassengerCount(1)">1 Passenger</div>
-                <div class="custom-dd-item" [class.selected]="passengerCount === 2" (click)="selectPassengerCount(2)">2 Passengers</div>
-                <div class="custom-dd-item" [class.selected]="passengerCount === 3" (click)="selectPassengerCount(3)">3 Passengers</div>
-                <div class="custom-dd-item" [class.selected]="passengerCount === 4" (click)="selectPassengerCount(4)">4 Passengers</div>
+                <div class="custom-dd-item" [class.selected]="passengerCount === 1" (click)="selectPassengerCount(1)">1 passenger</div>
+                <div class="custom-dd-item" [class.selected]="passengerCount === 2" (click)="selectPassengerCount(2)">2 passengers</div>
+                <div class="custom-dd-item" [class.selected]="passengerCount === 3" (click)="selectPassengerCount(3)">3 passengers</div>
+                <div class="custom-dd-item" [class.selected]="passengerCount === 4" (click)="selectPassengerCount(4)">4 passengers</div>
               </div>
             </div>
           </div>
@@ -408,7 +408,7 @@
           <!-- Optional Filters Collapsible -->
           <div class="p-optional-filters-row" *ngIf="showFilters" style="overflow: visible !important;">
             <div class="p-filter-item" style="position: relative;">
-              <label>Departure Time</label>
+              <label>Departure time</label>
               <button type="button" (click)="toggleCustomDropdown('filterTimeRange', $event)"
                 style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: left;">
                 <span>
@@ -420,15 +420,15 @@
               </button>
               <div *ngIf="activeCustomDropdown === 'filterTimeRange'"
                 style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; min-width: 200px; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
-                <div class="custom-dd-item" [class.selected]="filterTimeRange === 'all'" (click)="selectFilterTimeRange('all')">Any Time</div>
-                <div class="custom-dd-item" [class.selected]="filterTimeRange === 'morning'" (click)="selectFilterTimeRange('morning')">Morning (6 AM - 12 PM)</div>
-                <div class="custom-dd-item" [class.selected]="filterTimeRange === 'afternoon'" (click)="selectFilterTimeRange('afternoon')">Afternoon (12 PM - 6 PM)</div>
-                <div class="custom-dd-item" [class.selected]="filterTimeRange === 'evening'" (click)="selectFilterTimeRange('evening')">Evening (6 PM - 10 PM)</div>
+                <div class="custom-dd-item" [class.selected]="filterTimeRange === 'all'" (click)="selectFilterTimeRange('all')">Any time</div>
+                <div class="custom-dd-item" [class.selected]="filterTimeRange === 'morning'" (click)="selectFilterTimeRange('morning')">Morning (6 am - 12 pm)</div>
+                <div class="custom-dd-item" [class.selected]="filterTimeRange === 'afternoon'" (click)="selectFilterTimeRange('afternoon')">Afternoon (12 pm - 6 pm)</div>
+                <div class="custom-dd-item" [class.selected]="filterTimeRange === 'evening'" (click)="selectFilterTimeRange('evening')">Evening (6 pm - 10 pm)</div>
               </div>
             </div>
             
             <div class="p-filter-item" style="position: relative;">
-              <label>Vehicle Type</label>
+              <label>Vehicle type</label>
               <button type="button" (click)="toggleCustomDropdown('filterVehicleType', $event)"
                 style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: left;">
                 <span>{{ filterVehicleType === 'all' ? 'Any Vehicle' : filterVehicleType }}</span>
@@ -436,7 +436,7 @@
               </button>
               <div *ngIf="activeCustomDropdown === 'filterVehicleType'"
                 style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; min-width: 160px; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
-                <div class="custom-dd-item" [class.selected]="filterVehicleType === 'all'" (click)="selectFilterVehicleType('all')">Any Vehicle</div>
+                <div class="custom-dd-item" [class.selected]="filterVehicleType === 'all'" (click)="selectFilterVehicleType('all')">Any vehicle</div>
                 <div class="custom-dd-item" [class.selected]="filterVehicleType === 'Bus'" (click)="selectFilterVehicleType('Bus')">Bus</div>
                 <div class="custom-dd-item" [class.selected]="filterVehicleType === 'Minibus'" (click)="selectFilterVehicleType('Minibus')">Minibus</div>
                 <div class="custom-dd-item" [class.selected]="filterVehicleType === 'Coaster'" (click)="selectFilterVehicleType('Coaster')">Coaster</div>
@@ -455,7 +455,7 @@
 
           <!-- Main Search Action Button (Sleek Gradient Cyan-Blue) -->
           <button class="p-search-submit-btn" (click)="setActiveTab('results'); searchRoutes()">
-            Search Trips
+            Search trips
           </button>
         </div>
       </div>
@@ -468,7 +468,7 @@
               <h2 style="margin: 0; color: var(--text-main); font-size: 1.5rem;">{{ searchFrom || 'Any Origin' }} → {{ searchTo || 'Any Destination' }}</h2>
               <p style="margin: 0.25rem 0 0 0; color: var(--text-muted);">{{ searchDate | date:'longDate' }} • {{ passengerCount }} Passenger(s)</p>
             </div>
-            <button class="btn-secondary" (click)="setActiveTab('search')">Edit Search</button>
+            <button class="btn-secondary" (click)="setActiveTab('search')">Edit search</button>
           </div>
 
           <!-- Sort & Filter Chips -->
@@ -519,7 +519,7 @@
           <div class="trip-result-card" *ngFor="let trip of filteredTrips" [class.sold-out]="trip.availableSeats === 0">
             <!-- Advisory Badge -->
             <div class="advisory-banner warning" *ngIf="trip.advisory">
-              ⚠️ {{ trip.advisory }}
+              {{ trip.advisory }}
             </div>
 
             <div class="trip-card-content">
@@ -538,11 +538,11 @@
                 <div class="locations">
                   <div class="location">
                     <h4>{{ trip.startPoint }}</h4>
-                    <p>Boarding Stop</p>
+                    <p>Boarding stop</p>
                   </div>
                   <div class="location">
                     <h4>{{ trip.endPoint }}</h4>
-                    <p>Drop-off Stop</p>
+                    <p>Drop-off stop</p>
                   </div>
                 </div>
               </div>
@@ -563,8 +563,8 @@
                   <span class="currency">Rs.</span>
                   <span class="amount">{{ trip.fare }}</span>
                 </div>
-                <button *ngIf="trip.availableSeats > 0" class="btn-primary" (click)="goToTripDetail(trip)">Select Seat</button>
-                <button *ngIf="trip.availableSeats === 0" class="btn-secondary waitlist-btn">Join Waitlist</button>
+                <button *ngIf="trip.availableSeats > 0" class="btn-primary" (click)="goToTripDetail(trip)">Select seat</button>
+                <button *ngIf="trip.availableSeats === 0" class="btn-secondary waitlist-btn">Join waitlist</button>
               </div>
             </div>
           </div>
@@ -572,7 +572,7 @@
 
         <!-- Empty State -->
         <div class="empty-state" *ngIf="filteredTrips.length === 0">
-          <div class="empty-icon">❌</div>
+          <div class="empty-icon"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></div>
           <h3>No trips today</h3>
           <p>We couldn't find any trips for this specific date.</p>
           
@@ -582,7 +582,7 @@
               <span class="suggestion-tag" (click)="searchDate = '2026-10-02'; searchRoutes()">Oct 2 (3 trips)</span>
               <span class="suggestion-tag" (click)="searchDate = '2026-10-03'; searchRoutes()">Oct 3 (5 trips)</span>
             </div>
-            <button class="btn-secondary" style="margin-top: 1rem; width: 100%;">🔔 Notify me when a seat opens</button>
+            <button class="btn-secondary" style="margin-top: 1rem; width: 100%;">Notify me when a seat opens</button>
           </div>
         </div>
       </div>
@@ -592,16 +592,16 @@
         
         <!-- Cancelled Banner -->
         <div class="td-cancelled-banner" *ngIf="selectedTrip.isCancelled">
-          <span>❌</span> This trip has been cancelled. Please select another trip.
+          <span><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span> This trip has been cancelled. Please select another trip.
         </div>
 
         <!-- 1. AI Mountain Route & Weather Predictor Hero Banner (Monochrome Enterprise Standard) -->
         <div class="td-ai-banner">
           <div class="td-ai-top-row">
             <div class="td-ai-title-wrap">
-              <span class="td-ai-bot-icon">🤖</span>
+              <span class="td-ai-bot-icon"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
               <div>
-                <h3 class="td-ai-heading">AI Mountain Route & Weather Predictor</h3>
+                <h3 class="td-ai-heading">AI mountain route & weather predictor</h3>
                 <span class="td-ai-sub">Terrain: {{ aiDelayPrediction?.terrainType || 'High Altitude Mountain Pass' }}</span>
               </div>
             </div>
@@ -613,18 +613,18 @@
           <div class="td-ai-content-row">
             <div class="td-ai-advice-col">
               <div class="td-ai-advice-text">
-                <strong>Strategic Advice:</strong> ☁ Mountain Weather Advisory: Slippery turns near Kohala. Journey buffer of {{ aiDelayPrediction?.predictedDelayMinutes || 25 }} mins estimated.
+                <strong>Strategic advice:</strong> Mountain Weather Advisory: Slippery turns near Kohala. Journey buffer of {{ aiDelayPrediction?.predictedDelayMinutes || 25 }} mins estimated.
               </div>
               <div class="td-ai-tags-row">
-                <span class="td-ai-tag">⚡ Steep mountain bends (+10m)</span>
-                <span class="td-ai-tag">⚡ Active rainfall on Kohala sector (+15m)</span>
+                <span class="td-ai-tag">Steep mountain bends (+10m)</span>
+                <span class="td-ai-tag">Active rainfall on Kohala sector (+15m)</span>
               </div>
             </div>
 
             <div class="td-ai-eta-box">
-              <span class="td-eta-label">TOTAL JOURNEY ETA</span>
+              <span class="td-eta-label">Total journey ETA</span>
               <div class="td-eta-time">{{ selectedTrip.eta || '01:00 PM' }}</div>
-              <span class="td-eta-conf">94% Prediction Confidence</span>
+              <span class="td-eta-conf">94% prediction confidence</span>
             </div>
           </div>
         </div>
@@ -636,7 +636,7 @@
           <div class="td-card td-route-card">
             <h2 class="td-route-title">{{ selectedTrip.routeName }}</h2>
             <div class="td-badge-row">
-              <span class="td-ai-badge">AI ETA AVAILABLE</span>
+              <span class="td-ai-badge">AI ETA available</span>
               <span class="td-ai-pred-text">Predicted from 120+ historical trips</span>
             </div>
 
@@ -651,7 +651,7 @@
                 <div class="td-stop-details">
                   <div class="td-stop-time">{{ selectedTrip.departureTime || '08:30 AM' }}</div>
                   <div class="td-stop-city">{{ selectedTrip.startPoint || 'Muzaffarabad' }}</div>
-                  <div class="td-stop-sub">Boarding Stop</div>
+                  <div class="td-stop-sub">Boarding stop</div>
                 </div>
               </div>
 
@@ -665,13 +665,13 @@
                     <div class="td-sub-stop">
                       <span class="td-sub-dot"></span>
                       <div>
-                        <strong>09:15 AM</strong> — Kohala Checkpost
+                        <strong>09:15 AM</strong> — Kohala checkpost
                       </div>
                     </div>
                     <div class="td-sub-stop">
                       <span class="td-sub-dot"></span>
                       <div>
-                        <strong>10:30 AM</strong> — Murree Expressway Toll
+                        <strong>10:30 AM</strong> — Murree expressway toll
                       </div>
                     </div>
                   </div>
@@ -686,7 +686,7 @@
                 <div class="td-stop-details">
                   <div class="td-stop-time">{{ selectedTrip.eta || '01:00 PM' }}</div>
                   <div class="td-stop-city">{{ selectedTrip.endPoint || 'Rawalpindi' }}</div>
-                  <div class="td-stop-sub">Drop-off Stop</div>
+                  <div class="td-stop-sub">Drop-off stop</div>
                 </div>
               </div>
             </div>
@@ -694,7 +694,7 @@
 
           <!-- Right Column: Fare Breakdown Card -->
           <div class="td-card td-fare-card">
-            <h3 class="td-fare-title">Fare Breakdown</h3>
+            <h3 class="td-fare-title">Fare breakdown</h3>
             <span class="td-base-sub">Base fare (1 Seat)</span>
 
             <div class="td-fare-list">
@@ -721,14 +721,14 @@
               <div class="td-fare-divider"></div>
 
               <div class="td-fare-row td-grand-total">
-                <span class="td-total-label">Total Amount</span>
+                <span class="td-total-label">Total amount</span>
                 <span class="td-total-amount">Rs. {{ (selectedTrip.fare + 50) * passengerCount }}</span>
               </div>
             </div>
 
             <!-- Gradient Teal/Blue Button matching screenshot -->
             <button class="td-btn-select-seats" [disabled]="selectedTrip.isCancelled" (click)="setActiveTab('seat-selection')">
-              Select Seats
+              Select seats
             </button>
           </div>
         </div>
@@ -738,8 +738,8 @@
           <!-- Card 1: Vehicle Asset -->
           <div class="td-card td-kpi-box">
             <div class="td-kpi-header">
-              <span class="td-kpi-icon">🚌</span>
-              <span class="td-kpi-tag">Fleet Asset</span>
+              <span class="td-kpi-icon"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg></span>
+              <span class="td-kpi-tag">Fleet asset</span>
             </div>
             <h4 class="td-kpi-main">{{ selectedTrip.vehicleType || 'Toyota Coaster' }}</h4>
             <div class="td-kpi-meta">Reg: <strong>{{ selectedTrip.registration || 'AJK-4402' }}</strong></div>
@@ -748,31 +748,31 @@
           <!-- Card 2: Driver Assigned -->
           <div class="td-card td-kpi-box">
             <div class="td-kpi-header">
-              <span class="td-kpi-icon">👤</span>
-              <span class="td-kpi-tag">Verified Driver</span>
+              <span class="td-kpi-icon"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+              <span class="td-kpi-tag">Verified driver</span>
             </div>
             <h4 class="td-kpi-main">Ahmed</h4>
-            <div class="td-kpi-meta">Rating: <strong>4.9 ★ (Certified)</strong></div>
+            <div class="td-kpi-meta">Rating: <strong>4.9 ★ (certified)</strong></div>
           </div>
 
           <!-- Card 3: Journey Distance -->
           <div class="td-card td-kpi-box">
             <div class="td-kpi-header">
-              <span class="td-kpi-icon">📍</span>
-              <span class="td-kpi-tag">Route Distance</span>
+              <span class="td-kpi-icon"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <span class="td-kpi-tag">Route distance</span>
             </div>
             <h4 class="td-kpi-main">135 km</h4>
-            <div class="td-kpi-meta">Terrain: <strong>Mountain Highway</strong></div>
+            <div class="td-kpi-meta">Terrain: <strong>Mountain highway</strong></div>
           </div>
 
           <!-- Card 4: Safety & Status -->
           <div class="td-card td-kpi-box">
             <div class="td-kpi-header">
-              <span class="td-kpi-icon">🛡️</span>
+              <span class="td-kpi-icon"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/></svg></span>
               <span class="td-kpi-tag">Compliance</span>
             </div>
-            <h4 class="td-kpi-main">Safety Cleared</h4>
-            <div class="td-kpi-meta">GPS Tracking: <strong>Active Online</strong></div>
+            <h4 class="td-kpi-main">Safety cleared</h4>
+            <div class="td-kpi-meta">GPS tracking: <strong>Active online</strong></div>
           </div>
         </div>
 
@@ -797,15 +797,15 @@
                   <circle cx="16" cy="18" r="2"/>
                 </svg>
               </div>
-              <h3 class="tk-brand-title">Bus Ticket</h3>
-              <p class="tk-brand-sub">Travel Smart</p>
+              <h3 class="tk-brand-title">Bus ticket</h3>
+              <p class="tk-brand-sub">Travel smart</p>
             </div>
 
             <!-- Steps (Clickable to switch between completed steps) -->
             <div class="tk-steps-list">
               <div class="tk-step-item" [class.tk-step-active]="bookingStep === 1" (click)="goToStep(1)" style="cursor: pointer;">
                 <span class="tk-step-num">1</span>
-                <span class="tk-step-text">Select Seats</span>
+                <span class="tk-step-text">Select seats</span>
               </div>
               <div class="tk-step-item" [class.tk-step-active]="bookingStep === 2" (click)="goToStep(2)" [style.cursor]="selectedSeats.length > 0 ? 'pointer' : 'not-allowed'">
                 <span class="tk-step-num">2</span>
@@ -833,7 +833,7 @@
                   </svg>
                 </div>
                 <div>
-                  <h3 class="tk-mid-title">Select Your Seats</h3>
+                  <h3 class="tk-mid-title">Select your seats</h3>
                   <p class="tk-mid-sub">Please select up to {{ passengerCount }} seat(s).</p>
                 </div>
               </div>
@@ -848,7 +848,7 @@
                       <path d="m14.83 9.17 4.24-4.24"/>
                       <path d="M12 12v9"/>
                     </svg>
-                    <span>DRIVER</span>
+                    <span>Driver</span>
                   </div>
                 </div>
 
@@ -907,7 +907,7 @@
                   </svg>
                 </div>
                 <div>
-                  <h3 class="tk-mid-title">Review & Passenger Info</h3>
+                  <h3 class="tk-mid-title">Review & passenger info</h3>
                   <p class="tk-mid-sub">Enter passenger details for this ticket.</p>
                 </div>
               </div>
@@ -915,12 +915,12 @@
               <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px;">
                 <div class="co-form-row-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
                   <div class="co-field-group">
-                    <label class="co-field-label">Full Name <span style="color: #EF4444;">*</span></label>
+                    <label class="co-field-label">Full name <span style="color: #EF4444;">*</span></label>
                     <input type="text" [(ngModel)]="passengerName" placeholder="Enter full name" class="co-input">
                   </div>
                   
                   <div class="co-field-group">
-                    <label class="co-field-label">Phone Number <span style="color: #EF4444;">*</span></label>
+                    <label class="co-field-label">Phone number <span style="color: #EF4444;">*</span></label>
                     <input type="text" [(ngModel)]="passengerPhone" placeholder="03XXXXXXXXX" class="co-input">
                   </div>
 
@@ -931,9 +931,9 @@
                 </div>
 
                 <div style="margin-top: 18px; padding: 12px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px;">
-                  <div style="font-size: 0.8rem; font-weight: 700; color: #0F172A; margin-bottom: 4px;">Assigned Seats:</div>
+                  <div style="font-size: 0.8rem; font-weight: 600; color: #0F172A; margin-bottom: 4px;">Assigned seats:</div>
                   <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <span *ngFor="let s of selectedSeats" style="background: #0F172A; color: #FFFFFF; padding: 3px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">
+                    <span *ngFor="let s of selectedSeats" style="background: #0F172A; color: #FFFFFF; padding: 3px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
                       Seat {{ s.id }}
                     </span>
                   </div>
@@ -950,7 +950,7 @@
                   </svg>
                 </div>
                 <div>
-                  <h3 class="tk-mid-title">Select Payment Method</h3>
+                  <h3 class="tk-mid-title">Select payment method</h3>
                   <p class="tk-mid-sub">Choose your preferred payment gateway.</p>
                 </div>
               </div>
@@ -965,10 +965,10 @@
                     </span>
                   </div>
                   <div class="co-pay-info">
-                    <div class="co-pay-title">Easypaisa Mobile Account</div>
+                    <div class="co-pay-title">Easypaisa mobile account</div>
                     <div class="co-pay-sub">Instant debit via registered Telenor/Easypaisa wallet</div>
                   </div>
-                  <div class="co-fee-badge badge-mono-fee">0% Fee</div>
+                  <div class="co-fee-badge badge-mono-fee">0% fee</div>
                 </label>
 
                 <!-- JazzCash Wallet -->
@@ -980,7 +980,7 @@
                     </span>
                   </div>
                   <div class="co-pay-info">
-                    <div class="co-pay-title">JazzCash Wallet</div>
+                    <div class="co-pay-title">JazzCash wallet</div>
                     <div class="co-pay-sub">Direct MPIN verification on Jazz account</div>
                   </div>
                   <div class="co-fee-badge badge-mono-fee">Instant</div>
@@ -995,8 +995,8 @@
                     </span>
                   </div>
                   <div class="co-pay-info">
-                    <div class="co-pay-title">Debit / Credit Card</div>
-                    <div class="co-pay-sub">Visa, Mastercard, PayPak (3D Secure)</div>
+                    <div class="co-pay-title">Debit / credit card</div>
+                    <div class="co-pay-sub">Visa, Mastercard, paypak (3d secure)</div>
                   </div>
                   <div class="co-fee-badge badge-mono-fee">Global</div>
                 </label>
@@ -1010,7 +1010,7 @@
                     </span>
                   </div>
                   <div class="co-pay-info">
-                    <div class="co-pay-title">Raast Instant Pay / Direct Bank</div>
+                    <div class="co-pay-title">Raast instant pay / direct bank</div>
                     <div class="co-pay-sub">Zero-fee instant transfer via Pakistani banks</div>
                   </div>
                   <div class="co-fee-badge badge-mono-fee">Direct</div>
@@ -1031,7 +1031,7 @@
                   <line x1="3" x2="21" y1="10" y2="10"/>
                 </svg>
               </span>
-              <h3 class="tk-summary-title">Selection Summary</h3>
+              <h3 class="tk-summary-title">Selection summary</h3>
             </div>
 
             <!-- Route & Date Meta -->
@@ -1062,7 +1062,7 @@
             <!-- Total Fare Row -->
             <div class="tk-fare-divider"></div>
             <div class="tk-total-block">
-              <span class="tk-total-txt">Total Fare</span>
+              <span class="tk-total-txt">Total fare</span>
               <span class="tk-total-price">Rs. {{ selectedSeats.length * selectedTrip.fare }}</span>
             </div>
 
@@ -1139,19 +1139,19 @@
               <div class="co-card-header" style="margin-bottom: 14px;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                   <span class="co-step-badge">1</span>
-                  <h3 class="co-card-title">Passenger Information</h3>
+                  <h3 class="co-card-title">Passenger information</h3>
                 </div>
                 <span class="co-edit-link" style="color: #64748B;">Contact info for ticket</span>
               </div>
               
               <div class="co-form-row-grid">
                 <div class="co-field-group">
-                  <label class="co-field-label">Full Name <span style="color: #EF4444;">*</span></label>
+                  <label class="co-field-label">Full name <span style="color: #EF4444;">*</span></label>
                   <input type="text" [(ngModel)]="passengerName" placeholder="Enter full name" class="co-input">
                 </div>
                 
                 <div class="co-field-group">
-                  <label class="co-field-label">Phone Number <span style="color: #EF4444;">*</span></label>
+                  <label class="co-field-label">Phone number <span style="color: #EF4444;">*</span></label>
                   <input type="text" [(ngModel)]="passengerPhone" placeholder="03XXXXXXXXX" class="co-input">
                 </div>
 
@@ -1170,11 +1170,11 @@
               <div class="co-card-header" style="margin-bottom: 14px;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                   <span class="co-step-badge">2</span>
-                  <h3 class="co-card-title">Payment Method</h3>
+                  <h3 class="co-card-title">Payment method</h3>
                 </div>
                 <span style="font-size: 0.75rem; color: #0F172A; font-weight: 600; display: flex; align-items: center; gap: 4px;">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  Instant Verification
+                  Instant verification
                 </span>
               </div>
               
@@ -1190,11 +1190,11 @@
                   </div>
                   
                   <div class="co-pay-info">
-                    <div class="co-pay-title">Easypaisa Mobile Account</div>
+                    <div class="co-pay-title">Easypaisa mobile account</div>
                     <div class="co-pay-sub">Instant debit via registered Telenor/Easypaisa mobile wallet</div>
                   </div>
                   
-                  <div class="co-fee-badge badge-mono-fee">0% Fee</div>
+                  <div class="co-fee-badge badge-mono-fee">0% fee</div>
                 </label>
 
                 <!-- JazzCash Wallet -->
@@ -1207,7 +1207,7 @@
                   </div>
                   
                   <div class="co-pay-info">
-                    <div class="co-pay-title">JazzCash Wallet</div>
+                    <div class="co-pay-title">JazzCash wallet</div>
                     <div class="co-pay-sub">Direct MPIN verification on your Jazz mobile account</div>
                   </div>
                   
@@ -1224,8 +1224,8 @@
                   </div>
                   
                   <div class="co-pay-info">
-                    <div class="co-pay-title">Debit / Credit Card</div>
-                    <div class="co-pay-sub">Visa, Mastercard, PayPak, UnionPay (3D Secure)</div>
+                    <div class="co-pay-title">Debit / credit card</div>
+                    <div class="co-pay-sub">Visa, Mastercard, paypak, unionpay (3d secure)</div>
                   </div>
                   
                   <div class="co-fee-badge badge-mono-fee">Global</div>
@@ -1241,7 +1241,7 @@
                   </div>
                   
                   <div class="co-pay-info">
-                    <div class="co-pay-title">Raast Instant Pay / Direct Bank</div>
+                    <div class="co-pay-title">Raast instant pay / direct bank</div>
                     <div class="co-pay-sub">Instant zero-fee transfer via any Pakistani banking app</div>
                   </div>
                   
@@ -1266,7 +1266,7 @@
                 <span>Seats held for <strong>{{ holdTimerDisplay || '10:00' }}</strong></span>
               </div>
 
-              <h3 class="co-order-heading">Order Summary</h3>
+              <h3 class="co-order-heading">Order summary</h3>
 
               <div class="co-route-line">
                 <h4 class="co-route-cities">{{ selectedTrip.startPoint }} &rarr; {{ selectedTrip.endPoint }}</h4>
@@ -1290,7 +1290,7 @@
                 <div class="co-summary-divider"></div>
 
                 <div class="co-breakdown-row co-grand-row">
-                  <span class="co-total-label">Total Amount</span>
+                  <span class="co-total-label">Total amount</span>
                   <span class="co-total-val">Rs. {{ (selectedTrip.fare * (selectedSeats.length || passengerCount)) + 50 }}</span>
                 </div>
               </div>
@@ -1301,7 +1301,7 @@
               </button>
 
               <div class="co-secure-footer">
-                <span class="co-lock-icon">🔒</span>
+                <span class="co-lock-icon"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
                 <span>256-bit Secure Encrypted Payment</span>
               </div>
 
@@ -1314,7 +1314,7 @@
       <!-- Booking Confirmed Tab -->
       <div *ngIf="activeTab === 'booking-confirmed' && selectedTrip" class="booking-confirmed-container">
         <div class="success-header">
-          <h2>Booking Confirmed!</h2>
+          <h2>Booking confirmed</h2>
         </div>
 
         <div class="ticket-wrapper">
@@ -1341,15 +1341,15 @@
             <div class="ticket-bottom">
               <div class="ticket-info-grid">
                 <div class="t-item">
-                  <span class="label">BOARDING STOP</span>
+                  <span class="label">Boarding stop</span>
                   <span class="value">{{ selectedTrip.startPoint }} Terminal</span>
                 </div>
                 <div class="t-item">
-                  <span class="label">DROP-OFF STOP</span>
+                  <span class="label">Drop-off stop</span>
                   <span class="value">{{ selectedTrip.endPoint }} Stop</span>
                 </div>
                 <div class="t-item">
-                  <span class="label">SEAT(S)</span>
+                  <span class="label">Seat(s)</span>
                   <span class="value seats-val">
                     <ng-container *ngIf="selectedSeats && selectedSeats.length > 0; else defaultSeat">
                       <span *ngFor="let s of selectedSeats; let last = last">{{ s.id }}{{ !last ? ', ' : '' }}</span>
@@ -1358,15 +1358,15 @@
                   </span>
                 </div>
                 <div class="t-item">
-                  <span class="label">VEHICLE</span>
+                  <span class="label">Vehicle</span>
                   <span class="value">{{ selectedTrip.registration || 'AJK-4402' }}</span>
                 </div>
                 <div class="t-item">
-                  <span class="label">DRIVER</span>
+                  <span class="label">Driver</span>
                   <span class="value">Ahmed</span>
                 </div>
                 <div class="t-item">
-                  <span class="label">TOTAL PAID</span>
+                  <span class="label">Total paid</span>
                   <span class="value payment-val">Rs. {{ (selectedTrip.fare * (selectedSeats.length || 1)) + 50 }} ({{ paymentMethod || 'Card' }})</span>
                 </div>
               </div>
@@ -1390,10 +1390,10 @@
               <span class="icon">&#128172;</span> Share on WhatsApp
             </button>
             <button class="btn-eta" (click)="shareETAAlert()">
-              <span class="icon">&#9201;&#65039;</span> Send ETA Alert
+              <span class="icon">&#9201;&#65039;</span> Send ETA alert
             </button>
             <button class="btn-all-bookings" (click)="setActiveTab('bookings')">
-              <span class="icon">&#127919;</span> View All Bookings
+              <span class="icon">&#127919;</span> View all bookings
             </button>
           </div>
           <div class="secondary-actions">
@@ -1407,7 +1407,7 @@
             <!-- Bookings Tab -->
       <div *ngIf="activeTab === 'bookings'" class="bookings-container">
         <div class="content-header" style="margin-bottom: 2rem;">
-          <h2 style="font-size: 2rem; font-weight: 800; color: #1E293B;">My Bookings</h2>
+          <h2 style="font-size: 2rem; font-weight: 600; color: #1E293B;">My bookings</h2>
           <p style="color: #64748B;">View your past, active, and upcoming trips.</p>
         </div>
 
@@ -1466,7 +1466,7 @@
                     <span>{{ b.seats }}</span>
                   </div>
                   <div class="bc-detail-item amount">
-                    <span>Amount Paid</span>
+                    <span>Amount paid</span>
                     <span>Rs. {{ b.amountPaid }}</span>
                   </div>
                   <div class="bc-detail-item">
@@ -1479,16 +1479,16 @@
               <!-- Footer Actions -->
               <div class="bc-footer">
                 <!-- Upcoming Actions -->
-                <button class="bc-btn outline" *ngIf="b.status === 'upcoming'" (click)="viewTicket(b)">View Ticket</button>
-                <button class="bc-btn danger" *ngIf="b.status === 'upcoming'" (click)="cancellingBooking = b; setActiveTab('cancel-booking')">Cancel Booking</button>
+                <button class="bc-btn outline" *ngIf="b.status === 'upcoming'" (click)="viewTicket(b)">View ticket</button>
+                <button class="bc-btn danger" *ngIf="b.status === 'upcoming'" (click)="cancellingBooking = b; setActiveTab('cancel-booking')">Cancel booking</button>
 
                 <!-- Active Actions -->
-                <button class="bc-btn outline" *ngIf="b.status === 'active'" (click)="viewTicket(b)">View Ticket (QR)</button>
-                <button class="bc-btn primary" *ngIf="b.status === 'active'" (click)="setActiveTab('track-bus')">Track Bus</button>
+                <button class="bc-btn outline" *ngIf="b.status === 'active'" (click)="viewTicket(b)">View ticket (QR)</button>
+                <button class="bc-btn primary" *ngIf="b.status === 'active'" (click)="setActiveTab('track-bus')">Track bus</button>
 
                 <!-- Completed/Cancelled Actions -->
-                <button class="bc-btn outline" *ngIf="b.status === 'completed' || b.status === 'cancelled'" (click)="viewInvoice(b)">View Invoice</button>
-                <button class="bc-btn primary" *ngIf="b.status === 'completed' || b.status === 'cancelled'" (click)="setActiveTab('search')">Rebook Trip</button>
+                <button class="bc-btn outline" *ngIf="b.status === 'completed' || b.status === 'cancelled'" (click)="viewInvoice(b)">View invoice</button>
+                <button class="bc-btn primary" *ngIf="b.status === 'completed' || b.status === 'cancelled'" (click)="setActiveTab('search')">Rebook trip</button>
               </div>
             </div>
           </ng-container>
@@ -1510,7 +1510,7 @@
             <div class="invoice-brand">
               <span class="invoice-logo">&#128652;</span>
               <div>
-                <h3>AJK Transport System</h3>
+                <h3>AJK Transport system</h3>
                 <p>Official Passenger Travel Receipt &amp; Tax Invoice</p>
               </div>
             </div>
@@ -1524,11 +1524,11 @@
 
           <div class="invoice-info-grid">
             <div class="inv-field">
-              <span class="inv-lbl">Issue Date</span>
+              <span class="inv-lbl">Issue date</span>
               <span class="inv-val">{{ selectedInvoice.date | date:'mediumDate' }}</span>
             </div>
             <div class="inv-field">
-              <span class="inv-lbl">Departure Time</span>
+              <span class="inv-lbl">Departure time</span>
               <span class="inv-val">{{ selectedInvoice.time }}</span>
             </div>
             <div class="inv-field">
@@ -1536,11 +1536,11 @@
               <span class="inv-val">{{ selectedInvoice.route }}</span>
             </div>
             <div class="inv-field">
-              <span class="inv-lbl">Seat Number(s)</span>
+              <span class="inv-lbl">Seat number(s)</span>
               <span class="inv-val">{{ selectedInvoice.seats }}</span>
             </div>
             <div class="inv-field">
-              <span class="inv-lbl">Boarding Station</span>
+              <span class="inv-lbl">Boarding station</span>
               <span class="inv-val">{{ selectedInvoice.startPoint }}</span>
             </div>
             <div class="inv-field">
@@ -1548,11 +1548,11 @@
               <span class="inv-val">{{ selectedInvoice.endPoint }}</span>
             </div>
             <div class="inv-field">
-              <span class="inv-lbl">Payment Mode</span>
+              <span class="inv-lbl">Payment mode</span>
               <span class="inv-val">{{ selectedInvoice.paymentMethod || 'Online Paid' }}</span>
             </div>
             <div class="inv-field">
-              <span class="inv-lbl">Total Fare Paid</span>
+              <span class="inv-lbl">Total fare paid</span>
               <span class="inv-val inv-price">Rs. {{ selectedInvoice.amountPaid || selectedInvoice.amount }}</span>
             </div>
           </div>
@@ -1572,19 +1572,19 @@
       <div *ngIf="activeTab === 'ticket' && selectedTrip" class="booking-confirmed-container">
         
         <div class="content-header" style="margin-bottom: 1.5rem; text-align: center;">
-          <h2 style="font-size: 1.75rem; font-weight: 800; color: #1E293B; margin: 0 0 0.25rem 0;">My Ticket</h2>
-          <p style="color: #64748B; margin: 0; font-size: 0.9rem;">Digital Boarding Pass &mdash; <span style="color: #0F172A; font-weight:600;">Available Offline</span></p>
+          <h2 style="font-size: 1.75rem; font-weight: 600; color: #1E293B; margin: 0 0 0.25rem 0;">My ticket</h2>
+          <p style="color: #64748B; margin: 0; font-size: 0.9rem;">Digital Boarding Pass &mdash; <span style="color: #0F172A; font-weight:600;">Available offline</span></p>
         </div>
 
         <div class="ticket-wrapper">
           <div class="ticket-card">
             <!-- Offline / Org Header -->
             <div style="background: #F8FAFC; padding: 1rem 1.75rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0;">
-              <div style="font-weight: 800; color: #0F172A; font-size: 1.1rem; display: flex; align-items: center; gap: 0.6rem;">
+              <div style="font-weight: 600; color: #0F172A; font-size: 1.1rem; display: flex; align-items: center; gap: 0.6rem;">
                 <div style="width: 28px; height: 28px; background: #0F172A; border-radius: 50%; display: flex; align-items:center; justify-content:center; color:white; font-size: 0.85rem;">&#128652;</div>
                 AJK Transport
               </div>
-              <span class="bc-status active" style="font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 12px; background: #F1F5F9; color: #0F172A; border: 1px solid #E2E8F0;">{{ (selectedTrip.status || 'SCHEDULED') | uppercase }}</span>
+              <span class="bc-status active" style="font-size: 0.78rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 12px; background: #F1F5F9; color: #0F172A; border: 1px solid #E2E8F0;">{{ (selectedTrip.status || 'SCHEDULED') | uppercase }}</span>
             </div>
 
             <!-- Top Section -->
@@ -1630,12 +1630,12 @@
                   </span>
                 </div>
                 <div class="t-item">
-                  <span class="label">Vehicle & Driver</span>
+                  <span class="label">Vehicle & driver</span>
                   <span class="value">{{ selectedTrip.registration || 'AJK-4402' }} &bull; Ahmed</span>
                 </div>
                 <div class="t-item" style="grid-column: span 2; border-top: 1px dashed #E2E8F0; padding-top: 0.75rem;">
-                  <span class="label">Amount Paid</span>
-                  <span class="value" style="color: #0F172A; font-size: 1.15rem; font-weight: 800;">Rs. {{ (selectedTrip.fare * (selectedSeats.length || 1)) + 50 }}</span>
+                  <span class="label">Amount paid</span>
+                  <span class="value" style="color: #0F172A; font-size: 1.15rem; font-weight: 600;">Rs. {{ (selectedTrip.fare * (selectedSeats.length || 1)) + 50 }}</span>
                 </div>
               </div>
 
@@ -1643,7 +1643,7 @@
               <div class="qr-section" style="background: white;">
                 <img [src]="selectedTrip.status === 'cancelled' ? 'assets/invalid-qr.png' : 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + bookingId + '-' + ticketCode + '-HASH'" alt="Ticket QR Code" class="qr-code" [style.opacity]="selectedTrip.status === 'cancelled' ? '0.3' : '1'" style="width: 88px; height: 88px;">
                 <p *ngIf="selectedTrip.status !== 'cancelled'">Scan at boarding</p>
-                <p *ngIf="selectedTrip.status === 'cancelled'" class="danger-text" style="color: #EF4444;">INVALID TICKET</p>
+                <p *ngIf="selectedTrip.status === 'cancelled'" class="danger-text" style="color: #EF4444;">Invalid ticket</p>
               </div>
             </div>
           </div>
@@ -1663,19 +1663,19 @@
         
         <div class="track-top-header">
           <div class="track-title-wrap">
-            <h2>Track My Bus</h2>
+            <h2>Track my bus</h2>
             <p>Live GPS tracking for <strong>{{ selectedTrip.routeName || selectedTrip.route || (selectedTrip.startPoint + ' to ' + selectedTrip.endPoint) }}</strong></p>
           </div>
           <div class="gps-status-pill">
             <span class="pulse-dot"></span>
-            <span>GPS Signal: Strong (4G Live)</span>
+            <span>GPS signal: strong (4g live)</span>
           </div>
         </div>
 
         <!-- Modern Compact Road Advisory Banner -->
         <div class="track-advisory-banner">
           <div class="advisory-icon-box">
-            <span>⚠️</span>
+            <span><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
           </div>
           <div class="advisory-text">
             <h4>Road Advisory: Mountain Weather &amp; Traffic</h4>
@@ -1689,26 +1689,26 @@
           <!-- Safar Ki Dua Action Pill -->
           <div style="background: #FFFFFF; border: 1.5px solid #0F172A; border-radius: 12px; padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
             <div style="display: flex; align-items: center; gap: 12px;">
-              <span style="font-size: 1.5rem;">🕌</span>
+              <span style="font-size: 1.5rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4Z"/></svg></span>
               <div>
-                <h4 style="margin: 0; font-size: 1rem; font-weight: 800; color: #0F172A;">دعائے سفر (Safar Ki Dua)</h4>
+                <h4 style="margin: 0; font-size: 1rem; font-weight: 600; color: #0F172A;">دعائے سفر (Safar ki Dua)</h4>
                 <p style="margin: 2px 0 0 0; font-size: 0.85rem; color: #64748B;">Safar shuru karne se pehle Safar ki Masnoon Dua parhein ya sunein.</p>
               </div>
             </div>
-            <button (click)="openPassengerDua()" style="background: #0F172A; color: #FFFFFF; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 0.88rem;">
-              🔊 Safar Ki Dua Parhein / Sunein
+            <button (click)="openPassengerDua()" style="background: #0F172A; color: #FFFFFF; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 0.88rem;">
+              Safar ki Dua parhein / sunein
             </button>
           </div>
 
           <!-- Live Break Stoppage Alert Banner (Appears when Driver stops for Namaz or Meal) -->
-          <div *ngIf="activeBusBreak" style="background: #0F172A; color: #FFFFFF; border-radius: 12px; padding: 1.2rem 1.4rem; border: 2px solid #334155; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; animation: pulse 2s infinite;">
+          <div *ngIf="activeBusBreak" style="background: #0F172A; color: #FFFFFF; border-radius: 12px; padding: 1.2rem 1.4rem; border: 2px solid #334155; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; animation: none;">
             <div style="display: flex; align-items: center; gap: 14px;">
-              <span style="font-size: 2rem;">{{ activeBusBreak.type === 'namaz' ? '🕌' : '🍽️' }}</span>
+              <span style="font-size: 2rem;">{{ activeBusBreak.type === 'namaz' ? '' : '' }}</span>
               <div>
-                <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94A3B8;">
+                <div style="font-size: 0.8rem; text-transform: none; letter-spacing: normal; color: #94A3B8;">
                   Gari {{ activeBusBreak.type === 'namaz' ? 'Namaz' : 'Khana Peena' }} ke liye ruki hui hai
                 </div>
-                <h3 style="margin: 2px 0 4px 0; font-size: 1.2rem; font-weight: 800; color: #FFFFFF;">
+                <h3 style="margin: 2px 0 4px 0; font-size: 1.2rem; font-weight: 600; color: #FFFFFF;">
                   {{ activeBusBreak.type === 'namaz' ? 'Namaz Break: ' + activeBusBreak.prayerName : 'Meal & Refreshment Stop' }}
                 </h3>
                 <div style="font-size: 0.88rem; color: #E2E8F0;">
@@ -1717,8 +1717,8 @@
               </div>
             </div>
             <div style="text-align: right; background: #1E293B; padding: 0.6rem 1.2rem; border-radius: 8px; border: 1px solid #475569;">
-              <div style="font-size: 0.75rem; color: #94A3B8; text-transform: uppercase;">Expected Departure</div>
-              <div style="font-size: 1.3rem; font-weight: 800; color: #FFFFFF;">{{ activeBusBreak.expectedResumeTime }}</div>
+              <div style="font-size: 0.75rem; color: #94A3B8; text-transform: none;">Expected departure</div>
+              <div style="font-size: 1.3rem; font-weight: 600; color: #FFFFFF;">{{ activeBusBreak.expectedResumeTime }}</div>
             </div>
           </div>
 
@@ -1736,7 +1736,7 @@
             <div class="map-telemetry-pill">
               <div class="tele-live-badge">
                 <span class="tele-pulse"></span>
-                <strong>LIVE GPS</strong>
+                <strong>Live GPS</strong>
               </div>
               <span class="tele-sep">|</span>
               <span>Speed: <strong>{{ busSpeedKmH || 48 }} km/h</strong></span>
@@ -1747,7 +1747,7 @@
             <!-- GPS Timestamp Overlay -->
             <div class="map-timestamp-overlay">
               <div class="ts-dot"></div>
-              <span>Last Ping: <strong>{{ lastGpsUpdate || 'Just now' }}</strong></span>
+              <span>Last ping: <strong>{{ lastGpsUpdate || 'Just now' }}</strong></span>
             </div>
           </div>
 
@@ -1756,10 +1756,10 @@
             
             <div class="track-card status-summary-card">
               <div class="status-card-header">
-                <span class="sc-title">CURRENT STATUS</span>
-                <span class="sc-delay-badge">ON SCHEDULE</span>
+                <span class="sc-title">Current status</span>
+                <span class="sc-delay-badge">On schedule</span>
               </div>
-              <div class="sc-loc-lbl">Current Location</div>
+              <div class="sc-loc-lbl">Current location</div>
               <div class="sc-loc-name">En route to {{ selectedTrip?.startPoint }} Terminal</div>
               <div class="sc-driver-info">
                 <span>Vehicle: <strong>{{ selectedTrip?.registration || 'AJK-4402' }}</strong></span>
@@ -1768,7 +1768,7 @@
             </div>
 
             <div class="track-card timeline-card">
-              <h4>Journey Timeline</h4>
+              <h4>Journey timeline</h4>
               
               <div class="track-timeline">
                 <div class="ttl-line"></div>
@@ -1795,7 +1795,7 @@
                 <div class="ttl-item upcoming">
                   <div class="ttl-dot"></div>
                   <div class="ttl-content">
-                    <div class="ttl-stop">Murree Expressway Interchange</div>
+                    <div class="ttl-stop">Murree expressway interchange</div>
                     <div class="ttl-time">ETA: 10:15 AM (in 35 mins)</div>
                   </div>
                 </div>
@@ -1805,7 +1805,7 @@
                   <div class="ttl-dot"></div>
                   <div class="ttl-content">
                     <div class="ttl-stop">{{ selectedTrip?.endPoint }} Central</div>
-                    <div class="ttl-time">Estimated Arrival: 11:30 AM</div>
+                    <div class="ttl-time">Estimated arrival: 11:30 am</div>
                   </div>
                 </div>
               </div>
@@ -1819,7 +1819,7 @@
       <div *ngIf="activeTab === 'cancel-booking' && cancellingBooking" class="cancel-booking-container">
         
         <div class="cancel-top-header">
-          <h2>Cancel Booking</h2>
+          <h2>Cancel booking</h2>
           <p>Review refund details and confirm cancellation.</p>
         </div>
 
@@ -1837,15 +1837,15 @@
             </div>
 
             <div class="cancel-card-body">
-              <h4>Booking Details</h4>
+              <h4>Booking details</h4>
               
               <div class="cancel-details-box">
                 <div class="c-field">
-                  <span class="c-label">BOOKING ID</span>
+                  <span class="c-label">Booking ID</span>
                   <strong class="c-val">{{ cancellingBooking.id }}</strong>
                 </div>
                 <div class="c-field">
-                  <span class="c-label">ROUTE</span>
+                  <span class="c-label">Route</span>
                   <strong class="c-val">{{ cancellingBooking.route }}</strong>
                 </div>
                 <div class="c-field">
@@ -1853,7 +1853,7 @@
                   <strong class="c-val">{{ cancellingBooking.date | date:'mediumDate' }} &bull; {{ cancellingBooking.time }}</strong>
                 </div>
                 <div class="c-field">
-                  <span class="c-label">AMOUNT PAID</span>
+                  <span class="c-label">Amount paid</span>
                   <strong class="c-val">Rs. {{ cancellingBooking.amountPaid || cancellingBooking.amount }}</strong>
                 </div>
               </div>
@@ -1862,10 +1862,10 @@
 
           <!-- Right Side: Refund Estimate & Actions -->
           <div class="cancel-sidebar-card">
-            <h4>Refund Estimate</h4>
+            <h4>Refund estimate</h4>
             
             <div class="refund-highlight-box">
-              <span class="rh-title">ESTIMATED REFUND</span>
+              <span class="rh-title">Estimated refund</span>
               <div class="rh-amount">
                 Rs. {{ cancellingBooking.refundAmount || cancellingBooking.amountPaid || cancellingBooking.amount }}
               </div>
@@ -1875,8 +1875,8 @@
             <p class="refund-terms-text">Refunds will be processed to the original payment method within 3-5 business days.</p>
 
             <div class="cancel-actions-group">
-              <button class="btn-confirm-cancel" (click)="cancelStep = 2">Confirm Cancellation</button>
-              <button class="btn-keep-booking" (click)="setActiveTab('bookings')">Keep Booking</button>
+              <button class="btn-confirm-cancel" (click)="cancelStep = 2">Confirm cancellation</button>
+              <button class="btn-keep-booking" (click)="setActiveTab('bookings')">Keep booking</button>
             </div>
           </div>
         </div>
@@ -1884,16 +1884,16 @@
         <!-- STEP 2: Cancellation Success -->
         <div class="cancel-success-box" *ngIf="cancelStep === 2">
           <div class="cancel-success-icon">&#10003;</div>
-          <h2>Booking Cancelled</h2>
+          <h2>Booking cancelled</h2>
           <p>Your seat has been released successfully. We've sent a confirmation SMS to your registered number.</p>
           
           <div class="refund-summary-box">
-            <span class="rs-title">Refund Initiated</span>
+            <span class="rs-title">Refund initiated</span>
             <div class="rs-amount">Rs. {{ cancellingBooking.refundAmount || cancellingBooking.amountPaid || cancellingBooking.amount }}</div>
             <span class="rs-subtitle">Expect funds in 3-5 business days</span>
           </div>
 
-          <button class="btn-return-bookings" (click)="confirmCancellation()">View My Bookings</button>
+          <button class="btn-return-bookings" (click)="confirmCancellation()">View my bookings</button>
         </div>
 
       </div>
@@ -1910,7 +1910,7 @@
                 <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
               </svg>
             </div>
-            <h3 style="font-size: 1.4rem; font-weight: 800; color: #FFFFFF; margin: 0 0 0.5rem 0;">Join AJK Transport</h3>
+            <h3 style="font-size: 1.4rem; font-weight: 600; color: #FFFFFF; margin: 0 0 0.5rem 0;">Join AJK Transport</h3>
             <p style="font-size: 0.85rem; color: #94A3B8; margin: 0 0 2rem 0; line-height: 1.5;">Create your official digital passenger account to unlock express booking and mobile e-tickets.</p>
             
             <!-- Features List -->
@@ -1918,7 +1918,7 @@
               <div style="display: flex; align-items: flex-start; gap: 10px;">
                 <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.15); color: #FFFFFF; font-size: 0.75rem; flex-shrink: 0; margin-top: 1px;">✓</span>
                 <div>
-                  <div style="font-size: 0.85rem; font-weight: 700; color: #FFFFFF;">Instant SMS &amp; Digital Boarding Pass</div>
+                  <div style="font-size: 0.85rem; font-weight: 600; color: #FFFFFF;">Instant SMS &amp; Digital Boarding Pass</div>
                   <div style="font-size: 0.75rem; color: #94A3B8;">Get real-time seat confirmations directly on your phone.</div>
                 </div>
               </div>
@@ -1926,7 +1926,7 @@
               <div style="display: flex; align-items: flex-start; gap: 10px;">
                 <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.15); color: #FFFFFF; font-size: 0.75rem; flex-shrink: 0; margin-top: 1px;">✓</span>
                 <div>
-                  <div style="font-size: 0.85rem; font-weight: 700; color: #FFFFFF;">Zero Booking Fee on Mobile Wallets</div>
+                  <div style="font-size: 0.85rem; font-weight: 600; color: #FFFFFF;">Zero Booking Fee on Mobile Wallets</div>
                   <div style="font-size: 0.75rem; color: #94A3B8;">Pay via Easypaisa, JazzCash, Raast, or Bank Debit Card.</div>
                 </div>
               </div>
@@ -1934,7 +1934,7 @@
               <div style="display: flex; align-items: flex-start; gap: 10px;">
                 <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.15); color: #FFFFFF; font-size: 0.75rem; flex-shrink: 0; margin-top: 1px;">✓</span>
                 <div>
-                  <div style="font-size: 0.85rem; font-weight: 700; color: #FFFFFF;">Trip Tracking &amp; Mountain Route Alerts</div>
+                  <div style="font-size: 0.85rem; font-weight: 600; color: #FFFFFF;">Trip Tracking &amp; Mountain Route Alerts</div>
                   <div style="font-size: 0.75rem; color: #94A3B8;">Monitor bus delays and mountain highway weather live.</div>
                 </div>
               </div>
@@ -1942,7 +1942,7 @@
           </div>
 
           <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1.25rem; font-size: 0.75rem; color: #94A3B8;">
-            Already have an account? <a (click)="setActiveTab('home')" style="color: #FFFFFF; font-weight: 700; cursor: pointer; text-decoration: underline;">Sign In here</a>
+            Already have an account? <a (click)="setActiveTab('home')" style="color: #FFFFFF; font-weight: 600; cursor: pointer; text-decoration: underline;">Sign In here</a>
           </div>
         </div>
 
@@ -1950,10 +1950,10 @@
         <div style="padding: 2.25rem 2.5rem; background: #FFFFFF;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid #F1F5F9;">
             <div>
-              <h2 style="margin: 0; font-size: 1.35rem; font-weight: 800; color: #0F172A;">Create Passenger Account</h2>
+              <h2 style="margin: 0; font-size: 1.35rem; font-weight: 600; color: #0F172A;">Create passenger account</h2>
               <p style="margin: 3px 0 0 0; font-size: 0.8rem; color: #64748B;">Enter your personal details to begin registration</p>
             </div>
-            <span style="font-size: 0.75rem; background: #F1F5F9; color: #0F172A; padding: 4px 10px; border-radius: 6px; font-weight: 700;">Step 1 of 2</span>
+            <span style="font-size: 0.75rem; background: #F1F5F9; color: #0F172A; padding: 4px 10px; border-radius: 6px; font-weight: 600;">Step 1 of 2</span>
           </div>
           
           <div *ngIf="regStep === 'details'">
@@ -1962,14 +1962,14 @@
               <!-- Section 1: Personal Details Grid -->
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
                 <div class="form-group">
-                  <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 700; font-size: 0.8rem;">Full Name <span style="color: #EF4444;">*</span></label>
+                  <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 600; font-size: 0.8rem;">Full name <span style="color: #EF4444;">*</span></label>
                   <input type="text" [(ngModel)]="regName" name="regName" class="form-control" placeholder="e.g. Tariq Mehmood" required style="width: 100%; height: 42px; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.875rem; color: #0F172A; box-sizing: border-box;">
                 </div>
 
                 <div class="form-group">
-                  <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 700; font-size: 0.8rem;">Phone Number <span style="color: #EF4444;">*</span></label>
+                  <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 600; font-size: 0.8rem;">Phone number <span style="color: #EF4444;">*</span></label>
                   <div style="display: flex; gap: 0.4rem;">
-                    <span style="display: flex; align-items: center; justify-content: center; height: 42px; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; background: #F8FAFC; color: #475569; font-weight: 700; font-size: 0.85rem;">+92</span>
+                    <span style="display: flex; align-items: center; justify-content: center; height: 42px; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; background: #F8FAFC; color: #475569; font-weight: 600; font-size: 0.85rem;">+92</span>
                     <input type="tel" [(ngModel)]="regPhone" name="regPhone" class="form-control" placeholder="3XX XXXXXXX" required style="flex: 1; height: 42px; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.875rem; color: #0F172A; box-sizing: border-box;">
                   </div>
                 </div>
@@ -1978,19 +1978,19 @@
               <!-- Section 2: Account Credentials Grid -->
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
                 <div class="form-group">
-                  <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 700; font-size: 0.8rem;">Email Address <span style="font-weight: 400; color: #94A3B8;">(Optional)</span></label>
+                  <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 600; font-size: 0.8rem;">Email address <span style="font-weight: 400; color: #94A3B8;">(Optional)</span></label>
                   <input type="email" [(ngModel)]="regEmail" name="regEmail" class="form-control" placeholder="passenger@ajk.com" style="width: 100%; height: 42px; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.875rem; color: #0F172A; box-sizing: border-box;">
                 </div>
 
                 <div class="form-group">
-                  <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 700; font-size: 0.8rem;">Password <span style="color: #EF4444;">*</span></label>
+                  <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 600; font-size: 0.8rem;">Password <span style="color: #EF4444;">*</span></label>
                   <input type="password" [(ngModel)]="regPassword" name="regPassword" class="form-control" placeholder="Min 8 characters" minlength="8" required style="width: 100%; height: 42px; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.875rem; color: #0F172A; box-sizing: border-box;">
                 </div>
               </div>
 
               <!-- Section 3: Preferences -->
               <div class="form-group" style="margin-bottom: 1.5rem; position: relative;">
-                <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 700; font-size: 0.8rem;">Language Preference</label>
+                <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 600; font-size: 0.8rem;">Language preference</label>
                 <button type="button" (click)="toggleCustomDropdown('regLanguage', $event)"
                   style="width: 100%; height: 42px; display: flex; justify-content: space-between; align-items: center; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; background: white; font-size: 0.875rem; color: #0F172A; font-weight: 600; cursor: pointer; text-align: left;">
                   <span>{{ regLanguage === 'Urdu' ? 'Urdu (اردو)' : (regLanguage === 'Hindi' ? 'Hindi (हिंदी)' : 'English') }}</span>
@@ -2005,9 +2005,9 @@
               </div>
 
               <!-- Submit Button -->
-              <button type="submit" class="primary-btn" [disabled]="regLoading" style="width: 100%; height: 44px; background: #0F172A; color: white; border: none; border-radius: 8px; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                <span *ngIf="!regLoading">Send OTP Verification Code →</span>
-                <span *ngIf="regLoading">Sending Secure OTP...</span>
+              <button type="submit" class="primary-btn" [disabled]="regLoading" style="width: 100%; height: 44px; background: #0F172A; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <span *ngIf="!regLoading">Send OTP verification code →</span>
+                <span *ngIf="regLoading">Sending secure OTP...</span>
               </button>
               <p *ngIf="regMessage" style="margin-top: 1rem; color: #E11D48; text-align: center; font-size: 0.85rem; font-weight: 600;">{{ regMessage }}</p>
             </form>
@@ -2021,26 +2021,26 @@
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                 </svg>
               </div>
-              <h3 style="margin: 0 0 0.35rem 0; font-size: 1.25rem; font-weight: 800; color: #0F172A;">Verify Phone Number</h3>
+              <h3 style="margin: 0 0 0.35rem 0; font-size: 1.25rem; font-weight: 600; color: #0F172A;">Verify phone number</h3>
               <p style="color: #64748B; font-size: 0.85rem; margin: 0;">Enter the 6-digit verification code sent to <strong>+92 {{ regPhone }}</strong></p>
             </div>
 
             <form (ngSubmit)="verifyOtp()">
               <div class="form-group" style="margin-bottom: 1.5rem;">
-                <input type="text" [(ngModel)]="regOtp" name="regOtp" maxlength="6" placeholder="• • • • • •" style="width: 100%; height: 50px; text-align: center; letter-spacing: 0.6rem; font-size: 1.5rem; font-weight: 800; border: 2px solid #CBD5E1; border-radius: 8px; color: #0F172A; box-sizing: border-box;" required>
+                <input type="text" [(ngModel)]="regOtp" name="regOtp" maxlength="6" placeholder="• • • • • •" style="width: 100%; height: 50px; text-align: center; letter-spacing: normal; font-size: 1.5rem; font-weight: 600; border: 2px solid #CBD5E1; border-radius: 8px; color: #0F172A; box-sizing: border-box;" required>
               </div>
 
               <div style="text-align: center; margin-bottom: 1.5rem; font-weight: 600; font-size: 0.85rem;" [style.color]="regTimer < 60 ? '#EF4444' : '#16A34A'">
                 {{ regTimer > 0 ? 'Code expires in: ' + getFormattedTimer() : 'Code expired' }}
               </div>
 
-              <button type="submit" class="primary-btn" [disabled]="regLoading || regTimer <= 0" style="width: 100%; height: 44px; background: #0F172A; color: white; border: none; border-radius: 8px; font-weight: 700; font-size: 0.92rem; cursor: pointer;">
+              <button type="submit" class="primary-btn" [disabled]="regLoading || regTimer <= 0" style="width: 100%; height: 44px; background: #0F172A; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 0.92rem; cursor: pointer;">
                 <span *ngIf="!regLoading">Verify &amp; Create Account</span>
-                <span *ngIf="regLoading">Verifying Code...</span>
+                <span *ngIf="regLoading">Verifying code...</span>
               </button>
               
               <button type="button" (click)="regStep = 'details'" style="width: 100%; height: 40px; background: transparent; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; margin-top: 0.75rem;">
-                ← Edit Details
+                ← edit details
               </button>
               
               <p *ngIf="regMessage" style="margin-top: 1rem; color: #EF4444; text-align: center; font-size: 0.85rem; font-weight: 600;">{{ regMessage }}</p>
@@ -2063,7 +2063,7 @@
               <h2>{{ userName || 'Passenger User' }}</h2>
               <p>passenger@example.com &bull; +92 300 1234567</p>
               <div class="ptb-badges">
-                <span class="ptb-badge role">PASSENGER PORTAL</span>
+                <span class="ptb-badge role">Passenger portal</span>
                 <span class="ptb-badge verified">&#10003; Phone Verified</span>
               </div>
             </div>
@@ -2071,7 +2071,7 @@
           <div class="ptb-stats">
             <div class="ptb-stat-item">
               <span class="psi-val">12</span>
-              <span class="psi-lbl">Total Trips</span>
+              <span class="psi-lbl">Total trips</span>
             </div>
             <div class="ptb-stat-item">
               <span class="psi-val">Rs. 8.4k</span>
@@ -2092,7 +2092,7 @@
                 <div class="pcard-title">
                   <span class="pcard-icon">&#128100;</span>
                   <div>
-                    <h3>Personal Details</h3>
+                    <h3>Personal details</h3>
                     <p>Update your legal name, contact email and identity.</p>
                   </div>
                 </div>
@@ -2101,15 +2101,15 @@
                 <form>
                   <div class="pform-grid">
                     <div class="pform-group">
-                      <label>Full Name</label>
+                      <label>Full name</label>
                       <input type="text" [(ngModel)]="userName" name="userName" class="pform-input">
                     </div>
                     <div class="pform-group">
-                      <label>Email Address</label>
+                      <label>Email address</label>
                       <input type="email" value="passenger@example.com" class="pform-input">
                     </div>
                     <div class="pform-group full-width">
-                      <label>Phone Number <span class="req-star">*</span></label>
+                      <label>Phone number <span class="req-star">*</span></label>
                       <div class="phone-otp-row">
                         <input type="text" value="+92 300 1234567" class="pform-input phone-disabled" disabled>
                         <button type="button" class="btn-otp-action">Change via OTP</button>
@@ -2119,7 +2119,7 @@
                   </div>
                   
                   <div class="pcard-footer-action">
-                    <button type="button" class="btn-profile-save">Save Changes</button>
+                    <button type="button" class="btn-profile-save">Save changes</button>
                   </div>
                 </form>
               </div>
@@ -2139,7 +2139,7 @@
               <div class="pcard-body">
                 <div class="pform-grid" style="overflow: visible !important;">
                   <div class="pform-group" style="position: relative;">
-                    <label>Preferred Language</label>
+                    <label>Preferred language</label>
                     <button type="button" (click)="toggleCustomDropdown('prefLanguage', $event)"
                       style="width: 100%; height: 42px; display: flex; justify-content: space-between; align-items: center; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; background: white; font-size: 0.875rem; color: #0F172A; font-weight: 600; cursor: pointer; text-align: left;">
                       <span>{{ prefLanguage === 'ur' ? 'Urdu (اردو)' : 'English (Default)' }}</span>
@@ -2147,12 +2147,12 @@
                     </button>
                     <div *ngIf="activeCustomDropdown === 'prefLanguage'"
                       style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
-                      <div class="custom-dd-item" [class.selected]="prefLanguage === 'en'" (click)="selectPrefLanguage('en')">English (Default)</div>
+                      <div class="custom-dd-item" [class.selected]="prefLanguage === 'en'" (click)="selectPrefLanguage('en')">English (default)</div>
                       <div class="custom-dd-item" [class.selected]="prefLanguage === 'ur'" (click)="selectPrefLanguage('ur')">Urdu (اردو)</div>
                     </div>
                   </div>
                   <div class="pform-group" style="position: relative;">
-                    <label>Preferred Seat Type</label>
+                    <label>Preferred seat type</label>
                     <button type="button" (click)="toggleCustomDropdown('prefSeatType', $event)"
                       style="width: 100%; height: 42px; display: flex; justify-content: space-between; align-items: center; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; background: white; font-size: 0.875rem; color: #0F172A; font-weight: 600; cursor: pointer; text-align: left;">
                       <span>{{ prefSeatType === 'aisle' ? 'Aisle Seat' : (prefSeatType === 'any' ? 'Any Seat (First Available)' : 'Window Seat') }}</span>
@@ -2160,9 +2160,9 @@
                     </button>
                     <div *ngIf="activeCustomDropdown === 'prefSeatType'"
                       style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
-                      <div class="custom-dd-item" [class.selected]="prefSeatType === 'window'" (click)="selectPrefSeatType('window')">Window Seat</div>
-                      <div class="custom-dd-item" [class.selected]="prefSeatType === 'aisle'" (click)="selectPrefSeatType('aisle')">Aisle Seat</div>
-                      <div class="custom-dd-item" [class.selected]="prefSeatType === 'any'" (click)="selectPrefSeatType('any')">Any Seat (First Available)</div>
+                      <div class="custom-dd-item" [class.selected]="prefSeatType === 'window'" (click)="selectPrefSeatType('window')">Window seat</div>
+                      <div class="custom-dd-item" [class.selected]="prefSeatType === 'aisle'" (click)="selectPrefSeatType('aisle')">Aisle seat</div>
+                      <div class="custom-dd-item" [class.selected]="prefSeatType === 'any'" (click)="selectPrefSeatType('any')">Any seat (first available)</div>
                     </div>
                   </div>
                 </div>
@@ -2180,7 +2180,7 @@
                     <label class="pnotif-toggle-row">
                       <input type="checkbox" checked>
                       <div>
-                        <strong>Push Notifications</strong>
+                        <strong>Push notifications</strong>
                         <span>Instant app notifications about route updates and seat release timeouts.</span>
                       </div>
                     </label>
@@ -2200,7 +2200,7 @@
                 <div class="pcard-title">
                   <span class="pcard-icon">&#128260;</span>
                   <div>
-                    <h3>Fast Rebooking</h3>
+                    <h3>Fast rebooking</h3>
                     <p>Recently saved local routes</p>
                   </div>
                 </div>
@@ -2254,14 +2254,14 @@
                 <div class="pcard-title">
                   <span class="pcard-icon danger-icon">&#9888;&#65039;</span>
                   <div>
-                    <h3 class="danger-title">Danger Zone</h3>
+                    <h3 class="danger-title">Danger zone</h3>
                     <p class="danger-desc">Account deletion cannot be undone.</p>
                   </div>
                 </div>
               </div>
               <div class="pcard-body">
                 <p class="danger-warning-text">Permanently delete your profile. All active tickets will be cancelled and refund initiated.</p>
-                <button class="btn-delete-account" (click)="deleteAccount()">Delete Account</button>
+                <button class="btn-delete-account" (click)="deleteAccount()">Delete account</button>
               </div>
             </div>
 
@@ -2295,7 +2295,7 @@
             </div>
             
             <div class="cmp-form-group" style="position: relative;">
-              <label>Issue Category <span class="req-star">*</span></label>
+              <label>Issue category <span class="req-star">*</span></label>
               <button type="button" (click)="toggleCustomDropdown('complaintCategory', $event)"
                 class="cmp-input" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; background: #FFFFFF;">
                 <span>
@@ -2310,28 +2310,28 @@
               </button>
               <div *ngIf="activeCustomDropdown === 'complaintCategory'"
                 style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
-                <div class="custom-dd-item" [class.selected]="newComplaint.category === ''" (click)="selectComplaintCategory('')">-- Select Category --</div>
-                <div class="custom-dd-item" [class.selected]="newComplaint.category === 'driver behaviour'" (click)="selectComplaintCategory('driver behaviour')">Driver Behaviour / Misconduct</div>
-                <div class="custom-dd-item" [class.selected]="newComplaint.category === 'vehicle condition'" (click)="selectComplaintCategory('vehicle condition')">Vehicle Condition / AC Failure</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.category === ''" (click)="selectComplaintCategory('')">-- select category --</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.category === 'driver behaviour'" (click)="selectComplaintCategory('driver behaviour')">Driver behaviour / misconduct</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.category === 'vehicle condition'" (click)="selectComplaintCategory('vehicle condition')">Vehicle condition / AC failure</div>
                 <div class="custom-dd-item" [class.selected]="newComplaint.category === 'booking issue'" (click)="selectComplaintCategory('booking issue')">Booking or Seat Allocation Issue</div>
                 <div class="custom-dd-item" [class.selected]="newComplaint.category === 'route problem'" (click)="selectComplaintCategory('route problem')">Route Delay or Deviation</div>
-                <div class="custom-dd-item" [class.selected]="newComplaint.category === 'payment issue'" (click)="selectComplaintCategory('payment issue')">Payment / Overcharge Query</div>
-                <div class="custom-dd-item" [class.selected]="newComplaint.category === 'other'" (click)="selectComplaintCategory('other')">Other Inquiry</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.category === 'payment issue'" (click)="selectComplaintCategory('payment issue')">Payment / overcharge query</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.category === 'other'" (click)="selectComplaintCategory('other')">Other inquiry</div>
               </div>
             </div>
 
             <div class="cmp-form-group">
-              <label>Booking Reference (Optional)</label>
+              <label>Booking reference (optional)</label>
               <input type="text" [(ngModel)]="newComplaint.bookingRef" placeholder="e.g. AJK-882104" class="cmp-input">
             </div>
 
             <div class="cmp-form-group">
-              <label>Detailed Description <span class="req-star">*</span></label>
+              <label>Detailed description <span class="req-star">*</span></label>
               <textarea [(ngModel)]="newComplaint.description" rows="4" placeholder="Describe what happened with route, vehicle, or timings (min 20 characters)..." class="cmp-input cmp-textarea"></textarea>
             </div>
 
             <div class="cmp-form-group" style="position: relative;">
-              <label>Preferred Resolution</label>
+              <label>Preferred resolution</label>
               <button type="button" (click)="toggleCustomDropdown('complaintResolution', $event)"
                 class="cmp-input" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; background: #FFFFFF;">
                 <span>
@@ -2343,15 +2343,15 @@
               </button>
               <div *ngIf="activeCustomDropdown === 'complaintResolution'"
                 style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
-                <div class="custom-dd-item" [class.selected]="newComplaint.resolution === ''" (click)="selectComplaintResolution('')">-- Select Preferred Resolution --</div>
-                <div class="custom-dd-item" [class.selected]="newComplaint.resolution === 'refund'" (click)="selectComplaintResolution('refund')">Fare Refund / Credit</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.resolution === ''" (click)="selectComplaintResolution('')">-- select preferred resolution --</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.resolution === 'refund'" (click)="selectComplaintResolution('refund')">Fare refund / credit</div>
                 <div class="custom-dd-item" [class.selected]="newComplaint.resolution === 'apology'" (click)="selectComplaintResolution('apology')">Official Apology &amp; Driver Reprimand</div>
-                <div class="custom-dd-item" [class.selected]="newComplaint.resolution === 'other'" (click)="selectComplaintResolution('other')">Follow-up Call / Inspection</div>
+                <div class="custom-dd-item" [class.selected]="newComplaint.resolution === 'other'" (click)="selectComplaintResolution('other')">Follow-up call / inspection</div>
               </div>
             </div>
 
             <div class="cmp-form-group">
-              <label>Preferred Contact Channel</label>
+              <label>Preferred contact channel</label>
               <div class="cmp-radio-group">
                 <label class="cmp-radio-label">
                   <input type="radio" [(ngModel)]="newComplaint.contact" name="cmpContact" value="sms">
@@ -2373,14 +2373,14 @@
             </div>
 
             <button class="btn-submit-complaint" (click)="submitComplaint()">
-              Submit Grievance
+              Submit grievance
             </button>
           </div>
 
           <!-- Right: Past Grievances Equal Card -->
           <div class="my-complaints-card">
             <div class="my-complaints-header">
-              <h3>Past Grievances</h3>
+              <h3>Past grievances</h3>
               <p>Track responses and status from transport authorities</p>
             </div>
             
@@ -2405,7 +2405,7 @@
                 <div class="c-date">Submitted on {{ c.date | date:'mediumDate' }}</div>
                 
                 <div *ngIf="c.adminResponse" class="admin-response">
-                  <div class="ar-title">Authority Response</div>
+                  <div class="ar-title">Authority response</div>
                   <div class="ar-text">{{ c.adminResponse }}</div>
                 </div>
               </div>
@@ -2438,7 +2438,7 @@
             </div>
             <div class="notif-main-content">
               <div class="notif-row-top">
-                <h4 class="notif-item-title">Trip Cancelled</h4>
+                <h4 class="notif-item-title">Trip cancelled</h4>
                 <span class="notif-timestamp">2 mins ago</span>
               </div>
               <p class="notif-desc-text">Your trip <strong>BKG-784321</strong> from Muzaffarabad has been cancelled due to road maintenance. A full refund of <strong>Rs. 3050</strong> has been initiated.</p>
@@ -2457,7 +2457,7 @@
             </div>
             <div class="notif-main-content">
               <div class="notif-row-top">
-                <h4 class="notif-item-title">Trip Delayed</h4>
+                <h4 class="notif-item-title">Trip delayed</h4>
                 <span class="notif-timestamp">1 hr ago</span>
               </div>
               <p class="notif-desc-text">Your bus for <strong>BKG-784320</strong> is running 15 minutes late due to Kohala pass traffic congestion.</p>
@@ -2476,7 +2476,7 @@
             </div>
             <div class="notif-main-content">
               <div class="notif-row-top">
-                <h4 class="notif-item-title">Departure Reminder</h4>
+                <h4 class="notif-item-title">Departure reminder</h4>
                 <span class="notif-timestamp">2 hrs ago</span>
               </div>
               <p class="notif-desc-text">Your trip to Muzaffarabad departs in 1 hour. Please reach the terminal 15 minutes prior to departure.</p>
@@ -2494,7 +2494,7 @@
             </div>
             <div class="notif-main-content">
               <div class="notif-row-top">
-                <h4 class="notif-item-title">Booking Confirmed</h4>
+                <h4 class="notif-item-title">Booking confirmed</h4>
                 <span class="notif-timestamp">Yesterday</span>
               </div>
               <p class="notif-desc-text">Your booking <strong>BKG-784321</strong> has been confirmed. Digital boarding pass is cached and ready offline.</p>
@@ -2518,10 +2518,10 @@
           <div style="background: #0F172A; color: white; padding: 1.8rem 2rem; position: relative;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <div style="display:flex; align-items:center; gap: 10px;">
-                <span style="font-size: 1.5rem;">🔒</span>
+                <span style="font-size: 1.5rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
                 <div>
-                  <h3 style="margin: 0; font-size: 1.25rem; font-weight: 800; color: white;">AJK Gateway Checkout</h3>
-                  <div style="font-size: 0.8rem; color: #94A3B8;">Encrypted 256-Bit SSL Sandbox</div>
+                  <h3 style="margin: 0; font-size: 1.25rem; font-weight: 600; color: white;">AJK gateway checkout</h3>
+                  <div style="font-size: 0.8rem; color: #94A3B8;">Encrypted 256-bit SSL sandbox</div>
                 </div>
               </div>
               <button (click)="closePaymentModal()" style="background: rgba(255,255,255,0.15); border: none; color: white; width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;">✕</button>
@@ -2530,12 +2530,12 @@
             <!-- Amount Display -->
             <div style="margin-top: 1.5rem; background: rgba(255,255,255,0.06); padding: 1rem 1.2rem; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,255,255,0.15);">
               <div>
-                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.85;">Payable Amount</span>
-                <div style="font-size: 1.6rem; font-weight: 800; color: #FFFFFF;">Rs. {{ (selectedTrip.fare * selectedSeats.length) + 50 }}</div>
+                <span style="font-size: 0.8rem; text-transform: none; letter-spacing: normal; opacity: 0.85;">Payable amount</span>
+                <div style="font-size: 1.6rem; font-weight: 600; color: #FFFFFF;">Rs. {{ (selectedTrip.fare * selectedSeats.length) + 50 }}</div>
               </div>
               <div style="text-align: right; font-size: 0.85rem;">
-                <span style="opacity: 0.85;">Selected Method:</span>
-                <div style="font-weight: 700; color: #FFFFFF;">{{ paymentMethod }}</div>
+                <span style="opacity: 0.85;">Selected method:</span>
+                <div style="font-weight: 600; color: #FFFFFF;">{{ paymentMethod }}</div>
               </div>
             </div>
           </div>
@@ -2544,16 +2544,16 @@
           <div *ngIf="paymentMethod === 'Easypaisa' || paymentMethod === 'JazzCash'" style="padding: 2rem;">
             
             <div *ngIf="!paymentOtpSent && !paymentSuccess">
-              <label style="display: block; font-weight: 700; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">
+              <label style="display: block; font-weight: 600; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">
                 {{ paymentMethod }} Registered Mobile Number
               </label>
               <div style="position: relative;">
-                <span style="position: absolute; left: 14px; top: 12px; font-weight: 700; color: #64748B;">🇵🇰 +92</span>
+                <span style="position: absolute; left: 14px; top: 12px; font-weight: 600; color: #64748B;">+92</span>
                 <input type="text" [(ngModel)]="paymentAccountNo" placeholder="300 1234567" style="width: 100%; padding: 0.85rem 1rem 0.85rem 4.5rem; border: 2px solid #CBD5E1; border-radius: 12px; font-size: 1.05rem; font-weight: 600; outline: none; box-sizing: border-box;">
               </div>
               <p style="font-size: 0.8rem; color: #64748B; margin-top: 0.6rem;">A secure one-time authorization push prompt will be dispatched to this mobile number.</p>
 
-              <button [disabled]="paymentProcessing" (click)="sendPaymentOtp()" style="margin-top: 1.5rem; width: 100%; background: #0F172A; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 800; font-size: 1.05rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(15,23,42,0.25);">
+              <button [disabled]="paymentProcessing" (click)="sendPaymentOtp()" style="margin-top: 1.5rem; width: 100%; background: #0F172A; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s; box-shadow: 0 4px 14px rgba(15,23,42,0.25);">
                 {{ paymentProcessing ? 'Contacting ' + paymentMethod + '...' : 'Send Approval Prompt' }}
               </button>
             </div>
@@ -2561,18 +2561,18 @@
             <!-- OTP Verification Step -->
             <div *ngIf="paymentOtpSent && !paymentSuccess">
               <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; display: flex; gap: 12px; align-items: center;">
-                <span style="font-size: 1.5rem;">📱</span>
+                <span style="font-size: 1.5rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
                 <div style="font-size: 0.85rem; color: #0F172A;">
                   Approval request sent to <strong>0{{ paymentAccountNo }}</strong>. Enter test authorization code:
                 </div>
               </div>
 
-              <label style="display: block; font-weight: 700; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">
-                Enter MPIN / OTP Code
+              <label style="display: block; font-weight: 600; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                Enter mpin / OTP code
               </label>
-              <input type="password" [(ngModel)]="paymentOtp" maxlength="4" placeholder="••••" style="width: 100%; padding: 0.85rem; border: 2px solid #0F172A; border-radius: 12px; font-size: 1.5rem; letter-spacing: 8px; text-align: center; font-weight: 800; outline: none; box-sizing: border-box;">
+              <input type="password" [(ngModel)]="paymentOtp" maxlength="4" placeholder="••••" style="width: 100%; padding: 0.85rem; border: 2px solid #0F172A; border-radius: 12px; font-size: 1.5rem; letter-spacing: normal; text-align: center; font-weight: 600; outline: none; box-sizing: border-box;">
 
-              <button [disabled]="paymentProcessing" (click)="processGatewayPayment()" style="margin-top: 1.5rem; width: 100%; background: #0F172A; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 800; font-size: 1.05rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(15,23,42,0.25);">
+              <button [disabled]="paymentProcessing" (click)="processGatewayPayment()" style="margin-top: 1.5rem; width: 100%; background: #0F172A; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s; box-shadow: 0 4px 14px rgba(15,23,42,0.25);">
                 {{ paymentProcessing ? 'Verifying & Debiting...' : 'Authorize Payment' }}
               </button>
             </div>
@@ -2580,7 +2580,7 @@
             <!-- Payment Success State -->
             <div *ngIf="paymentSuccess" style="text-align: center; padding: 1.5rem 0;">
               <div style="width: 72px; height: 72px; background: #0F172A; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.2rem auto;">✓</div>
-              <h3 style="margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #0F172A; font-weight: 800;">Payment Successful!</h3>
+              <h3 style="margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #0F172A; font-weight: 600;">Payment successful</h3>
               <p style="color: #64748B; font-size: 0.9rem; margin-bottom: 1rem;">Transaction ID: <strong style="color: #0F172A;">{{ paymentTxnId }}</strong></p>
               <div style="font-size: 0.85rem; color: #0F172A; font-weight: 600;">Generating official digital boarding pass...</div>
             </div>
@@ -2589,21 +2589,21 @@
           <!-- Modal Body: Card Flow -->
           <div *ngIf="paymentMethod === 'Card'" style="padding: 2rem;">
             <div *ngIf="!paymentSuccess">
-              <label style="display: block; font-weight: 700; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">Card Number</label>
+              <label style="display: block; font-weight: 600; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">Card number</label>
               <input type="text" [(ngModel)]="paymentCardNo" placeholder="4242 4242 4242 4242" style="width: 100%; padding: 0.85rem; border: 2px solid #CBD5E1; border-radius: 12px; font-size: 1rem; font-weight: 600; outline: none; box-sizing: border-box; margin-bottom: 1rem;">
 
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
                 <div>
-                  <label style="display: block; font-weight: 700; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">Expiry Date</label>
+                  <label style="display: block; font-weight: 600; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">Expiry date</label>
                   <input type="text" [(ngModel)]="paymentCardExpiry" placeholder="MM/YY" style="width: 100%; padding: 0.85rem; border: 2px solid #CBD5E1; border-radius: 12px; font-size: 1rem; font-weight: 600; outline: none; box-sizing: border-box;">
                 </div>
                 <div>
-                  <label style="display: block; font-weight: 700; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">CVV / CVC</label>
+                  <label style="display: block; font-weight: 600; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">CVV / CVC</label>
                   <input type="password" maxlength="4" [(ngModel)]="paymentCardCvc" placeholder="•••" style="width: 100%; padding: 0.85rem; border: 2px solid #CBD5E1; border-radius: 12px; font-size: 1rem; font-weight: 600; outline: none; box-sizing: border-box;">
                 </div>
               </div>
 
-              <button [disabled]="paymentProcessing" (click)="processGatewayPayment()" style="width: 100%; background: #0F172A; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 800; font-size: 1.05rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(13,118,110,0.35);">
+              <button [disabled]="paymentProcessing" (click)="processGatewayPayment()" style="width: 100%; background: #0F172A; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);">
                 {{ paymentProcessing ? 'Processing 3DS Bank Token...' : 'Pay Rs. ' + ((selectedTrip.fare * selectedSeats.length) + 50) }}
               </button>
             </div>
@@ -2611,17 +2611,17 @@
             <!-- Card Success State -->
             <div *ngIf="paymentSuccess" style="text-align: center; padding: 1.5rem 0;">
               <div style="width: 72px; height: 72px; background: #0F172A; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.2rem auto;">✓</div>
-              <h3 style="margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #0F172A; font-weight: 800;">Card Payment Verified!</h3>
-              <p style="color: #64748B; font-size: 0.9rem; margin-bottom: 1rem;">Transaction Ref: <strong style="color: #0F172A;">{{ paymentTxnId }}</strong></p>
+              <h3 style="margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #0F172A; font-weight: 600;">Card payment verified</h3>
+              <p style="color: #64748B; font-size: 0.9rem; margin-bottom: 1rem;">Transaction ref: <strong style="color: #0F172A;">{{ paymentTxnId }}</strong></p>
               <div style="font-size: 0.85rem; color: #0F172A; font-weight: 600;">Issuing electronic ticket...</div>
             </div>
           </div>
 
           <!-- Modal Footer Badges -->
           <div style="background: #F8FAFC; padding: 0.8rem 1.5rem; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-around; align-items: center; font-size: 0.75rem; color: #64748B;">
-            <span>🛡️ SBP Compliant</span>
-            <span>🔒 PCI-DSS Certified</span>
-            <span>⚡ Instant Settlement</span>
+            <span>SBP compliant</span>
+            <span>PCI-DSS certified</span>
+            <span>Instant settlement</span>
           </div>
         </div>
       </div>
@@ -2629,32 +2629,32 @@
       <!-- Cargo / Luggage Tracking Tab -->
       <div *ngIf="activeTab === 'cargo-tracking'" class="cargo-container" style="padding: 1.5rem 0;">
         <div class="content-header" style="margin-bottom: 2rem;">
-          <h2 style="font-size: 2rem; font-weight: 800; color: #1E293B; display: flex; align-items: center; gap: 10px;">
-            📦 Kashmir Cargo & Luggage Tracking
+          <h2 style="font-size: 2rem; font-weight: 600; color: #1E293B; display: flex; align-items: center; gap: 10px;">
+            Kashmir cargo & luggage tracking
           </h2>
           <p style="color: #64748B;">Track parcels, luggage bags, and regional Kashmiri goods transported across AJK bus routes.</p>
         </div>
 
         <div style="background: white; border-radius: 18px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #E2E8F0; margin-bottom: 2rem;">
-          <label style="display: block; font-weight: 700; color: #1E293B; margin-bottom: 0.5rem; font-size: 0.95rem;">
-            Enter Luggage Waybill / Consignment Tracking Number
+          <label style="display: block; font-weight: 600; color: #1E293B; margin-bottom: 0.5rem; font-size: 0.95rem;">
+            Enter luggage waybill / consignment tracking number
           </label>
           <div style="display: flex; gap: 12px; flex-wrap: wrap;">
             <input type="text" [(ngModel)]="cargoTrackingQuery" placeholder="e.g. AJK-CRG-7019 or AJK-CRG-9024"
               style="flex: 1; min-width: 260px; padding: 0.9rem 1.2rem; border: 2px solid #CBD5E1; border-radius: 12px; font-size: 1.05rem; font-weight: 600; outline: none;">
             <button class="btn-primary" (click)="trackCargoShipment()" [disabled]="cargoLoading"
-              style="padding: 0.9rem 2rem; background: #0F172A; border-radius: 12px; font-weight: 800; font-size: 1rem; cursor: pointer; color: white; border: none;">
-              {{ cargoLoading ? 'Searching Transit Network...' : '🔍 Track Parcel' }}
+              style="padding: 0.9rem 2rem; background: #0F172A; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; color: white; border: none;">
+              {{ cargoLoading ? 'Searching Transit Network...' : 'Track Parcel' }}
             </button>
           </div>
           <div style="display: flex; gap: 10px; margin-top: 0.8rem; font-size: 0.8rem; color: #64748B; align-items: center;">
             <span>Sample tracking numbers:</span>
-            <span style="color: #0F172A; font-weight: 700; cursor: pointer; text-decoration: underline;" (click)="cargoTrackingQuery = 'AJK-CRG-7019'; trackCargoShipment()">AJK-CRG-7019</span>
+            <span style="color: #0F172A; font-weight: 600; cursor: pointer; text-decoration: underline;" (click)="cargoTrackingQuery = 'AJK-CRG-7019'; trackCargoShipment()">Ajk-CRG-7019</span>
             <span>•</span>
-            <span style="color: #0F172A; font-weight: 700; cursor: pointer; text-decoration: underline;" (click)="cargoTrackingQuery = 'AJK-CRG-9024'; trackCargoShipment()">AJK-CRG-9024</span>
+            <span style="color: #0F172A; font-weight: 600; cursor: pointer; text-decoration: underline;" (click)="cargoTrackingQuery = 'AJK-CRG-9024'; trackCargoShipment()">Ajk-CRG-9024</span>
           </div>
           <div *ngIf="cargoError" style="color: #EF4444; font-weight: 600; font-size: 0.9rem; margin-top: 1rem;">
-            ⚠️ {{ cargoError }}
+            {{ cargoError }}
           </div>
         </div>
 
@@ -2662,10 +2662,10 @@
         <div *ngIf="activeCargoShipment" style="background: white; border-radius: 18px; border: 1px solid #E2E8F0; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04); overflow: hidden; margin-bottom: 2rem;">
           <div style="background: #0F172A; color: white; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #1E293B;">
             <div>
-              <span style="font-size: 0.75rem; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">Official AJK Consignment</span>
-              <h3 style="margin: 0.2rem 0 0 0; font-size: 1.5rem; font-weight: 800; color: #FFFFFF; font-family: monospace;">Waybill # {{ activeCargoShipment.trackingNumber }}</h3>
+              <span style="font-size: 0.75rem; color: #94A3B8; text-transform: none; letter-spacing: normal; font-weight: 600;">Official AJK consignment</span>
+              <h3 style="margin: 0.2rem 0 0 0; font-size: 1.5rem; font-weight: 600; color: #FFFFFF; font-family: monospace;">Waybill # {{ activeCargoShipment.trackingNumber }}</h3>
             </div>
-            <div style="background: #1E293B; border: 1px solid #334155; color: #F8FAFC; padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px;">
+            <div style="background: #1E293B; border: 1px solid #334155; color: #F8FAFC; padding: 6px 16px; border-radius: 20px; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 8px;">
               <span style="width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF; display: inline-block;"></span>
               {{ activeCargoShipment.status }}
             </div>
@@ -2673,26 +2673,26 @@
 
           <div style="padding: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;">
             <div style="background: #F8FAFC; padding: 1.25rem; border-radius: 12px; border: 1px solid #E2E8F0;">
-              <span style="font-size: 0.72rem; text-transform: uppercase; color: #64748B; font-weight: 700; letter-spacing: 0.04em;">Transit Route</span>
-              <div style="font-size: 1.15rem; font-weight: 800; color: #0F172A; margin-top: 4px;">
-                {{ activeCargoShipment.originCity }} ➔ {{ activeCargoShipment.destinationCity }}
+              <span style="font-size: 0.72rem; text-transform: none; color: #64748B; font-weight: 600; letter-spacing: normal;">Transit route</span>
+              <div style="font-size: 1.15rem; font-weight: 600; color: #0F172A; margin-top: 4px;">
+                {{ activeCargoShipment.originCity }} <span class="route-sep" aria-hidden="true"></span><span class="sr-only">to</span> {{ activeCargoShipment.destinationCity }}
               </div>
               <div style="font-size: 0.85rem; color: #0F172A; font-weight: 600; margin-top: 6px;">
-                📍 Current: {{ activeCargoShipment.currentLocation }}
+                Current: {{ activeCargoShipment.currentLocation }}
               </div>
             </div>
 
             <div style="background: #F8FAFC; padding: 1.25rem; border-radius: 12px; border: 1px solid #E2E8F0;">
-              <span style="font-size: 0.72rem; text-transform: uppercase; color: #64748B; font-weight: 700; letter-spacing: 0.04em;">Package &amp; Cargo</span>
-              <div style="font-size: 1.1rem; font-weight: 800; color: #0F172A; margin-top: 4px;">
+              <span style="font-size: 0.72rem; text-transform: none; color: #64748B; font-weight: 600; letter-spacing: normal;">Package &amp; Cargo</span>
+              <div style="font-size: 1.1rem; font-weight: 600; color: #0F172A; margin-top: 4px;">
                 {{ activeCargoShipment.packageType }} ({{ activeCargoShipment.weightKg }} kg)
               </div>
               <div style="font-size: 0.85rem; color: #64748B; margin-top: 4px;">{{ activeCargoShipment.itemDescription }}</div>
             </div>
 
             <div style="background: #F8FAFC; padding: 1.25rem; border-radius: 12px; border: 1px solid #E2E8F0;">
-              <span style="font-size: 0.72rem; text-transform: uppercase; color: #64748B; font-weight: 700; letter-spacing: 0.04em;">Bus &amp; Driver Details</span>
-              <div style="font-size: 1.1rem; font-weight: 800; color: #0F172A; margin-top: 4px;">
+              <span style="font-size: 0.72rem; text-transform: none; color: #64748B; font-weight: 600; letter-spacing: normal;">Bus &amp; Driver Details</span>
+              <div style="font-size: 1.1rem; font-weight: 600; color: #0F172A; margin-top: 4px;">
                 Bus: {{ activeCargoShipment.assignedVehicleNo }}
               </div>
               <div style="font-size: 0.85rem; color: #334155; margin-top: 4px;">
@@ -2701,7 +2701,7 @@
             </div>
 
             <div style="background: #F8FAFC; padding: 1.25rem; border-radius: 12px; border: 1px solid #E2E8F0;">
-              <span style="font-size: 0.72rem; text-transform: uppercase; color: #64748B; font-weight: 700; letter-spacing: 0.04em;">Parties (Sender / Receiver)</span>
+              <span style="font-size: 0.72rem; text-transform: none; color: #64748B; font-weight: 600; letter-spacing: normal;">Parties (sender / receiver)</span>
               <div style="font-size: 0.85rem; color: #0F172A; margin-top: 4px;">
                 From: <strong>{{ activeCargoShipment.senderName }}</strong> ({{ activeCargoShipment.senderPhone }})
               </div>
@@ -2758,21 +2758,21 @@
 
           <div class="wmc-metrics-grid">
             <div class="wmc-metric-box">
-              <span class="m-lbl">PRECIPITATION RATE</span>
+              <span class="m-lbl">Precipitation rate</span>
               <div class="m-val precip-val">{{ activeDistrictWeather.precipitation || 0 }} mm/h</div>
             </div>
             <div class="wmc-metric-box">
-              <span class="m-lbl">RIDGE WIND SPEED</span>
+              <span class="m-lbl">Ridge wind speed</span>
               <div class="m-val wind-val">{{ activeDistrictWeather.windSpeed || 1.3 }} km/h</div>
             </div>
             <div class="wmc-metric-box">
-              <span class="m-lbl">TERRAIN HAZARD FLAG</span>
+              <span class="m-lbl">Terrain hazard flag</span>
               <div class="m-val hazard-val">{{ activeDistrictWeather.hazardType || 'Clear Road' }}</div>
             </div>
           </div>
 
           <div class="wmc-highway-advisory">
-            <strong>Highway Advisory:</strong> {{ activeDistrictWeather.alertMessage || ('Roads dry and clear in ' + activeDistrictWeather.location + '. Normal mountain transit conditions.') }}
+            <strong>Highway advisory:</strong> {{ activeDistrictWeather.alertMessage || ('Roads dry and clear in ' + activeDistrictWeather.location + '. Normal mountain transit conditions.') }}
           </div>
         </div>
       </div>
@@ -2795,10 +2795,10 @@
           <!-- SOS Modal Header -->
           <div style="background: #DC2626; color: white; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 10px;">
-              <span style="font-size: 1.8rem;">🚨</span>
+              <span style="font-size: 1.8rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z"/><path d="M12 2v2"/><path d="m4.9 6.3 1.4 1.4"/><path d="m19.1 6.3-1.4 1.4"/></svg></span>
               <div>
-                <h3 style="margin: 0; font-size: 1.3rem; font-weight: 800;">Emergency SOS Dispatch</h3>
-                <span style="font-size: 0.8rem; opacity: 0.9;">Rescue 1122 & AJK Police Link</span>
+                <h3 style="margin: 0; font-size: 1.3rem; font-weight: 600;">Emergency SOS dispatch</h3>
+                <span style="font-size: 0.8rem; opacity: 0.9;">Rescue 1122 & AJK police link</span>
               </div>
             </div>
             <button (click)="closeSosModal()" style="background: none; border: none; color: white; font-size: 1.6rem; cursor: pointer; line-height: 1;">&times;</button>
@@ -2812,7 +2812,7 @@
               </p>
 
               <div style="margin-bottom: 1.2rem; position: relative;">
-                <label style="display: block; font-weight: 700; color: #1E293B; font-size: 0.85rem; margin-bottom: 0.4rem;">Type of Emergency</label>
+                <label style="display: block; font-weight: 600; color: #1E293B; font-size: 0.85rem; margin-bottom: 0.4rem;">Type of Emergency</label>
                 <button type="button" (click)="toggleCustomDropdown('sosEmergencyType', $event)"
                   style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.85rem; border: 2px solid #CBD5E1; border-radius: 12px; font-weight: 600; font-size: 0.95rem; background: #FFFFFF; color: #0F172A; cursor: pointer; text-align: left;">
                   <span>{{ sosEmergencyType || 'Breakdown / Landslide Trap' }}</span>
@@ -2820,38 +2820,38 @@
                 </button>
                 <div *ngIf="activeCustomDropdown === 'sosEmergencyType'"
                   style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
-                  <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Breakdown / Landslide Trap'" (click)="selectSosEmergencyType('Breakdown / Landslide Trap')">Breakdown / Landslide Trap</div>
-                  <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Accident / Collision'" (click)="selectSosEmergencyType('Accident / Collision')">Accident / Collision</div>
-                  <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Medical Emergency / First Aid'" (click)="selectSosEmergencyType('Medical Emergency / First Aid')">Medical Emergency / First Aid</div>
-                  <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Security / Route Threat'" (click)="selectSosEmergencyType('Security / Route Threat')">Security / Route Threat</div>
+                  <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Breakdown / Landslide Trap'" (click)="selectSosEmergencyType('Breakdown / Landslide Trap')">Breakdown / landslide trap</div>
+                  <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Accident / Collision'" (click)="selectSosEmergencyType('Accident / Collision')">Accident / collision</div>
+                  <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Medical Emergency / First Aid'" (click)="selectSosEmergencyType('Medical Emergency / First Aid')">Medical emergency / first aid</div>
+                  <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Security / Route Threat'" (click)="selectSosEmergencyType('Security / Route Threat')">Security / route threat</div>
                 </div>
               </div>
 
               <div style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem;">
-                <div style="font-size: 0.85rem; color: #991B1B; font-weight: 700; display: flex; align-items: center; gap: 6px;">
-                  <span>📍</span> Auto-Acquired GPS Location:
+                <div style="font-size: 0.85rem; color: #991B1B; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                  <span><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span> Auto-acquired GPS location:
                 </div>
-                <div style="font-size: 0.95rem; font-weight: 800; color: #7F1D1D; margin-top: 4px;">
+                <div style="font-size: 0.95rem; font-weight: 600; color: #7F1D1D; margin-top: 4px;">
                   Lat: {{ sosLatitude }} &bull; Lon: {{ sosLongitude }}
                 </div>
                 <div style="font-size: 0.8rem; color: #B91C1C; margin-top: 2px;">{{ sosLocationDescription }}</div>
               </div>
 
               <button (click)="dispatchEmergencySOS()" [disabled]="sosSending"
-                style="width: 100%; background: #DC2626; color: white; padding: 1.1rem; border: none; border-radius: 14px; font-weight: 900; font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 15px rgba(220,38,38,0.4); transition: all 0.2s;">
-                {{ sosSending ? 'DISPATCHING COORDINATES...' : '🚨 CONFIRM & DISPATCH RESCUE 1122' }}
+                style="width: 100%; background: #DC2626; color: white; padding: 1.1rem; border: none; border-radius: 14px; font-weight: 600; font-size: 1.1rem; cursor: pointer; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;">
+                {{ sosSending ? 'DISPATCHING COORDINATES...' : 'CONFIRM & DISPATCH RESCUE 1122' }}
               </button>
             </div>
 
             <!-- SOS Success State -->
             <div *ngIf="sosSentSuccess" style="text-align: center; padding: 1rem 0;">
               <div style="width: 72px; height: 72px; background: #0F172A; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.2rem auto;">✓</div>
-              <h3 style="margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #0F172A; font-weight: 800;">Emergency Broadcast Dispatched!</h3>
+              <h3 style="margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #0F172A; font-weight: 600;">Emergency broadcast dispatched</h3>
               <p style="color: #475569; font-size: 0.95rem; line-height: 1.5;">
                 Your live coordinates ({{ sosLatitude }}, {{ sosLongitude }}) have been logged into the AJK Central Emergency Console. Rescue 1122 and nearest Highway Patrol are notified.
               </p>
-              <button (click)="closeSosModal()" style="margin-top: 1rem; background: #0F172A; color: white; padding: 0.8rem 1.8rem; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;">
-                Close Window
+              <button (click)="closeSosModal()" style="margin-top: 1rem; background: #0F172A; color: white; padding: 0.8rem 1.8rem; border: none; border-radius: 12px; font-weight: 600; cursor: pointer;">
+                Close window
               </button>
             </div>
           </div>
@@ -2866,17 +2866,17 @@
           
           <div style="background: #0F172A; color: #FFFFFF; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 10px;">
-              <span style="font-size: 1.4rem;">🕌</span>
+              <span style="font-size: 1.4rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4Z"/></svg></span>
               <div>
-                <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #FFFFFF;">دعائے سفر (Safar Ki Dua)</h3>
-                <div style="font-size: 0.8rem; color: #94A3B8;">AJK Transport Safe Travel Protocol</div>
+                <h3 style="margin: 0; font-size: 1.15rem; font-weight: 600; color: #FFFFFF;">دعائے سفر (Safar ki Dua)</h3>
+                <div style="font-size: 0.8rem; color: #94A3B8;">AJK Transport safe travel protocol</div>
               </div>
             </div>
             <button (click)="closePassengerDua()" style="background: transparent; border: none; color: #FFFFFF; font-size: 1.25rem; cursor: pointer;">✕</button>
           </div>
 
           <div style="padding: 1.75rem 1.5rem; text-align: center;">
-            <div style="font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 1.55rem; line-height: 2.3rem; color: #0F172A; font-weight: 700; margin-bottom: 1.25rem; direction: rtl;">
+            <div style="font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 1.55rem; line-height: 2.3rem; color: #0F172A; font-weight: 600; margin-bottom: 1.25rem; direction: rtl;">
               {{ duaTextArabic }}
             </div>
             
@@ -2885,11 +2885,11 @@
             </div>
 
             <div style="display: flex; gap: 0.75rem; justify-content: center;">
-              <button (click)="isPassengerDuaAudioPlaying ? stopPassengerDuaAudio() : playPassengerDuaAudio()" style="background: #0F172A; color: #FFFFFF; border: none; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.95rem;">
-                <span>{{ isPassengerDuaAudioPlaying ? '⏹️ Stop Recitation' : '🔊 Play Audio Recitation' }}</span>
+              <button (click)="isPassengerDuaAudioPlaying ? stopPassengerDuaAudio() : playPassengerDuaAudio()" style="background: #0F172A; color: #FFFFFF; border: none; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.95rem;">
+                <span>{{ isPassengerDuaAudioPlaying ? '⏹️ Stop Recitation' : 'Play Audio Recitation' }}</span>
               </button>
-              <button (click)="closePassengerDua()" style="background: #FFFFFF; color: #0F172A; border: 1px solid #0F172A; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem;">
-                Ameen / Close
+              <button (click)="closePassengerDua()" style="background: #FFFFFF; color: #0F172A; border: 1px solid #0F172A; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem;">
+                Ameen / close
               </button>
             </div>
           </div>

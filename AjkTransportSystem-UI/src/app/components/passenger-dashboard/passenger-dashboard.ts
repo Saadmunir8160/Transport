@@ -84,7 +84,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     severityLevel: 'Moderate',
     predictedDelayMinutes: 25,
     terrainType: 'High Altitude Mountain Pass',
-    recommendation: '🌧️ Mountain Weather Advisory: Slippery turns near Kohala. Journey buffer of 25 mins estimated.',
+    recommendation: 'Mountain Weather Advisory: Slippery turns near Kohala. Journey buffer of 25 mins estimated.',
     hazardFactors: ['Steep mountain bends (+10m)', 'Active rainfall on Kohala sector (+15m)']
   };
 
@@ -357,7 +357,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
 
   getPageTitle(): string {
     const titles: any = {
-      home: 'Welcome back!',
+      home: 'Home',
       search: 'Search Routes',
       results: 'Trip Results',
       'trip-detail': 'Trip Details',
@@ -604,7 +604,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     const travelDate = this.selectedTrip?.travelDate ? new Date(this.selectedTrip.travelDate).toLocaleDateString() : 'Saturday, Nov 14, 2026';
     const travelTime = this.selectedTrip?.departureTime || '08:30 AM';
     ctx.font = '18px sans-serif';
-    ctx.fillText('📅 ' + travelDate + '    🕒 ' + travelTime, 30, 140);
+    ctx.fillText('' + travelDate + '    ' + travelTime, 30, 140);
 
     // Body Info Grid
     ctx.fillStyle = '#94A3B8';
@@ -652,7 +652,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
 
       ctx.fillStyle = '#64748B';
       ctx.font = '13px sans-serif';
-      ctx.fillText('AJK Smart Transport System • Digital Travel Pass', 140, 640);
+      ctx.fillText('AJK Transport · Travel pass', 140, 640);
 
       // Download triggered
       const link = document.createElement('a');
@@ -738,22 +738,22 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
 
   getSmartRecommendation(trip: any, query: string): string {
     if (trip.startPoint.toLowerCase().includes(query)) {
-      return `🌟 Perfect starting point from ${trip.startPoint}! Scenic route with comfortable journey.`;
+      return `Perfect starting point from ${trip.startPoint}! Scenic route with comfortable journey.`;
     } else if (trip.endPoint.toLowerCase().includes(query)) {
-      return `🎯 Great destination to ${trip.endPoint}! Popular choice among travelers.`;
+      return `Great destination to ${trip.endPoint}! Popular choice among travelers.`;
     } else {
-      return `✨ Highly recommended route with excellent service and safety.`;
+      return `Highly recommended route with excellent service and safety.`;
     }
   }
 
   getRecommendation(route: any): string {
     const recommendations = [
-      '🌟 Highly recommended route with scenic views',
-      '⚡ Fastest route available',
-      '💰 Most economical option',
-      '🚌 Comfortable journey with modern buses',
-      '🎯 Popular choice among travelers',
-      '✨ Best rated route this month'
+      'Highly recommended route with scenic views',
+      'Fastest route available',
+      'Most economical option',
+      'Comfortable journey with modern buses',
+      'Popular choice among travelers',
+      'Best rated route this month'
     ];
     return recommendations[Math.floor(Math.random() * recommendations.length)];
   }
@@ -777,7 +777,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   phoneChangeOtp = '';
 
   saveProfile() {
-    alert('Profile settings saved successfully!');
+    alert('Profile settings saved successfully');
   }
 
   requestPhoneChange() {
@@ -820,7 +820,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   notifications: any[] = [
     {
       id: 1,
-      title: 'Booking Confirmed!',
+      title: 'Booking Confirmed',
       message: 'Your trip to Rawalpindi on 2026-10-02 is confirmed. Ticket TKT-1823.',
       type: 'success',
       date: 'Just now',
@@ -1007,21 +1007,21 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
 
       const startIcon = L.divIcon({
         className: "custom-map-pin start-pin",
-        html: '<div style="background:#0D766E;color:white;padding:5px 10px;border-radius:12px;font-weight:700;font-size:11px;border:2px solid white;box-shadow:0 3px 8px rgba(0,0,0,0.3);">🟢 Start: ' + (this.selectedTrip?.startPoint || "Origin") + '</div>',
+        html: '<div style="background:#0F766E;color:white;padding:5px 10px;border-radius:12px;font-weight: 600;font-size:11px;border:2px solid white;box-shadow:0 3px 8px rgba(0,0,0,0.3);">Start: ' + (this.selectedTrip?.startPoint || "Origin") + '</div>',
         iconSize: [120, 30],
         iconAnchor: [60, 15]
       });
 
       const endIcon = L.divIcon({
         className: "custom-map-pin end-pin",
-        html: '<div style="background:#DC2626;color:white;padding:5px 10px;border-radius:12px;font-weight:700;font-size:11px;border:2px solid white;box-shadow:0 3px 8px rgba(0,0,0,0.3);">🔴 End: ' + (this.selectedTrip?.endPoint || "Destination") + '</div>',
+        html: '<div style="background:#DC2626;color:white;padding:5px 10px;border-radius:12px;font-weight: 600;font-size:11px;border:2px solid white;box-shadow:0 3px 8px rgba(0,0,0,0.3);">End: ' + (this.selectedTrip?.endPoint || "Destination") + '</div>',
         iconSize: [120, 30],
         iconAnchor: [60, 15]
       });
 
       const busDivIcon = L.divIcon({
         className: "custom-bus-marker",
-        html: '<div style="background:#0F172A;color:#10B981;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px;border:2px solid #10B981;box-shadow:0 4px 12px rgba(16,185,129,0.4);display:flex;align-items:center;gap:6px;">🚐 ' + (this.selectedTrip?.registration || "AJK-4402") + ' (' + this.busSpeedKmH + ' km/h)</div>',
+        html: '<div style="background:#0F172A;color:#10B981;padding:6px 12px;border-radius:20px;font-weight: 600;font-size:12px;border:2px solid #10B981;box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);display:flex;align-items:center;gap:6px;">' + (this.selectedTrip?.registration || "AJK-4402") + ' (' + this.busSpeedKmH + ' km/h)</div>',
         iconSize: [150, 32],
         iconAnchor: [75, 16]
       });
@@ -1073,7 +1073,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
         this.busMarker.setLatLng([curLat, curLng]);
         const updatedIcon = L.divIcon({
           className: "custom-bus-marker",
-          html: '<div style="background:#0F172A;color:#10B981;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px;border:2px solid #10B981;box-shadow:0 4px 12px rgba(16,185,129,0.4);display:flex;align-items:center;gap:6px;">🚐 ' + (this.selectedTrip?.registration || "AJK-4402") + ' (' + this.busSpeedKmH + ' km/h)</div>',
+          html: '<div style="background:#0F172A;color:#10B981;padding:6px 12px;border-radius:20px;font-weight: 600;font-size:12px;border:2px solid #10B981;box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);display:flex;align-items:center;gap:6px;">' + (this.selectedTrip?.registration || "AJK-4402") + ' (' + this.busSpeedKmH + ' km/h)</div>',
           iconSize: [150, 32],
           iconAnchor: [75, 16]
         });
@@ -1105,7 +1105,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
 
   submitFeedback() {
     if (this.feedbackRating === 0) {
-      alert('Please select a rating!');
+      alert('Please select a rating');
       return;
     }
     const feedback = {
@@ -1135,11 +1135,11 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   getRatingText(): string {
     const texts: any = {
       0: 'Select your rating',
-      1: '😞 Poor - We can do better',
-      2: '😕 Below Average - Needs improvement',
-      3: '😐 Average - It was okay',
-      4: '😊 Good - We\'re glad you enjoyed!',
-      5: '🤩 Excellent - Thank you so much!'
+      1: 'Poor - We can do better',
+      2: 'Below Average - Needs improvement',
+      3: 'Average - It was okay',
+      4: 'Good - We\'re glad you enjoyed',
+      5: 'Excellent - Thank you so much'
     };
     return texts[this.feedbackRating] || '';
   }
@@ -1173,7 +1173,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     };
 
     const travelDateFormatted = new Date(b.date).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' });
-    const msg = `*AJK SMART TRANSPORT - E-TICKET CONFIRMATION* 🎫%0A` +
+    const msg = `*AJK Transport e-ticket*%0A` +
       `━━━━━━━━━━━━━━━━━━━━%0A` +
       `*PNR / Booking ID:* ${b.id}%0A` +
       `*Route:* ${b.route}%0A` +

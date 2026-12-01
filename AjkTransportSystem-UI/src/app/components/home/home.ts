@@ -8,4 +8,6 @@ import { RouterLink } from '@angular/router';
   templateUrl: './home.html',
   styleUrls: ['./home.css']
 })
-export class HomeComponent {}
+export class HomeComponent {
+  readonly today = new Date().toISOString().slice(0, 10);
+}

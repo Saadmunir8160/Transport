@@ -95,7 +95,7 @@ export class DriverDashboardComponent implements OnInit {
           valid: true,
           passengerName: matchedPass.name,
           seat: matchedPass.seat,
-          route: (matchedPass.boarding || 'Origin') + ' ➔ ' + (matchedPass.dropping || 'Destination'),
+          route: (matchedPass.boarding || 'Origin') + ' – ' + (matchedPass.dropping || 'Destination'),
           code: code,
           time: new Date().toLocaleTimeString()
         };
@@ -105,7 +105,7 @@ export class DriverDashboardComponent implements OnInit {
           valid: true,
           passengerName: 'Kashif Mehmood',
           seat: 'Seat 4B (Window)',
-          route: 'Muzaffarabad Central ➔ Rawalpindi',
+          route: 'Muzaffarabad Central – Rawalpindi',
           code: code,
           time: new Date().toLocaleTimeString()
         };

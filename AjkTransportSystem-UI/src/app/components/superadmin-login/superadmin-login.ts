@@ -33,7 +33,7 @@ export class SuperAdminLoginComponent {
               loginTime: new Date().getTime()
             };
             localStorage.setItem('user', JSON.stringify(userData));
-            this.message = 'Login successful!';
+            this.message = 'Login successful';
             this.router.navigate(['/superadmin']);
           } else {
             this.message = 'Access denied! SuperAdmin credentials required.';
@@ -41,7 +41,7 @@ export class SuperAdminLoginComponent {
           }
         },
         error: (err) => {
-          this.message = 'Invalid superadmin credentials!';
+          this.message = 'Invalid superadmin credentials';
           this.loading = false;
         }
       });

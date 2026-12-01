@@ -131,7 +131,7 @@
   <div *ngIf="tab === 'fares'">
     <p class="muted">No rates are built in: a vehicle type without a fare can't be booked. Mark rates as demo if they are only for a demonstration (the app then says "Demo rates").</p>
     <table class="tbl fares">
-      <thead><tr><th>Vehicle</th><th>Base (Rs)</th><th>Per km</th><th>Per min</th><th>Minimum</th><th>Maximum</th><th>Seats</th><th>Active</th><th>Demo</th><th></th></tr></thead>
+      <thead><tr><th>Vehicle</th><th>Base (rs)</th><th>Per km</th><th>Per min</th><th>Minimum</th><th>Maximum</th><th>Seats</th><th>Active</th><th>Demo</th><th></th></tr></thead>
       <tbody>
         <tr *ngFor="let f of fares">
           <td>{{ categories[f.category] }}<span class="muted" *ngIf="!f.configured"> (not set)</span></td>

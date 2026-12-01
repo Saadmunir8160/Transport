@@ -423,7 +423,7 @@ export class SuperAdminDashboardComponent implements OnInit {
 
   getPageTitle(): string {
     const titles: any = {
-      dashboard: 'SuperAdmin Dashboard',
+      dashboard: 'Dashboard',
       organizations: 'Organization Management',
       createOrganization: 'Create Organization',
       subdomains: 'Subdomain Manager',
@@ -623,7 +623,7 @@ export class SuperAdminDashboardComponent implements OnInit {
 
   saveHealthThresholds() {
     this.showHealthThresholdModal = false;
-    alert('System health alert thresholds successfully saved!');
+    alert('System health alert thresholds successfully saved');
   }
 
   toggleMaintenanceMode() {
@@ -1274,7 +1274,7 @@ export class SuperAdminDashboardComponent implements OnInit {
 
     this.superAdminService.onboardOrganization(payload).subscribe({
       next: (res) => {
-        alert('Organization onboarded successfully!');
+        alert('Organization onboarded successfully');
         this.loadOrganizations();
         this.setActiveTab('organizations');
         // Reset wizard
@@ -1476,7 +1476,7 @@ export class SuperAdminDashboardComponent implements OnInit {
 
   createTransportAdmin() {
     if (!this.newTransportAdmin.name || !this.newTransportAdmin.email || !this.newTransportAdmin.password || !this.newTransportAdmin.organizationId) {
-      alert('All fields including Organization are required!');
+      alert('All fields including Organization are required');
       return;
     }
     this.superAdminService.createTransportAdmin(this.newTransportAdmin).subscribe({
@@ -2105,7 +2105,7 @@ export class SuperAdminDashboardComponent implements OnInit {
       // Download / Save profile card image directly to Gallery / Device
       this.downloadProfileBadgeImage();
 
-      alert('Profile successfully updated and profile snapshot saved to gallery/downloads!');
+      alert('Profile successfully updated and profile snapshot saved to gallery/downloads');
     }, 600);
   }
 
@@ -2196,7 +2196,7 @@ export class SuperAdminDashboardComponent implements OnInit {
     // Watermark
     ctx.font = '12px system-ui, -apple-system, sans-serif';
     ctx.fillStyle = '#64748B';
-    ctx.fillText('AJK Smart Transport Management System • Official Profile ID Card', 40, 315);
+    ctx.fillText('AJK Transport · Staff ID card', 40, 315);
 
     // Save image to gallery / downloads
     const dataUrl = canvas.toDataURL('image/png');
@@ -2479,10 +2479,10 @@ export class SuperAdminDashboardComponent implements OnInit {
   openDriverTripHistory(driver: any) {
     this.selectedDriverDetails = driver;
     this.driverMockTrips = [
-      { tripId: 'TRP-9481', route: 'Muzaffarabad ➔ Rawalpindi', date: '2026-11-28', status: 'Completed', passengers: 32, fareCollected: 48000 },
-      { tripId: 'TRP-9312', route: 'Rawalpindi ➔ Muzaffarabad', date: '2026-11-27', status: 'Completed', passengers: 28, fareCollected: 42000 },
-      { tripId: 'TRP-9150', route: 'Muzaffarabad ➔ Kohala ➔ Murree', date: '2026-11-26', status: 'Completed', passengers: 30, fareCollected: 45000 },
-      { tripId: 'TRP-8920', route: 'Bagh ➔ Rawalpindi Express', date: '2026-11-24', status: 'Completed', passengers: 25, fareCollected: 37500 }
+      { tripId: 'TRP-9481', route: 'Muzaffarabad – Rawalpindi', date: '2026-11-28', status: 'Completed', passengers: 32, fareCollected: 48000 },
+      { tripId: 'TRP-9312', route: 'Rawalpindi – Muzaffarabad', date: '2026-11-27', status: 'Completed', passengers: 28, fareCollected: 42000 },
+      { tripId: 'TRP-9150', route: 'Muzaffarabad – Kohala – Murree', date: '2026-11-26', status: 'Completed', passengers: 30, fareCollected: 45000 },
+      { tripId: 'TRP-8920', route: 'Bagh – Rawalpindi Express', date: '2026-11-24', status: 'Completed', passengers: 25, fareCollected: 37500 }
     ];
     this.showDriverHistoryModal = true;
   }
@@ -3045,7 +3045,7 @@ export class SuperAdminDashboardComponent implements OnInit {
     });
 
     if (this.selectedRouteId === 0 || this.selectedVehicleId === 0 || !this.departureTime || !this.arrivalTime) {
-      alert('Please fill all fields!');
+      alert('Please fill all fields');
       return;
     }
 
@@ -3059,7 +3059,7 @@ export class SuperAdminDashboardComponent implements OnInit {
     this.timingService.create(timing).subscribe({
       next: () => {
         console.log('Timing added successfully');
-        alert('Timing added successfully!');
+        alert('Timing added successfully');
         this.loadTimings();
         this.selectedRouteId = 0;
         this.selectedVehicleId = 0;
@@ -3140,7 +3140,7 @@ export class SuperAdminDashboardComponent implements OnInit {
   deleteUser(id: number, userName: string, userRole: string) {
     if (confirm(`Delete user "${userName}" (${userRole})?`)) {
       this.userService.deleteUser(id).subscribe(() => {
-        alert('User deleted successfully!');
+        alert('User deleted successfully');
         this.loadUsers();
       });
     }
@@ -3148,12 +3148,12 @@ export class SuperAdminDashboardComponent implements OnInit {
 
   createAdmin() {
     if (!this.newAdminName || !this.newAdminEmail || !this.newAdminPassword) {
-      alert('Please fill all fields!');
+      alert('Please fill all fields');
       return;
     }
 
     if (this.newAdminPassword.length < 6) {
-      alert('Password must be at least 6 characters!');
+      alert('Password must be at least 6 characters');
       return;
     }
 
@@ -3166,14 +3166,14 @@ export class SuperAdminDashboardComponent implements OnInit {
 
     this.authService.createAdmin(adminData).subscribe({
       next: (res) => {
-        alert(res.message || 'Admin account created successfully!');
+        alert(res.message || 'Admin account created successfully');
         this.newAdminName = '';
         this.newAdminEmail = '';
         this.newAdminPassword = '';
         this.loadUsers();
       },
       error: (err) => {
-        alert(err.error?.message || 'Failed to create admin account!');
+        alert(err.error?.message || 'Failed to create admin account');
       }
     });
   }

@@ -42,7 +42,7 @@
 }
 
 .portal-back-btn:hover {
-  color: #2DD4BF;
+  color: #5EEAD4;
   text-decoration: none;
 }
 
@@ -74,7 +74,7 @@
   border-radius: 50%;
   background: var(--primary);
   color: #FFFFFF;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.75rem;
   display: flex;
   align-items: center;
@@ -125,7 +125,7 @@
 
 .section-badge {
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--primary);
   background: var(--primary-light);
   padding: 0.3rem 0.75rem;
@@ -182,15 +182,15 @@
 
 .ref-label {
   font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  text-transform: none;
+  letter-spacing: normal;
   color: var(--text-muted);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .ref-id {
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
 }
 
@@ -214,10 +214,10 @@
 
 .meta-label {
   font-size: 0.6875rem;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--text-muted);
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: normal;
 }
 
 .meta-value {
@@ -232,7 +232,7 @@
 
 .fare-highlight {
   color: var(--primary);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1rem;
 }
 

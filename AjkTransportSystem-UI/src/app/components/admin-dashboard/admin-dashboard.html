@@ -1,6 +1,6 @@
 <div class="admin-wrapper">
   <!-- Mobile Menu Toggle -->
-  <button class="mobile-menu-toggle" (click)="toggleSidebar()">☰</button>
+  <button class="mobile-menu-toggle" (click)="toggleSidebar()"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg></button>
 
   <!-- Sidebar -->
   <div class="sidebar" [class.active]="sidebarActive">
@@ -48,7 +48,7 @@
         <svg class="group-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
         </svg>
-        <span class="group-title">Fleet & People</span>
+        <span class="group-title">Fleet & people</span>
         <svg class="group-chevron" [class.collapsed]="!isGroupExpanded('Fleet and people')" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="m6 9 6 6 6-6" />
         </svg>
@@ -57,30 +57,30 @@
         <!-- Drivers Menu Items -->
         <button class="nav-item" [class.active]="activeTab === 'drivers' && activeDriverSubTab === 'all'" (click)="setActiveTab('drivers', 'all')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-          <span class="item-label">All Drivers</span>
+          <span class="item-label">All drivers</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'drivers' && activeDriverSubTab === 'add'" (click)="setActiveTab('drivers', 'add')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
-          <span class="item-label">Add Driver</span>
+          <span class="item-label">Add driver</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'drivers' && activeDriverSubTab === 'alerts'" (click)="setActiveTab('drivers', 'alerts')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span class="item-label">Licence Expiry Alerts</span>
+          <span class="item-label">Licence expiry alerts</span>
           <span class="nav-badge" style="background:#0F172A; color:white; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:auto;">3</span>
         </button>
 
         <!-- Vehicles Menu Items -->
         <button class="nav-item" [class.active]="activeTab === 'vehicles' && activeVehicleSubTab === 'all'" (click)="setActiveTab('vehicles', 'all')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /><line x1="4" y1="22" x2="4" y2="15" /></svg>
-          <span class="item-label">All Vehicles</span>
+          <span class="item-label">All vehicles</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'vehicles' && activeVehicleSubTab === 'add'" (click)="setActiveTab('vehicles', 'add')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
-          <span class="item-label">Add Vehicle</span>
+          <span class="item-label">Add vehicle</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'vehicles' && activeVehicleSubTab === 'alerts'" (click)="setActiveTab('vehicles', 'alerts')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          <span class="item-label">Vehicle Document Alerts</span>
+          <span class="item-label">Vehicle document alerts</span>
           <span class="nav-badge" style="background:#0F172A; color:white; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:auto;">1</span>
         </button>
 
@@ -99,7 +99,7 @@
 
         <button class="nav-item" [class.active]="activeTab === 'compliance' && activeComplianceSubTab === 'missing'" (click)="setActiveTab('compliance', 'missing')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-          <span class="item-label">Missing Documents</span>
+          <span class="item-label">Missing documents</span>
           <span class="nav-badge" style="background:#d69e2e; color:white; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:auto;">1</span>
         </button>
       </div>
@@ -110,7 +110,7 @@
         <svg class="group-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" />
         </svg>
-        <span class="group-title">Network & Schedules</span>
+        <span class="group-title">Network & schedules</span>
         <svg class="group-chevron" [class.collapsed]="!isGroupExpanded('Network')" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="m6 9 6 6 6-6" />
         </svg>
@@ -118,38 +118,38 @@
       <div class="nav-group-items" [class.hidden]="!isGroupExpanded('Network')">
         <button class="nav-item" [class.active]="activeTab === 'routes' && activeRouteSubTab === 'all'" (click)="setActiveTab('routes', 'all')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>
-          <span class="item-label">All Routes</span>
+          <span class="item-label">All routes</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'routes' && activeRouteSubTab === 'add'" (click)="setActiveTab('routes', 'add')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
-          <span class="item-label">Define New Route</span>
+          <span class="item-label">Define new route</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'routes' && activeRouteSubTab === 'stops'" (click)="setActiveTab('routes', 'stops')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/></svg>
-          <span class="item-label">Stops Manager</span>
+          <span class="item-label">Stops manager</span>
         </button>
         <!-- Schedules Sub-Items -->
         <button class="nav-item" [class.active]="activeTab === 'timings' && activeScheduleSubTab === 'all'" (click)="setActiveTab('timings', 'all')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
-          <span class="item-label">All Schedules</span>
+          <span class="item-label">All schedules</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'timings' && activeScheduleSubTab === 'add'" (click)="setActiveTab('timings', 'add')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
-          <span class="item-label">Add Schedule</span>
+          <span class="item-label">Add schedule</span>
         </button>
         <!-- Road Advisories Sub-Items -->
         <button class="nav-item" [class.active]="activeTab === 'advisories' && activeAdvisorySubTab === 'active'" (click)="setActiveTab('advisories', 'active')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
-          <span class="item-label">Active Advisories</span>
+          <span class="item-label">Active advisories</span>
           <span class="nav-badge" style="background:#0F172A; color:white; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:auto;">1</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'advisories' && activeAdvisorySubTab === 'add'" (click)="setActiveTab('advisories', 'add')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
-          <span class="item-label">Log Road Advisory</span>
+          <span class="item-label">Log road advisory</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'advisories' && activeAdvisorySubTab === 'past'" (click)="setActiveTab('advisories', 'past')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
-          <span class="item-label">Past Advisories</span>
+          <span class="item-label">Past advisories</span>
         </button>
       </div>
 
@@ -170,45 +170,45 @@
         </button>
         <button class="nav-item" [class.active]="activeTab === 'trips' && activeTripSubTab === 'live'" (click)="setActiveTab('trips', 'live')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="3" /></svg>
-          <span class="item-label">Active (Live) Trips</span>
+          <span class="item-label">Active (live) trips</span>
           <span class="nav-badge" style="background:#0F172A; color:white; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:auto;">2</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'trips' && activeTripSubTab === 'completed'" (click)="setActiveTab('trips', 'completed')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          <span class="item-label">Completed Trips</span>
+          <span class="item-label">Completed trips</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'trips' && activeTripSubTab === 'cancelled'" (click)="setActiveTab('trips', 'cancelled')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-          <span class="item-label">Cancelled Trips</span>
+          <span class="item-label">Cancelled trips</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'trips' && activeTripSubTab === 'add'" (click)="setActiveTab('trips', 'add')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
-          <span class="item-label">Manual Trip Override</span>
+          <span class="item-label">Manual trip override</span>
         </button>
 
         <!-- Bookings Sub-Items -->
         <button class="nav-item" [class.active]="activeTab === 'bookings' && activeBookingSubTab === 'all'" (click)="setActiveTab('bookings', 'all')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
-          <span class="item-label">All Bookings</span>
+          <span class="item-label">All bookings</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'bookings' && activeBookingSubTab === 'seats'" (click)="setActiveTab('bookings', 'seats')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-          <span class="item-label">Seat Availability Map</span>
+          <span class="item-label">Seat availability map</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'bookings' && activeBookingSubTab === 'manifest'" (click)="setActiveTab('bookings', 'manifest')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span class="item-label">Passenger Lists</span>
+          <span class="item-label">Passenger lists</span>
         </button>
 
         <!-- Complaints Sub-Items -->
         <button class="nav-item" [class.active]="activeTab === 'complaints' && activeComplaintSubTab === 'passengers'" (click)="setActiveTab('complaints', 'passengers')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><line x1="12" y1="7" x2="12" y2="11" /><line x1="12" y1="15" x2="12.01" y2="15" /></svg>
-          <span class="item-label">Passenger Complaints</span>
+          <span class="item-label">Passenger complaints</span>
           <span class="nav-badge" style="background:#0F172A; color:white; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:auto;">1</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'complaints' && activeComplaintSubTab === 'drivers'" (click)="setActiveTab('complaints', 'drivers')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span class="item-label">Driver Issue Reports</span>
+          <span class="item-label">Driver issue reports</span>
           <span class="nav-badge" style="background:#f59e0b; color:white; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:auto;">2</span>
         </button>
       </div>
@@ -229,7 +229,7 @@
         </button>
         <button class="nav-item" [class.active]="activeTab === 'eta_insights'" (click)="setActiveTab('eta_insights')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
-          <span class="item-label">ETA Insights</span>
+          <span class="item-label">ETA insights</span>
         </button>
       </div>
 
@@ -245,11 +245,11 @@
       <div class="nav-group-items" [class.hidden]="!isGroupExpanded('Settings')">
         <button class="nav-item" [class.active]="activeTab === 'organization'" (click)="setActiveTab('organization')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>
-          <span class="item-label">Organization Profile</span>
+          <span class="item-label">Organization profile</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'profile'" (click)="setActiveTab('profile')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
-          <span class="item-label">Notifications & Profile</span>
+          <span class="item-label">Notifications & profile</span>
         </button>
       </div>
     </nav>
@@ -298,69 +298,69 @@
       <div *ngIf="activeTab === 'dashboard'">
         
         <!-- KPI Cards -->
-        <h3 style="margin-bottom: 1rem; color: #0F172A;">Key Performance Indicators (Today)</h3>
+        <h3 style="margin-bottom: 1rem; color: #0F172A;">Key performance indicators (today)</h3>
                 <div class="stats-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;">
           <!-- Line 1: Card 1 -->
           <div class="stat-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
             <div class="stat-info">
-              <h3 style="font-size: 1.75rem; font-weight: 700; color: #0F172A; margin: 0 0 0.35rem 0;">{{ dashboardStats?.todayTrips ?? dashboardStats?.KPIs?.TodayTrips ?? 0 }}</h3>
-              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: uppercase; letter-spacing: 0.04em;">Today's Trips</p>
+              <h3 style="font-size: 1.75rem; font-weight: 600; color: #0F172A; margin: 0 0 0.35rem 0;">{{ dashboardStats?.todayTrips ?? dashboardStats?.KPIs?.TodayTrips ?? 0 }}</h3>
+              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: none; letter-spacing: normal;">Today's trips</p>
             </div>
           </div>
 
           <!-- Line 1: Card 2 -->
           <div class="stat-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
             <div class="stat-info">
-              <h3 style="font-size: 1.75rem; font-weight: 700; color: #0F172A; margin: 0 0 0.35rem 0;">{{ dashboardStats?.activeTrips ?? dashboardStats?.KPIs?.ActiveTripsNow ?? 0 }}</h3>
-              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: uppercase; letter-spacing: 0.04em;">Active Trips Now</p>
+              <h3 style="font-size: 1.75rem; font-weight: 600; color: #0F172A; margin: 0 0 0.35rem 0;">{{ dashboardStats?.activeTrips ?? dashboardStats?.KPIs?.ActiveTripsNow ?? 0 }}</h3>
+              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: none; letter-spacing: normal;">Active trips now</p>
             </div>
           </div>
 
           <!-- Line 1: Card 3 -->
           <div class="stat-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
             <div class="stat-info">
-              <h3 style="font-size: 1.75rem; font-weight: 700; color: #0F172A; margin: 0 0 0.35rem 0;">{{ dashboardStats?.todayBookings ?? dashboardStats?.KPIs?.TodaysBookings ?? 0 }}</h3>
-              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: uppercase; letter-spacing: 0.04em;">Today's Bookings</p>
+              <h3 style="font-size: 1.75rem; font-weight: 600; color: #0F172A; margin: 0 0 0.35rem 0;">{{ dashboardStats?.todayBookings ?? dashboardStats?.KPIs?.TodaysBookings ?? 0 }}</h3>
+              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: none; letter-spacing: normal;">Today's bookings</p>
             </div>
           </div>
 
           <!-- Line 1: Card 4 -->
           <div class="stat-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
             <div class="stat-info">
-              <h3 style="font-size: 1.75rem; font-weight: 700; color: #0F172A; margin: 0 0 0.35rem 0;">{{ dashboardStats?.seatsAvailable ?? dashboardStats?.KPIs?.SeatsAvailable ?? 0 }}</h3>
-              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: uppercase; letter-spacing: 0.04em;">Available Seats</p>
+              <h3 style="font-size: 1.75rem; font-weight: 600; color: #0F172A; margin: 0 0 0.35rem 0;">{{ dashboardStats?.seatsAvailable ?? dashboardStats?.KPIs?.SeatsAvailable ?? 0 }}</h3>
+              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: none; letter-spacing: normal;">Available seats</p>
             </div>
           </div>
 
           <!-- Line 2: Card 5 -->
           <div class="stat-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
             <div class="stat-info">
-              <h3 style="font-size: 1.75rem; font-weight: 700; color: #0F172A; margin: 0 0 0.35rem 0;">{{ dashboardStats?.cancelledToday ?? dashboardStats?.KPIs?.CancelledToday ?? 0 }}</h3>
-              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: uppercase; letter-spacing: 0.04em;">Cancelled Today</p>
+              <h3 style="font-size: 1.75rem; font-weight: 600; color: #0F172A; margin: 0 0 0.35rem 0;">{{ dashboardStats?.cancelledToday ?? dashboardStats?.KPIs?.CancelledToday ?? 0 }}</h3>
+              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: none; letter-spacing: normal;">Cancelled today</p>
             </div>
           </div>
 
           <!-- Line 2: Card 6 -->
           <div class="stat-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
             <div class="stat-info">
-              <h3 style="font-size: 1.75rem; font-weight: 700; color: #0F172A; margin: 0 0 0.35rem 0;">{{ dashboardStats?.activeDrivers ?? dashboardStats?.KPIs?.ActiveDrivers ?? drivers?.length ?? 0 }}</h3>
-              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: uppercase; letter-spacing: 0.04em;">Active Drivers</p>
+              <h3 style="font-size: 1.75rem; font-weight: 600; color: #0F172A; margin: 0 0 0.35rem 0;">{{ dashboardStats?.activeDrivers ?? dashboardStats?.KPIs?.ActiveDrivers ?? drivers?.length ?? 0 }}</h3>
+              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: none; letter-spacing: normal;">Active drivers</p>
             </div>
           </div>
 
           <!-- Line 2: Card 7 -->
           <div class="stat-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
             <div class="stat-info">
-              <h3 style="font-size: 1.75rem; font-weight: 700; color: #0F172A; margin: 0 0 0.35rem 0;">{{ dashboardStats?.activeVehicles ?? dashboardStats?.KPIs?.ActiveVehicles ?? vehicles?.length ?? 0 }}</h3>
-              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: uppercase; letter-spacing: 0.04em;">Active Vehicles</p>
+              <h3 style="font-size: 1.75rem; font-weight: 600; color: #0F172A; margin: 0 0 0.35rem 0;">{{ dashboardStats?.activeVehicles ?? dashboardStats?.KPIs?.ActiveVehicles ?? vehicles?.length ?? 0 }}</h3>
+              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: none; letter-spacing: normal;">Active vehicles</p>
             </div>
           </div>
 
           <!-- Line 2: Card 8 (Completing the 2nd line of 4 cards) -->
           <div class="stat-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
             <div class="stat-info">
-              <h3 style="font-size: 1.75rem; font-weight: 700; color: #0F172A; margin: 0 0 0.35rem 0;">{{ routes?.length || 12 }}</h3>
-              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: uppercase; letter-spacing: 0.04em;">Operational Routes</p>
+              <h3 style="font-size: 1.75rem; font-weight: 600; color: #0F172A; margin: 0 0 0.35rem 0;">{{ routes?.length || 12 }}</h3>
+              <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: none; letter-spacing: normal;">Operational routes</p>
             </div>
           </div>
         </div>
@@ -374,7 +374,7 @@
                 <h2 style="font-size: 1.1rem;">Bookings (Last 7 & 30 days)</h2>
               </div>
               <div style="height: 195px; background: #f8fafc; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #94a3b8; border: 1px dashed #cbd5e1;">
-                [Chart: Bookings Timeline]
+                [Chart: bookings timeline]
               </div>
             </div>
 
@@ -384,15 +384,15 @@
                   <h2 style="font-size: 1.1rem;">Trips by Status</h2>
                 </div>
                 <div style="flex: 1; min-height: 195px; background: #f8fafc; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #94a3b8; border: 1px dashed #cbd5e1;">
-                  [Chart: Pie/Donut Chart]
+                  [Chart: pie/donut chart]
                 </div>
               </div>
               <div class="content-card" style="display: flex; flex-direction: column;">
                 <div class="card-header" style="margin-bottom: 1rem; padding-bottom: 0.5rem;">
-                  <h2 style="font-size: 1.1rem;">Top 5 Popular Routes</h2>
+                  <h2 style="font-size: 1.1rem;">Top 5 popular routes</h2>
                 </div>
                 <div style="flex: 1; min-height: 195px; background: #f8fafc; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #94a3b8; border: 1px dashed #cbd5e1;">
-                  [Chart: Horizontal Bar Chart]
+                  [Chart: horizontal bar chart]
                 </div>
               </div>
             </div>
@@ -402,7 +402,7 @@
           <div class="alerts-section" style="display: flex; flex-direction: column;">
             <div class="content-card" style="height: 100%; display: flex; flex-direction: column;">
               <div class="card-header" style="margin-bottom: 1rem; border-bottom: none; padding-bottom: 0;">
-                <h2 style="font-size: 1.1rem; color: #0F172A;">⚠️ Action Required</h2>
+                <h2 style="font-size: 1.1rem; color: #0F172A;">Action required</h2>
               </div>
               
               <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1rem; flex: 1; justify-content: space-between;">
@@ -447,16 +447,16 @@
         <!-- ALL ROUTES SUB-TAB -->
         <div *ngIf="activeRouteSubTab === 'all'" class="content-card">
           <div class="card-header">
-            <h2>Routes Master</h2>
+            <h2>Routes master</h2>
           </div>
           <table class="data-table" *ngIf="routes.length > 0">
             <thead>
               <tr>
-                <th>Route Name</th>
+                <th>Route name</th>
                 <th>Origin &rarr; Destination</th>
                 <th>Distance</th>
-                <th>Base Fare</th>
-                <th>Est. Duration</th>
+                <th>Base fare</th>
+                <th>Est. duration</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -473,7 +473,7 @@
                   <select style="padding: 4px 8px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 0.85rem;" (change)="handleRouteAction($event, route.routeId)">
                     <option value="">Actions...</option>
                     <option value="edit">Edit</option>
-                    <option value="duplicate">Duplicate (Return)</option>
+                    <option value="duplicate">Duplicate (return)</option>
                     <option value="deactivate">Deactivate</option>
                   </select>
                 </td>
@@ -488,15 +488,15 @@
         <!-- ADD ROUTE SUB-TAB -->
         <div *ngIf="activeRouteSubTab === 'add'" class="content-card">
           <div class="card-header">
-            <h2>Define New Route</h2>
+            <h2>Define new route</h2>
             <p style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">A route needs at least 2 stops (Origin and Destination).</p>
           </div>
           <form (ngSubmit)="addRoute()">
             
-            <h4 style="margin: 1.5rem 0 1rem; color: #334155;">Route Basics</h4>
+            <h4 style="margin: 1.5rem 0 1rem; color: #334155;">Route basics</h4>
             <div class="form-grid">
               <div class="form-group">
-                <label>Route Name *</label>
+                <label>Route name *</label>
                 <input [(ngModel)]="routeName" name="routeName" placeholder="e.g. Muzaffarabad Express" required>
               </div>
               <div class="form-group">
@@ -514,20 +514,20 @@
                 </select>
               </div>
               <div class="form-group">
-                <label>Seasonal Flag</label>
+                <label>Seasonal flag</label>
                 <select [(ngModel)]="routeSeasonal" name="routeSeasonal">
-                  <option value="No">No (Regular)</option>
-                  <option value="Yes">Yes (Seasonal)</option>
+                  <option value="No">No (regular)</option>
+                  <option value="Yes">Yes (seasonal)</option>
                 </select>
               </div>
             </div>
 
-            <h4 style="margin: 2rem 0 1rem; color: #334155;">Path & Economics</h4>
+            <h4 style="margin: 2rem 0 1rem; color: #334155;">Path & economics</h4>
             <div class="form-grid">
               <div class="form-group">
                 <label>Origin *</label>
                 <select [(ngModel)]="startPoint" name="startPoint" (change)="calculateDistance()" required>
-                  <option value="">Select Start City</option>
+                  <option value="">Select start city</option>
                   <option value="Muzaffarabad">Muzaffarabad</option>
                   <option value="Mirpur">Mirpur</option>
                   <option value="Rawalpindi">Rawalpindi</option>
@@ -537,7 +537,7 @@
               <div class="form-group">
                 <label>Destination *</label>
                 <select [(ngModel)]="endPoint" name="endPoint" (change)="calculateDistance()" required>
-                  <option value="">Select End City</option>
+                  <option value="">Select end city</option>
                   <option value="Muzaffarabad">Muzaffarabad</option>
                   <option value="Mirpur">Mirpur</option>
                   <option value="Rawalpindi">Rawalpindi</option>
@@ -549,7 +549,7 @@
                 <input [(ngModel)]="distance" name="distance" type="number" required>
               </div>
               <div class="form-group">
-                <label>Base Fare (Rs.) *</label>
+                <label>Base fare (rs.) *</label>
                 <input [(ngModel)]="routeBaseFare" name="routeBaseFare" type="number" required>
               </div>
               <div class="form-group">
@@ -559,7 +559,7 @@
             </div>
             
             <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; display: flex; gap: 1rem;">
-              <button type="submit" class="add-btn">Create Route</button>
+              <button type="submit" class="add-btn">Create route</button>
               <button type="button" class="add-btn" style="background: #f1f5f9; color: #475569;" (click)="activeRouteSubTab = 'all'">Cancel</button>
             </div>
           </form>
@@ -569,7 +569,7 @@
         <div *ngIf="activeRouteSubTab === 'stops'" class="content-card">
           <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
             <div>
-              <h2>Stop Manager</h2>
+              <h2>Stop manager</h2>
               <p style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">Drag to reorder stops. Changes affect future trips only.</p>
             </div>
             <select style="padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; outline: none; font-weight: 600;">
@@ -584,7 +584,7 @@
                 <span style="color: #94a3b8; font-size: 1.2rem;">⣿</span>
                 <span style="background: #0F172A; color: white; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: 600; font-size: 0.85rem;">1</span>
                 <div>
-                  <strong style="display: block; font-size: 1rem; color: #1e293b;">Muzaffarabad Terminal</strong>
+                  <strong style="display: block; font-size: 1rem; color: #1e293b;">Muzaffarabad terminal</strong>
                   <span style="color: #64748b; font-size: 0.85rem;">Origin &bull; 0 km &bull; Rs. 0</span>
                 </div>
               </div>
@@ -599,7 +599,7 @@
                 <span style="color: #94a3b8; font-size: 1.2rem;">⣿</span>
                 <span style="background: #cbd5e1; color: #334155; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: 600; font-size: 0.85rem;">2</span>
                 <div>
-                  <strong style="display: block; font-size: 1rem; color: #1e293b;">Kohala Bridge</strong>
+                  <strong style="display: block; font-size: 1rem; color: #1e293b;">Kohala bridge</strong>
                   <span style="color: #64748b; font-size: 0.85rem;">Lat: 34.10, Lng: 73.49 &bull; +35 km &bull; +45 mins &bull; +Rs. 150</span>
                 </div>
               </div>
@@ -614,7 +614,7 @@
                 <span style="color: #94a3b8; font-size: 1.2rem;">⣿</span>
                 <span style="background: #0F172A; color: white; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: 600; font-size: 0.85rem;">3</span>
                 <div>
-                  <strong style="display: block; font-size: 1rem; color: #1e293b;">Islamabad Faizabad</strong>
+                  <strong style="display: block; font-size: 1rem; color: #1e293b;">Islamabad faizabad</strong>
                   <span style="color: #64748b; font-size: 0.85rem;">Destination &bull; +130 km &bull; +150 mins &bull; +Rs. 500</span>
                 </div>
               </div>
@@ -624,7 +624,7 @@
               </div>
             </div>
             
-            <button class="add-btn" style="background: white; color: #0F172A; border: 2px dashed #0F172A; margin-top: 10px; width: 100%;">➕ Add Stop</button>
+            <button class="add-btn" style="background: white; color: #0F172A; border: 2px dashed #0F172A; margin-top: 10px; width: 100%;">Add stop</button>
           </div>
         </div>
 
@@ -639,14 +639,14 @@
         <!-- ALL VEHICLES SUB-TAB -->
         <div *ngIf="activeVehicleSubTab === 'all'" class="content-card">
           <div class="card-header">
-            <h2>Vehicles Register</h2>
+            <h2>Vehicles register</h2>
           </div>
           <table class="data-table" *ngIf="vehicles.length > 0">
             <thead>
               <tr>
                 <th>Registration no.</th>
                 <th>Type</th>
-                <th>Make & Model</th>
+                <th>Make & model</th>
                 <th>Capacity</th>
                 <th>Status</th>
                 <th>Next document expiry</th>
@@ -657,14 +657,14 @@
               <tr *ngFor="let vehicle of vehicles">
                 <td><strong>{{ vehicle.vehicleNumber }}</strong></td>
                 <td>{{ vehicle.vehicleType }}</td>
-                <td>Toyota Hiace 2022</td>
+                <td>Toyota hiace 2022</td>
                 <td>{{ vehicle.capacity }} seats</td>
                 <td>
                   <span [style.color]="vehicle.status === 'Active' ? '#1e8e3e' : '#e53e3e'" style="background: #f8fafc; padding: 4px 8px; border-radius: 4px; font-weight: 600;">
                     {{ vehicle.status }}
                   </span>
                 </td>
-                <td><span style="color: #0F172A;">2024-11-01 (Fitness)</span></td>
+                <td><span style="color: #0F172A;">2024-11-01 (fitness)</span></td>
                 <td>
                   <select style="padding: 4px 8px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 0.85rem;" (change)="handleVehicleAction($event, vehicle.vehicleId)">
                     <option value="">Actions...</option>
@@ -686,32 +686,32 @@
         <!-- ADD VEHICLE SUB-TAB -->
         <div *ngIf="activeVehicleSubTab === 'add'" class="content-card">
           <div class="card-header">
-            <h2>Register New Vehicle</h2>
+            <h2>Register new vehicle</h2>
             <p style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">Capacity drives the seat map and available seats for bookings.</p>
           </div>
           <form (ngSubmit)="addVehicle()">
             
-            <h4 style="margin: 1.5rem 0 1rem; color: #334155;">Vehicle Identity</h4>
+            <h4 style="margin: 1.5rem 0 1rem; color: #334155;">Vehicle identity</h4>
             <div class="form-grid">
               <div class="form-group">
-                <label>Registration Number (Unique) *</label>
+                <label>Registration number (unique) *</label>
                 <input [(ngModel)]="vehicleNumber" name="vehicleNumber" placeholder="e.g. AJK-1234" required>
               </div>
               <div class="form-group">
-                <label>Vehicle Type *</label>
+                <label>Vehicle type *</label>
                 <select [(ngModel)]="vehicleType" name="vehicleType" (change)="onVehicleTypeChange()" required>
-                  <option value="">Select Vehicle Type</option>
+                  <option value="">Select vehicle type</option>
                   <option value="Coaster">Coaster</option>
                   <option value="Hiace">Hiace</option>
                   <option value="Bus">Bus</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Make, Model & Year</label>
+                <label>Make, model & year</label>
                 <input [(ngModel)]="vehicleMakeModel" name="vehicleMakeModel" placeholder="e.g. Toyota Hiace 2022">
               </div>
               <div class="form-group">
-                <label>Fuel Type</label>
+                <label>Fuel type</label>
                 <select [(ngModel)]="vehicleFuelType" name="vehicleFuelType">
                   <option value="Diesel">Diesel</option>
                   <option value="Petrol">Petrol</option>
@@ -720,48 +720,48 @@
               </div>
             </div>
 
-            <h4 style="margin: 2rem 0 1rem; color: #334155;">Seating Configuration</h4>
+            <h4 style="margin: 2rem 0 1rem; color: #334155;">Seating configuration</h4>
             <div class="form-grid">
               <div class="form-group">
-                <label>Passenger Capacity *</label>
+                <label>Passenger capacity *</label>
                 <input [(ngModel)]="capacity" name="capacity" type="number" required>
               </div>
               <div class="form-group">
-                <label>Seat Layout Pattern</label>
+                <label>Seat layout pattern</label>
                 <select [(ngModel)]="vehicleSeatLayout" name="vehicleSeatLayout">
                   <option value="2x2">2x2 Standard</option>
                   <option value="2x1">2x1 Executive</option>
-                  <option value="Van">Van / Hiace Layout</option>
+                  <option value="Van">Van / hiace layout</option>
                 </select>
               </div>
             </div>
 
-            <h4 style="margin: 2rem 0 1rem; color: #334155;">Compliance Documents</h4>
+            <h4 style="margin: 2rem 0 1rem; color: #334155;">Compliance documents</h4>
             <div class="form-grid">
               <div class="form-group">
-                <label>Insurance Expiry Date</label>
+                <label>Insurance expiry date</label>
                 <input [(ngModel)]="vehicleDocInsurance" name="vehicleDocInsurance" type="date">
               </div>
               <div class="form-group">
-                <label>Fitness Expiry Date</label>
+                <label>Fitness expiry date</label>
                 <input [(ngModel)]="vehicleDocFitness" name="vehicleDocFitness" type="date">
               </div>
               <div class="form-group">
-                <label>Route Permit Expiry Date</label>
+                <label>Route permit expiry date</label>
                 <input [(ngModel)]="vehicleDocPermit" name="vehicleDocPermit" type="date">
               </div>
               <div class="form-group">
-                <label>PUC Expiry Date</label>
+                <label>PUC expiry date</label>
                 <input [(ngModel)]="vehicleDocPUC" name="vehicleDocPUC" type="date">
               </div>
               <div class="form-group" style="grid-column: span 2;">
-                <label>Document Uploads (PDF/Images)</label>
+                <label>Document uploads (pdf/images)</label>
                 <input type="file" multiple style="padding: 0.5rem; background: white; width: 100%; max-width: 400px;">
               </div>
             </div>
             
             <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; display: flex; gap: 1rem;">
-              <button type="submit" class="add-btn">Register Vehicle</button>
+              <button type="submit" class="add-btn">Register vehicle</button>
               <button type="button" class="add-btn" style="background: #f1f5f9; color: #475569;" (click)="activeVehicleSubTab = 'all'">Cancel</button>
             </div>
           </form>
@@ -770,7 +770,7 @@
         <!-- ALERTS SUB-TAB -->
         <div *ngIf="activeVehicleSubTab === 'alerts'" class="content-card">
           <div class="card-header">
-            <h2 style="color: #0F172A;">Document Expiry Alerts</h2>
+            <h2 style="color: #0F172A;">Document expiry alerts</h2>
             <p>Vehicles with expired documents cannot be assigned to upcoming trips.</p>
           </div>
           
@@ -786,25 +786,25 @@
         
         <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 1.5rem;">
           <div>
-            <button class="add-btn" style="background: #0F172A; margin-right: 10px;">⬇️ Export Report</button>
-            <button class="add-btn" style="background: #3b82f6;">⚙️ Reminder Settings</button>
+            <button class="add-btn" style="background: #0F172A; margin-right: 10px;">⬇️ export report</button>
+            <button class="add-btn" style="background: #0F766E;">Reminder settings</button>
           </div>
         </div>
 
         <div class="content-card">
           <div class="card-header">
-            <h2 *ngIf="activeComplianceSubTab === 'expiring'" style="color: #0F172A;">Documents Expiring Soon</h2>
-            <h2 *ngIf="activeComplianceSubTab === 'expired'" style="color: #0F172A;">Expired Documents (Trip Assignment Blocked)</h2>
-            <h2 *ngIf="activeComplianceSubTab === 'missing'" style="color: #6b7280;">Missing Documents</h2>
+            <h2 *ngIf="activeComplianceSubTab === 'expiring'" style="color: #0F172A;">Documents expiring soon</h2>
+            <h2 *ngIf="activeComplianceSubTab === 'expired'" style="color: #0F172A;">Expired documents (trip assignment blocked)</h2>
+            <h2 *ngIf="activeComplianceSubTab === 'missing'" style="color: #6b7280;">Missing documents</h2>
           </div>
           
           <table class="data-table">
             <thead>
               <tr>
-                <th>Entity Name</th>
+                <th>Entity name</th>
                 <th>Type</th>
-                <th>Document Name</th>
-                <th>Expiry Date</th>
+                <th>Document name</th>
+                <th>Expiry date</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -813,7 +813,7 @@
               <tr>
                 <td><strong>AJK-1234</strong></td>
                 <td>Vehicle</td>
-                <td>Fitness Certificate</td>
+                <td>Fitness certificate</td>
                 <td>2024-11-01</td>
                 <td><span style="color: #0F172A; font-weight: 600; background: #F8FAFC; padding: 4px 8px; border-radius: 4px;">Expiring in 26 days</span></td>
                 <td>
@@ -825,9 +825,9 @@
                 </td>
               </tr>
               <tr>
-                <td><strong>Ali Khan</strong></td>
+                <td><strong>Ali khan</strong></td>
                 <td>Driver</td>
-                <td>Driving Licence</td>
+                <td>Driving licence</td>
                 <td>2024-10-15</td>
                 <td><span style="color: #0F172A; font-weight: 600; background: #F8FAFC; padding: 4px 8px; border-radius: 4px;">Expiring in 10 days</span></td>
                 <td>
@@ -843,7 +843,7 @@
                 <td>Vehicle</td>
                 <td>Insurance</td>
                 <td>2024-09-01</td>
-                <td><span style="color: #0F172A; font-weight: 600; background: #F1F5F9; padding: 4px 8px; border-radius: 4px;">Expired (Blocked)</span></td>
+                <td><span style="color: #0F172A; font-weight: 600; background: #F1F5F9; padding: 4px 8px; border-radius: 4px;">Expired (blocked)</span></td>
                 <td>
                   <select style="padding: 4px 8px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 0.85rem;">
                     <option value="">Actions...</option>
@@ -861,54 +861,54 @@
         <div class="content-card">
           <div class="card-header" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px;">
             <div>
-              <h2>Analytics & Reports</h2>
+              <h2>Analytics & reports</h2>
               <p style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">View revenue, fleet usage, and performance metrics.</p>
             </div>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <button (click)="exportReport('pdf')" class="action-btn" style="background: #e2e8f0; color: #1e293b; border: none; font-weight: 600; padding: 8px 16px; border-radius: 6px;">📄 Export PDF</button>
-              <button (click)="exportReport('excel')" class="action-btn" style="background: #e2e8f0; color: #1e293b; border: none; font-weight: 600; padding: 8px 16px; border-radius: 6px;">📊 Export Excel</button>
-              <button (click)="exportReport('print')" class="action-btn" style="background: #0F172A; color: white; border: none; font-weight: 600; padding: 8px 16px; border-radius: 6px;">🖨️ Print</button>
+              <button (click)="exportReport('pdf')" class="action-btn" style="background: #e2e8f0; color: #1e293b; border: none; font-weight: 600; padding: 8px 16px; border-radius: 6px;">Export PDF</button>
+              <button (click)="exportReport('excel')" class="action-btn" style="background: #e2e8f0; color: #1e293b; border: none; font-weight: 600; padding: 8px 16px; border-radius: 6px;">Export Excel</button>
+              <button (click)="exportReport('print')" class="action-btn" style="background: #0F172A; color: white; border: none; font-weight: 600; padding: 8px 16px; border-radius: 6px;">Print</button>
             </div>
           </div>
           
           <div style="margin-top: 1.5rem; background: #f8fafc; padding: 1.5rem; border-radius: 8px; border: 1px solid #e2e8f0;">
             <div class="form-grid" style="margin-bottom: 0;">
               <div class="form-group">
-                <label>Report Type</label>
+                <label>Report type</label>
                 <select [(ngModel)]="reportType">
-                  <option value="trips">Trips Report</option>
-                  <option value="bookings">Bookings & Revenue</option>
+                  <option value="trips">Trips report</option>
+                  <option value="bookings">Bookings & revenue</option>
                   <option value="cancellations">Cancellations</option>
-                  <option value="popular-routes">Popular Routes</option>
-                  <option value="vehicle-usage">Vehicle Usage</option>
-                  <option value="driver-activity">Driver Activity</option>
+                  <option value="popular-routes">Popular routes</option>
+                  <option value="vehicle-usage">Vehicle usage</option>
+                  <option value="driver-activity">Driver activity</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Start Date</label>
+                <label>Start date</label>
                 <input type="date" [(ngModel)]="reportStartDate">
               </div>
               <div class="form-group">
-                <label>End Date</label>
+                <label>End date</label>
                 <input type="date" [(ngModel)]="reportEndDate">
               </div>
               <div class="form-group">
-                <label>Filter Route (Optional)</label>
+                <label>Filter route (optional)</label>
                 <select [(ngModel)]="reportRouteId">
-                  <option [ngValue]="null">All Routes</option>
+                  <option [ngValue]="null">All routes</option>
                   <option *ngFor="let route of routes" [value]="route.routeId">{{ route.routeName }}</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Filter Vehicle (Optional)</label>
+                <label>Filter vehicle (optional)</label>
                 <select [(ngModel)]="reportVehicleId">
-                  <option [ngValue]="null">All Vehicles</option>
+                  <option [ngValue]="null">All vehicles</option>
                   <option *ngFor="let vehicle of vehicles" [value]="vehicle.vehicleId">{{ vehicle.vehicleNumber }}</option>
                 </select>
               </div>
             </div>
             <div style="display: flex; justify-content: flex-start; margin-top: 1.5rem;">
-              <button (click)="generateReport()" class="add-btn" style="width: auto; padding: 10px 24px; font-size: 0.95rem;">Generate Data</button>
+              <button (click)="generateReport()" class="add-btn" style="width: auto; padding: 10px 24px; font-size: 0.95rem;">Generate data</button>
             </div>
           </div>
 
@@ -917,17 +917,17 @@
               <thead>
                 <tr *ngIf="reportType === 'popular-routes'">
                   <th>Route ID</th>
-                  <th>Total Bookings</th>
-                  <th>Total Revenue</th>
+                  <th>Total bookings</th>
+                  <th>Total revenue</th>
                 </tr>
                 <tr *ngIf="reportType === 'vehicle-usage'">
                   <th>Vehicle ID</th>
-                  <th>Trips Completed</th>
-                  <th>Total Distance</th>
+                  <th>Trips completed</th>
+                  <th>Total distance</th>
                 </tr>
                 <tr *ngIf="reportType === 'driver-activity'">
                   <th>Driver ID</th>
-                  <th>Trips Completed</th>
+                  <th>Trips completed</th>
                 </tr>
                 <tr *ngIf="['trips', 'bookings', 'cancellations'].includes(reportType)">
                   <th *ngFor="let key of reportData[0] | keyvalue">{{ key.key }}</th>
@@ -951,24 +951,24 @@
         <!-- ETA Stats Cards -->
         <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
           <div class="stat-card" style="padding: 1.25rem;">
-            <div class="stat-icon green" style="width: 48px; height: 48px; font-size: 1.25rem;">🎯</div>
+            <div class="stat-icon green" style="width: 48px; height: 48px; font-size: 1.25rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
             <div class="stat-info">
               <h3 style="font-size: 1.6rem; color: #0F172A;">{{ etaModelAccuracy || '94%' }}</h3>
-              <p>ETA Model Accuracy</p>
+              <p>ETA model accuracy</p>
             </div>
           </div>
           <div class="stat-card" style="padding: 1.25rem;">
             <div class="stat-icon orange" style="width: 48px; height: 48px; font-size: 1.25rem;">⏱️</div>
             <div class="stat-info">
               <h3 style="font-size: 1.6rem; color: #f59e0b;">+{{ etaAvgDelay || '12' }} min</h3>
-              <p>Avg System-wide Delay</p>
+              <p>Avg system-wide delay</p>
             </div>
           </div>
           <div class="stat-card" style="padding: 1.25rem;">
-            <div class="stat-icon purple" style="width: 48px; height: 48px; font-size: 1.25rem;">🚧</div>
+            <div class="stat-icon purple" style="width: 48px; height: 48px; font-size: 1.25rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.3 6.2a4.55 4.55 0 0 0 5.4 0"/><path d="M7.9 10.7c.9.8 2.4 1.3 4.1 1.3s3.2-.5 4.1-1.3"/><path d="M13.9 3.5a1.93 1.93 0 0 0-3.8-.1l-3 10c-.1.2-.1.4-.1.6 0 1.7 2.2 3 5 3s5-1.3 5-3c0-.2 0-.4-.1-.5Z"/><path d="m7.5 12.2-4.7 2.7c-.5.3-.8.7-.8 1.1s.3.8.8 1.1l7.6 4.5c.9.5 2.1.5 3 0l7.6-4.5c.7-.3 1-.7 1-1.1s-.3-.8-.8-1.1l-4.7-2.8"/></svg></div>
             <div class="stat-info">
-              <h3 style="font-size: 1.6rem; color: #8b5cf6;">Traffic</h3>
-              <p>Top Delay Factor</p>
+              <h3 style="font-size: 1.6rem; color: #0F766E;">Traffic</h3>
+              <p>Top delay factor</p>
             </div>
           </div>
         </div>
@@ -984,11 +984,11 @@
           <table class="data-table" style="margin-top: 1.5rem;">
             <thead>
               <tr>
-                <th>Trip ID & Route</th>
+                <th>Trip ID & route</th>
                 <th>Predicted ETA</th>
-                <th>Actual Arrival</th>
-                <th>Variance (Delay)</th>
-                <th>Primary Factor</th>
+                <th>Actual arrival</th>
+                <th>Variance (delay)</th>
+                <th>Primary factor</th>
               </tr>
             </thead>
             <tbody>
@@ -1004,14 +1004,14 @@
                 <td>3 hrs 10 mins</td>
                 <td>3 hrs 12 mins</td>
                 <td><span style="color: #0F172A; font-weight: 600;">+2 mins</span></td>
-                <td>Normal Traffic</td>
+                <td>Normal traffic</td>
               </tr>
               <tr>
                 <td><strong>#TRP-1035</strong><br><span style="font-size: 0.8rem; color: #64748b;">ISB to Bagh</span></td>
                 <td>4 hrs 00 mins</td>
                 <td>4 hrs 45 mins</td>
                 <td><span style="color: #0F172A; font-weight: 600;">+45 mins</span></td>
-                <td>Vehicle Breakdown</td>
+                <td>Vehicle breakdown</td>
               </tr>
             </tbody>
           </table>
@@ -1023,10 +1023,10 @@
         <div class="content-card">
           <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
             <div>
-              <h2>Organization Settings</h2>
+              <h2>Organization settings</h2>
               <p style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">Manage company profile, contact details, and branding.</p>
             </div>
-            <button (click)="updateSuperAdminFields()" class="action-btn" style="background: #0F172A; color: white; border: none; font-weight: 600; padding: 8px 16px; border-radius: 6px;">🔒 Super Admin Override</button>
+            <button (click)="updateSuperAdminFields()" class="action-btn" style="background: #0F172A; color: white; border: none; font-weight: 600; padding: 8px 16px; border-radius: 6px;">Super admin override</button>
           </div>
           
           <div *ngIf="orgProfile" style="margin-top: 2rem;">
@@ -1034,17 +1034,17 @@
               
               <!-- Left Col: Read-Only Info -->
               <div style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; border: 1px solid #e2e8f0;">
-                <h3 style="margin-bottom: 1rem; color: #334155; font-size: 1.1rem;">System Identity</h3>
+                <h3 style="margin-bottom: 1rem; color: #334155; font-size: 1.1rem;">System identity</h3>
                 <p style="margin-bottom: 0.5rem; color: #64748b; font-size: 0.9rem;">Organization ID</p>
                 <p style="margin-bottom: 1.5rem; font-weight: 600; color: #1e293b;">ORG-{{ orgProfile.organizationId }}</p>
                 
-                <p style="margin-bottom: 0.5rem; color: #64748b; font-size: 0.9rem;">Name & Location</p>
+                <p style="margin-bottom: 0.5rem; color: #64748b; font-size: 0.9rem;">Name & location</p>
                 <p style="margin-bottom: 1.5rem; font-weight: 600; color: #1e293b;">{{ orgProfile.organizationName }} <br> <span style="font-weight: 400; font-size: 0.85rem; color: #64748b;">{{ orgProfile.location }}</span></p>
                 
                 <p style="margin-bottom: 0.5rem; color: #64748b; font-size: 0.9rem;">Subdomain</p>
                 <p style="margin-bottom: 1.5rem; font-weight: 600; color: #0F172A;">{{ orgProfile.subdomain }}.ajktransport.com</p>
                 
-                <p style="margin-bottom: 0.5rem; color: #64748b; font-size: 0.9rem;">Platform Status</p>
+                <p style="margin-bottom: 0.5rem; color: #64748b; font-size: 0.9rem;">Platform status</p>
                 <span [ngStyle]="{'background': orgProfile.status === 'Active' ? '#10b981' : '#ef4444', 'color': 'white', 'padding': '4px 10px', 'border-radius': '99px', 'font-size': '0.85rem', 'font-weight': '600'}">
                   {{ orgProfile.status }}
                 </span>
@@ -1053,27 +1053,27 @@
               <!-- Right Col: Editable Profile -->
               <div class="form-grid">
                 <div class="form-group">
-                  <label>Contact Phone</label>
+                  <label>Contact phone</label>
                   <input type="text" [(ngModel)]="orgProfile.contactPhone">
                 </div>
                 <div class="form-group">
-                  <label>Contact Email</label>
+                  <label>Contact email</label>
                   <input type="email" [(ngModel)]="orgProfile.contactEmail">
                 </div>
                 <div class="form-group" style="grid-column: span 2;">
-                  <label>Physical Address</label>
+                  <label>Physical address</label>
                   <input type="text" [(ngModel)]="orgProfile.address">
                 </div>
                 <div class="form-group">
-                  <label>Logo URL (Brand)</label>
+                  <label>Logo URL (brand)</label>
                   <input type="text" [(ngModel)]="orgProfile.logoUrl">
                 </div>
                 <div class="form-group">
-                  <label>Office Hours</label>
+                  <label>Office hours</label>
                   <input type="text" [(ngModel)]="orgProfile.officeHours" placeholder="e.g. 9 AM - 6 PM">
                 </div>
                 <div class="form-group">
-                  <label>Default Language</label>
+                  <label>Default language</label>
                   <select [(ngModel)]="orgProfile.defaultLanguage">
                     <option value="English">English</option>
                     <option value="Urdu">Urdu</option>
@@ -1083,11 +1083,11 @@
               
             </div>
             <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; text-align: right;">
-              <button class="add-btn" (click)="updateOrganizationProfile()">Save Settings</button>
+              <button class="add-btn" (click)="updateOrganizationProfile()">Save settings</button>
             </div>
           </div>
           <div *ngIf="!orgProfile" class="empty-state">
-            <p>Loading Organization Profile...</p>
+            <p>Loading organization profile...</p>
           </div>
         </div>
       </div>
@@ -1099,69 +1099,69 @@
           <!-- Profile Card -->
           <div class="content-card">
             <div class="card-header">
-              <h2>My Profile</h2>
+              <h2>My profile</h2>
             </div>
             <div style="text-align: center; margin-top: 1.5rem; margin-bottom: 2rem;">
-              <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #0F172A, #3b82f6); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 600; margin: 0 auto 1rem auto; box-shadow: 0 4px 12px rgba(93, 135, 255, 0.3);">{{ userName.charAt(0).toUpperCase() }}</div>
+              <div style="width: 80px; height: 80px; background: #0F172A; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 600; margin: 0 auto 1rem auto; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);">{{ userName.charAt(0).toUpperCase() }}</div>
               <h3 style="margin-bottom: 0.25rem;">{{ myProfile?.name || userName }}</h3>
-              <p style="color: #64748b; font-size: 0.9rem;">Transport Admin</p>
+              <p style="color: #64748b; font-size: 0.9rem;">Transport admin</p>
             </div>
             
             <div *ngIf="myProfile">
               <div class="form-group">
-                <label>Full Name</label>
+                <label>Full name</label>
                 <input type="text" [(ngModel)]="myProfile.name">
               </div>
               <div class="form-group">
-                <label>Email Address</label>
+                <label>Email address</label>
                 <input type="email" [(ngModel)]="myProfile.email">
               </div>
               <div class="form-group">
-                <label>Phone Number</label>
+                <label>Phone number</label>
                 <input type="text" [(ngModel)]="myProfile.phone">
               </div>
             </div>
             
-            <button class="add-btn" style="width: 100%; margin-top: 1rem; padding: 12px 24px !important; height: auto !important; min-height: 48px !important; line-height: 1.5 !important;" (click)="updateMyProfile()">Save Profile</button>
-            <button class="action-btn" style="width: 100%; margin-top: 1rem; border: 1px solid #e2e8f0; background: white; color: #1e293b; padding: 12px 24px !important; height: auto !important; min-height: 48px !important; line-height: 1.5 !important; font-size: 0.95rem; justify-content: center; display: inline-flex; align-items: center;" (click)="changeMyPassword()">🔒 Change Password</button>
+            <button class="add-btn" style="width: 100%; margin-top: 1rem; padding: 12px 24px !important; height: auto !important; min-height: 48px !important; line-height: 1.5 !important;" (click)="updateMyProfile()">Save profile</button>
+            <button class="action-btn" style="width: 100%; margin-top: 1rem; border: 1px solid #e2e8f0; background: white; color: #1e293b; padding: 12px 24px !important; height: auto !important; min-height: 48px !important; line-height: 1.5 !important; font-size: 0.95rem; justify-content: center; display: inline-flex; align-items: center;" (click)="changeMyPassword()">Change password</button>
           </div>
 
           <!-- Notifications Center -->
           <div class="content-card">
             <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
               <div>
-                <h2>Notification Center</h2>
+                <h2>Notification center</h2>
                 <p style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">Live system alerts and reports.</p>
               </div>
-              <button (click)="chooseChannels()" class="action-btn" style="background: #e2e8f0; color: #1e293b; border: none; font-size: 0.85rem;">⚙️ Alert Preferences</button>
+              <button (click)="chooseChannels()" class="action-btn" style="background: #e2e8f0; color: #1e293b; border: none; font-size: 0.85rem;">Alert preferences</button>
             </div>
             
             <div style="margin-top: 1.5rem;">
               <!-- Dummy Notifications -->
               <div style="display: flex; gap: 1rem; padding: 1rem; border-bottom: 1px solid #f1f5f9; align-items: flex-start; background: #f8fafc; border-left: 3px solid #e74c3c;">
-                <div style="font-size: 1.5rem;">🚨</div>
+                <div style="font-size: 1.5rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z"/><path d="M12 2v2"/><path d="m4.9 6.3 1.4 1.4"/><path d="m19.1 6.3-1.4 1.4"/></svg></div>
                 <div style="flex: 1;">
-                  <h4 style="margin: 0 0 0.25rem 0; color: #1e293b;">Vehicle Document Expiring!</h4>
+                  <h4 style="margin: 0 0 0.25rem 0; color: #1e293b;">Vehicle document expiring</h4>
                   <p style="margin: 0; color: #64748b; font-size: 0.9rem;">The Insurance for Vehicle AJK-1111 expires in 7 days.</p>
                   <span style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem; display: block;">Just now</span>
                 </div>
-                <button style="border: none; background: none; color: #0F172A; font-size: 0.85rem; font-weight: 600; cursor: pointer;">Mark Read</button>
+                <button style="border: none; background: none; color: #0F172A; font-size: 0.85rem; font-weight: 600; cursor: pointer;">Mark read</button>
               </div>
               
               <div style="display: flex; gap: 1rem; padding: 1rem; border-bottom: 1px solid #f1f5f9; align-items: flex-start; background: #f8fafc; border-left: 3px solid #f59e0b;">
-                <div style="font-size: 1.5rem;">⚠️</div>
+                <div style="font-size: 1.5rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
                 <div style="flex: 1;">
-                  <h4 style="margin: 0 0 0.25rem 0; color: #1e293b;">New Driver Complaint</h4>
+                  <h4 style="margin: 0 0 0.25rem 0; color: #1e293b;">New driver complaint</h4>
                   <p style="margin: 0; color: #64748b; font-size: 0.9rem;">Driver Ali Raza (Trip TRP-1040) reported a mechanical issue.</p>
                   <span style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem; display: block;">2 hours ago</span>
                 </div>
-                <button style="border: none; background: none; color: #0F172A; font-size: 0.85rem; font-weight: 600; cursor: pointer;">Mark Read</button>
+                <button style="border: none; background: none; color: #0F172A; font-size: 0.85rem; font-weight: 600; cursor: pointer;">Mark read</button>
               </div>
 
               <div style="display: flex; gap: 1rem; padding: 1rem; border-bottom: 1px solid #f1f5f9; align-items: flex-start;">
-                <div style="font-size: 1.5rem;">✅</div>
+                <div style="font-size: 1.5rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
                 <div style="flex: 1;">
-                  <h4 style="margin: 0 0 0.25rem 0; color: #1e293b;">Trip Completed</h4>
+                  <h4 style="margin: 0 0 0.25rem 0; color: #1e293b;">Trip completed</h4>
                   <p style="margin: 0; color: #64748b; font-size: 0.9rem;">Trip TRP-1033 arrived safely in Islamabad.</p>
                   <span style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.5rem; display: block;">Yesterday</span>
                 </div>
@@ -1178,18 +1178,18 @@
         <!-- ALL SCHEDULES SUB-TAB -->
         <div *ngIf="activeScheduleSubTab === 'all'" class="content-card">
           <div class="card-header">
-            <h2>Active Schedules</h2>
+            <h2>Active schedules</h2>
             <p style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">Repeating departure patterns that generate trips automatically.</p>
           </div>
           <table class="data-table" *ngIf="timings.length > 0">
             <thead>
               <tr>
                 <th>Route</th>
-                <th>Departure Time</th>
-                <th>Operating Days</th>
-                <th>Default Vehicle</th>
-                <th>Default Driver</th>
-                <th>Valid From/To</th>
+                <th>Departure time</th>
+                <th>Operating days</th>
+                <th>Default vehicle</th>
+                <th>Default driver</th>
+                <th>Valid from/to</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -1198,9 +1198,9 @@
               <tr *ngFor="let timing of timings">
                 <td><strong>{{ getRouteName(timing.routeId) }}</strong></td>
                 <td>{{ timing.departureTime }}</td>
-                <td>Mon, Wed, Fri</td>
+                <td>Mon, wed, fri</td>
                 <td>{{ getVehicleNumber(timing.vehicleId) }}</td>
-                <td>Ali Khan</td>
+                <td>Ali khan</td>
                 <td><span style="color: #64748b; font-size: 0.85rem;">2024-01-01 <br> 2024-12-31</span></td>
                 <td><span style="color: #0F172A; font-weight: 600; background: #F8FAFC; padding: 4px 8px; border-radius: 4px;">Active</span></td>
                 <td>
@@ -1215,33 +1215,33 @@
             </tbody>
           </table>
           <div class="empty-state" *ngIf="timings.length === 0">
-            <p>No schedules added yet. Add your first pattern above!</p>
+            <p>No schedules added yet. Add your first pattern above</p>
           </div>
         </div>
 
         <!-- ADD SCHEDULE SUB-TAB -->
         <div *ngIf="activeScheduleSubTab === 'add'" class="content-card">
           <div class="card-header">
-            <h2>Create New Schedule</h2>
+            <h2>Create new schedule</h2>
             <p style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">The same vehicle or driver cannot have overlapping schedules.</p>
           </div>
           <form (ngSubmit)="addTiming()">
             
-            <h4 style="margin: 1.5rem 0 1rem; color: #334155;">Schedule Definition</h4>
+            <h4 style="margin: 1.5rem 0 1rem; color: #334155;">Schedule definition</h4>
             <div class="form-grid">
               <div class="form-group">
-                <label>Select Route *</label>
+                <label>Select route *</label>
                 <select [(ngModel)]="selectedRouteId" name="selectedRouteId" required>
-                  <option value="0">Select Route</option>
+                  <option value="0">Select route</option>
                   <option *ngFor="let route of routes" [value]="route.routeId">{{ route.routeName }} ({{ route.startPoint }} - {{ route.endPoint }})</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Departure Time *</label>
+                <label>Departure time *</label>
                 <input [(ngModel)]="departureTime" name="departureTime" type="time" required>
               </div>
               <div class="form-group" style="grid-column: span 2;">
-                <label>Operating Days *</label>
+                <label>Operating days *</label>
                 <div style="display: flex; gap: 10px; margin-top: 5px;">
                   <label style="display: flex; align-items: center; gap: 5px;"><input type="checkbox" checked> Mon</label>
                   <label style="display: flex; align-items: center; gap: 5px;"><input type="checkbox" checked> Tue</label>
@@ -1254,28 +1254,28 @@
               </div>
             </div>
 
-            <h4 style="margin: 2rem 0 1rem; color: #334155;">Assignments & Validity</h4>
+            <h4 style="margin: 2rem 0 1rem; color: #334155;">Assignments & validity</h4>
             <div class="form-grid">
               <div class="form-group">
-                <label>Default Vehicle *</label>
+                <label>Default vehicle *</label>
                 <select [(ngModel)]="selectedVehicleId" name="selectedVehicleId" required>
-                  <option value="0">Select Vehicle</option>
+                  <option value="0">Select vehicle</option>
                   <option *ngFor="let vehicle of vehicles" [value]="vehicle.vehicleId">{{ vehicle.vehicleNumber }} - {{ vehicle.vehicleType }}</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Default Driver *</label>
+                <label>Default driver *</label>
                 <select [(ngModel)]="scheduleDriverId" name="scheduleDriverId" required>
-                  <option value="0">Select Driver</option>
+                  <option value="0">Select driver</option>
                   <option *ngFor="let driver of drivers" [value]="driver.id">{{ driver.name }} ({{ driver.licenseNumber }})</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Valid From *</label>
+                <label>Valid from *</label>
                 <input [(ngModel)]="scheduleValidFrom" name="scheduleValidFrom" type="date" required>
               </div>
               <div class="form-group">
-                <label>Valid To *</label>
+                <label>Valid to *</label>
                 <input [(ngModel)]="scheduleValidTo" name="scheduleValidTo" type="date" required>
               </div>
               <div class="form-group">
@@ -1288,7 +1288,7 @@
             </div>
             
             <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; display: flex; gap: 1rem;">
-              <button type="submit" class="add-btn">Create Schedule</button>
+              <button type="submit" class="add-btn">Create schedule</button>
               <button type="button" class="add-btn" style="background: #f1f5f9; color: #475569;" (click)="activeScheduleSubTab = 'all'">Cancel</button>
             </div>
           </form>
@@ -1300,45 +1300,45 @@
       <div *ngIf="activeTab === 'fares'">
         <div class="content-card">
           <div class="card-header">
-            <h2>Add New Fare</h2>
+            <h2>Add new fare</h2>
           </div>
           <form (ngSubmit)="addFare()">
             <div class="form-grid">
               <div class="form-group">
-                <label>Select Route</label>
+                <label>Select route</label>
                 <select [(ngModel)]="fareRouteId" name="fareRouteId" required>
-                  <option value="0">Select Route</option>
+                  <option value="0">Select route</option>
                   <option *ngFor="let route of routes" [value]="route.routeId">{{ route.routeName }} ({{ route.startPoint }} - {{ route.endPoint }})</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Passenger Type</label>
+                <label>Passenger type</label>
                 <select [(ngModel)]="passengerType" name="passengerType" required>
-                  <option value="">Select Type</option>
+                  <option value="">Select type</option>
                   <option value="Adult">Adult</option>
                   <option value="Child">Child</option>
                   <option value="Student">Student</option>
-                  <option value="Senior">Senior Citizen</option>
+                  <option value="Senior">Senior citizen</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Fare Amount (Rs.)</label>
+                <label>Fare amount (rs.)</label>
                 <input [(ngModel)]="fareAmount" name="fareAmount" type="number" placeholder="e.g., 500" required>
               </div>
             </div>
-            <button type="submit" class="add-btn">➕ Add Fare</button>
+            <button type="submit" class="add-btn">Add fare</button>
           </form>
         </div>
 
         <div class="content-card">
           <div class="card-header">
-            <h2>All Fares</h2>
+            <h2>All fares</h2>
           </div>
           <table class="data-table" *ngIf="fares.length > 0">
             <thead>
               <tr>
                 <th>Route</th>
-                <th>Passenger Type</th>
+                <th>Passenger type</th>
                 <th>Amount</th>
                 <th>Action</th>
               </tr>
@@ -1348,12 +1348,12 @@
                 <td><strong>{{ getRouteName(fare.routeId) }}</strong></td>
                 <td>{{ fare.passengerType }}</td>
                 <td>Rs. {{ fare.amount }}</td>
-                <td><button class="action-btn" (click)="deleteFare(fare.fareId)">🗑️ Delete</button></td>
+                <td><button class="action-btn" (click)="deleteFare(fare.fareId)">Delete</button></td>
               </tr>
             </tbody>
           </table>
           <div class="empty-state" *ngIf="fares.length === 0">
-            <p>No fares added yet. Add your first fare above!</p>
+            <p>No fares added yet. Add your first fare above</p>
           </div>
         </div>
       </div>
@@ -1366,7 +1366,7 @@
         <!-- ALL DRIVERS SUB-TAB -->
         <div *ngIf="activeDriverSubTab === 'all'" class="content-card">
           <div class="card-header">
-            <h2>Drivers List</h2>
+            <h2>Drivers list</h2>
           </div>
           <table class="data-table" *ngIf="drivers.length > 0">
             <thead>
@@ -1385,7 +1385,7 @@
               <tr *ngFor="let driver of drivers">
                 <td>
                   <div style="display: flex; align-items: center; gap: 10px;">
-                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #475569;">
+                    <div style="width: 32px; height: 32px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #475569;">
                       {{ driver.name.charAt(0) }}
                     </div>
                     <strong>{{ driver.name }}</strong>
@@ -1394,7 +1394,7 @@
                 <td>{{ driver.phone }}</td>
                 <td>{{ driver.licenseNumber || 'N/A' }}</td>
                 <td>2028-05-15</td>
-                <td>Not Assigned</td>
+                <td>Not assigned</td>
                 <td>2024-01-10</td>
                 <td>
                   <span style="background: #F8FAFC; color: #1e8e3e; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">Active</span>
@@ -1406,7 +1406,7 @@
                     <option value="view">View details</option>
                     <option value="assign">Assign vehicle</option>
                     <option value="history">Trip history</option>
-                    <option value="deactivate">Deactivate (Soft Delete)</option>
+                    <option value="deactivate">Deactivate (soft delete)</option>
                   </select>
                 </td>
               </tr>
@@ -1420,71 +1420,71 @@
         <!-- ADD DRIVER SUB-TAB -->
         <div *ngIf="activeDriverSubTab === 'add'" class="content-card">
           <div class="card-header">
-            <h2>Add New Driver</h2>
+            <h2>Add new driver</h2>
             <p style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">Saving creates a user account with role DRIVER automatically.</p>
           </div>
           <form (ngSubmit)="addDriver()">
             
-            <h4 style="margin: 1.5rem 0 1rem; color: #334155;">Personal Information</h4>
+            <h4 style="margin: 1.5rem 0 1rem; color: #334155;">Personal information</h4>
             <div class="form-grid">
               <div class="form-group">
-                <label>Full Name *</label>
+                <label>Full name *</label>
                 <input [(ngModel)]="driverName" name="driverName" required>
               </div>
               <div class="form-group">
-                <label>Phone Number *</label>
+                <label>Phone number *</label>
                 <input [(ngModel)]="driverPhone" name="driverPhone" required>
               </div>
               <div class="form-group">
-                <label>ID Number (CNIC) *</label>
+                <label>ID number (CNIC) *</label>
                 <input [(ngModel)]="driverIdNumber" name="driverIdNumber" required>
               </div>
               <div class="form-group">
-                <label>Home Address</label>
+                <label>Home address</label>
                 <input [(ngModel)]="driverAddress" name="driverAddress">
               </div>
               <div class="form-group">
-                <label>Emergency Contact</label>
+                <label>Emergency contact</label>
                 <input [(ngModel)]="driverEmergencyContact" name="driverEmergencyContact">
               </div>
               <div class="form-group">
-                <label>Profile Photo</label>
+                <label>Profile photo</label>
                 <input type="file" accept="image/*" style="padding: 0.5rem; background: white;">
               </div>
             </div>
 
-            <h4 style="margin: 2rem 0 1rem; color: #334155;">Licence Details</h4>
+            <h4 style="margin: 2rem 0 1rem; color: #334155;">Licence details</h4>
             <div class="form-grid">
               <div class="form-group">
-                <label>Licence Number *</label>
+                <label>Licence number *</label>
                 <input [(ngModel)]="driverLicense" name="driverLicense" required>
               </div>
               <div class="form-group">
-                <label>Licence Type</label>
+                <label>Licence type</label>
                 <select [(ngModel)]="driverLicenseType" name="driverLicenseType">
-                  <option value="LTV">LTV (Light Transport Vehicle)</option>
-                  <option value="HTV">HTV (Heavy Transport Vehicle)</option>
-                  <option value="PSV">PSV (Public Service Vehicle)</option>
+                  <option value="LTV">LTV (light Transport vehicle)</option>
+                  <option value="HTV">HTV (heavy Transport vehicle)</option>
+                  <option value="PSV">PSV (public service vehicle)</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Issue Date</label>
+                <label>Issue date</label>
                 <input [(ngModel)]="driverLicenseIssueDate" name="driverLicenseIssueDate" type="date">
               </div>
               <div class="form-group">
-                <label>Expiry Date *</label>
+                <label>Expiry date *</label>
                 <input [(ngModel)]="driverLicenseExpiryDate" name="driverLicenseExpiryDate" type="date" required>
               </div>
               <div class="form-group" style="grid-column: span 2;">
-                <label>Licence Upload (PDF/Image)</label>
+                <label>Licence upload (pdf/image)</label>
                 <input type="file" style="padding: 0.5rem; background: white; width: 100%; max-width: 400px;">
               </div>
             </div>
 
-            <h4 style="margin: 2rem 0 1rem; color: #334155;">Account Setup</h4>
+            <h4 style="margin: 2rem 0 1rem; color: #334155;">Account setup</h4>
             <div class="form-grid">
               <div class="form-group">
-                <label>Login Email *</label>
+                <label>Login email *</label>
                 <input [(ngModel)]="driverEmail" name="driverEmail" type="email" required>
               </div>
               <div class="form-group">
@@ -1492,7 +1492,7 @@
                 <input [(ngModel)]="driverPassword" name="driverPassword" type="password" placeholder="Leave blank to auto-generate">
               </div>
               <div class="form-group">
-                <label>Joining Date *</label>
+                <label>Joining date *</label>
                 <input [(ngModel)]="driverJoiningDate" name="driverJoiningDate" type="date" required>
               </div>
               <div class="form-group">
@@ -1505,7 +1505,7 @@
             </div>
 
             <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; display: flex; gap: 1rem;">
-              <button type="submit" class="add-btn">Create Driver Profile</button>
+              <button type="submit" class="add-btn">Create driver profile</button>
               <button type="button" class="add-btn add-btn-secondary" (click)="activeDriverSubTab = 'all'">Cancel</button>
             </div>
           </form>
@@ -1514,7 +1514,7 @@
         <!-- ALERTS SUB-TAB -->
         <div *ngIf="activeDriverSubTab === 'alerts'" class="content-card">
           <div class="card-header">
-            <h2 style="color: #0F172A;">Licence Expiry Alerts</h2>
+            <h2 style="color: #0F172A;">Licence expiry alerts</h2>
             <p>Drivers with expired licences cannot be assigned to upcoming trips.</p>
           </div>
           
@@ -1531,7 +1531,7 @@
         <!-- ACTIVE ADVISORIES -->
         <div *ngIf="activeAdvisorySubTab === 'active'" class="content-card">
           <div class="card-header">
-            <h2>Current Road Closures & Hazards</h2>
+            <h2>Current road closures & hazards</h2>
             <p style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">Active advisories flag affected trips, update ETAs, and notify drivers.</p>
           </div>
           
@@ -1540,9 +1540,9 @@
               <tr>
                 <th>Road/Segment</th>
                 <th>Reason</th>
-                <th>Started At</th>
-                <th>Est. Reopening</th>
-                <th>Affected Routes</th>
+                <th>Started at</th>
+                <th>Est. reopening</th>
+                <th>Affected routes</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -1551,16 +1551,16 @@
               <tr style="background: #fff5f5;">
                 <td><strong>Kohala - Muzaffarabad</strong><br><span style="font-size: 0.8rem; color: #718096;">Source: NHA</span></td>
                 <td><span style="background: #F1F5F9; color: #9b2c2c; padding: 3px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 600;">Landslide</span></td>
-                <td>Oct 5, 08:00 AM</td>
-                <td>Oct 6, 12:00 PM</td>
+                <td>Oct 5, 08:00 am</td>
+                <td>Oct 6, 12:00 pm</td>
                 <td>Rawalpindi Express<br><span style="font-size: 0.8rem; color: #0F172A;">(3 trips affected)</span></td>
                 <td><span style="color: #0F172A; font-weight: 600;">Active</span></td>
                 <td>
                   <select style="padding: 4px 8px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 0.85rem;">
                     <option value="">Actions...</option>
-                    <option value="edit">Edit Advisory</option>
+                    <option value="edit">Edit advisory</option>
                     <option value="link">Link to more routes</option>
-                    <option value="delay">Delay/Cancel Trips</option>
+                    <option value="delay">Delay/cancel trips</option>
                     <option value="notify">Notify booked passengers</option>
                     <option value="close">Close advisory (Resolved)</option>
                   </select>
@@ -1573,7 +1573,7 @@
         <!-- ADD ADVISORY -->
         <div *ngIf="activeAdvisorySubTab === 'add'" class="content-card">
           <div class="card-header">
-            <h2>Log Road Advisory</h2>
+            <h2>Log road advisory</h2>
           </div>
           <form (ngSubmit)="activeAdvisorySubTab = 'active'">
             <div class="form-grid">
@@ -1582,10 +1582,10 @@
                 <input type="text" placeholder="e.g. Murree Expressway (Km 15-20)" required>
               </div>
               <div class="form-group">
-                <label>Hazard Reason *</label>
+                <label>Hazard reason *</label>
                 <select required>
                   <option value="Landslide">Landslide</option>
-                  <option value="Snow">Heavy Snow</option>
+                  <option value="Snow">Heavy snow</option>
                   <option value="Flood">Flooding</option>
                   <option value="Accident">Accident</option>
                   <option value="Construction">Construction/Repairs</option>
@@ -1593,20 +1593,20 @@
                 </select>
               </div>
               <div class="form-group">
-                <label>Information Source</label>
+                <label>Information source</label>
                 <input type="text" placeholder="e.g. Traffic Police, NHA, Driver Report">
               </div>
               <div class="form-group">
-                <label>Started At *</label>
+                <label>Started at *</label>
                 <input type="datetime-local" required>
               </div>
               <div class="form-group">
-                <label>Expected Reopening</label>
+                <label>Expected reopening</label>
                 <input type="datetime-local">
               </div>
               
               <div class="form-group" style="grid-column: span 2;">
-                <label>Link Affected Routes</label>
+                <label>Link affected routes</label>
                 <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 8px;">Select which routes are blocked or delayed by this hazard. Trips on these routes will be flagged.</p>
                 <select multiple style="height: 100px;">
                   <option *ngFor="let route of routes" [value]="route.routeId">{{ route.routeName }} ({{ route.startPoint }} - {{ route.endPoint }})</option>
@@ -1615,7 +1615,7 @@
             </div>
             
             <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; display: flex; gap: 1rem;">
-              <button type="submit" class="add-btn" style="background: #0F172A;">Log Advisory & Flag Trips</button>
+              <button type="submit" class="add-btn" style="background: #0F172A;">Log advisory & flag trips</button>
               <button type="button" class="add-btn" style="background: #f1f5f9; color: #475569;" (click)="activeAdvisorySubTab = 'active'">Cancel</button>
             </div>
           </form>
@@ -1630,24 +1630,19 @@
         <!-- UPCOMING / COMPLETED / CANCELLED TABLE VIEW -->
         <div *ngIf="activeTripSubTab !== 'add' && activeTripSubTab !== 'live'" class="content-card">
           <div class="card-header">
-            <h2 *ngIf="activeTripSubTab === 'upcoming'">Scheduled & Upcoming Trips</h2>
-            <h2 *ngIf="activeTripSubTab === 'completed'">Completed Trips</h2>
-            <h2 *ngIf="activeTripSubTab === 'cancelled'">Cancelled Trips</h2>
-          </div>
-          
-          <!-- Alert Banner for Trips -->
-          <div *ngIf="activeTripSubTab === 'upcoming'" style="background: #F8FAFC; border-left: 4px solid #0F172A; border: 1px solid #E2E8F0; padding: 12px 16px; margin-bottom: 20px; border-radius: 0 4px 4px 0;">
-            <p style="color: #0F172A; font-weight: 600; font-size: 0.9rem;">⚠️ 3 trips are affected by active road advisories.</p>
+            <h2 *ngIf="activeTripSubTab === 'upcoming'">Scheduled & upcoming trips</h2>
+            <h2 *ngIf="activeTripSubTab === 'completed'">Completed trips</h2>
+            <h2 *ngIf="activeTripSubTab === 'cancelled'">Cancelled trips</h2>
           </div>
 
           <table class="data-table" *ngIf="trips.length > 0">
             <thead>
               <tr>
                 <th>Trip ID</th>
-                <th>Date & Time</th>
+                <th>Date & time</th>
                 <th>Route</th>
-                <th>Vehicle & Driver</th>
-                <th>Booked / Total</th>
+                <th>Vehicle & driver</th>
+                <th>Booked / total</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -1668,9 +1663,9 @@
                 <td>
                   <select style="padding: 4px 8px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 0.85rem;" (change)="handleTripAction($event, trip.tripId)">
                     <option value="">Actions...</option>
-                    <option value="view">👥 View Bookings</option>
-                    <option value="modify" *ngIf="activeTripSubTab === 'upcoming'">✏️ Modify/Reassign</option>
-                    <option value="cancel" *ngIf="activeTripSubTab === 'upcoming'">🚫 Cancel Trip</option>
+                    <option value="view">View bookings</option>
+                    <option value="modify" *ngIf="activeTripSubTab === 'upcoming'">Modify/Reassign</option>
+                    <option value="cancel" *ngIf="activeTripSubTab === 'upcoming'">Cancel trip</option>
                   </select>
                 </td>
               </tr>
@@ -1692,22 +1687,18 @@
                   <h3 style="margin: 0; color: #1e293b; font-size: 1.1rem;">Muzaffarabad Express</h3>
                   <p style="margin: 0; color: #64748b; font-size: 0.85rem;">#TRP-1042 &bull; Vehicle AJK-1111</p>
                 </div>
-                <span style="background: #0F172A; color: white; padding: 4px 10px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; animation: pulse 2s infinite;">Live</span>
+                <span style="background: #0F172A; color: white; padding: 4px 10px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; animation: none;">Live</span>
               </div>
               <div style="padding: 20px;">
                 <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
                   <div>
-                    <p style="margin: 0; color: #64748b; font-size: 0.85rem;">Started At</p>
+                    <p style="margin: 0; color: #64748b; font-size: 0.85rem;">Started at</p>
                     <p style="margin: 0; font-weight: 600; color: #334155;">08:15 AM</p>
                   </div>
                   <div style="text-align: right;">
                     <p style="margin: 0; color: #64748b; font-size: 0.85rem;">Predicted ETA</p>
                     <p style="margin: 0; font-weight: 600; color: #0F172A;">11:45 AM</p>
                   </div>
-                </div>
-                
-                <div style="background: #fff5f5; border: 1px solid #fed7d7; padding: 10px; border-radius: 8px; margin-bottom: 15px;">
-                  <p style="margin: 0; color: #0F172A; font-size: 0.85rem; font-weight: 600;">⚠️ +20m Delay: Landslide Advisory Active</p>
                 </div>
 
                 <div style="display: flex; justify-content: space-between; position: relative; margin-top: 30px; padding-top: 20px;">
@@ -1718,21 +1709,21 @@
                   <div style="position: relative; z-index: 2; text-align: center; flex: 1;">
                     <div style="width: 10px; height: 10px; border-radius: 50%; background: #0F172A; margin: -25px auto 10px auto;"></div>
                     <p style="margin: 0; font-size: 0.85rem; color: #64748b;">Origin</p>
-                    <p style="margin: 0; font-weight: 600; font-size: 0.85rem;">MZD Terminal<br><span style="color: #0F172A; font-size: 0.8rem;">(Departed)</span></p>
+                    <p style="margin: 0; font-weight: 600; font-size: 0.85rem;">MZD terminal<br><span style="color: #0F172A; font-size: 0.8rem;">(Departed)</span></p>
                   </div>
                   
                   <!-- Last Stop -->
                   <div style="position: relative; z-index: 2; text-align: center; flex: 1;">
                     <div style="width: 10px; height: 10px; border-radius: 50%; background: #0F172A; margin: -25px auto 10px auto;"></div>
-                    <p style="margin: 0; font-size: 0.85rem; color: #64748b;">Last Stop</p>
-                    <p style="margin: 0; font-weight: 600; font-size: 0.85rem;">Kohala Bridge<br><span style="color: #0F172A; font-size: 0.8rem;">(09:30 AM)</span></p>
+                    <p style="margin: 0; font-size: 0.85rem; color: #64748b;">Last stop</p>
+                    <p style="margin: 0; font-weight: 600; font-size: 0.85rem;">Kohala bridge<br><span style="color: #0F172A; font-size: 0.8rem;">(09:30 AM)</span></p>
                   </div>
                   
                   <!-- Next Stop -->
                   <div style="position: relative; z-index: 2; text-align: center; flex: 1;">
-                    <div style="width: 10px; height: 10px; border-radius: 50%; background: #0F172A; box-shadow: 0 0 0 3px rgba(93, 135, 255, 0.2); margin: -25px auto 10px auto;"></div>
-                    <p style="margin: 0; font-size: 0.85rem; color: #64748b;">Next Stop</p>
-                    <p style="margin: 0; font-weight: 600; font-size: 0.85rem;">Murree Toll<br><span style="color: #f59e0b; font-size: 0.8rem;">(ETA 10:45)</span></p>
+                    <div style="width: 10px; height: 10px; border-radius: 50%; background: #0F172A; box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12); margin: -25px auto 10px auto;"></div>
+                    <p style="margin: 0; font-size: 0.85rem; color: #64748b;">Next stop</p>
+                    <p style="margin: 0; font-weight: 600; font-size: 0.85rem;">Murree toll<br><span style="color: #f59e0b; font-size: 0.8rem;">(ETA 10:45)</span></p>
                   </div>
                 </div>
               </div>
@@ -1744,44 +1735,44 @@
         <!-- CREATE TRIP TAB -->
         <div *ngIf="activeTripSubTab === 'add'" class="content-card">
           <div class="card-header">
-            <h2>Manual Trip Override</h2>
+            <h2>Manual trip override</h2>
             <p style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">Trips are normally auto-generated from Schedules. Use this to create manual extra trips.</p>
           </div>
           <form (ngSubmit)="addTrip()">
             <div class="form-grid">
               <div class="form-group">
-                <label>Select Route *</label>
+                <label>Select route *</label>
                 <select [(ngModel)]="tripRouteId" name="tripRouteId" required>
-                  <option value="0">Select Route</option>
+                  <option value="0">Select route</option>
                   <option *ngFor="let route of routes" [value]="route.routeId">{{ route.routeName }} ({{ route.startPoint }} - {{ route.endPoint }})</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Select Driver *</label>
+                <label>Select driver *</label>
                 <select [(ngModel)]="tripDriverId" name="tripDriverId" required>
-                  <option value="0">Select Driver</option>
+                  <option value="0">Select driver</option>
                   <option *ngFor="let driver of drivers" [value]="driver.id">{{ driver.name }}</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Select Vehicle *</label>
+                <label>Select vehicle *</label>
                 <select [(ngModel)]="tripVehicleId" name="tripVehicleId" required>
-                  <option value="0">Select Vehicle</option>
+                  <option value="0">Select vehicle</option>
                   <option *ngFor="let vehicle of vehicles" [value]="vehicle.vehicleId">{{ vehicle.vehicleNumber }} (Cap: 40)</option>
                 </select>
                 <p style="font-size: 0.75rem; color: #0F172A; margin-top: 4px;">Validation: Vehicle capacity cannot be lower than existing bookings.</p>
               </div>
               <div class="form-group">
-                <label>Travel Date *</label>
+                <label>Travel date *</label>
                 <input [(ngModel)]="tripDate" name="tripDate" type="date" required>
               </div>
               <div class="form-group">
-                <label>Planned Departure *</label>
+                <label>Planned departure *</label>
                 <input [(ngModel)]="tripDeparture" name="tripDeparture" type="time" required>
               </div>
             </div>
             <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0;">
-              <button type="submit" class="add-btn">➕ Schedule Extra Trip</button>
+              <button type="submit" class="add-btn">Schedule extra trip</button>
             </div>
           </form>
         </div>
@@ -1794,56 +1785,56 @@
         <!-- ALL BOOKINGS -->
         <div *ngIf="activeBookingSubTab === 'all'" class="content-card">
           <div class="card-header">
-            <h2>Passenger Bookings Master</h2>
+            <h2>Passenger bookings master</h2>
             <p style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">Manage tickets, modifications, and cancellations.</p>
           </div>
           <table class="data-table">
             <thead>
               <tr>
-                <th>Booking ID / Code</th>
+                <th>Booking ID / code</th>
                 <th>Passenger</th>
-                <th>Trip & Date</th>
+                <th>Trip & date</th>
                 <th>Seat(s)</th>
                 <th>Boarding &rarr; Drop-off</th>
-                <th>Fare & Payment</th>
+                <th>Fare & payment</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>#BKG-509</strong><br><span style="font-family: monospace; color: #64748b;">TX-A12X9</span></td>
-                <td>Saad Ahmed<br><span style="color: #64748b; font-size: 0.8rem;">0300-1234567</span></td>
+                <td><strong>#BKG-509</strong><br><span style="font-family: monospace; color: #64748b;">TX-a12x9</span></td>
+                <td>Saad ahmed<br><span style="color: #64748b; font-size: 0.8rem;">0300-1234567</span></td>
                 <td>TRP-1042<br><span style="color: #64748b; font-size: 0.8rem;">Oct 5, 2024</span></td>
                 <td><strong>3, 4</strong></td>
                 <td>Muzaffarabad<br>&darr;<br>Islamabad</td>
-                <td>Rs. 1000<br><span style="color: #0F172A; font-size: 0.8rem; font-weight: 600;">Paid (Card)</span></td>
+                <td>Rs. 1000<br><span style="color: #0F172A; font-size: 0.8rem; font-weight: 600;">Paid (card)</span></td>
                 <td><span style="color: #0F172A; font-weight: 600; background: #F8FAFC; padding: 4px 8px; border-radius: 4px;">Confirmed</span></td>
                 <td>
                   <select style="padding: 4px 8px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 0.85rem;" (change)="handleBookingAction($event, 509)">
                     <option value="">Actions...</option>
-                    <option value="view">View Details</option>
-                    <option value="move">Modify (Move Seat/Trip)</option>
-                    <option value="cancel">Cancel Booking</option>
-                    <option value="pdf">⬇️ Download PDF</option>
+                    <option value="view">View details</option>
+                    <option value="move">Modify (move seat/trip)</option>
+                    <option value="cancel">Cancel booking</option>
+                    <option value="pdf">⬇️ download PDF</option>
                   </select>
                 </td>
               </tr>
               <tr>
-                <td><strong>#BKG-510</strong><br><span style="font-family: monospace; color: #64748b;">TX-B89L2</span></td>
-                <td>Bilal Khan<br><span style="color: #64748b; font-size: 0.8rem;">0333-9876543</span></td>
+                <td><strong>#BKG-510</strong><br><span style="font-family: monospace; color: #64748b;">TX-b89l2</span></td>
+                <td>Bilal khan<br><span style="color: #64748b; font-size: 0.8rem;">0333-9876543</span></td>
                 <td>TRP-1045<br><span style="color: #64748b; font-size: 0.8rem;">Oct 6, 2024</span></td>
                 <td><strong>12</strong></td>
                 <td>Kohala<br>&darr;<br>Rawalpindi</td>
-                <td>Rs. 450<br><span style="color: #f59e0b; font-size: 0.8rem; font-weight: 600;">Pending (Cash)</span></td>
+                <td>Rs. 450<br><span style="color: #f59e0b; font-size: 0.8rem; font-weight: 600;">Pending (cash)</span></td>
                 <td><span style="color: #2980b9; font-weight: 600; background: #F8FAFC; padding: 4px 8px; border-radius: 4px;">Reserved</span></td>
                 <td>
                   <select style="padding: 4px 8px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 0.85rem;" (change)="handleBookingAction($event, 510)">
                     <option value="">Actions...</option>
-                    <option value="view">View Details</option>
-                    <option value="move">Modify (Move Seat/Trip)</option>
-                    <option value="cancel">Cancel Booking</option>
-                    <option value="pdf">⬇️ Download PDF</option>
+                    <option value="view">View details</option>
+                    <option value="move">Modify (move seat/trip)</option>
+                    <option value="cancel">Cancel booking</option>
+                    <option value="pdf">⬇️ download PDF</option>
                   </select>
                 </td>
               </tr>
@@ -1866,7 +1857,7 @@
         <!-- PASSENGER COMPLAINTS -->
         <div *ngIf="activeComplaintSubTab === 'passengers'" class="content-card">
           <div class="card-header">
-            <h2>Passenger Complaints Inbox</h2>
+            <h2>Passenger complaints inbox</h2>
             <p style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">Manage feedback, lost items, and service issues.</p>
           </div>
           <table class="data-table">
@@ -1874,27 +1865,27 @@
               <tr>
                 <th>Ticket ID</th>
                 <th>Passenger</th>
-                <th>Trip & Date</th>
+                <th>Trip & date</th>
                 <th>Category</th>
                 <th>Status</th>
-                <th>Created At</th>
+                <th>Created at</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               <tr style="background: #fff5f5;">
                 <td><strong>#CMP-102</strong><br><span style="font-size: 0.8rem; color: #64748b;">BKG-509</span></td>
-                <td>Saad Ahmed<br><span style="color: #64748b; font-size: 0.8rem;">0300-1234567</span></td>
+                <td>Saad ahmed<br><span style="color: #64748b; font-size: 0.8rem;">0300-1234567</span></td>
                 <td>TRP-1042<br><span style="color: #64748b; font-size: 0.8rem;">Oct 5, 2024</span></td>
-                <td><span style="background: #F1F5F9; color: #9b2c2c; padding: 3px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 600;">Lost Item</span></td>
+                <td><span style="background: #F1F5F9; color: #9b2c2c; padding: 3px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 600;">Lost item</span></td>
                 <td><span style="color: #0F172A; font-weight: 600;">Open</span></td>
-                <td>Oct 5, 10:15 AM</td>
+                <td>Oct 5, 10:15 am</td>
                 <td>
                   <select style="padding: 4px 8px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 0.85rem;" (change)="handleComplaintAction($event, 102, 'passenger')">
                     <option value="">Actions...</option>
-                    <option value="view">View Details & Chat</option>
-                    <option value="status">Change Status</option>
-                    <option value="resolve">Add Resolution Note</option>
+                    <option value="view">View details & chat</option>
+                    <option value="status">Change status</option>
+                    <option value="resolve">Add resolution note</option>
                   </select>
                 </td>
               </tr>
@@ -1905,35 +1896,35 @@
         <!-- DRIVER REPORTS -->
         <div *ngIf="activeComplaintSubTab === 'drivers'" class="content-card">
           <div class="card-header">
-            <h2>Driver Issue Reports</h2>
+            <h2>Driver issue reports</h2>
             <p style="color: #64748b; font-size: 0.9rem; margin-top: 5px;">Breakdowns, accidents, and route issues reported by drivers.</p>
           </div>
           <table class="data-table">
             <thead>
               <tr>
                 <th>Report ID</th>
-                <th>Driver & Vehicle</th>
+                <th>Driver & vehicle</th>
                 <th>Trip</th>
-                <th>Issue Type / Severity</th>
+                <th>Issue type / severity</th>
                 <th>Status</th>
-                <th>Reported At</th>
+                <th>Reported at</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               <tr style="background: #fffbeb;">
-                <td><strong>#REP-44</strong></td>
-                <td>Ali Raza<br><span style="color: #64748b; font-size: 0.8rem;">AJK-1111</span></td>
+                <td><strong>#Rep-44</strong></td>
+                <td>Ali raza<br><span style="color: #64748b; font-size: 0.8rem;">AJK-1111</span></td>
                 <td>TRP-1040<br><span style="color: #64748b; font-size: 0.8rem;">Oct 5, 2024</span></td>
-                <td><span style="font-weight: 600;">Mechanical Breakdown</span><br><span style="background: #fef3c7; color: #b45309; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem;">High Severity</span></td>
-                <td><span style="color: #f59e0b; font-weight: 600;">In Progress</span></td>
-                <td>Oct 5, 09:30 AM</td>
+                <td><span style="font-weight: 600;">Mechanical breakdown</span><br><span style="background: #fef3c7; color: #b45309; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem;">High severity</span></td>
+                <td><span style="color: #f59e0b; font-weight: 600;">In progress</span></td>
+                <td>Oct 5, 09:30 am</td>
                 <td>
                   <select style="padding: 4px 8px; border-radius: 4px; border: 1px solid #cbd5e1; font-size: 0.85rem;" (change)="handleComplaintAction($event, 44, 'driver')">
                     <option value="">Actions...</option>
-                    <option value="view">View Attachments (Photos)</option>
+                    <option value="view">View attachments (photos)</option>
                     <option value="link">Link to Trip Action (Replace Vehicle)</option>
-                    <option value="resolve">Mark Resolved</option>
+                    <option value="resolve">Mark resolved</option>
                   </select>
                 </td>
               </tr>
@@ -1949,18 +1940,18 @@
   <div class="modal-overlay" *ngIf="showBookingsModal">
     <div class="modal-content" style="max-width: 800px; width: 90%;">
       <div class="modal-header">
-        <h2>Trip Bookings</h2>
+        <h2>Trip bookings</h2>
         <button class="close-btn" (click)="closeBookingsModal()">×</button>
       </div>
       <div class="modal-body">
         <table class="data-table" *ngIf="selectedTripBookings.length > 0">
           <thead>
             <tr>
-              <th>Passenger Name</th>
+              <th>Passenger name</th>
               <th>Phone</th>
               <th>Seats</th>
-              <th>Seat Nos.</th>
-              <th>Total Fare</th>
+              <th>Seat nos.</th>
+              <th>Total fare</th>
               <th>Status</th>
             </tr>
           </thead>
@@ -1993,28 +1984,28 @@
       <div style="background: white; border-radius: 14px; max-width: 480px; width: 90%; padding: 28px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3); border: 1px solid #e2e8f0; animation: fadeIn 0.2s ease-out;">
         <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
           <div style="width: 42px; height: 42px; border-radius: 10px; background: #FEF3C7; color: #D97706; display: flex; align-items: center; justify-content: center; font-size: 20px;">
-            🔑
+            <svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>
           </div>
           <div>
-            <h3 style="margin: 0; font-size: 1.2rem; font-weight: 700; color: #0F172A;">Temporary Driver Password</h3>
+            <h3 style="margin: 0; font-size: 1.2rem; font-weight: 600; color: #0F172A;">Temporary driver password</h3>
             <p style="margin: 2px 0 0; font-size: 0.82rem; color: #64748B;">Generated credentials for new driver</p>
           </div>
         </div>
 
         <p style="font-size: 0.95rem; color: #DC2626; font-weight: 600; margin: 0 0 14px 0; background: #FEF2F2; padding: 10px 14px; border-radius: 8px; border: 1px solid #FCA5A5;">
-          ⚠️ Share this with the driver. It will not be shown again.
+          Share this with the driver. It will not be shown again.
         </p>
 
         <div style="background: #0F172A; border-radius: 10px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 20px;">
-          <code style="color: #2DD4BF; font-size: 1.15rem; font-family: monospace; letter-spacing: 0.08em; word-break: break-all;">{{ generatedTempPassword }}</code>
-          <button type="button" (click)="copyTempPassword()" style="background: #1E293B; border: 1px solid #334155; color: white; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-shrink: 0; transition: all 0.2s;">
-            {{ copiedTempPassword ? '✓ Copied!' : '📋 Copy' }}
+          <code style="color: #5EEAD4; font-size: 1.15rem; font-family: monospace; letter-spacing: normal; word-break: break-all;">{{ generatedTempPassword }}</code>
+          <button type="button" (click)="copyTempPassword()" style="background: #1E293B; border: 1px solid #334155; color: white; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-shrink: 0; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;">
+            {{ copiedTempPassword ? '✓ Copied!' : 'Copy' }}
           </button>
         </div>
 
         <div style="display: flex; justify-content: flex-end;">
           <button type="button" (click)="closeTempPasswordModal()" class="btn-primary" style="padding: 10px 24px; border-radius: 8px;">
-            Done & Close
+            Done & close
           </button>
         </div>
       </div>

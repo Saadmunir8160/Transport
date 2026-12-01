@@ -1,21 +1,10 @@
 <div class="split-container">
   <div class="split-left">
     <div class="split-left-content kashmir-features">
-      <div class="badges-row">
-        <div class="badge brand-badge">
-          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-          AJK Transport
-        </div>
-      </div>
-      <div class="badges-row">
-        <div class="badge location-badge">
-          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/></svg>
-          Serving Azad Jammu & Kashmir
-        </div>
-      </div>
+      <p class="login-kicker">Azad Jammu and Kashmir</p>
 
-      <h1 class="welcome-title">Welcome back to Azad Jammu & Kashmir's transport platform</h1>
-      <p class="welcome-subtitle">Your driver panel, admin dashboard and passenger tickets — all in one secure place.</p>
+      <h1 class="welcome-title">Sign in to AJK Transport</h1>
+      <p class="welcome-subtitle">Your tickets, trips and driver duties in one account</p>
 
       <div class="feature-list">
         <div class="feature-item">
@@ -40,28 +29,7 @@
           <div class="feature-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
-          <div class="feature-text">AI-powered ETA predictions from real trip data</div>
-        </div>
-      </div>
-
-      <div class="stats-divider"></div>
-
-      <div class="stats-row">
-        <div class="stat-box">
-          <div class="stat-number">6</div>
-          <div class="stat-label">Organizations</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-number">48</div>
-          <div class="stat-label">Routes</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-number">120+</div>
-          <div class="stat-label">Daily trips</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-number">12K+</div>
-          <div class="stat-label">Passengers</div>
+          <div class="feature-text">Arrival estimates from past trips on the same road</div>
         </div>
       </div>
     </div>
@@ -71,13 +39,13 @@
       <div class="brand"><span class="brand-circle"></span> AJK Transport</div>
       <div class="header-action">
         <a href="javascript:void(0)" (click)="switchTab(activeTab === 'login' ? 'register' : 'login')">
-          {{ activeTab === 'login' ? 'Sign Up' : 'Sign In' }}
+          {{ activeTab === 'login' ? 'Sign up' : 'Sign in' }}
         </a>
       </div>
     </div>
     
     <div class="form-container" *ngIf="activeTab === 'login'">
-      <h2>Sign In</h2>
+      <h2>Sign in</h2>
       <form (ngSubmit)="onLogin()">
 
         <div class="form-group">
@@ -137,7 +105,7 @@
         </div>
 
         <button type="submit" class="btn-pill gradient-orange" [disabled]="loading">
-          <span *ngIf="!loading">→ Sign In</span>
+          <span *ngIf="!loading">Sign in</span>
           <span *ngIf="loading">Verifying...</span>
         </button>
 
@@ -148,7 +116,7 @@
             <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
             <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
           </svg>
-          Log in with Google
+          Continue with Google
         </button>
       </form>
 
@@ -159,7 +127,7 @@
     
     
     <div class="form-container" *ngIf="activeTab === 'register'">
-      <h2>Create Account</h2>
+      <h2>Create account</h2>
       
       <!-- STEP 1: Details -->
       <div *ngIf="step === 'details'">
@@ -214,7 +182,7 @@
           </div>
 
           <button type="submit" class="btn-pill gradient-orange" [disabled]="loading">
-            <span *ngIf="!loading">Send Verification Code</span>
+            <span *ngIf="!loading">Send code</span>
             <span *ngIf="loading">Sending...</span>
           </button>
         </form>
@@ -223,13 +191,13 @@
       <!-- STEP 2: OTP -->
       <div *ngIf="step === 'otp'">
         <div style="text-align: center; margin-bottom: 2rem;">
-          <h3 style="margin-bottom: 0.5rem;">Verify Email Address</h3>
+          <h3 style="margin-bottom: 0.5rem;">Verify your email</h3>
           <p style="color: #6b7280; font-size: 0.9rem;">We sent a 6-digit code to <strong style="color: #111827;">{{ regEmail }}</strong></p>
         </div>
 
         <form (ngSubmit)="verifyOtp()">
           <div class="form-group">
-            <input type="text" [(ngModel)]="otp" name="otp" maxlength="6" placeholder="------" class="input-pill" style="text-align: center; letter-spacing: 0.5rem; font-size: 1.25rem;" required autocomplete="one-time-code">
+            <input type="text" [(ngModel)]="otp" name="otp" maxlength="6" placeholder="------" class="input-pill" style="text-align: center; letter-spacing: normal; font-size: 1.25rem;" required autocomplete="one-time-code">
           </div>
 
           <div style="text-align: center; margin-bottom: 1.5rem; font-weight: 500;" [ngStyle]="{'color': timer < 60 ? '#ef4444' : '#10b981'}">
@@ -237,14 +205,14 @@
           </div>
 
           <button type="submit" class="btn-pill gradient-orange" [disabled]="loading || timer <= 0">
-            <span *ngIf="!loading">Verify & Create Account</span>
+            <span *ngIf="!loading">Verify and create account</span>
             <span *ngIf="loading">Verifying...</span>
           </button>
         </form>
 
         <div style="text-align: center; margin-top: 1.5rem;">
-          <button type="button" (click)="step = 'details'" style="background: none; border: none; color: #4f46e5; font-size: 0.9rem; cursor: pointer; text-decoration: underline;">
-            ← Edit Registration Details
+          <button type="button" (click)="step = 'details'" style="background: none; border: none; color: #0F766E; font-size: 0.9rem; cursor: pointer; text-decoration: underline;">
+            Edit details
           </button>
         </div>
       </div>
@@ -255,9 +223,9 @@
     </div>
 
     <div class="split-right-footer">
-      <div class="copyright">© 2026 AJK Transport Inc. All rights reserved.</div>
+      <div class="copyright">© 2026 AJK Transport</div>
       <div class="footer-links">
-        <a href="#">Contact Us</a>
+        <a href="#">Contact</a>
       </div>
     </div>
   </div>
