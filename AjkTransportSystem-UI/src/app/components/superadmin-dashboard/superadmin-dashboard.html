@@ -256,6 +256,17 @@
           </svg>
           <span class="item-label">All bookings</span>
         </button>
+        <button class="nav-item" [class.active]="activeTab === 'rides'"
+          [attr.aria-current]="activeTab === 'rides' ? 'page' : null" (click)="setActiveTab('rides')"
+          title="Ride-hailing (Android app)">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5L5 17z" />
+            <circle cx="7.5" cy="17.5" r="1.5" />
+            <circle cx="16.5" cy="17.5" r="1.5" />
+          </svg>
+          <span class="item-label">Ride-hailing (app)</span>
+        </button>
       </div>
 
       <!-- Monitoring -->
@@ -5055,6 +5066,9 @@
       </div>
 
       <!-- ALL BOOKINGS TAB -->
+      <!-- Ride-hailing for the Android app (components/rides-admin) -->
+      <app-rides-admin *ngIf="activeTab === 'rides'"></app-rides-admin>
+
       <div *ngIf="activeTab === 'bookings' || activeTab === 'crossOrgBookings'">
 
         <!-- Top Actions Bar -->

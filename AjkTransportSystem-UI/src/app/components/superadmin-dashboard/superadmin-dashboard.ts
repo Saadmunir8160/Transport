@@ -13,6 +13,7 @@ import { UserService } from '../../services/user';
 import { AuthService } from '../../services/auth';
 import { SuperAdminService } from '../../services/superadmin.service';
 import { MockDataService } from '../../mock/mock-data.service';
+import { RidesAdminComponent } from '../rides-admin/rides-admin';
 import { Chart, registerables } from 'chart.js';
 
 Chart.register(...registerables);
@@ -20,7 +21,7 @@ Chart.register(...registerables);
 @Component({
   selector: 'app-superadmin-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RidesAdminComponent],
   templateUrl: './superadmin-dashboard.html',
   styleUrls: ['./superadmin-dashboard.css']
 })
@@ -54,6 +55,7 @@ export class SuperAdminDashboardComponent implements OnInit {
     '/superadmin/view/routes': 'routes',
     '/superadmin/view/trips': 'liveTrips',
     '/superadmin/view/bookings': 'bookings',
+    '/superadmin/view/rides': 'rides',
     '/superadmin/monitor/health': 'systemHealth',
     '/superadmin/monitor/offline-sync': 'offlineSync',
     '/superadmin/monitor/alerts': 'platformAlerts',
@@ -270,6 +272,7 @@ export class SuperAdminDashboardComponent implements OnInit {
     { title: 'All routes', description: 'Cross-organization view', action: () => this.setActiveTab('routes'), group: 'System-wide' },
     { title: 'All trips', description: 'Live trips overview', action: () => this.setActiveTab('liveTrips'), group: 'System-wide' },
     { title: 'All bookings', description: 'Cross-organization view', action: () => this.setActiveTab('bookings'), group: 'System-wide' },
+    { title: 'Ride-hailing (app)', description: 'Drivers, rides, fares and payments of the Android app', action: () => this.setActiveTab('rides'), group: 'System-wide' },
     { title: 'System health', description: 'Platform stability metrics', action: () => this.setActiveTab('systemHealth'), group: 'Monitoring' },
     { title: 'Offline sync monitor', description: 'Sync queue and conflicts', action: () => this.setActiveTab('offlineSync'), group: 'Monitoring' },
     { title: 'Platform alerts', description: 'Critical system alerts', action: () => this.setActiveTab('platformAlerts'), group: 'Monitoring' },
