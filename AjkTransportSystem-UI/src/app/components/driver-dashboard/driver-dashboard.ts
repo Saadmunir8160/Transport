@@ -71,7 +71,7 @@ export class DriverDashboardComponent implements OnInit {
   }
 
   simulateCameraScan(sampleCode?: string) {
-    this.scanInputCode = sampleCode || 'AJK-' + Math.floor(100000 + Math.random() * 900000);
+    this.scanInputCode = sampleCode || this.scanInputCode;
     this.verifyScannedTicket();
   }
 
@@ -100,18 +100,18 @@ export class DriverDashboardComponent implements OnInit {
           time: new Date().toLocaleTimeString()
         };
       } else {
-        // High-confidence simulated valid ticket
+        // Not on this trip's passenger list: not a valid ticket for this bus
         this.scanResult = {
-          valid: true,
-          passengerName: 'Kashif Mehmood',
-          seat: 'Seat 4B (Window)',
-          route: 'Muzaffarabad Central – Rawalpindi',
+          valid: false,
+          passengerName: '',
+          seat: '',
+          route: '',
           code: code,
           time: new Date().toLocaleTimeString()
         };
       }
 
-      this.scannedHistory.unshift(this.scanResult);
+      if (this.scanResult.valid) this.scannedHistory.unshift(this.scanResult);
     }, 900);
   }
 
@@ -421,10 +421,9 @@ export class DriverDashboardComponent implements OnInit {
           console.error('Failed to update trip status', err);
           this.message = 'Failed to update trip status. Please check your connection.';
           
-          // Basic offline simulation
+          // Nothing is queued offline: say so plainly
           if (err.status === 0) {
-            this.message = `Offline: Trip ${tripId} status will be synced to ${status} when online.`;
-            // In a real app, we would store this in IndexedDB to sync later.
+            this.message = `You're offline. Trip ${tripId} was not changed: try again when you have a connection.`;
           }
         }
       });

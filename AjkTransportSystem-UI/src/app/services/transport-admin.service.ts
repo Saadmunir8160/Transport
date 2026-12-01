@@ -18,6 +18,9 @@ export class TransportAdminService {
     });
   }
   
+  getBookingsTimeline(): Observable<any> { return this.http.get(this.baseUrl + '/transportadmin/reports/bookings-timeline', { headers: this.getHeaders() }); }
+  getTripsByStatus(): Observable<any> { return this.http.get(this.baseUrl + '/transportadmin/reports/trips-by-status', { headers: this.getHeaders() }); }
+  getPopularRoutes(): Observable<any> { return this.http.get(this.baseUrl + '/transportadmin/reports/popular-routes', { headers: this.getHeaders() }); }
   getAll(p1?: any, p2?: any): Observable<any> { return this.http.get(this.baseUrl + '/dashboard', { headers: this.getHeaders() }); }
   getDashboardStats(p1?: any, p2?: any): Observable<any> { return this.http.get(this.baseUrl + '/dashboard/stats', { headers: this.getHeaders() }); }
   getRoutes(p1?: any, p2?: any): Observable<any> { return this.http.get(this.baseUrl + '/routes', { headers: this.getHeaders() }); }

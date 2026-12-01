@@ -262,6 +262,14 @@ namespace AjkTransportSystem.API.Controllers
                         b.Seats,
                         b.SeatNumber,
                         b.TotalFare,
+                        b.TripId,
+                        b.TicketCode,
+                        b.PaymentStatus,
+                        b.BoardingStop,
+                        b.DroppingStop,
+                        b.CancelReason,
+                        DepartureTime = b.Trip != null ? (TimeSpan?)b.Trip.DepartureTime : null,
+                        TripStatus = b.Trip != null ? b.Trip.Status : null,
                         RouteName = b.Route.RouteName,
                         StartPoint = b.Route.StartPoint,
                         EndPoint = b.Route.EndPoint
@@ -366,6 +374,67 @@ namespace AjkTransportSystem.API.Controllers
                     return BadRequest(new { message = ex.Message });
                 }
             });
+        }
+
+        // ==========================================
+        // COMPLAINTS (the passenger's own)
+        // ==========================================
+        public class CreateComplaintDto
+        {
+            public string Category { get; set; } = string.Empty;
+            public string Description { get; set; } = string.Empty;
+            public int? BookingId { get; set; }
+            public string? PreferredResolution { get; set; }
+            public string? ContactMethodPreference { get; set; }
+        }
+
+        [HttpGet("complaints")]
+        public async Task<IActionResult> GetMyComplaints()
+        {
+            var userId = GetCurrentUserId();
+            var list = await _context.Complaints
+                .Where(c => c.UserId == userId && c.Type == "Passenger")
+                .OrderByDescending(c => c.SubmittedAt)
+                .Select(c => new { c.Id, c.Category, c.Description, c.Status, c.SubmittedAt, c.AdminResponse, c.BookingId })
+                .ToListAsync();
+            return Ok(list);
+        }
+
+        [HttpPost("complaints")]
+        public async Task<IActionResult> CreateComplaint([FromBody] CreateComplaintDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Category) || string.IsNullOrWhiteSpace(dto.Description) || dto.Description.Trim().Length < 20)
+                return BadRequest(new { message = "Choose a category and describe the problem in at least 20 characters." });
+
+            var userId = GetCurrentUserId();
+            int? orgId = null, tripId = null;
+            if (dto.BookingId != null)
+            {
+                var booking = await _context.Bookings.FirstOrDefaultAsync(b => b.BookingId == dto.BookingId && b.UserId == userId);
+                if (booking == null) return BadRequest(new { message = "That booking isn't yours." });
+                orgId = booking.OrganizationId;
+                tripId = booking.TripId;
+            }
+
+            var complaint = new Complaint
+            {
+                UserId = userId,
+                OrganizationId = orgId,
+                TripId = tripId,
+                BookingId = dto.BookingId,
+                Type = "Passenger",
+                Category = dto.Category.Trim(),
+                Description = dto.Description.Trim(),
+                PhotoUrl = string.Empty,
+                PreferredResolution = dto.PreferredResolution ?? string.Empty,
+                ContactMethodPreference = dto.ContactMethodPreference ?? "in-app",
+                Status = "open",
+                SubmittedAt = DateTime.UtcNow,
+                AdminResponse = string.Empty
+            };
+            _context.Complaints.Add(complaint);
+            await _context.SaveChangesAsync();
+            return Ok(new { complaint.Id, complaint.Category, complaint.Status, complaint.SubmittedAt, complaint.AdminResponse });
         }
     }
 }

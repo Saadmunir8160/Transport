@@ -313,7 +313,7 @@
             <div class="hero-quick-status">
               <div class="hero-stat-pill">
                 <span class="h-pill-label">Assigned vehicle</span>
-                <span class="h-pill-val">{{ homeData?.nextTrip?.vehicleRegistration || 'AJK-4402' }}</span>
+                <span class="h-pill-val">{{ homeData?.nextTrip?.vehicleRegistration ?? '—' }}</span>
               </div>
               <div class="hero-stat-pill">
                 <span class="h-pill-label">Shift status</span>
@@ -323,12 +323,12 @@
           </div>
 
           <!-- Mountain Weather / Road Condition Alert Banner -->
-          <div class="driver-advisory-bar" *ngIf="homeData?.alerts?.roadAdvisory || true">
+          <div class="driver-advisory-bar" *ngIf="homeData?.alerts?.roadAdvisory">
             <div class="advisory-icon-circle">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             </div>
             <div class="advisory-text-block">
-              <strong>Route & mountain advisory:</strong> Murree - Kohala & Muzaffarabad Pass clear. Drive cautiously during evening fog and maintain speed limits.
+              <strong>Road advisory:</strong> {{ homeData.alerts.roadAdvisory }}
             </div>
           </div>
 
@@ -360,7 +360,7 @@
                         <span class="point-badge origin-dot"></span>
                         <div class="route-names">
                           <span class="route-full-title">{{ homeData?.nextTrip?.routeName || 'No trip assigned' }}</span>
-                          <span class="route-type-tag">Express Coaster &bull; Direct Service</span>
+                          <span class="route-type-tag" *ngIf="homeData?.nextTrip?.vehicleType">{{ homeData.nextTrip.vehicleType }}</span>
                         </div>
                       </div>
                     </div>
@@ -368,15 +368,15 @@
                     <div class="trip-spec-grid">
                       <div class="spec-item">
                         <span class="spec-label">Departure</span>
-                        <span class="spec-value-highlight">{{ homeData?.nextTrip?.departureTime || '08:30 AM' }}</span>
+                        <span class="spec-value-highlight">{{ homeData?.nextTrip?.departureTime ?? '—' }}</span>
                       </div>
                       <div class="spec-item">
                         <span class="spec-label">Assigned vehicle</span>
-                        <span class="spec-value">{{ homeData?.nextTrip?.vehicleRegistration || 'AJK-4402' }}</span>
+                        <span class="spec-value">{{ homeData?.nextTrip?.vehicleRegistration ?? '—' }}</span>
                       </div>
                       <div class="spec-item">
                         <span class="spec-label">Total PAX</span>
-                        <span class="spec-value">{{ homeData?.stats?.totalExpectedPassengers || 28 }} Booked</span>
+                        <span class="spec-value">{{ homeData?.stats?.totalExpectedPassengers ?? '—' }} Booked</span>
                       </div>
                       <div class="spec-item">
                         <span class="spec-label">Boarding status</span>
@@ -542,19 +542,19 @@
                   <div class="vehicle-mini-overview">
                     <div class="v-detail-row">
                       <span class="v-label">Vehicle registration</span>
-                      <span class="v-val">{{ homeData?.nextTrip?.vehicleRegistration || 'AJK-4402' }}</span>
+                      <span class="v-val">{{ homeData?.nextTrip?.vehicleRegistration ?? '—' }}</span>
                     </div>
                     <div class="v-detail-row">
                       <span class="v-label">Bus type</span>
-                      <span class="v-val">Toyota coaster (30-seater)</span>
+                      <span class="v-val">{{ homeData?.nextTrip?.vehicleType || '—' }}<ng-container *ngIf="homeData?.nextTrip?.vehicleCapacity"> ({{ homeData.nextTrip.vehicleCapacity }} seats)</ng-container></span>
                     </div>
                     <div class="v-detail-row">
                       <span class="v-label">Fitness certificate</span>
-                      <span class="v-val badge-valid">Valid (2026)</span>
+                      <span class="v-val">{{ homeData?.nextTrip?.fitnessExpiry ? ('Until ' + (homeData.nextTrip.fitnessExpiry | date:'mediumDate')) : 'Not recorded' }}</span>
                     </div>
                     <div class="v-detail-row">
-                      <span class="v-label">Control room hotline</span>
-                      <span class="v-val hotline-link">05822-921444</span>
+                      <span class="v-label">Transport office</span>
+                    <span class="v-val hotline-link">{{ homeData?.officePhone || 'Not set' }}</span>
                     </div>
                   </div>
 
@@ -653,7 +653,6 @@
                   <div>
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                       <span style="font-weight: 600; color: #0F172A; font-size: 0.95rem;">Prayer / Namaz break</span>
-                      <span style="font-size: 0.75rem; background: #0F172A; color: #FFFFFF; padding: 2px 8px; border-radius: 12px; font-weight: 600;">Asr 04:45 pm</span>
                     </div>
                     <p style="font-size: 0.85rem; color: #64748B; margin: 0.4rem 0 0.8rem 0;">Stop at mosque for congregation prayer (Standard: 15-20 mins).</p>
                   </div>
@@ -922,11 +921,11 @@
                                 </div>
                                 <div class="drawer-spec-row">
                                   <span class="s-label">Bus type</span>
-                                  <span class="s-val">{{ trip.vehicleType || 'Standard Coaster' }}</span>
+                                  <span class="s-val">{{ trip.vehicleType || '—' }}</span>
                                 </div>
                                 <div class="drawer-spec-row">
                                   <span class="s-label">Seating capacity</span>
-                                  <span class="s-val">{{ trip.vehicleCapacity || 30 }} Seats</span>
+                                  <span class="s-val">{{ trip.vehicleCapacity ?? '—' }} Seats</span>
                                 </div>
                               </div>
                             </div>
@@ -2341,7 +2340,7 @@
                     <div class="driver-title-block">
                       <h3 class="driver-official-name">{{ profileData.name || userName || 'Assigned Driver' }}</h3>
                       <span class="driver-org-tag">{{ profileData.organization || 'AJK State Transport Authority' }}</span>
-                      <span class="driver-emp-id">Employee ID: <strong>{{ profileData.userId || '4' }}</strong></span>
+                      <span class="driver-emp-id">Employee ID: <strong>{{ profileData.userId ?? '—' }}</strong></span>
                     </div>
                   </div>
 
@@ -2353,11 +2352,11 @@
                     </div>
                     <div class="cred-spec-box">
                       <span class="c-label">Contact phone</span>
-                      <span class="c-val">{{ profileData.phone || '+92 5822 921000' }}</span>
+                      <span class="c-val">{{ profileData.phone ?? '—' }}</span>
                     </div>
                     <div class="cred-spec-box">
                       <span class="c-label">Driving licence no</span>
-                      <span class="c-val font-mono">{{ profileData.licenseNumber || 'AJK-DRV-84920' }}</span>
+                      <span class="c-val font-mono">{{ profileData.licenseNumber ?? '—' }}</span>
                     </div>
                     <div class="cred-spec-box">
                       <span class="c-label">Licence class</span>
@@ -2476,12 +2475,6 @@
               <span style="font-size: 2.2rem; opacity: 0.85; margin-bottom: 0.4rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg></span>
               <span style="font-size: 0.75rem; color: #94A3B8; text-align: center; padding: 0 10px;">Align passenger digital ticket QR inside frame</span>
             </div>
-
-            <!-- Simulation Quick-Scan Action Buttons -->
-            <div style="position: absolute; bottom: 12px; display: flex; gap: 8px; z-index: 20;">
-              <button (click)="simulateCameraScan('TKT-8492')" style="background: rgba(16, 185, 129, 0.2); border: 1px solid #10B981; color: #34D399; font-size: 0.75rem; font-weight: 600; padding: 5px 12px; border-radius: 20px; cursor: pointer;">Simulate scan: TKT-8492</button>
-              <button (click)="simulateCameraScan('TKT-1049')" style="background: rgba(59, 130, 246, 0.2); border: 1px solid #0F766E; color: #5EEAD4; font-size: 0.75rem; font-weight: 600; padding: 5px 12px; border-radius: 20px; cursor: pointer;">Simulate scan: TKT-1049</button>
-            </div>
           </div>
 
           <!-- Manual Code Entry & Validation Result -->
@@ -2496,8 +2489,12 @@
             </div>
 
             <!-- Validation Result Alert Card -->
-            <div *ngIf="scanResult" style="background: rgba(16, 185, 129, 0.12); border: 1px solid #10B981; border-radius: 16px; padding: 1.2rem; animation: fadeIn 0.3s ease-out;">
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+            <div *ngIf="scanResult && !scanResult.valid" style="background: rgba(220, 38, 38, 0.12); border: 1px solid #DC2626; border-radius: 16px; padding: 1.2rem;">
+                <strong style="color: #FCA5A5; font-size: 1rem;">Not on this trip's passenger list</strong>
+                <p style="margin: 6px 0 0; color: #E2E8F0; font-size: 0.85rem;">Code {{ scanResult.code }}. Check the ticket's date and route, or ask the transport office.</p>
+              </div>
+              <div *ngIf="scanResult?.valid" style="background: rgba(16, 185, 129, 0.12); border: 1px solid #10B981; border-radius: 16px; padding: 1.2rem; animation: fadeIn 0.3s ease-out;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                   <span style="width: 24px; height: 24px; background: #0F172A; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 600;">✓</span>
                   <strong style="color: #34D399; font-size: 1.1rem;">Valid ticket (boarded)</strong>
@@ -2525,7 +2522,7 @@
 
           <!-- Modal Footer -->
           <div style="padding: 0.8rem 1.5rem; background: #0B1120; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #94A3B8;">
-            <span>Offline cache: <strong>Synchronized</strong></span>
+            <span>Checked against this trip's passenger list</span>
             <span>Total verified: <strong style="color: #34D399;">{{ scannedHistory.length }}</strong></span>
           </div>
 

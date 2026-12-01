@@ -525,8 +525,8 @@
             <div class="trip-card-content">
               <div class="trip-time-block">
                 <div class="time">{{ trip.departureTime }}</div>
-                <div class="duration">{{ trip.duration || '4h 30m' }}</div>
-                <div class="time">{{ trip.eta || '1:00 PM' }}</div>
+                <div class="duration">{{ trip.duration ?? '—' }}</div>
+                <div class="time">{{ trip.eta ?? '—' }}</div>
               </div>
               
               <div class="trip-route-block">
@@ -550,10 +550,10 @@
               <div class="trip-info-block">
                 <div class="vehicle-reg">
                   <span class="vehicle-badge">{{ trip.vehicleType }}</span>
-                  <span class="reg-number">{{ trip.registration || 'AJK-202' }}</span>
+                  <span class="reg-number">{{ trip.registration ?? '—' }}</span>
                 </div>
                 <div class="seats-left" [class.low]="trip.availableSeats > 0 && trip.availableSeats < 5" [class.zero]="trip.availableSeats === 0">
-                  <span *ngIf="trip.availableSeats > 0">{{ trip.availableSeats }} / {{ trip.totalSeats || 45 }} seats available</span>
+                  <span *ngIf="trip.availableSeats > 0">{{ trip.availableSeats }} / {{ trip.totalSeats ?? '—' }} seats available</span>
                   <span *ngIf="trip.availableSeats === 0">Full (0 seats)</span>
                 </div>
               </div>
@@ -596,35 +596,24 @@
         </div>
 
         <!-- 1. AI Mountain Route & Weather Predictor Hero Banner (Monochrome Enterprise Standard) -->
-        <div class="td-ai-banner">
+        <div class="td-ai-banner" *ngIf="aiDelayPrediction">
           <div class="td-ai-top-row">
             <div class="td-ai-title-wrap">
-              <span class="td-ai-bot-icon"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
               <div>
-                <h3 class="td-ai-heading">AI mountain route & weather predictor</h3>
-                <span class="td-ai-sub">Terrain: {{ aiDelayPrediction?.terrainType || 'High Altitude Mountain Pass' }}</span>
+                <h3 class="td-ai-heading">Delay estimate for this road</h3>
+                <span class="td-ai-sub" *ngIf="aiDelayPrediction?.terrainType">Terrain: {{ aiDelayPrediction.terrainType }}</span>
               </div>
             </div>
-            <div class="td-ai-delay-pill">
-              Predicted Delay: +{{ aiDelayPrediction?.predictedDelayMinutes || 25 }} Mins
+            <div class="td-ai-delay-pill" *ngIf="aiDelayPrediction?.predictedDelayMinutes != null">
+              Possible delay: +{{ aiDelayPrediction.predictedDelayMinutes }} min
             </div>
           </div>
-
           <div class="td-ai-content-row">
             <div class="td-ai-advice-col">
-              <div class="td-ai-advice-text">
-                <strong>Strategic advice:</strong> Mountain Weather Advisory: Slippery turns near Kohala. Journey buffer of {{ aiDelayPrediction?.predictedDelayMinutes || 25 }} mins estimated.
+              <div class="td-ai-advice-text" *ngIf="aiDelayPrediction?.recommendation">{{ aiDelayPrediction.recommendation }}</div>
+              <div class="td-ai-tags-row" *ngIf="aiDelayPrediction?.hazardFactors?.length">
+                <span class="td-ai-tag" *ngFor="let h of aiDelayPrediction.hazardFactors">{{ h }}</span>
               </div>
-              <div class="td-ai-tags-row">
-                <span class="td-ai-tag">Steep mountain bends (+10m)</span>
-                <span class="td-ai-tag">Active rainfall on Kohala sector (+15m)</span>
-              </div>
-            </div>
-
-            <div class="td-ai-eta-box">
-              <span class="td-eta-label">Total journey ETA</span>
-              <div class="td-eta-time">{{ selectedTrip.eta || '01:00 PM' }}</div>
-              <span class="td-eta-conf">94% prediction confidence</span>
             </div>
           </div>
         </div>
@@ -635,10 +624,6 @@
           <!-- Left Column: Route Card -->
           <div class="td-card td-route-card">
             <h2 class="td-route-title">{{ selectedTrip.routeName }}</h2>
-            <div class="td-badge-row">
-              <span class="td-ai-badge">AI ETA available</span>
-              <span class="td-ai-pred-text">Predicted from 120+ historical trips</span>
-            </div>
 
             <!-- Sleek Timeline -->
             <div class="td-timeline-wrap">
@@ -649,33 +634,10 @@
                   <span class="td-timeline-vertical-line"></span>
                 </div>
                 <div class="td-stop-details">
-                  <div class="td-stop-time">{{ selectedTrip.departureTime || '08:30 AM' }}</div>
-                  <div class="td-stop-city">{{ selectedTrip.startPoint || 'Muzaffarabad' }}</div>
+                  <div class="td-stop-time">{{ selectedTrip.departureTime ?? '—' }}</div>
+                  <div class="td-stop-city">{{ selectedTrip.startPoint }}</div>
                   <div class="td-stop-sub">Boarding stop</div>
                 </div>
-              </div>
-
-              <!-- Intermediate Stops Details Toggle -->
-              <div class="td-intermediate-box">
-                <details>
-                  <summary class="td-summary-link">
-                    <span class="td-arrow">▶</span> Show 2 intermediate stops
-                  </summary>
-                  <div class="td-intermediate-dropdown">
-                    <div class="td-sub-stop">
-                      <span class="td-sub-dot"></span>
-                      <div>
-                        <strong>09:15 AM</strong> — Kohala checkpost
-                      </div>
-                    </div>
-                    <div class="td-sub-stop">
-                      <span class="td-sub-dot"></span>
-                      <div>
-                        <strong>10:30 AM</strong> — Murree expressway toll
-                      </div>
-                    </div>
-                  </div>
-                </details>
               </div>
 
               <!-- Stop 2 (Arrival) -->
@@ -684,8 +646,8 @@
                   <span class="td-blue-circle"></span>
                 </div>
                 <div class="td-stop-details">
-                  <div class="td-stop-time">{{ selectedTrip.eta || '01:00 PM' }}</div>
-                  <div class="td-stop-city">{{ selectedTrip.endPoint || 'Rawalpindi' }}</div>
+                  <div class="td-stop-time">{{ selectedTrip.eta ?? '—' }}</div>
+                  <div class="td-stop-city">{{ selectedTrip.endPoint }}</div>
                   <div class="td-stop-sub">Drop-off stop</div>
                 </div>
               </div>
@@ -702,16 +664,12 @@
                 <span class="td-fare-label">Base fare (1 Seat)</span>
                 <span class="td-fare-val">Rs. {{ selectedTrip.fare }}</span>
               </div>
-              <div class="td-fare-row">
-                <span class="td-fare-label">Booking fee</span>
-                <span class="td-fare-val">Rs. 50</span>
-              </div>
               
               <div class="td-fare-divider"></div>
 
               <div class="td-fare-row">
                 <span class="td-fare-label">Total per seat</span>
-                <span class="td-fare-val">Rs. {{ selectedTrip.fare + 50 }}</span>
+                <span class="td-fare-val">Rs. {{ selectedTrip.fare }}</span>
               </div>
               <div class="td-fare-row">
                 <span class="td-fare-label">Passengers</span>
@@ -722,7 +680,7 @@
 
               <div class="td-fare-row td-grand-total">
                 <span class="td-total-label">Total amount</span>
-                <span class="td-total-amount">Rs. {{ (selectedTrip.fare + 50) * passengerCount }}</span>
+                <span class="td-total-amount">Rs. {{ (selectedTrip.fare) * passengerCount }}</span>
               </div>
             </div>
 
@@ -741,38 +699,17 @@
               <span class="td-kpi-icon"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg></span>
               <span class="td-kpi-tag">Fleet asset</span>
             </div>
-            <h4 class="td-kpi-main">{{ selectedTrip.vehicleType || 'Toyota Coaster' }}</h4>
-            <div class="td-kpi-meta">Reg: <strong>{{ selectedTrip.registration || 'AJK-4402' }}</strong></div>
+            <h4 class="td-kpi-main">{{ selectedTrip.vehicleType || '—' }}</h4>
+            <div class="td-kpi-meta">Reg: <strong>{{ selectedTrip.registration ?? '—' }}</strong></div>
           </div>
 
-          <!-- Card 2: Driver Assigned -->
+          <!-- Card 2: Seats left -->
           <div class="td-card td-kpi-box">
             <div class="td-kpi-header">
-              <span class="td-kpi-icon"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-              <span class="td-kpi-tag">Verified driver</span>
+              <span class="td-kpi-tag">Seats left</span>
             </div>
-            <h4 class="td-kpi-main">Ahmed</h4>
-            <div class="td-kpi-meta">Rating: <strong>4.9 ★ (certified)</strong></div>
-          </div>
-
-          <!-- Card 3: Journey Distance -->
-          <div class="td-card td-kpi-box">
-            <div class="td-kpi-header">
-              <span class="td-kpi-icon"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-              <span class="td-kpi-tag">Route distance</span>
-            </div>
-            <h4 class="td-kpi-main">135 km</h4>
-            <div class="td-kpi-meta">Terrain: <strong>Mountain highway</strong></div>
-          </div>
-
-          <!-- Card 4: Safety & Status -->
-          <div class="td-card td-kpi-box">
-            <div class="td-kpi-header">
-              <span class="td-kpi-icon"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/></svg></span>
-              <span class="td-kpi-tag">Compliance</span>
-            </div>
-            <h4 class="td-kpi-main">Safety cleared</h4>
-            <div class="td-kpi-meta">GPS tracking: <strong>Active online</strong></div>
+            <h4 class="td-kpi-main">{{ selectedTrip.availableSeats ?? '—' }}</h4>
+            <div class="td-kpi-meta">Status: <strong>{{ selectedTrip.status || '—' }}</strong></div>
           </div>
         </div>
 
@@ -1102,7 +1039,7 @@
                 class="tk-action-button btn-ready"
                 (click)="confirmPayment()"
               >
-                Pay Rs. {{ (selectedTrip.fare * selectedSeats.length) + 50 }}
+                {{ bookingInProgress ? 'Booking…' : 'Book · Rs. ' + (selectedTrip.fare * selectedSeats.length) + ' at the counter' }}
               </button>
               <button 
                 type="button" 
@@ -1263,7 +1200,7 @@
                   <circle cx="12" cy="12" r="10"/>
                   <polyline points="12 6 12 12 16 14"/>
                 </svg>
-                <span>Seats held for <strong>{{ holdTimerDisplay || '10:00' }}</strong></span>
+                <span>Seats held for <strong>{{ holdTimerDisplay ?? '—' }}</strong></span>
               </div>
 
               <h3 class="co-order-heading">Order summary</h3>
@@ -1271,7 +1208,7 @@
               <div class="co-route-line">
                 <h4 class="co-route-cities">{{ selectedTrip.startPoint }} &rarr; {{ selectedTrip.endPoint }}</h4>
                 <div class="co-route-meta">
-                  {{ selectedTrip.travelDate | date:'MMM d, yyyy' }} &bull; {{ selectedTrip.departureTime }} &ndash; {{ selectedTrip.eta || '01:00 PM' }}
+                  {{ selectedTrip.travelDate | date:'MMM d, yyyy' }} &bull; {{ selectedTrip.departureTime }} &ndash; {{ selectedTrip.eta ?? '—' }}
                 </div>
               </div>
 
@@ -1282,22 +1219,18 @@
                   <span class="co-b-val">Rs. {{ selectedTrip.fare * (selectedSeats.length || passengerCount) }}</span>
                 </div>
                 
-                <div class="co-breakdown-row">
-                  <span class="co-b-label">Booking fee</span>
-                  <span class="co-b-val">Rs. 50</span>
-                </div>
-                
                 <div class="co-summary-divider"></div>
 
                 <div class="co-breakdown-row co-grand-row">
                   <span class="co-total-label">Total amount</span>
-                  <span class="co-total-val">Rs. {{ (selectedTrip.fare * (selectedSeats.length || passengerCount)) + 50 }}</span>
+                  <span class="co-total-val">Rs. {{ (selectedTrip.fare * (selectedSeats.length || passengerCount)) }}</span>
                 </div>
               </div>
 
               <!-- Action Pay Button -->
-              <button class="co-pay-btn" (click)="confirmPayment()">
-                Pay Rs. {{ (selectedTrip.fare * (selectedSeats.length || passengerCount)) + 50 }}
+              <p *ngIf="bookingError" style="margin: 0 0 12px; color: #B91C1C; font-size: 0.85rem;">{{ bookingError }}</p>
+            <button class="co-pay-btn" (click)="confirmPayment()" [disabled]="bookingInProgress">
+                {{ bookingInProgress ? 'Booking…' : 'Book · Rs. ' + (selectedTrip.fare * (selectedSeats.length || passengerCount)) + ' at the counter' }}
               </button>
 
               <div class="co-secure-footer">
@@ -1359,15 +1292,11 @@
                 </div>
                 <div class="t-item">
                   <span class="label">Vehicle</span>
-                  <span class="value">{{ selectedTrip.registration || 'AJK-4402' }}</span>
-                </div>
-                <div class="t-item">
-                  <span class="label">Driver</span>
-                  <span class="value">Ahmed</span>
+                  <span class="value">{{ selectedTrip.registration ?? '—' }}</span>
                 </div>
                 <div class="t-item">
                   <span class="label">Total paid</span>
-                  <span class="value payment-val">Rs. {{ (selectedTrip.fare * (selectedSeats.length || 1)) + 50 }} ({{ paymentMethod || 'Card' }})</span>
+                  <span class="value payment-val">Rs. {{ (selectedTrip.fare * (selectedSeats.length || 1)) }} ({{ paymentMethod || 'pay at the counter' }})</span>
                 </div>
               </div>
 
@@ -1610,7 +1539,7 @@
               <div class="ticket-info-grid">
                 <div class="t-item" style="grid-column: span 2;">
                   <span class="label">Passenger</span>
-                  <span class="value">{{ userName || 'Ahmed' }}</span>
+                  <span class="value">{{ passengerName || userName }}</span>
                 </div>
                 <div class="t-item">
                   <span class="label">Boarding</span>
@@ -1626,16 +1555,16 @@
                     <ng-container *ngIf="selectedSeats && selectedSeats.length > 0; else defaultTicketSeat">
                       <span *ngFor="let s of selectedSeats; let last = last">{{ s.id }}{{ !last ? ', ' : '' }}</span>
                     </ng-container>
-                    <ng-template #defaultTicketSeat>1A</ng-template>
+                    <ng-template #defaultTicketSeat>—</ng-template>
                   </span>
                 </div>
                 <div class="t-item">
-                  <span class="label">Vehicle & driver</span>
-                  <span class="value">{{ selectedTrip.registration || 'AJK-4402' }} &bull; Ahmed</span>
+                  <span class="label">Vehicle</span>
+                    <span class="value">{{ selectedTrip.registration || '—' }}</span>
                 </div>
                 <div class="t-item" style="grid-column: span 2; border-top: 1px dashed #E2E8F0; padding-top: 0.75rem;">
-                  <span class="label">Amount paid</span>
-                  <span class="value" style="color: #0F172A; font-size: 1.15rem; font-weight: 600;">Rs. {{ (selectedTrip.fare * (selectedSeats.length || 1)) + 50 }}</span>
+                  <span class="label">Fare</span>
+                  <span class="value" style="color: #0F172A; font-size: 1.15rem; font-weight: 600;">Rs. {{ (selectedTrip.fare * (selectedSeats.length || 1)) }}</span>
                 </div>
               </div>
 
@@ -1666,21 +1595,7 @@
             <h2>Track my bus</h2>
             <p>Live GPS tracking for <strong>{{ selectedTrip.routeName || selectedTrip.route || (selectedTrip.startPoint + ' to ' + selectedTrip.endPoint) }}</strong></p>
           </div>
-          <div class="gps-status-pill">
-            <span class="pulse-dot"></span>
-            <span>GPS signal: strong (4g live)</span>
-          </div>
-        </div>
-
-        <!-- Modern Compact Road Advisory Banner -->
-        <div class="track-advisory-banner">
-          <div class="advisory-icon-box">
-            <span><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
-          </div>
-          <div class="advisory-text">
-            <h4>Road Advisory: Mountain Weather &amp; Traffic</h4>
-            <p>Rain reported near Kohala sector. Driver is operating with high caution. Journey buffer +10 mins estimated.</p>
-          </div>
+          
         </div>
 
         <!-- ISLAMIC SAFAR DUA & LIVE BUS BREAK BANNERS (BLACK & WHITE THEME) -->
@@ -1735,11 +1650,10 @@
             <!-- Live Telemetry Status Bar -->
             <div class="map-telemetry-pill">
               <div class="tele-live-badge">
-                <span class="tele-pulse"></span>
-                <strong>Live GPS</strong>
+                <strong>{{ lastGpsUpdate ? 'Live GPS' : 'Waiting for the bus' }}</strong>
               </div>
               <span class="tele-sep">|</span>
-              <span>Speed: <strong>{{ busSpeedKmH || 48 }} km/h</strong></span>
+              <span>Speed: <strong>{{ busSpeedKmH ?? '—' }} km/h</strong></span>
               <span class="tele-sep">|</span>
               <span>Route: <strong>{{ selectedTrip?.startPoint }} &#10140; {{ selectedTrip?.endPoint }}</strong></span>
             </div>
@@ -1747,7 +1661,7 @@
             <!-- GPS Timestamp Overlay -->
             <div class="map-timestamp-overlay">
               <div class="ts-dot"></div>
-              <span>Last ping: <strong>{{ lastGpsUpdate || 'Just now' }}</strong></span>
+              <span>Last position: <strong>{{ lastGpsUpdate || 'none yet' }}</strong></span>
             </div>
           </div>
 
@@ -1756,14 +1670,11 @@
             
             <div class="track-card status-summary-card">
               <div class="status-card-header">
-                <span class="sc-title">Current status</span>
-                <span class="sc-delay-badge">On schedule</span>
+                <span class="sc-title">Live location</span>
               </div>
-              <div class="sc-loc-lbl">Current location</div>
-              <div class="sc-loc-name">En route to {{ selectedTrip?.startPoint }} Terminal</div>
+              <p class="sc-loc-name" style="font-weight: 400;">The bus's live position appears here once its driver starts the trip in the driver app.</p>
               <div class="sc-driver-info">
-                <span>Vehicle: <strong>{{ selectedTrip?.registration || 'AJK-4402' }}</strong></span>
-                <span>Driver: <strong>Ahmed</strong></span>
+                <span>Vehicle: <strong>{{ selectedTrip?.registration || '—' }}</strong></span>
               </div>
             </div>
 
@@ -1777,26 +1688,17 @@
                 <div class="ttl-item passed">
                   <div class="ttl-dot"></div>
                   <div class="ttl-content">
-                    <div class="ttl-stop">{{ selectedTrip?.startPoint }} Terminal</div>
-                    <div class="ttl-time">Departed at {{ selectedTrip?.departureTime || '08:30 AM' }}</div>
+                    <div class="ttl-stop">{{ selectedTrip?.startPoint }}</div>
+                    <div class="ttl-time">Departure {{ selectedTrip?.departureTime ?? '—' }}</div>
                   </div>
                 </div>
 
-                <!-- Stop 2 (Way Point) -->
-                <div class="ttl-item active">
+                <!-- Current stop, from the driver's last update -->
+                <div class="ttl-item active" *ngIf="busCurrentStop">
                   <div class="ttl-dot"></div>
                   <div class="ttl-content">
-                    <div class="ttl-stop">Kohala Bridge Transit</div>
-                    <div class="ttl-time active-time">Passing now &bull; Speed 48 km/h</div>
-                  </div>
-                </div>
-
-                <!-- Stop 3 (Next) -->
-                <div class="ttl-item upcoming">
-                  <div class="ttl-dot"></div>
-                  <div class="ttl-content">
-                    <div class="ttl-stop">Murree expressway interchange</div>
-                    <div class="ttl-time">ETA: 10:15 AM (in 35 mins)</div>
+                    <div class="ttl-stop">{{ busCurrentStop }}</div>
+                    <div class="ttl-time active-time">Last reported stop</div>
                   </div>
                 </div>
 
@@ -1804,8 +1706,8 @@
                 <div class="ttl-item upcoming">
                   <div class="ttl-dot"></div>
                   <div class="ttl-content">
-                    <div class="ttl-stop">{{ selectedTrip?.endPoint }} Central</div>
-                    <div class="ttl-time">Estimated arrival: 11:30 am</div>
+                    <div class="ttl-stop">{{ selectedTrip?.endPoint }}</div>
+                    <div class="ttl-time">Destination</div>
                   </div>
                 </div>
               </div>
@@ -1820,7 +1722,7 @@
         
         <div class="cancel-top-header">
           <h2>Cancel booking</h2>
-          <p>Review refund details and confirm cancellation.</p>
+          <p>Your seat is released. The transport office settles any refund.</p>
         </div>
 
         <!-- STEP 1: Confirm Cancellation -->
@@ -1869,7 +1771,7 @@
               <div class="rh-amount">
                 Rs. {{ cancellingBooking.refundAmount || cancellingBooking.amountPaid || cancellingBooking.amount }}
               </div>
-              <span class="rh-badge">{{ cancellingBooking.refundPolicy || 'More than 60 mins before departure' }}</span>
+              <span class="rh-badge">{{ cancellingBooking.refundPolicy ?? '—' }}</span>
             </div>
 
             <p class="refund-terms-text">Refunds will be processed to the original payment method within 3-5 business days.</p>
@@ -1926,8 +1828,8 @@
               <div style="display: flex; align-items: flex-start; gap: 10px;">
                 <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.15); color: #FFFFFF; font-size: 0.75rem; flex-shrink: 0; margin-top: 1px;">✓</span>
                 <div>
-                  <div style="font-size: 0.85rem; font-weight: 600; color: #FFFFFF;">Zero Booking Fee on Mobile Wallets</div>
-                  <div style="font-size: 0.75rem; color: #94A3B8;">Pay via Easypaisa, JazzCash, Raast, or Bank Debit Card.</div>
+                  <div style="font-size: 0.85rem; font-weight: 600; color: #FFFFFF;">Pay at the counter</div>
+                  <div style="font-size: 0.75rem; color: #94A3B8;">Online payment is not available yet.</div>
                 </div>
               </div>
 
@@ -2450,25 +2352,6 @@
             <div class="notif-unread-dot"></div>
           </div>
 
-          <!-- Notification 2: Warning (Trip Delayed) -->
-          <div class="notif-box unread warning-border">
-            <div class="notif-icon-circle warning-icon-bg">
-              <span>&#9201;&#65039;</span>
-            </div>
-            <div class="notif-main-content">
-              <div class="notif-row-top">
-                <h4 class="notif-item-title">Trip delayed</h4>
-                <span class="notif-timestamp">1 hr ago</span>
-              </div>
-              <p class="notif-desc-text">Your bus for <strong>BKG-784320</strong> is running 15 minutes late due to Kohala pass traffic congestion.</p>
-              <div class="notif-chips-row">
-                <span class="n-chip sms">&#128172; SMS Delivered</span>
-                <span class="n-chip advisory">&#128338; +15 Mins Delay</span>
-              </div>
-            </div>
-            <div class="notif-unread-dot"></div>
-          </div>
-
           <!-- Notification 3: Info (Departure Reminder) -->
           <div class="notif-box unread info-border">
             <div class="notif-icon-circle info-icon-bg">
@@ -2531,7 +2414,7 @@
             <div style="margin-top: 1.5rem; background: rgba(255,255,255,0.06); padding: 1rem 1.2rem; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,255,255,0.15);">
               <div>
                 <span style="font-size: 0.8rem; text-transform: none; letter-spacing: normal; opacity: 0.85;">Payable amount</span>
-                <div style="font-size: 1.6rem; font-weight: 600; color: #FFFFFF;">Rs. {{ (selectedTrip.fare * selectedSeats.length) + 50 }}</div>
+                <div style="font-size: 1.6rem; font-weight: 600; color: #FFFFFF;">Rs. {{ (selectedTrip.fare * selectedSeats.length) }}</div>
               </div>
               <div style="text-align: right; font-size: 0.85rem;">
                 <span style="opacity: 0.85;">Selected method:</span>
@@ -2604,7 +2487,7 @@
               </div>
 
               <button [disabled]="paymentProcessing" (click)="processGatewayPayment()" style="width: 100%; background: #0F172A; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);">
-                {{ paymentProcessing ? 'Processing 3DS Bank Token...' : 'Pay Rs. ' + ((selectedTrip.fare * selectedSeats.length) + 50) }}
+                {{ paymentProcessing ? 'Processing 3DS Bank Token...' : 'Pay Rs. ' + ((selectedTrip.fare * selectedSeats.length)) }}
               </button>
             </div>
 
@@ -2640,18 +2523,12 @@
             Enter luggage waybill / consignment tracking number
           </label>
           <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <input type="text" [(ngModel)]="cargoTrackingQuery" placeholder="e.g. AJK-CRG-7019 or AJK-CRG-9024"
+            <input type="text" [(ngModel)]="cargoTrackingQuery" placeholder="Tracking number on your receipt"
               style="flex: 1; min-width: 260px; padding: 0.9rem 1.2rem; border: 2px solid #CBD5E1; border-radius: 12px; font-size: 1.05rem; font-weight: 600; outline: none;">
             <button class="btn-primary" (click)="trackCargoShipment()" [disabled]="cargoLoading"
               style="padding: 0.9rem 2rem; background: #0F172A; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; color: white; border: none;">
               {{ cargoLoading ? 'Searching Transit Network...' : 'Track Parcel' }}
             </button>
-          </div>
-          <div style="display: flex; gap: 10px; margin-top: 0.8rem; font-size: 0.8rem; color: #64748B; align-items: center;">
-            <span>Sample tracking numbers:</span>
-            <span style="color: #0F172A; font-weight: 600; cursor: pointer; text-decoration: underline;" (click)="cargoTrackingQuery = 'AJK-CRG-7019'; trackCargoShipment()">Ajk-CRG-7019</span>
-            <span>•</span>
-            <span style="color: #0F172A; font-weight: 600; cursor: pointer; text-decoration: underline;" (click)="cargoTrackingQuery = 'AJK-CRG-9024'; trackCargoShipment()">Ajk-CRG-9024</span>
           </div>
           <div *ngIf="cargoError" style="color: #EF4444; font-weight: 600; font-size: 0.9rem; margin-top: 1rem;">
             {{ cargoError }}
@@ -2763,7 +2640,7 @@
             </div>
             <div class="wmc-metric-box">
               <span class="m-lbl">Ridge wind speed</span>
-              <div class="m-val wind-val">{{ activeDistrictWeather.windSpeed || 1.3 }} km/h</div>
+              <div class="m-val wind-val">{{ activeDistrictWeather.windSpeed ?? '—' }} km/h</div>
             </div>
             <div class="wmc-metric-box">
               <span class="m-lbl">Terrain hazard flag</span>
@@ -2832,24 +2709,26 @@
                   <span><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span> Auto-acquired GPS location:
                 </div>
                 <div style="font-size: 0.95rem; font-weight: 600; color: #7F1D1D; margin-top: 4px;">
-                  Lat: {{ sosLatitude }} &bull; Lon: {{ sosLongitude }}
+                  <ng-container *ngIf="sosLatitude !== null; else noGps">Lat: {{ sosLatitude }} &bull; Lon: {{ sosLongitude }}</ng-container>
+              <ng-template #noGps>Location not available</ng-template>
                 </div>
-                <div style="font-size: 0.8rem; color: #B91C1C; margin-top: 2px;">{{ sosLocationDescription }}</div>
+                <input type="text" [(ngModel)]="sosLocationDescription" placeholder="Where are you? e.g. 2 km after Kohala bridge" style="width: 100%; margin-top: 8px; padding: 8px 10px; border: 1px solid #FECACA; border-radius: 8px; font-size: 0.85rem;">
+              <p *ngIf="sosError" style="margin: 8px 0 0; color: #991B1B; font-size: 0.85rem; font-weight: 600;">{{ sosError }}</p>
               </div>
 
               <button (click)="dispatchEmergencySOS()" [disabled]="sosSending"
                 style="width: 100%; background: #DC2626; color: white; padding: 1.1rem; border: none; border-radius: 14px; font-weight: 600; font-size: 1.1rem; cursor: pointer; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;">
-                {{ sosSending ? 'DISPATCHING COORDINATES...' : 'CONFIRM & DISPATCH RESCUE 1122' }}
+                {{ sosSending ? 'Sending…' : 'Send alert to the transport office' }}
               </button>
             </div>
 
             <!-- SOS Success State -->
             <div *ngIf="sosSentSuccess" style="text-align: center; padding: 1rem 0;">
               <div style="width: 72px; height: 72px; background: #0F172A; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.2rem auto;">✓</div>
-              <h3 style="margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #0F172A; font-weight: 600;">Emergency broadcast dispatched</h3>
-              <p style="color: #475569; font-size: 0.95rem; line-height: 1.5;">
-                Your live coordinates ({{ sosLatitude }}, {{ sosLongitude }}) have been logged into the AJK Central Emergency Console. Rescue 1122 and nearest Highway Patrol are notified.
-              </p>
+              <h3 style="margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #0F172A; font-weight: 600;">Alert saved</h3>
+          <p style="color: #475569; font-size: 0.95rem; line-height: 1.5;">
+            The transport office can see your alert. It does not call Rescue 1122: if you are in danger, call 1122 (Rescue) or 15 (Police) now.
+          </p>
               <button (click)="closeSosModal()" style="margin-top: 1rem; background: #0F172A; color: white; padding: 0.8rem 1.8rem; border: none; border-radius: 12px; font-weight: 600; cursor: pointer;">
                 Close window
               </button>

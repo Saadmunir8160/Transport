@@ -359,7 +359,7 @@
           <!-- Line 2: Card 8 (Completing the 2nd line of 4 cards) -->
           <div class="stat-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
             <div class="stat-info">
-              <h3 style="font-size: 1.75rem; font-weight: 600; color: #0F172A; margin: 0 0 0.35rem 0;">{{ routes?.length || 12 }}</h3>
+              <h3 style="font-size: 1.75rem; font-weight: 600; color: #0F172A; margin: 0 0 0.35rem 0;">{{ routes?.length ?? '—' }}</h3>
               <p style="font-size: 0.8125rem; font-weight: 600; color: #64748B; margin: 0; text-transform: none; letter-spacing: normal;">Operational routes</p>
             </div>
           </div>
@@ -371,11 +371,19 @@
           <div class="charts-section" style="display: flex; flex-direction: column; justify-content: space-between;">
             <div class="content-card" style="margin-bottom: 1.5rem;">
               <div class="card-header" style="margin-bottom: 1rem; padding-bottom: 0.5rem;">
-                <h2 style="font-size: 1.1rem;">Bookings (Last 7 & 30 days)</h2>
+                <h2 style="font-size: 1.1rem;">Bookings per day, last 30 days</h2>
               </div>
-              <div style="height: 195px; background: #f8fafc; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #94a3b8; border: 1px dashed #cbd5e1;">
-                [Chart: bookings timeline]
-              </div>
+              <div>
+            <div style="display: flex; gap: 24px; margin-bottom: 12px; font-size: 0.85rem; color: #475569;">
+              <span>Last 7 days: <strong style="color: #0F172A; font-variant-numeric: tabular-nums;">{{ bookings7d }}</strong></span>
+              <span>Last 30 days: <strong style="color: #0F172A; font-variant-numeric: tabular-nums;">{{ bookings30d }}</strong></span>
+            </div>
+            <div style="height: 160px; display: flex; align-items: flex-end; gap: 3px; border-bottom: 1px solid #E2E8F0;">
+              <div *ngFor="let d of bookingDays; let last = last" [title]="d.date + ': ' + d.count" [style.height.%]="d.count ? (100 * d.count / maxBookingDay) : 1"
+                   [style.background]="last ? '#0F766E' : '#CBD5E1'" style="flex: 1; border-radius: 2px 2px 0 0; min-height: 2px;"></div>
+            </div>
+            <p *ngIf="reportsError" style="margin: 8px 0 0; color: #B91C1C; font-size: 0.8rem;">{{ reportsError }}</p>
+          </div>
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; flex: 1;">
@@ -383,17 +391,35 @@
                 <div class="card-header" style="margin-bottom: 1rem; padding-bottom: 0.5rem;">
                   <h2 style="font-size: 1.1rem;">Trips by Status</h2>
                 </div>
-                <div style="flex: 1; min-height: 195px; background: #f8fafc; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #94a3b8; border: 1px dashed #cbd5e1;">
-                  [Chart: pie/donut chart]
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 12px;">
+            <ng-container *ngFor="let s of tripStatusCounts">
+              <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font-size: 0.85rem;">
+                <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ s.status }}</span>
+                <span style="font-variant-numeric: tabular-nums; color: #475569;">{{ s.count }}</span>
+                <div style="grid-column: span 2; height: 6px; background: #F1F5F9; border-radius: 3px; overflow: hidden;">
+                  <div [style.width.%]="100 * s.count / maxTripStatus" style="height: 100%; background: #0F766E; border-radius: 3px;"></div>
                 </div>
+              </div>
+            </ng-container>
+            <p *ngIf="!tripStatusCounts.length" style="margin: 0; color: #64748B; font-size: 0.85rem;">No trips yet</p>
+          </div>
               </div>
               <div class="content-card" style="display: flex; flex-direction: column;">
                 <div class="card-header" style="margin-bottom: 1rem; padding-bottom: 0.5rem;">
                   <h2 style="font-size: 1.1rem;">Top 5 popular routes</h2>
                 </div>
-                <div style="flex: 1; min-height: 195px; background: #f8fafc; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #94a3b8; border: 1px dashed #cbd5e1;">
-                  [Chart: horizontal bar chart]
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 12px;">
+            <ng-container *ngFor="let r of topRoutes">
+              <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; font-size: 0.85rem;">
+                <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ r.routeName }}</span>
+                <span style="font-variant-numeric: tabular-nums; color: #475569;">{{ r.count }}</span>
+                <div style="grid-column: span 2; height: 6px; background: #F1F5F9; border-radius: 3px; overflow: hidden;">
+                  <div [style.width.%]="100 * r.count / maxRoute" style="height: 100%; background: #0F766E; border-radius: 3px;"></div>
                 </div>
+              </div>
+            </ng-container>
+            <p *ngIf="!topRoutes.length" style="margin: 0; color: #64748B; font-size: 0.85rem;">No bookings yet</p>
+          </div>
               </div>
             </div>
           </div>
@@ -408,22 +434,22 @@
               <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1rem; flex: 1; justify-content: space-between;">
                 
                 <div style="padding: 12px; background: #F8FAFC; border-left: 4px solid #0F172A; border: 1px solid #E2E8F0; border-radius: 4px;">
-                  <div style="font-weight: 600; font-size: 0.9rem; color: #0F172A;">Licences Expiring Soon ({{ dashboardStats?.expiringLicences || 0 }})</div>
+                  <div style="font-weight: 600; font-size: 0.9rem; color: #0F172A;">Licences expiring soon ({{ dashboardStats?.expiringLicences || 0 }})</div>
                   <div style="font-size: 0.85rem; color: #718096; margin-top: 4px;">Drivers have licences expiring within 30 days.</div>
                 </div>
 
                 <div style="padding: 12px; background: #F8FAFC; border-left: 4px solid #0F172A; border: 1px solid #E2E8F0; border-radius: 4px;">
-                  <div style="font-weight: 600; font-size: 0.9rem; color: #0F172A;">Vehicle Documents Expiring ({{ dashboardStats?.expiringVehicleDocs || 0 }})</div>
+                  <div style="font-weight: 600; font-size: 0.9rem; color: #0F172A;">Vehicle documents expiring ({{ dashboardStats?.expiringVehicleDocs || 0 }})</div>
                   <div style="font-size: 0.85rem; color: #718096; margin-top: 4px;">Vehicles require fitness certificate renewal.</div>
                 </div>
 
                 <div style="padding: 12px; background: #F8FAFC; border-left: 4px solid #0F172A; border: 1px solid #E2E8F0; border-radius: 4px;">
-                  <div style="font-weight: 600; font-size: 0.9rem; color: #0F172A;">Unassigned Trips ({{ dashboardStats?.unassignedTrips || 0 }})</div>
+                  <div style="font-weight: 600; font-size: 0.9rem; color: #0F172A;">Unassigned trips ({{ dashboardStats?.unassignedTrips || 0 }})</div>
                   <div style="font-size: 0.85rem; color: #718096; margin-top: 4px;">Trips starting soon missing driver/vehicle.</div>
                 </div>
 
                 <div style="padding: 12px; background: #F8FAFC; border-left: 4px solid #0F172A; border: 1px solid #E2E8F0; border-radius: 4px;">
-                  <div style="font-weight: 600; font-size: 0.9rem; color: #0F172A;">Open Complaints ({{ dashboardStats?.openComplaints || 0 }})</div>
+                  <div style="font-weight: 600; font-size: 0.9rem; color: #0F172A;">Open complaints ({{ dashboardStats?.openComplaints || 0 }})</div>
                   <div style="font-size: 0.85rem; color: #718096; margin-top: 4px;">Unresolved passenger or driver issues.</div>
                 </div>
 
@@ -953,14 +979,14 @@
           <div class="stat-card" style="padding: 1.25rem;">
             <div class="stat-icon green" style="width: 48px; height: 48px; font-size: 1.25rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
             <div class="stat-info">
-              <h3 style="font-size: 1.6rem; color: #0F172A;">{{ etaModelAccuracy || '94%' }}</h3>
+              <h3 style="font-size: 1.6rem; color: #0F172A;">{{ etaModelAccuracy ?? '—' }}</h3>
               <p>ETA model accuracy</p>
             </div>
           </div>
           <div class="stat-card" style="padding: 1.25rem;">
             <div class="stat-icon orange" style="width: 48px; height: 48px; font-size: 1.25rem;">⏱️</div>
             <div class="stat-info">
-              <h3 style="font-size: 1.6rem; color: #f59e0b;">+{{ etaAvgDelay || '12' }} min</h3>
+              <h3 style="font-size: 1.6rem; color: #f59e0b;">+{{ etaAvgDelay ?? '—' }} min</h3>
               <p>Avg system-wide delay</p>
             </div>
           </div>

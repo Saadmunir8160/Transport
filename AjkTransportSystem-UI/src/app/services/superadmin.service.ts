@@ -27,6 +27,7 @@ export class SuperAdminService {
   getSystemAlerts(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/system-alerts`, { headers: this.getHeaders() }); }
   getSystemHealth(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/system-health`, { headers: this.getHeaders() }); }
   getOfflineSyncLogs(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/offline-sync`, { headers: this.getHeaders() }); }
+  getDashboardStats(): Observable<any> { return this.http.get(`${this.apiUrl}/dashboard`, { headers: this.getHeaders() }); }
   getChartAnalytics(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/chart-analytics`, { headers: this.getHeaders() }); }
   onboardOrganization(p?: any): Observable<any> { return this.http.post(`${this.apiUrl}/organizations/onboard`, p, { headers: this.getHeaders() }); }
   toggleOrganizationStatus(orgId: any): Observable<any> { return this.http.post(`${this.apiUrl}/organizations/${orgId}/toggle-status`, {}, { headers: this.getHeaders() }); }
@@ -42,9 +43,9 @@ export class SuperAdminService {
   getAccessLogs(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/access-logs`, { headers: this.getHeaders() }); }
   getAnomalyAlerts(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/anomaly-alerts`, { headers: this.getHeaders() }); }
   getPlatformAnalytics(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/platform-analytics`, { headers: this.getHeaders() }); }
-  getEtaModelMonitor(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/eta-monitor`, { headers: this.getHeaders() }); }
+  getEtaModelMonitor(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/eta-model`, { headers: this.getHeaders() }); }
   getSystemSettings(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/settings`, { headers: this.getHeaders() }); }
-  updateSystemSettings(p?: any): Observable<any> { return this.http.post(`${this.apiUrl}/settings`, p, { headers: this.getHeaders() }); }
+  updateSystemSettings(p?: any): Observable<any> { return this.http.put(`${this.apiUrl}/settings`, p, { headers: this.getHeaders() }); }
   getNotificationConfig(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/notification-config`, { headers: this.getHeaders() }); }
   getMyProfile(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/my-profile`, { headers: this.getHeaders() }); }
   getActiveSessions(p?: any): Observable<any> { return this.http.get(`${this.apiUrl}/sessions`, { headers: this.getHeaders() }); }

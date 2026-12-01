@@ -244,7 +244,7 @@
             <polygon points="3 11 22 2 13 21 11 13 3 11" />
           </svg>
           <span class="item-label">All trips</span>
-          <span class="nav-badge badge-live">{{ badgeData.liveTrips }}</span>
+          
         </button>
         <button class="nav-item" [class.active]="activeTab === 'bookings'"
           [attr.aria-current]="activeTab === 'bookings' ? 'page' : null" (click)="setActiveTab('bookings')"
@@ -294,7 +294,7 @@
             <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
           </svg>
           <span class="item-label">System health</span>
-          <span class="nav-badge badge-live">{{ badgeData.systemHealth }}</span>
+          
         </button>
         <button class="nav-item" [class.active]="activeTab === 'offlineSync'"
           [attr.aria-current]="activeTab === 'offlineSync' ? 'page' : null" (click)="setActiveTab('offlineSync')"
@@ -318,7 +318,7 @@
             <line x1="12" y1="17" x2="12.01" y2="17" />
           </svg>
           <span class="item-label">Platform alerts</span>
-          <span class="nav-badge badge-danger">{{ badgeData.platformAlerts }}</span>
+          <span class="nav-badge badge-danger" *ngIf="badgeData.platformAlerts !== '0'">{{ badgeData.platformAlerts }}</span>
         </button>
       </div>
 
@@ -353,7 +353,7 @@
             <polyline points="10 9 9 9 8 9" />
           </svg>
           <span class="item-label">Audit logs</span>
-          <span class="nav-badge badge-immutable">{{ badgeData.auditLogs }}</span>
+          
         </button>
         <button class="nav-item" [class.active]="activeTab === 'loginLog'"
           [attr.aria-current]="activeTab === 'loginLog' ? 'page' : null" (click)="setActiveTab('loginLog')"
@@ -375,7 +375,7 @@
             <polyline points="22 4 12 14.01 9 11.01" />
           </svg>
           <span class="item-label">Anomaly alerts</span>
-          <span class="nav-badge badge-amber">{{ badgeData.anomalyAlerts }}</span>
+          <span class="nav-badge badge-amber" *ngIf="badgeData.anomalyAlerts !== '0'">{{ badgeData.anomalyAlerts }}</span>
         </button>
       </div>
 
@@ -588,6 +588,8 @@
           </div>
         </div>
 
+        <p *ngIf="dashboardError" style="margin: 0 0 16px; padding: 12px 16px; border: 1px solid #FECACA; background: #FEF2F2; color: #991B1B; border-radius: 8px; font-size: 13px;">{{ dashboardError }}</p>
+
         <!-- 9 KPI Cards (Grid matching image exactly) -->
         <div class="kpi-grid-9">
           <!-- 1. Total Organizations -->
@@ -599,7 +601,7 @@
               </div>
             </div>
             <div class="kpi-card-body">
-              <span class="kpi-huge-number">{{ dashboardStats?.totalOrganizations || 8 }}</span>
+              <span class="kpi-huge-number">{{ dashboardStats?.totalOrganizations ?? '—' }}</span>
               <span class="kpi-pill-badge blue-pill">All registered</span>
             </div>
           </div>
@@ -613,8 +615,8 @@
               </div>
             </div>
             <div class="kpi-card-body">
-              <span class="kpi-huge-number">{{ dashboardStats?.activeOrganizations || 5 }}</span>
-              <span class="kpi-pill-badge green-pill">62.5% active ratio</span>
+              <span class="kpi-huge-number">{{ dashboardStats?.activeOrganizations ?? '—' }}</span>
+              <span class="kpi-pill-badge green-pill" *ngIf="activeOrgRatio !== null">{{ activeOrgRatio }}% active</span>
             </div>
           </div>
 
@@ -627,64 +629,59 @@
               </div>
             </div>
             <div class="kpi-card-body">
-              <span class="kpi-huge-number">{{ dashboardStats?.totalOrgAdmins || 7 }}</span>
-              <span class="kpi-pill-badge purple-pill">100% verified</span>
+              <span class="kpi-huge-number">{{ dashboardStats?.totalOrgAdmins ?? '—' }}</span>
             </div>
           </div>
 
           <!-- 4. Trips Today -->
           <div class="dash-kpi-card" (click)="setActiveTab('liveTrips')">
             <div class="kpi-card-header">
-              <span class="kpi-card-label">Trips today</span>
+              <span class="kpi-card-label">Trips {{ rangeLabel }}</span>
               <div class="kpi-icon-box teal-soft">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </div>
             </div>
             <div class="kpi-card-body">
-              <span class="kpi-huge-number">{{ dashboardStats?.tripsToday || 120 }}</span>
-              <span class="kpi-trend-text green-trend">↑ +14.2%</span>
+              <span class="kpi-huge-number">{{ dashboardStats?.tripsToday ?? '—' }}</span>
             </div>
           </div>
 
           <!-- 5. Bookings Today -->
           <div class="dash-kpi-card" (click)="setActiveTab('bookings')">
             <div class="kpi-card-header">
-              <span class="kpi-card-label">Bookings today</span>
+              <span class="kpi-card-label">Bookings {{ rangeLabel }}</span>
               <div class="kpi-icon-box amber-soft">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
               </div>
             </div>
             <div class="kpi-card-body">
-              <span class="kpi-huge-number">{{ dashboardStats?.bookingsToday || 900 }}</span>
-              <span class="kpi-trend-text green-trend">↑ +8.5%</span>
+              <span class="kpi-huge-number">{{ dashboardStats?.bookingsToday ?? '—' }}</span>
             </div>
           </div>
 
           <!-- 6. Active Drivers -->
           <div class="dash-kpi-card" (click)="setActiveTab('drivers')">
             <div class="kpi-card-header">
-              <span class="kpi-card-label">Active drivers</span>
+              <span class="kpi-card-label">Drivers</span>
               <div class="kpi-icon-box blue-soft">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="16" y2="10"/><line x1="12" y1="14" x2="16" y2="14"/></svg>
               </div>
             </div>
             <div class="kpi-card-body">
-              <span class="kpi-huge-number">{{ dashboardStats?.activeDrivers || 45 }}</span>
-              <span class="kpi-pill-badge blue-pill">90% on duty</span>
+              <span class="kpi-huge-number">{{ dashboardStats?.activeDrivers ?? '—' }}</span>
             </div>
           </div>
 
           <!-- 7. Active Vehicles -->
           <div class="dash-kpi-card" (click)="setActiveTab('vehicles')">
             <div class="kpi-card-header">
-              <span class="kpi-card-label">Active vehicles</span>
+              <span class="kpi-card-label">Vehicles</span>
               <div class="kpi-icon-box cyan-soft">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
               </div>
             </div>
             <div class="kpi-card-body">
-              <span class="kpi-huge-number">{{ dashboardStats?.activeVehicles || 38 }}</span>
-              <span class="kpi-pill-badge cyan-pill">84% in service</span>
+              <span class="kpi-huge-number">{{ dashboardStats?.activeVehicles ?? '—' }}</span>
             </div>
           </div>
 
@@ -697,8 +694,7 @@
               </div>
             </div>
             <div class="kpi-card-body">
-              <span class="kpi-huge-number">{{ dashboardStats?.activeTripsNow || 12 }}</span>
-              <span class="kpi-pill-badge green-pill">● road GPS</span>
+              <span class="kpi-huge-number">{{ dashboardStats?.activeTripsNow ?? '—' }}</span>
             </div>
           </div>
 
@@ -711,8 +707,8 @@
               </div>
             </div>
             <div class="kpi-card-body">
-              <span class="kpi-pill-badge green-solid-pill">● healthy</span>
-              <span class="kpi-meta-sub">99.98% Uptime (API: 42ms · DB: 3x Pool)</span>
+              <span class="kpi-pill-badge" [class.green-solid-pill]="dashboardStats?.systemHealthStatus === 'Healthy'">{{ dashboardStats?.systemHealthStatus ? (dashboardStats.systemHealthStatus | lowercase) : 'unknown' }}</span>
+              <span class="kpi-meta-sub">API answered; details under System health</span>
             </div>
           </div>
 
@@ -721,9 +717,8 @@
             <div class="kpi-card-header">
               <div>
                 <span class="kpi-card-label">Orgs created / mo</span>
-                <div style="font-size: 11px; color: #64748B;">Total: 8 registered</div>
+                <div style="font-size: 11px; color: #64748B;">Last 6 months · {{ dashboardStats?.totalOrganizations ?? '—' }} in total</div>
               </div>
-              <span class="kpi-pill-badge blue-pill" style="font-size: 10px; padding: 2px 6px;">+33% qoq</span>
             </div>
             <div style="height: 60px; width: 100%; position: relative; margin-top: 4px;">
               <canvas id="orgsChart"></canvas>
@@ -735,9 +730,8 @@
             <div class="kpi-card-header">
               <div>
                 <span class="kpi-card-label">Trips per org</span>
-                <div style="font-size: 11px; color: #64748B;">120 trips today</div>
+                <div style="font-size: 11px; color: #64748B;">{{ topOrganizations.length ? 'Top ' + topOrganizations.length + ' by all-time trips' : 'No trips yet' }}</div>
               </div>
-              <span class="kpi-pill-badge purple-pill" style="font-size: 10px; padding: 2px 6px;">5 active</span>
             </div>
             <div style="height: 60px; width: 100%; position: relative; margin-top: 4px;">
               <canvas id="tripsChart"></canvas>
@@ -749,9 +743,8 @@
             <div class="kpi-card-header">
               <div>
                 <span class="kpi-card-label">Bookings per org</span>
-                <div style="font-size: 11px; color: #64748B;">900 bookings today</div>
+                <div style="font-size: 11px; color: #64748B;">{{ bookingOrganizations.length ? 'Top ' + bookingOrganizations.length + ' by all-time bookings' : 'No bookings yet' }}</div>
               </div>
-              <span class="kpi-pill-badge amber-pill" style="font-size: 10px; padding: 2px 6px;">900 total</span>
             </div>
             <div style="height: 60px; width: 100%; position: relative; margin-top: 4px; display: flex; align-items: center; justify-content: center;">
               <canvas id="bookingsChart"></canvas>
@@ -767,9 +760,8 @@
               <div>
                 <div style="display: flex; align-items: center; gap: 8px;">
                   <h3 class="chart-title">Platform activity, last 30 days</h3>
-                  <span class="card-tag-amber">Platform net</span>
                 </div>
-                <p class="chart-sub">Daily completed trips and confirmed seat bookings across all tenants</p>
+                <p class="chart-sub">Trips by travel date and bookings by booking date, all organizations</p>
               </div>
               <div class="legend-toggles">
                 <button type="button" class="legend-pill" (click)="setActivityMetric('bookings')"
@@ -789,7 +781,8 @@
               </div>
             </div>
             <div class="chart-canvas-wrap">
-              <canvas id="activityChart"></canvas>
+              <canvas id="activityChart" [style.display]="dailyActivity.length ? 'block' : 'none'"></canvas>
+              <p *ngIf="!dailyActivity.length" class="chart-sub" style="padding: 48px 0; text-align: center;">No activity data yet</p>
             </div>
           </div>
 
@@ -798,61 +791,28 @@
             <div class="chart-card-top">
               <div>
                 <h3 class="chart-title">Top organizations by trip volume</h3>
-                <p class="chart-sub">Ranked by daily completed dispatch trips</p>
+                <p class="chart-sub">Ranked by all trips on record</p>
               </div>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
             </div>
 
             <div class="top-orgs-ranked-list">
-              <div class="ranked-org-item">
-                <div class="org-rank-left">
-                  <span class="rank-badge gold">1</span>
-                  <span class="org-rank-name">Org 1 · Kashmir Express</span>
+              <ng-container *ngFor="let o of topOrganizations; let i = index">
+                <div class="ranked-org-item">
+                  <div class="org-rank-left">
+                    <span class="rank-badge regular">{{ i + 1 }}</span>
+                    <span class="org-rank-name">{{ o.organization }}</span>
+                  </div>
+                  <span class="org-trip-val">{{ o.count | number }} trips</span>
                 </div>
-                <span class="org-trip-val">54 trips</span>
-              </div>
-              <div class="rank-progress-bar"><div class="rank-progress-fill" style="width: 90%; background: #D97706;"></div></div>
-
-              <div class="ranked-org-item">
-                <div class="org-rank-left">
-                  <span class="rank-badge silver">2</span>
-                  <span class="org-rank-name">Org 2 · Valley Transit</span>
-                </div>
-                <span class="org-trip-val">42 trips</span>
-              </div>
-              <div class="rank-progress-bar"><div class="rank-progress-fill" style="width: 72%; background: #D97706;"></div></div>
-
-              <div class="ranked-org-item">
-                <div class="org-rank-left">
-                  <span class="rank-badge bronze">3</span>
-                  <span class="org-rank-name">Org 3 · Poonch Express</span>
-                </div>
-                <span class="org-trip-val">31 trips</span>
-              </div>
-              <div class="rank-progress-bar"><div class="rank-progress-fill" style="width: 55%; background: #D97706;"></div></div>
-
-              <div class="ranked-org-item">
-                <div class="org-rank-left">
-                  <span class="rank-badge regular">4</span>
-                  <span class="org-rank-name">Org 4 · AJK Metro</span>
-                </div>
-                <span class="org-trip-val">22 trips</span>
-              </div>
-              <div class="rank-progress-bar"><div class="rank-progress-fill" style="width: 40%; background: #D97706;"></div></div>
-
-              <div class="ranked-org-item">
-                <div class="org-rank-left">
-                  <span class="rank-badge regular">5</span>
-                  <span class="org-rank-name">Org 5 · Silk Route Fleet</span>
-                </div>
-                <span class="org-trip-val">11 trips</span>
-              </div>
-              <div class="rank-progress-bar"><div class="rank-progress-fill" style="width: 22%; background: #D97706;"></div></div>
+                <div class="rank-progress-bar"><div class="rank-progress-fill" [style.width.%]="topOrganizations[0].count ? (100 * o.count / topOrganizations[0].count) : 0" style="background: #0F766E;"></div></div>
+              </ng-container>
+              <p *ngIf="!topOrganizations.length" class="chart-sub" style="padding: 24px 0;">No trips recorded yet</p>
             </div>
 
-            <div class="top-orgs-footer">
-              <span>Combined active volume:</span>
-              <strong>150 trips/day</strong>
+            <div class="top-orgs-footer" *ngIf="topOrganizations.length">
+              <span>Top {{ topOrganizations.length }} combined</span>
+              <strong>{{ combinedTopTrips | number }} trips</strong>
             </div>
           </div>
         </div>
@@ -864,58 +824,46 @@
             <div class="chart-card-top">
               <div>
                 <h3 class="chart-title">Alerts & warnings</h3>
-                <p class="chart-sub">Real-time governance, tenant monitoring, and sync exceptions</p>
+                <p class="chart-sub">Computed from organizations, admins, drivers and vehicles</p>
               </div>
-              <span class="chart-badge-danger">4 attention</span>
             </div>
 
-            <div class="alerts-warning-rows">
+            <p *ngIf="!alertStats" class="chart-sub" style="padding: 16px 0;">Could not load alerts</p>
+            <div class="alerts-warning-rows" *ngIf="alertStats">
               <div class="alert-item-box">
-                <div class="alert-circle-num red-circle">2</div>
+                <div class="alert-circle-num" [class.amber-circle]="alertStats.inactiveOrganizations" [class.green-circle]="!alertStats.inactiveOrganizations">{{ alertStats.inactiveOrganizations }}</div>
                 <div class="alert-info-text">
-                  <div class="alert-row-heading">
-                    <strong>Organizations inactive 30+ days</strong>
-                    <span class="alert-pill-red">Attention</span>
-                  </div>
-                  <div class="alert-row-sub">No trip inventory scheduled in the past 30 consecutive days</div>
+                  <div class="alert-row-heading"><strong>Organizations with no trips for 30+ days</strong></div>
+                  <div class="alert-row-sub">Active organizations older than a month with no trip in the last 30 days</div>
                 </div>
                 <button class="alert-action-outline-btn" (click)="setActiveTab('organizations')">View</button>
               </div>
 
               <div class="alert-item-box">
-                <div class="alert-circle-num amber-circle">1</div>
+                <div class="alert-circle-num" [class.amber-circle]="alertStats.adminsNeverLoggedIn" [class.green-circle]="!alertStats.adminsNeverLoggedIn">{{ alertStats.adminsNeverLoggedIn }}</div>
                 <div class="alert-info-text">
-                  <div class="alert-row-heading">
-                    <strong>Org admins who never logged in</strong>
-                    <span class="alert-pill-amber">Pending ONB</span>
-                  </div>
-                  <div class="alert-row-sub">Account provisioned but initial password & 2FA setup incomplete</div>
+                  <div class="alert-row-heading"><strong>Transport admins who never signed in</strong></div>
+                  <div class="alert-row-sub">Accounts created but not used yet</div>
                 </div>
                 <button class="alert-action-outline-btn" (click)="setActiveTab('transportAdmins')">View</button>
               </div>
 
               <div class="alert-item-box">
-                <div class="alert-circle-num green-circle">0</div>
+                <div class="alert-circle-num" [class.red-circle]="alertStats.expiringLicences" [class.green-circle]="!alertStats.expiringLicences">{{ alertStats.expiringLicences ?? 0 }}</div>
                 <div class="alert-info-text">
-                  <div class="alert-row-heading">
-                    <strong>System health warnings</strong>
-                    <span class="alert-pill-green">Normal</span>
-                  </div>
-                  <div class="alert-row-sub">All core microservices, Redis queues, and PostgreSQL replicas healthy</div>
+                  <div class="alert-row-heading"><strong>Driver licences expired or expiring</strong></div>
+                  <div class="alert-row-sub">Expired, or expiring within 30 days</div>
                 </div>
-                <button class="alert-action-outline-btn" (click)="setActiveTab('systemHealth')">View</button>
+                <button class="alert-action-outline-btn" (click)="setActiveTab('drivers')">View</button>
               </div>
 
               <div class="alert-item-box">
-                <div class="alert-circle-num amber-circle">3</div>
+                <div class="alert-circle-num" [class.red-circle]="alertStats.expiringVehicleDocuments" [class.green-circle]="!alertStats.expiringVehicleDocuments">{{ alertStats.expiringVehicleDocuments ?? 0 }}</div>
                 <div class="alert-info-text">
-                  <div class="alert-row-heading">
-                    <strong>Offline sync failures</strong>
-                    <span class="alert-pill-amber">Retry queue</span>
-                  </div>
-                  <div class="alert-row-sub">Handheld conductor POS packets awaiting record reconciliation</div>
+                  <div class="alert-row-heading"><strong>Vehicle insurance or fitness expiring</strong></div>
+                  <div class="alert-row-sub">Expired, or expiring within 30 days</div>
                 </div>
-                <button class="alert-action-outline-btn" (click)="setActiveTab('offlineSync')">View</button>
+                <button class="alert-action-outline-btn" (click)="setActiveTab('vehicles')">View</button>
               </div>
             </div>
           </div>
@@ -963,7 +911,7 @@
                   </div>
                   <div>
                     <div class="qa-action-name">View audit log</div>
-                    <div class="qa-action-sub">Inspect immutable security trail</div>
+                    <div class="qa-action-sub">Every recorded admin action</div>
                   </div>
                 </div>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
@@ -2353,7 +2301,7 @@
             <div style="padding: 16px 20px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; background: #FFFFFF;">
               <div>
                 <h3 style="margin: 0; font-size: 15px; font-weight: 600; color: #0F172A;">Anomaly investigation</h3>
-                <span style="font-size: 12px; color: #64748B;">Alert ID #{{ selectedAnomaly.AnomalyId || selectedAnomaly.anomalyId || '600x' }}</span>
+                <span style="font-size: 12px; color: #64748B;">Alert ID #{{ (selectedAnomaly.AnomalyId || selectedAnomaly.anomalyId) ?? '—' }}</span>
               </div>
               <button (click)="closeAnomalyModal()" style="background: transparent; border: none; cursor: pointer; color: #64748B; padding: 4px; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2585,8 +2533,8 @@
                 <path d="M6 19v2M18 19v2M4 9h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9zM7 5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4H7V5z"/>
               </svg>
             </div>
-            <div style="font-size: 24px; font-weight: 600; color: #0F172A; line-height: 1;">{{ platformAnalytics.seatOccupancy }}</div>
-            <div style="font-size: 12px; color: #64748B; margin-top: 6px;">Average platform fill rate</div>
+            <div style="font-size: 24px; font-weight: 600; color: #0F172A; line-height: 1;">{{ platformAnalytics.seatOccupancy ?? '—' }}</div>
+            <div style="font-size: 12px; color: #64748B; margin-top: 6px;">{{ platformAnalytics.seatOccupancy ? 'Booked seats on completed trips' : 'No completed trips yet' }}</div>
           </div>
 
           <!-- ETA Model Accuracy -->
@@ -2598,157 +2546,57 @@
                 <path d="m4.93 4.93 4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M4.93 19.07l4.24-4.24"/>
               </svg>
             </div>
-            <div style="font-size: 24px; font-weight: 600; color: #0F172A; line-height: 1;">{{ platformAnalytics.etaAccuracy }}</div>
-            <div style="font-size: 12px; color: #64748B; margin-top: 6px;">Real-time prediction confidence</div>
+            <div style="font-size: 24px; font-weight: 600; color: #0F172A; line-height: 1;">{{ platformAnalytics.etaAccuracy ?? '—' }}</div>
+            <div style="font-size: 12px; color: #64748B; margin-top: 6px;">{{ platformAnalytics.etaAccuracy ? 'Predictions within the error window' : 'Not measured yet' }}</div>
           </div>
         </div>
 
         <!-- Section Header -->
         <div style="margin-bottom: 16px;">
-          <h3 style="margin: 0; font-size: 15px; font-weight: 600; color: #0F172A;">Data visualizations</h3>
-          <p style="margin: 3px 0 0 0; font-size: 12px; color: #64748B;">Cross-organization trends, growth curves, and capacity allocation.</p>
+          <h3 style="margin: 0; font-size: 15px; font-weight: 600; color: #0F172A;">By organization</h3>
+          <p style="margin: 4px 0 0 0; font-size: 12px; color: #64748B;">Top five organizations, all records</p>
         </div>
 
-        <!-- Clean Interactive Vector Visualizations Grid -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; margin-bottom: 2rem;">
-          <!-- 1. Organization Comparison -->
-          <div class="content-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 18px; margin: 0;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-              <h4 style="margin: 0; font-size: 13px; font-weight: 600; color: #0F172A;">Organization comparison</h4>
-              <span style="font-size: 11px; color: #64748B; font-weight: 500;">Active trips & fleet</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 32px;">
+          <div class="content-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; margin: 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <h4 style="margin: 0; font-size: 13px; font-weight: 600; color: #0F172A;">Trips</h4>
+              <span style="font-size: 11px; color: #64748B;">Top 5</span>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 4px;">
-              <div>
-                <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #0F172A; margin-bottom: 4px;">
-                  <span>AJK transports</span>
-                  <span>142 Vehicles / 48% share</span>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div *ngFor="let o of topOrganizations">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: #0F172A; margin-bottom: 4px;">
+                  <span>{{ o.organization }}</span>
+                  <span style="font-variant-numeric: tabular-nums;">{{ o.count | number }} trips</span>
                 </div>
-                <div style="width: 100%; height: 8px; background: #F1F5F9; border-radius: 4px; overflow: hidden;">
-                  <div style="width: 48%; height: 100%; background: #0F172A; border-radius: 4px;"></div>
-                </div>
-              </div>
-              <div>
-                <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #0F172A; margin-bottom: 4px;">
-                  <span>City Transit Muzaffarabad</span>
-                  <span>96 Vehicles / 32% share</span>
-                </div>
-                <div style="width: 100%; height: 8px; background: #F1F5F9; border-radius: 4px; overflow: hidden;">
-                  <div style="width: 32%; height: 100%; background: #334155; border-radius: 4px;"></div>
+                <div style="width: 100%; height: 6px; background: #F1F5F9; border-radius: 3px; overflow: hidden;">
+                  <div [style.width.%]="topOrganizations[0].count ? (100 * o.count / topOrganizations[0].count) : 0" style="height: 100%; background: #0F766E; border-radius: 3px;"></div>
                 </div>
               </div>
-              <div>
-                <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #0F172A; margin-bottom: 4px;">
-                  <span>Kashmir Express Co.</span>
-                  <span>54 Vehicles / 18% share</span>
-                </div>
-                <div style="width: 100%; height: 8px; background: #F1F5F9; border-radius: 4px; overflow: hidden;">
-                  <div style="width: 18%; height: 100%; background: #64748B; border-radius: 4px;"></div>
-                </div>
-              </div>
-              <div>
-                <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #0F172A; margin-bottom: 4px;">
-                  <span>Rawalakot inter-district</span>
-                  <span>28 Vehicles / 10% share</span>
-                </div>
-                <div style="width: 100%; height: 8px; background: #F1F5F9; border-radius: 4px; overflow: hidden;">
-                  <div style="width: 10%; height: 100%; background: #94A3B8; border-radius: 4px;"></div>
-                </div>
-              </div>
+              <p *ngIf="!topOrganizations.length" style="margin: 0; font-size: 12px; color: #64748B;">No data yet</p>
             </div>
           </div>
-
-          <!-- 2. Platform Growth Over Time (Vector Line Chart) -->
-          <div class="content-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 18px; margin: 0;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-              <h4 style="margin: 0; font-size: 13px; font-weight: 600; color: #0F172A;">Platform growth over time</h4>
-              <span style="font-size: 11px; color: #64748B; font-weight: 500;">Last 6 months (bookings)</span>
+          <div class="content-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; margin: 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <h4 style="margin: 0; font-size: 13px; font-weight: 600; color: #0F172A;">Bookings</h4>
+              <span style="font-size: 11px; color: #64748B;">Top 5</span>
             </div>
-            <div style="height: 140px; width: 100%; position: relative;">
-              <svg width="100%" height="100%" viewBox="0 0 400 120" preserveAspectRatio="none" style="overflow: visible;">
-                <!-- Grid Lines -->
-                <line x1="0" y1="20" x2="400" y2="20" stroke="#F1F5F9" stroke-width="1"/>
-                <line x1="0" y1="60" x2="400" y2="60" stroke="#F1F5F9" stroke-width="1"/>
-                <line x1="0" y1="100" x2="400" y2="100" stroke="#F1F5F9" stroke-width="1"/>
-                <!-- Shaded Trend Area -->
-                <polygon points="0,110 0,90 80,75 160,65 240,45 320,30 400,15 400,110" fill="#F8FAFC"/>
-                <!-- Trend Line -->
-                <polyline points="0,90 80,75 160,65 240,45 320,30 400,15" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
-                <!-- Data Points -->
-                <circle cx="80" cy="75" r="3" fill="#0F172A"/>
-                <circle cx="160" cy="65" r="3" fill="#0F172A"/>
-                <circle cx="240" cy="45" r="3" fill="#0F172A"/>
-                <circle cx="320" cy="30" r="3" fill="#0F172A"/>
-                <circle cx="400" cy="15" r="3" fill="#0F172A"/>
-              </svg>
-            </div>
-            <div style="display: flex; justify-content: space-between; font-size: 11px; color: #64748B; margin-top: 8px;">
-              <span>Jun</span>
-              <span>Jul</span>
-              <span>Aug</span>
-              <span>Sep</span>
-              <span>Oct</span>
-              <span>Nov</span>
-            </div>
-          </div>
-
-          <!-- 3. Cancellation Rate by Org -->
-          <div class="content-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 18px; margin: 0;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-              <h4 style="margin: 0; font-size: 13px; font-weight: 600; color: #0F172A;">Cancellation Rate by org</h4>
-              <span style="font-size: 11px; color: #64748B; font-weight: 500;">Threshold: &lt; 5%</span>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #F8FAFC; border-radius: 6px; border: 1px solid #E2E8F0;">
-                <span style="font-size: 12px; font-weight: 600; color: #0F172A;">AJK transports</span>
-                <span style="font-size: 12px; font-weight: 600; color: #0F172A;">1.8% (optimal)</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #F8FAFC; border-radius: 6px; border: 1px solid #E2E8F0;">
-                <span style="font-size: 12px; font-weight: 600; color: #0F172A;">City Transit Muzaffarabad</span>
-                <span style="font-size: 12px; font-weight: 600; color: #0F172A;">2.4% (optimal)</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #F8FAFC; border-radius: 6px; border: 1px solid #E2E8F0;">
-                <span style="font-size: 12px; font-weight: 600; color: #0F172A;">Kashmir Express Co.</span>
-                <span style="font-size: 12px; font-weight: 600; color: #0F172A;">3.1% (standard)</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #F8FAFC; border-radius: 6px; border: 1px solid #E2E8F0;">
-                <span style="font-size: 12px; font-weight: 600; color: #0F172A;">Rawalakot inter-district</span>
-                <span style="font-size: 12px; font-weight: 600; color: #0F172A;">4.2% (monitor)</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4. Top 10 Routes & Peak Hours -->
-          <div class="content-card" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 18px; margin: 0;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-              <h4 style="margin: 0; font-size: 13px; font-weight: 600; color: #0F172A;">Top routes & peak hours</h4>
-              <span style="font-size: 11px; color: #64748B; font-weight: 500;">Cross-network peak slots</span>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid #F1F5F9;">
-                <div>
-                  <div style="font-size: 12px; font-weight: 600; color: #0F172A;">Muzaffarabad Rawalpindi</div>
-                  <div style="font-size: 11px; color: #64748B;">Peak: 07:00 am - 09:30 am</div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div *ngFor="let o of bookingOrganizations">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: #0F172A; margin-bottom: 4px;">
+                  <span>{{ o.organization }}</span>
+                  <span style="font-variant-numeric: tabular-nums;">{{ o.count | number }} bookings</span>
                 </div>
-                <span style="font-size: 12px; font-weight: 600; color: #0F172A; font-family: monospace;">98% load</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid #F1F5F9;">
-                <div>
-                  <div style="font-size: 12px; font-weight: 600; color: #0F172A;">Mirpur Kotli Express</div>
-                  <div style="font-size: 11px; color: #64748B;">Peak: 08:30 am - 10:00 am</div>
+                <div style="width: 100%; height: 6px; background: #F1F5F9; border-radius: 3px; overflow: hidden;">
+                  <div [style.width.%]="bookingOrganizations[0].count ? (100 * o.count / bookingOrganizations[0].count) : 0" style="height: 100%; background: #0F766E; border-radius: 3px;"></div>
                 </div>
-                <span style="font-size: 12px; font-weight: 600; color: #0F172A; font-family: monospace;">92% load</span>
               </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid #F1F5F9;">
-                <div>
-                  <div style="font-size: 12px; font-weight: 600; color: #0F172A;">Rawalakot Islamabad</div>
-                  <div style="font-size: 11px; color: #64748B;">Peak: 04:00 pm - 07:30 pm</div>
-                </div>
-                <span style="font-size: 12px; font-weight: 600; color: #0F172A; font-family: monospace;">88% load</span>
-              </div>
+              <p *ngIf="!bookingOrganizations.length" style="margin: 0; font-size: 12px; color: #64748B;">No data yet</p>
             </div>
           </div>
         </div>
       </div>
+
 
       <!-- GLOBAL REPORTS TAB -->
       <div *ngIf="activeTab === 'globalReports'">
@@ -2837,33 +2685,7 @@
               <h3 style="margin: 0; font-size: 14px; font-weight: 600; color: #0F172A;">Scheduled reports</h3>
             </div>
 
-            <div style="background: #F8FAFC; padding: 14px; border-radius: 6px; border: 1px solid #E2E8F0; margin-bottom: 12px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                <h4 style="margin: 0; font-size: 13px; font-weight: 600; color: #0F172A;">Weekly platform summary</h4>
-                <span style="background: #0F172A; color: #FFFFFF; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 600; letter-spacing: normal;">Active</span>
-              </div>
-              <p style="margin: 0 0 8px 0; font-size: 12px; color: #64748B;">Sent every Monday at 08:00 AM (UTC).</p>
-              <div style="font-size: 11px; color: #64748B; font-weight: 500;">
-                Recipients: <span style="color: #0F172A; font-weight: 600;">Super admin email</span>
-              </div>
-            </div>
-
-            <div style="background: #F8FAFC; padding: 14px; border-radius: 6px; border: 1px solid #E2E8F0;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                <h4 style="margin: 0; font-size: 13px; font-weight: 600; color: #0F172A;">Monthly org performance</h4>
-                <span style="background: #0F172A; color: #FFFFFF; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 600; letter-spacing: normal;">Active</span>
-              </div>
-              <p style="margin: 0 0 8px 0; font-size: 12px; color: #64748B;">Sent on the 1st of every month at 09:00 AM.</p>
-              <div style="font-size: 11px; color: #64748B; font-weight: 500;">
-                Recipients: <span style="color: #0F172A; font-weight: 600;">Each org admin email</span>
-              </div>
-            </div>
-
-            <button class="action-btn-clean"
-              style="width: 100%; height: 36px; margin-top: 16px; justify-content: center; background: #F8FAFC; color: #0F172A; border: 1px solid #E2E8F0; font-size: 12px; font-weight: 600;"
-              (click)="scheduleEmailReport()">
-              Manage schedules
-            </button>
+            <p style="margin: 0; font-size: 12px; color: #64748B; line-height: 1.5;">No reports are emailed automatically yet. Scheduled reports need a background job on the server; until then, export a report from the list on the left.</p>
           </div>
         </div>
 
@@ -3004,7 +2826,7 @@
                 <h3 style="margin: 0; font-size: 13px; font-weight: 600; color: #0F172A;">Model health</h3>
               </div>
               <span style="display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; letter-spacing: normal; background: #0F172A; color: #FFFFFF; text-transform: none;">
-                {{ etaModel.health?.status || etaModel.health?.endpointStatus || 'LIVE' }}
+                {{ (etaModel.health?.status || etaModel.health?.endpointStatus) ?? '—' }}
               </span>
             </div>
 
@@ -3019,11 +2841,11 @@
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
                 <span style="color: #64748B;">Avg response time</span>
-                <span style="color: #0F172A; font-weight: 600;">{{ etaModel.health?.averageResponseTimeMs || etaModel.health?.avgResponseTimeMs || 45 }} ms</span>
+                <span style="color: #0F172A; font-weight: 600;">{{ (etaModel.health?.averageResponseTimeMs || etaModel.health?.avgResponseTimeMs) ?? '—' }} ms</span>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
                 <span style="color: #64748B;">Error rate</span>
-                <span style="color: #0F172A; font-weight: 600;">{{ etaModel.health?.errorRate || '0.2%' }}</span>
+                <span style="color: #0F172A; font-weight: 600;">{{ etaModel.health?.errorRate ?? '—' }}</span>
               </div>
             </div>
 
@@ -3051,7 +2873,7 @@
             <div style="display: flex; flex-direction: column; gap: 12px;">
               <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
                 <span style="color: #64748B;">Avg prediction error</span>
-                <span style="color: #0F172A; font-weight: 600;">± {{ etaModel.accuracy?.averageErrorMinutes || etaModel.accuracy?.avgErrorMinutes || 3.5 }} mins</span>
+                <span style="color: #0F172A; font-weight: 600;">± {{ (etaModel.accuracy?.averageErrorMinutes || etaModel.accuracy?.avgErrorMinutes) ?? '—' }} mins</span>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
                 <span style="color: #64748B;">Last retrained</span>
@@ -3082,11 +2904,11 @@
             <div style="display: flex; flex-direction: column; gap: 12px; flex-grow: 1;">
               <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
                 <span style="color: #64748B;">Trips Used in Model</span>
-                <span style="color: #0F172A; font-weight: 600;">{{ (etaModel.trainingData?.totalTripsUsed || 14200) | number }}</span>
+                <span style="color: #0F172A; font-weight: 600;">{{ (etaModel.training?.totalTripsUsed ?? 0) | number }}</span>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
                 <span style="color: #64748B;">New trips available</span>
-                <span style="color: #0F172A; font-weight: 600;">+{{ (etaModel.trainingData?.newTripsAvailable || 1220) | number }}</span>
+                <span style="color: #0F172A; font-weight: 600;">{{ (etaModel.training?.newTripsAvailable ?? 0) | number }}</span>
               </div>
               <div style="margin-top: auto; background: #F8FAFC; padding: 12px; border-radius: 6px; border: 1px solid #E2E8F0;">
                 <div style="display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: #64748B; margin-bottom: 4px;">
@@ -3125,7 +2947,7 @@
             <div style="padding: 16px 20px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center;">
               <div>
                 <h3 style="margin: 0; font-size: 14px; font-weight: 600; color: #0F172A;">ETA model error logs</h3>
-                <span style="font-size: 12px; color: #64748B;">Recent prediction anomalies (0.2% error window)</span>
+                <span style="font-size: 12px; color: #64748B;">Prediction errors logged by the ETA model</span>
               </div>
               <button (click)="closeErrorLog()" style="background: transparent; border: none; cursor: pointer; color: #64748B; padding: 4px;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -3134,22 +2956,7 @@
               </button>
             </div>
             <div style="padding: 16px 20px; max-height: 60vh; overflow-y: auto;">
-              <div style="display: flex; flex-direction: column; gap: 8px;">
-                <div style="padding: 10px 12px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px;">
-                  <div style="display: flex; justify-content: space-between; font-size: 11px; color: #64748B; margin-bottom: 2px;">
-                    <span>Route r-105 (mountain pass)</span>
-                    <span>10 mins ago</span>
-                  </div>
-                  <div style="font-size: 12px; font-weight: 600; color: #0F172A;">GPS telemetry packet drop &gt; 180s. Defaulted to planned speed profile.</div>
-                </div>
-                <div style="padding: 10px 12px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px;">
-                  <div style="display: flex; justify-content: space-between; font-size: 11px; color: #64748B; margin-bottom: 2px;">
-                    <span>Route r-022 (city center)</span>
-                    <span>32 mins ago</span>
-                  </div>
-                  <div style="font-size: 12px; font-weight: 600; color: #0F172A;">Traffic anomaly detected. Model adjusted delta +14 mins.</div>
-                </div>
-              </div>
+              <p style="margin: 0; font-size: 12px; color: #64748B;">The ETA model doesn't log its errors to this server yet, so there is nothing to show.</p>
             </div>
             <div style="padding: 12px 20px; border-top: 1px solid #E2E8F0; display: flex; justify-content: flex-end; background: #FAFAFA;">
               <button (click)="closeErrorLog()" style="padding: 6px 16px; border-radius: 6px; font-size: 12px; font-weight: 600; background: #0F172A; color: #FFFFFF; border: none; cursor: pointer;">
@@ -3937,7 +3744,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px;">
                   <div>
                     <div style="font-size: 11px; text-transform: none; color: #64748B; font-weight: 600;">Last login event</div>
-                    <div style="font-size: 12px; font-weight: 600; color: #0F172A; margin-top: 2px;">Today at {{ myProfile.security?.lastLoginTime || '11:51:34 AM' }}</div>
+                    <div style="font-size: 12px; font-weight: 600; color: #0F172A; margin-top: 2px;">Today at {{ myProfile.security?.lastLoginTime ?? '—' }}</div>
                   </div>
                   <span style="font-size: 11px; padding: 2px 7px; border-radius: 4px; background: #0F172A; color: #FFFFFF; font-weight: 600;">Successful</span>
                 </div>
@@ -3945,7 +3752,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px;">
                   <div>
                     <div style="font-size: 11px; text-transform: none; color: #64748B; font-weight: 600;">Origin IP address</div>
-                    <div style="font-size: 12px; font-weight: 600; color: #0F172A; font-family: monospace; margin-top: 2px;">{{ myProfile.security?.lastLoginIp || '127.0.0.1 (Local Session)' }}</div>
+                    <div style="font-size: 12px; font-weight: 600; color: #0F172A; font-family: monospace; margin-top: 2px;">{{ myProfile.security?.lastLoginIp ?? '—' }}</div>
                   </div>
                   <span style="font-size: 11px; padding: 2px 7px; border-radius: 4px; background: #F1F5F9; color: #0F172A; border: 1px solid #E2E8F0; font-weight: 600;">Local</span>
                 </div>
@@ -5823,14 +5630,14 @@
               </div>
               <span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; background: #F1F5F9; color: #0F172A; border: 1px solid #E2E8F0;">
                 <span style="width: 5px; height: 5px; border-radius: 50%; background: #0F172A;"></span>
-                {{ systemHealth?.database?.status || systemHealth?.Database?.Status || 'Healthy' }}
+                {{ systemHealth?.database?.status || systemHealth?.Database?.Status || 'Unknown' }}
               </span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #64748B;">
               <div style="display: flex; justify-content: space-between;"><span>Response time</span> <strong style="color: #0F172A;">{{
-                  systemHealth?.database?.responseTime ?? systemHealth?.Database?.ResponseTime ?? 45 }} ms</strong></div>
+                  systemHealth?.database?.responseTime ?? systemHealth?.Database?.ResponseTime ?? '—' }} ms</strong></div>
               <div style="display: flex; justify-content: space-between;"><span>Active connections</span> <strong style="color: #0F172A;">{{
-                  systemHealth?.database?.activeConnections ?? systemHealth?.Database?.ActiveConnections ?? 120 }}</strong></div>
+                  systemHealth?.database?.activeConnections ?? systemHealth?.Database?.ActiveConnections ?? '—' }}</strong></div>
             </div>
           </div>
 
@@ -5845,16 +5652,14 @@
               </div>
               <span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; background: #F1F5F9; color: #0F172A; border: 1px solid #E2E8F0;">
                 <span style="width: 5px; height: 5px; border-radius: 50%; background: #0F172A;"></span>
-                {{ systemHealth?.apiServer?.status || systemHealth?.ApiServer?.Status || 'Healthy' }}
+                {{ systemHealth?.apiServer?.status || systemHealth?.ApiServer?.Status || 'Unknown' }}
               </span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #64748B;">
-              <div style="display: flex; justify-content: space-between;"><span>Uptime</span> <strong style="color: #0F172A;">{{
-                  systemHealth?.apiServer?.uptime || systemHealth?.ApiServer?.Uptime || '99.9%' }}</strong></div>
+              <div style="display: flex; justify-content: space-between;"><span>Uptime</span> <strong style="color: #0F172A;">{{ (systemHealth?.apiServer?.uptime || systemHealth?.ApiServer?.Uptime) ?? '—' }}</strong></div>
               <div style="display: flex; justify-content: space-between;"><span>Req / minute</span> <strong style="color: #0F172A;">{{
-                  systemHealth?.apiServer?.requestsPerMinute ?? systemHealth?.ApiServer?.RequestsPerMinute ?? 1450 }}</strong></div>
-              <div style="display: flex; justify-content: space-between;"><span>Error rate</span> <strong style="color: #0F172A;">{{
-                  systemHealth?.apiServer?.errorRate || systemHealth?.ApiServer?.ErrorRate || '0.1%' }}</strong></div>
+                  systemHealth?.apiServer?.requestsPerMinute ?? systemHealth?.ApiServer?.RequestsPerMinute ?? '—' }}</strong></div>
+              <div style="display: flex; justify-content: space-between;"><span>Error rate</span> <strong style="color: #0F172A;">{{ (systemHealth?.apiServer?.errorRate || systemHealth?.ApiServer?.ErrorRate) ?? '—' }}</strong></div>
             </div>
           </div>
 
@@ -5869,14 +5674,14 @@
               </div>
               <span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; background: #F1F5F9; color: #0F172A; border: 1px solid #E2E8F0;">
                 <span style="width: 5px; height: 5px; border-radius: 50%; background: #0F172A;"></span>
-                {{ systemHealth?.fileStorage?.status || systemHealth?.FileStorage?.Status || 'Healthy' }}
+                {{ systemHealth?.fileStorage?.status || systemHealth?.FileStorage?.Status || 'Unknown' }}
               </span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #64748B;">
               <div style="display: flex; justify-content: space-between;"><span>Disk usage</span> <strong style="color: #0F172A;">{{
-                  systemHealth?.fileStorage?.diskUsage ?? systemHealth?.FileStorage?.DiskUsage ?? 45 }}%</strong></div>
+                  systemHealth?.fileStorage?.diskUsage ?? systemHealth?.FileStorage?.DiskUsage ?? '—' }}%</strong></div>
               <div style="width: 100%; background: #E2E8F0; height: 6px; border-radius: 3px; margin-top: 4px;">
-                <div [style.width.%]="systemHealth?.fileStorage?.diskUsage ?? systemHealth?.FileStorage?.DiskUsage ?? 45"
+                <div [style.width.%]="systemHealth?.fileStorage?.diskUsage ?? systemHealth?.FileStorage?.DiskUsage ?? 0"
                   style="background: #0F172A; height: 100%; border-radius: 3px;"></div>
               </div>
             </div>
@@ -5894,14 +5699,14 @@
               </div>
               <span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; background: #F1F5F9; color: #0F172A; border: 1px solid #E2E8F0;">
                 <span style="width: 5px; height: 5px; border-radius: 50%; background: #0F172A;"></span>
-                {{ systemHealth?.backgroundJobs?.status || systemHealth?.BackgroundJobs?.Status || 'Healthy' }}
+                {{ systemHealth?.backgroundJobs?.status || systemHealth?.BackgroundJobs?.Status || 'Unknown' }}
               </span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #64748B;">
               <div style="display: flex; justify-content: space-between;"><span>Running</span> <strong style="color: #0F172A;">{{
-                  systemHealth?.backgroundJobs?.running ?? systemHealth?.BackgroundJobs?.Running ?? 12 }}</strong></div>
+                  systemHealth?.backgroundJobs?.running ?? systemHealth?.BackgroundJobs?.Running ?? '—' }}</strong></div>
               <div style="display: flex; justify-content: space-between;"><span>Pending</span> <strong style="color: #0F172A;">{{
-                  systemHealth?.backgroundJobs?.pending ?? systemHealth?.BackgroundJobs?.Pending ?? 5 }}</strong></div>
+                  systemHealth?.backgroundJobs?.pending ?? systemHealth?.BackgroundJobs?.Pending ?? '—' }}</strong></div>
               <div style="display: flex; justify-content: space-between;"><span>Failed</span> <strong style="color: #0F172A;">{{
                   systemHealth?.backgroundJobs?.failed ?? systemHealth?.BackgroundJobs?.Failed ?? 0 }}</strong></div>
             </div>
@@ -5923,9 +5728,8 @@
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #64748B;">
               <div style="display: flex; justify-content: space-between;"><span>Offline data queued</span> <strong style="color: #0F172A;">{{
-                  systemHealth?.syncService?.offlineDataQueued ?? systemHealth?.SyncService?.OfflineDataQueued ?? 1500 }}</strong></div>
-              <div style="display: flex; justify-content: space-between;"><span>Last sync batch</span> <strong style="color: #0F172A;">{{
-                  systemHealth?.syncService?.lastSyncBatch || systemHealth?.SyncService?.LastSyncBatch || '2 mins ago' }}</strong></div>
+                  systemHealth?.syncService?.offlineDataQueued ?? systemHealth?.SyncService?.OfflineDataQueued ?? '—' }}</strong></div>
+              <div style="display: flex; justify-content: space-between;"><span>Last sync batch</span> <strong style="color: #0F172A;">{{ (systemHealth?.syncService?.lastSyncBatch || systemHealth?.SyncService?.LastSyncBatch) ?? '—' }}</strong></div>
               <button class="export-csv-btn" (click)="acknowledgeSyncAlert()" style="margin-top: 6px; width: 100%; justify-content: center; height: 32px; font-size: 12px; cursor: pointer;">
                 Acknowledge alert
               </button>
@@ -5944,13 +5748,12 @@
               </div>
               <span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; background: #F1F5F9; color: #0F172A; border: 1px solid #E2E8F0;">
                 <span style="width: 5px; height: 5px; border-radius: 50%; background: #0F172A;"></span>
-                {{ systemHealth?.sslCertificates?.status || systemHealth?.SslCertificates?.Status || 'Healthy' }}
+                {{ systemHealth?.sslCertificates?.status || systemHealth?.SslCertificates?.Status || 'Unknown' }}
               </span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #64748B;">
               <div style="display: flex; justify-content: space-between;"><span>Days to Expiry</span> <strong style="color: #0F172A;">{{
-                  systemHealth?.sslCertificates?.daysToExpiry ?? systemHealth?.SslCertificates?.DaysToExpiry ?? 45 }} days</strong></div>
-              <div style="display: flex; justify-content: space-between;"><span>Certificate type</span> <strong style="color: #0F172A;">Wildcard SSL</strong></div>
+                  systemHealth?.sslCertificates?.daysToExpiry ?? systemHealth?.SslCertificates?.DaysToExpiry ?? '—' }} days</strong></div>
             </div>
           </div>
 
@@ -5972,16 +5775,14 @@
               <div
                 style="color: #64748B; font-size: 0.775rem; text-transform: none; letter-spacing: normal; margin-bottom: 0.5rem; font-weight: 600;">
                 Avg response time</div>
-              <div style="font-size: 1.8rem; font-weight: 600; color: #0F172A;">{{ systemHealth?.metrics?.avgResponseTime ?? systemHealth?.Metrics?.AvgResponseTime ?? 45
-                }}<span style="font-size: 1rem; color: #64748B; font-weight: 500;">ms</span></div>
+              <div style="font-size: 1.8rem; font-weight: 600; color: #0F172A;">{{ systemHealth?.metrics?.avgResponseTime ?? systemHealth?.Metrics?.AvgResponseTime ?? '—' }}<span style="font-size: 1rem; color: #64748B; font-weight: 500;">ms</span></div>
             </div>
             <div
               style="background: #F8FAFC; padding: 1.25rem 1rem; border-radius: 8px; border: 1px solid #E2E8F0; text-align: center;">
               <div
                 style="color: #64748B; font-size: 0.775rem; text-transform: none; letter-spacing: normal; margin-bottom: 0.5rem; font-weight: 600;">
                 Error rate</div>
-              <div style="font-size: 1.8rem; font-weight: 600; color: #0F172A;">{{ systemHealth?.metrics?.errorRate ?? systemHealth?.Metrics?.ErrorRate ?? 0.1
-                }}<span style="font-size: 1rem; color: #64748B; font-weight: 500;">%</span></div>
+              <div style="font-size: 1.8rem; font-weight: 600; color: #0F172A;">{{ systemHealth?.metrics?.errorRate ?? systemHealth?.Metrics?.ErrorRate ?? '—' }}<span style="font-size: 1rem; color: #64748B; font-weight: 500;">%</span></div>
             </div>
             <div
               style="background: #F8FAFC; padding: 1.25rem 1rem; border-radius: 8px; border: 1px solid #E2E8F0; text-align: center;">
@@ -5989,14 +5790,14 @@
                 style="color: #64748B; font-size: 0.775rem; text-transform: none; letter-spacing: normal; margin-bottom: 0.5rem; font-weight: 600;">
                 Active DB conn.</div>
               <div style="font-size: 1.8rem; font-weight: 600; color: #0F172A;">{{
-                systemHealth?.metrics?.activeDbConnections ?? systemHealth?.Metrics?.ActiveDbConnections ?? 120 }}</div>
+                systemHealth?.metrics?.activeDbConnections ?? systemHealth?.Metrics?.ActiveDbConnections ?? '—' }}</div>
             </div>
             <div
               style="background: #F8FAFC; padding: 1.25rem 1rem; border-radius: 8px; border: 1px solid #E2E8F0; text-align: center;">
               <div
                 style="color: #64748B; font-size: 0.775rem; text-transform: none; letter-spacing: normal; margin-bottom: 0.5rem; font-weight: 600;">
                 Queue depth</div>
-              <div style="font-size: 1.8rem; font-weight: 600; color: #0F172A;">{{ systemHealth?.metrics?.queueDepth ?? systemHealth?.Metrics?.QueueDepth ?? 4 }}
+              <div style="font-size: 1.8rem; font-weight: 600; color: #0F172A;">{{ systemHealth?.metrics?.queueDepth ?? systemHealth?.Metrics?.QueueDepth ?? '—' }}
               </div>
             </div>
           </div>
@@ -6157,7 +5958,7 @@
                   </td>
                   <td style="padding: 10px 16px; color: #475569; font-size: 0.875rem;">{{ log.organization }}</td>
                   <td style="padding: 10px 16px; font-size: 0.8125rem; color: #64748B;">{{ log.createdLocallyAt }}</td>
-                  <td style="padding: 10px 16px; font-size: 0.8125rem; color: #64748B;">{{ log.syncedAt || '—' }}</td>
+                  <td style="padding: 10px 16px; font-size: 0.8125rem; color: #64748B;">{{ log.syncedAt ?? '—' }}</td>
                   <td style="padding: 10px 16px;">
                     <span *ngIf="log.status === 'Synced'"
                       style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; background: #0F172A; color: #FFFFFF;">
@@ -6298,7 +6099,7 @@
                       Resolved
                     </span>
                   </td>
-                  <td style="padding: 10px 16px; font-size: 0.8125rem; color: #475569;">{{ alert.acknowledgedBy || '—' }}</td>
+                  <td style="padding: 10px 16px; font-size: 0.8125rem; color: #475569;">{{ alert.acknowledgedBy ?? '—' }}</td>
                   <td style="padding: 10px 16px; text-align: right;">
                     <div style="display: flex; gap: 6px; justify-content: flex-end;" *ngIf="alert.status !== 'resolved'">
                       <button *ngIf="alert.status === 'open'" class="action-btn-clean" (click)="acknowledgeAlert(alert)" title="Acknowledge">

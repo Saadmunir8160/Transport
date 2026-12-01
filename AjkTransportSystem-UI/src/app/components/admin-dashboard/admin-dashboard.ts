@@ -177,10 +177,46 @@ export class AdminDashboardComponent implements OnInit {
     private authGuard: AuthGuardService
   ) {}
 
+  bookingDays: { date: string; count: number }[] = [];
+  tripStatusCounts: { status: string; count: number }[] = [];
+  topRoutes: { routeName: string; count: number }[] = [];
+  reportsError = '';
+
+  get bookings7d(): number { return this.bookingDays.slice(-7).reduce((s, d) => s + d.count, 0); }
+  get bookings30d(): number { return this.bookingDays.reduce((s, d) => s + d.count, 0); }
+  get maxBookingDay(): number { return Math.max(1, ...this.bookingDays.map((d) => d.count)); }
+  get maxTripStatus(): number { return Math.max(1, ...this.tripStatusCounts.map((d) => d.count)); }
+  get maxRoute(): number { return Math.max(1, ...this.topRoutes.map((d) => d.count)); }
+
+  /** Bookings per day (last 30 days), trips by status and the top routes, from the API */
+  loadOverviewReports() {
+    this.reportsError = '';
+    this.transportAdminService.getBookingsTimeline().subscribe({
+      next: (rows: any[]) => {
+        const byDay = new Map<string, number>((rows || []).map((r: any) => [r.date, r.totalBookings]));
+        this.bookingDays = Array.from({ length: 30 }, (_, i) => {
+          const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (29 - i));
+          const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          return { date: key, count: byDay.get(key) || 0 };
+        });
+      },
+      error: () => this.reportsError = 'Could not load the reports.'
+    });
+    this.transportAdminService.getTripsByStatus().subscribe({
+      next: (rows: any[]) => this.tripStatusCounts = (rows || []).map((r: any) => ({ status: r.status || 'Unknown', count: r.count })).sort((a, b) => b.count - a.count),
+      error: () => this.reportsError = 'Could not load the reports.'
+    });
+    this.transportAdminService.getPopularRoutes().subscribe({
+      next: (rows: any[]) => this.topRoutes = (rows || []).map((r: any) => ({ routeName: r.routeName, count: r.totalBookings })),
+      error: () => this.reportsError = 'Could not load the reports.'
+    });
+  }
+
   ngOnInit() {
     const user = JSON.parse(localStorage.getItem('user') || '{}');
     this.userName = user.name || 'Admin';
     this.loadDashboardStats();
+    this.loadOverviewReports();
     this.loadRoutes();
     this.loadVehicles();
     this.loadDrivers();

@@ -31,8 +31,8 @@ export interface EmergencyBroadcastRequest {
   senderRole?: string;
   senderPhone?: string;
   emergencyType: string;
-  latitude: number;
-  longitude: number;
+  latitude: number | null;
+  longitude: number | null;
   locationDescription?: string;
   vehicleNumber?: string;
   routeName?: string;

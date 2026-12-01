@@ -43,23 +43,31 @@ namespace AjkTransportSystem.API.Controllers
             {
                 var orgId = GetCurrentOrganizationId();
                 var today = DateTime.Today;
+                var soon = DateTime.UtcNow.AddDays(30);
+
+                // Seats still free on today's scheduled trips: vehicle capacity minus booked seats
+                var todaysSeats = await _context.Trips
+                    .Where(t => t.OrganizationId == orgId && t.TravelDate.Date == today && t.Status != "Cancelled" && t.Vehicle != null)
+                    .Select(t => new { t.Vehicle!.Capacity, t.BookedSeats })
+                    .ToListAsync();
 
                 var stats = new
                 {
                     TodayTrips = await _context.Trips.CountAsync(t => t.OrganizationId == orgId && t.TravelDate.Date == today),
                     ActiveTrips = await _context.Trips.CountAsync(t => t.OrganizationId == orgId && t.Status == "Active"),
                     TodayBookings = await _context.Bookings.CountAsync(b => b.OrganizationId == orgId && b.BookingDate.Date == today),
-                    SeatsAvailable = 45, // Dummy calculation for now
+                    SeatsAvailable = todaysSeats.Sum(s => Math.Max(0, s.Capacity - s.BookedSeats)),
                     CancelledToday = await _context.Trips.CountAsync(t => t.OrganizationId == orgId && t.TravelDate.Date == today && t.Status == "Cancelled"),
                     ActiveDrivers = await _context.Users.CountAsync(u => u.Role == "Driver" && u.OrganizationId == orgId),
                     ActiveVehicles = await _context.Vehicles.CountAsync(v => v.OrganizationId == orgId && v.Status == "Active"),
                     
                     // Alerts Data
-                    ExpiringLicences = 3, // Dummy
-                    ExpiringVehicleDocs = 1, // Dummy
+                    ExpiringLicences = await _context.Users.CountAsync(u => u.Role == "Driver" && u.OrganizationId == orgId && u.LicenseExpiryDate != null && u.LicenseExpiryDate < soon),
+                    ExpiringVehicleDocs = await _context.Vehicles.CountAsync(v => v.OrganizationId == orgId &&
+                        ((v.InsuranceExpiry != null && v.InsuranceExpiry < soon) || (v.FitnessExpiry != null && v.FitnessExpiry < soon))),
                     UnassignedTrips = await _context.Trips.CountAsync(t => t.OrganizationId == orgId && (t.DriverId == null || t.VehicleId == null) && t.Status == "Scheduled"),
                     OpenComplaints = await _context.Complaints.CountAsync(c => c.OrganizationId == orgId && c.Status == "Open"),
-                    ActiveAdvisories = 1 // Dummy
+                    ActiveAdvisories = await _context.Advisories.CountAsync(a => a.Status == "Active" && (a.OrganizationId == null || a.OrganizationId == orgId))
                 };
 
                 return Ok(stats);

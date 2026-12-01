@@ -169,16 +169,40 @@ namespace AjkTransportSystem.API.Controllers
                 bool licenseExpiring = driver.LicenseExpiryDate.HasValue && (driver.LicenseExpiryDate.Value - today).TotalDays <= 30 && (driver.LicenseExpiryDate.Value - today).TotalDays >= 0;
                 int licenseExpiryDays = driver.LicenseExpiryDate.HasValue ? (int)(driver.LicenseExpiryDate.Value - today).TotalDays : -1;
 
+                // Active road advisory for the next trip's route (AffectedRoutes = comma-separated route IDs)
+                string? roadAdvisory = null;
+                if (nextTrip != null)
+                {
+                    var routeIdText = nextTrip.RouteId.ToString();
+                    var activeAdvisories = await _context.Advisories
+                        .Where(a => a.Status == "Active" && (a.OrganizationId == null || a.OrganizationId == nextTrip.OrganizationId))
+                        .ToListAsync();
+                    var adv = activeAdvisories.FirstOrDefault(a => (a.AffectedRoutes ?? "")
+                        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                        .Contains(routeIdText));
+                    if (adv != null)
+                        roadAdvisory = $"{adv.RoadOrSegment}: {adv.Reason}" + (string.IsNullOrWhiteSpace(adv.AlternativeAction) ? "" : $". {adv.AlternativeAction}");
+                }
+
+                var officePhone = driver.OrganizationId == null ? null : await _context.Organizations
+                    .Where(o => o.OrganizationId == driver.OrganizationId)
+                    .Select(o => o.ContactPhone)
+                    .FirstOrDefaultAsync();
+
                 var homeData = new
                 {
                     TodayDate = today.ToString("dddd, MMM dd"),
                     DriverName = driver.Name,
+                    OfficePhone = officePhone,
                     NextTrip = nextTrip == null ? null : new
                     {
                         TripId = nextTrip.TripId,
                         DepartureTime = nextTrip.DepartureTime.ToString(@"hh\:mm"),
                         RouteName = nextTrip.Route?.RouteName ?? "Unknown Route",
                         VehicleRegistration = nextTrip.Vehicle?.RegistrationNumber ?? "Unassigned",
+                        VehicleType = nextTrip.Vehicle?.VehicleType,
+                        VehicleCapacity = nextTrip.Vehicle?.Capacity,
+                        FitnessExpiry = nextTrip.Vehicle?.FitnessExpiry,
                         Status = nextTrip.Status,
                         IsTomorrow = isTomorrow,
                         Date = nextTrip.TravelDate.ToString("MMM dd")
@@ -192,7 +216,7 @@ namespace AjkTransportSystem.API.Controllers
                     },
                     Alerts = new
                     {
-                        RoadAdvisory = false,
+                        RoadAdvisory = roadAdvisory,
                         LicenseExpiring = licenseExpiring,
                         LicenseExpiryDays = licenseExpiryDays,
                         VehicleIssuePending = false,
@@ -243,6 +267,15 @@ namespace AjkTransportSystem.API.Controllers
 
                 var completedStopsJson = string.IsNullOrEmpty(trip.CompletedStops) ? "[]" : trip.CompletedStops;
 
+                // Active advisory on this trip's route (AffectedRoutes holds comma-separated route IDs)
+                var routeIdText = trip.RouteId.ToString();
+                var advisories = await _context.Advisories
+                    .Where(a => a.Status == "Active" && (a.OrganizationId == null || a.OrganizationId == trip.OrganizationId))
+                    .ToListAsync();
+                var advisory = advisories.FirstOrDefault(a => (a.AffectedRoutes ?? "")
+                    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                    .Contains(routeIdText));
+
                 var result = new {
                     tripId = trip.TripId,
                     routeName = trip.Route?.RouteName,
@@ -257,7 +290,7 @@ namespace AjkTransportSystem.API.Controllers
                     showEta = historicalCount >= 50,
                     predictedEta = trip.PredictedETA?.ToString("hh:mm tt"),
                     delayInMinutes = trip.DelayInMinutes,
-                    advisory = "Road Advisory: Traffic delay expected near downtown." // Hardcoded mockup for advisory
+                    advisory = advisory == null ? null : $"{advisory.RoadOrSegment}: {advisory.Reason}" + (string.IsNullOrWhiteSpace(advisory.AlternativeAction) ? "" : $". {advisory.AlternativeAction}")
                 };
 
                 return Ok(result);
