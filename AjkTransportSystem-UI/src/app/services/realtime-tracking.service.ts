@@ -40,7 +40,12 @@ export class RealtimeTrackingService {
     this.hubConnection = new signalR.HubConnectionBuilder()
       .withUrl(this.hubUrl, {
         skipNegotiation: true,
-        transport: signalR.HttpTransportType.WebSockets
+        transport: signalR.HttpTransportType.WebSockets,
+        // the hub requires a signed-in user
+        accessTokenFactory: () => {
+          const user = JSON.parse(localStorage.getItem('user') || '{}');
+          return user.token || localStorage.getItem('token') || '';
+        }
       })
       .withAutomaticReconnect([0, 2000, 5000, 10000])
       .configureLogging(signalR.LogLevel.None)
