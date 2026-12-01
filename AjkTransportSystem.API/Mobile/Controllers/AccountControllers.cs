@@ -254,8 +254,22 @@ namespace AjkTransportSystem.API.Mobile.Controllers
             _cities = cities;
         }
 
+        private static readonly DateTime Started = DateTime.UtcNow;
+
+        /// <summary>Health and feature flags for the app (intercity stays off until the bus booking is wired to the app).</summary>
         [HttpGet("health")]
-        public IActionResult Health() => Ok(new { status = "ok", service = "AJK Transport mobile API" });
+        public async Task<IActionResult> Health()
+        {
+            var dbOk = await _db.Database.CanConnectAsync();
+            return Ok(new
+            {
+                status = dbOk ? "ok" : "degraded",
+                version = "1.0.0",
+                uptimeSec = (int)(DateTime.UtcNow - Started).TotalSeconds,
+                database = dbOk ? "connected" : "disconnected",
+                features = new { intercity = false },
+            });
+        }
 
         [HttpGet("cities")]
         public async Task<IActionResult> Cities()
