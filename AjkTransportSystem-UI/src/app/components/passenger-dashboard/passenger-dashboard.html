@@ -2515,27 +2515,27 @@
         <div class="payment-modal-card" style="background: white; width: 100%; max-width: 480px; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); overflow: hidden; border: 1px solid #E2E8F0; position: relative;">
           
           <!-- Modal Header -->
-          <div style="background: linear-gradient(135deg, #0D766E 0%, #0F172A 100%); color: white; padding: 1.8rem 2rem; position: relative;">
+          <div style="background: #0F172A; color: white; padding: 1.8rem 2rem; position: relative;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <div style="display:flex; align-items:center; gap: 10px;">
                 <span style="font-size: 1.5rem;">🔒</span>
                 <div>
                   <h3 style="margin: 0; font-size: 1.25rem; font-weight: 800; color: white;">AJK Gateway Checkout</h3>
-                  <div style="font-size: 0.8rem; color: #A7F3D0;">Encrypted 256-Bit SSL Sandbox</div>
+                  <div style="font-size: 0.8rem; color: #94A3B8;">Encrypted 256-Bit SSL Sandbox</div>
                 </div>
               </div>
               <button (click)="closePaymentModal()" style="background: rgba(255,255,255,0.15); border: none; color: white; width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;">✕</button>
             </div>
 
             <!-- Amount Display -->
-            <div style="margin-top: 1.5rem; background: rgba(255,255,255,0.1); padding: 1rem 1.2rem; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,255,255,0.15);">
+            <div style="margin-top: 1.5rem; background: rgba(255,255,255,0.06); padding: 1rem 1.2rem; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,255,255,0.15);">
               <div>
                 <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.85;">Payable Amount</span>
-                <div style="font-size: 1.6rem; font-weight: 800; color: #34D399;">Rs. {{ (selectedTrip.fare * selectedSeats.length) + 50 }}</div>
+                <div style="font-size: 1.6rem; font-weight: 800; color: #FFFFFF;">Rs. {{ (selectedTrip.fare * selectedSeats.length) + 50 }}</div>
               </div>
               <div style="text-align: right; font-size: 0.85rem;">
                 <span style="opacity: 0.85;">Selected Method:</span>
-                <div style="font-weight: 700; color: #FBBF24;">{{ paymentMethod }}</div>
+                <div style="font-weight: 700; color: #FFFFFF;">{{ paymentMethod }}</div>
               </div>
             </div>
           </div>
@@ -2553,16 +2553,16 @@
               </div>
               <p style="font-size: 0.8rem; color: #64748B; margin-top: 0.6rem;">A secure one-time authorization push prompt will be dispatched to this mobile number.</p>
 
-              <button [disabled]="paymentProcessing" (click)="sendPaymentOtp()" style="margin-top: 1.5rem; width: 100%; background: #0F172A; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 800; font-size: 1.05rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(13,118,110,0.35);">
+              <button [disabled]="paymentProcessing" (click)="sendPaymentOtp()" style="margin-top: 1.5rem; width: 100%; background: #0F172A; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 800; font-size: 1.05rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(15,23,42,0.25);">
                 {{ paymentProcessing ? 'Contacting ' + paymentMethod + '...' : 'Send Approval Prompt' }}
               </button>
             </div>
 
             <!-- OTP Verification Step -->
             <div *ngIf="paymentOtpSent && !paymentSuccess">
-              <div style="background: #F0FDFA; border: 1px solid #99F6E4; border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; display: flex; gap: 12px; align-items: center;">
+              <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; display: flex; gap: 12px; align-items: center;">
                 <span style="font-size: 1.5rem;">📱</span>
-                <div style="font-size: 0.85rem; color: #0F766E;">
+                <div style="font-size: 0.85rem; color: #0F172A;">
                   Approval request sent to <strong>0{{ paymentAccountNo }}</strong>. Enter test authorization code:
                 </div>
               </div>
@@ -2570,9 +2570,9 @@
               <label style="display: block; font-weight: 700; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">
                 Enter MPIN / OTP Code
               </label>
-              <input type="password" [(ngModel)]="paymentOtp" maxlength="4" placeholder="••••" style="width: 100%; padding: 0.85rem; border: 2px solid #0D766E; border-radius: 12px; font-size: 1.5rem; letter-spacing: 8px; text-align: center; font-weight: 800; outline: none; box-sizing: border-box;">
+              <input type="password" [(ngModel)]="paymentOtp" maxlength="4" placeholder="••••" style="width: 100%; padding: 0.85rem; border: 2px solid #0F172A; border-radius: 12px; font-size: 1.5rem; letter-spacing: 8px; text-align: center; font-weight: 800; outline: none; box-sizing: border-box;">
 
-              <button [disabled]="paymentProcessing" (click)="processGatewayPayment()" style="margin-top: 1.5rem; width: 100%; background: #0F172A; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 800; font-size: 1.05rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(13,118,110,0.35);">
+              <button [disabled]="paymentProcessing" (click)="processGatewayPayment()" style="margin-top: 1.5rem; width: 100%; background: #0F172A; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 800; font-size: 1.05rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(15,23,42,0.25);">
                 {{ paymentProcessing ? 'Verifying & Debiting...' : 'Authorize Payment' }}
               </button>
             </div>

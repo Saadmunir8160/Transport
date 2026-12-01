@@ -400,55 +400,19 @@
   display: flex; align-items: center; justify-content: center;
   margin: 0 auto 0.85rem auto;
 }
-/* Icon specific colors to match the subtle pastel tones in image */
-.feature:nth-child(1) .feature-icon-box { color: #60a5fa; }
-.feature:nth-child(2) .feature-icon-box { color: #a3e635; }
-.feature:nth-child(3) .feature-icon-box { color: #facc15; }
-.feature:nth-child(4) .feature-icon-box { color: #2dd4bf; }
-.feature:nth-child(5) .feature-icon-box { color: #f472b6; }
-.feature:nth-child(6) .feature-icon-box { color: #c084fc; }
+/* Clean Monochrome B&W Theme */
+.feature-icon-box { color: #FFFFFF; }
+.feature:nth-child(n) .feature-icon-box { color: #FFFFFF; }
 
-.feature h4 {
-  margin: 0 0 0.4rem 0; font-size: 0.95rem; color: white;
-}
-.feature p {
-  margin: 0; color: var(--text-secondary); font-size: 0.82rem; line-height: 1.45;
-}
-
-/* ORGANIZATIONS */
-.orgs-section {
-  padding: 3.5rem 5% 5rem 5%;
-  max-width: 1160px;
-  margin: 0 auto;
-  border-top: 1px solid var(--card-border);
-}
-.org-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 0.85rem;
-}
-.org-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  padding: 0.95rem 1.1rem;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-}
 .org-avatar {
   width: 42px; height: 42px;
-  background: white;
+  background: #0F172A;
+  color: #FFFFFF !important;
+  border: 1px solid #334155;
   border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
 }
-/* Assign colors to avatars */
-.org-card:nth-child(1) .org-avatar { color: #3b82f6; }
-.org-card:nth-child(2) .org-avatar { color: #10b981; }
-.org-card:nth-child(3) .org-avatar { color: #f59e0b; }
-.org-card:nth-child(4) .org-avatar { color: #8b5cf6; }
-.org-card:nth-child(5) .org-avatar { color: #ec4899; }
-.org-card:nth-child(6) .org-avatar { color: #06b6d4; }
+.org-card:nth-child(n) .org-avatar { color: #FFFFFF !important; }
 .org-avatar span { font-weight: 800; font-size: 1rem; }
 
 .org-info h4 {
