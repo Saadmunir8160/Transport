@@ -1,1 +1,0 @@
-namespace backend.Models; public class Driver : BaseEntity, IMustHaveTenant { public Guid TenantId { get; set; } public string Name { get; set; } = string.Empty; public string LicenseNumber { get; set; } = string.Empty; public DateTime LicenseExpiryDate { get; set; } public string ContactNumber { get; set; } = string.Empty; public string? UserId { get; set; } }

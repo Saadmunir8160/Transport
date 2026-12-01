@@ -29,6 +29,8 @@ Thumbs.db
 # Backups & Temp dumps
 FYP_Final_Backup/
 publish_backend/
+publish_output/
+*.zip
 *.log
 
 # Sensitive environment & configuration files
