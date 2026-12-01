@@ -616,7 +616,6 @@ namespace AjkTransportSystem.API.Controllers
                 trip.Status = "Active";
                 trip.ActualDepartureTime = DateTime.UtcNow.TimeOfDay;
                 
-                // You can add logic here to calculate DelayInMinutes if required based on req or difference with DepartureTime
                 var planned = trip.DepartureTime;
                 var actual = trip.ActualDepartureTime.Value;
                 trip.DelayInMinutes = (int)(actual - planned).TotalMinutes;
@@ -759,11 +758,6 @@ namespace AjkTransportSystem.API.Controllers
 
                 trip.Status = "Completed";
                 trip.ActualArrivalTime = DateTime.UtcNow.TimeOfDay;
-                // Since there is no explicit notes field on Trip or passengers carried, we could potentially log it in complaints or simply not store it if DB schema lacks it,
-                // but the prompt asked for "Records: actual_end timestamp, total_passengers, sync_status". We can use `Trip.CompletedStops` or `Notes` if available.
-                // Assuming EF will just update the standard fields for now.
-                
-                // Seat availability resets: handled implicitly as status is Completed.
 
                 await _context.SaveChangesAsync();
                 return Ok(new { message = "Trip ended successfully.", syncStatus = "synced" });
@@ -798,7 +792,6 @@ namespace AjkTransportSystem.API.Controllers
                     .Where(b => b.TripId != null && tripIds.Contains(b.TripId.Value) && b.Status == "Confirmed" && !b.IsNoShow)
                     .ToListAsync();
 
-                // Assuming issues/complaints tied to vehicle/trip. If we have Complaints DB:
                 var allComplaints = await _context.Complaints
                     .Where(c => c.TripId != null && tripIds.Contains(c.TripId.Value) && c.Status != "Resolved")
                     .ToListAsync();

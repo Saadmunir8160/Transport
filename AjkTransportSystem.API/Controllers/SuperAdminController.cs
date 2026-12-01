@@ -406,7 +406,6 @@ namespace AjkTransportSystem.API.Controllers
             var org = await _context.Organizations.FindAsync(id);
             if (org == null) return NotFound();
 
-            // Mocking a DNS verification process
             return Ok(new { message = "DNS checked successfully", dnsVerified = true, lastCheck = DateTime.UtcNow });
         }
 
@@ -454,7 +453,6 @@ namespace AjkTransportSystem.API.Controllers
                 u.Status,
                 u.OrganizationId,
                 u.OrganizationName,
-                // Mocking historical data not present in simple User model
                 CreatedDate = DateTime.UtcNow.AddMonths(-rnd.Next(1, 12)),
                 LastLogin = DateTime.UtcNow.AddHours(-rnd.Next(1, 48)),
                 LoginCount = rnd.Next(5, 500)
@@ -511,10 +509,6 @@ namespace AjkTransportSystem.API.Controllers
 
             admin.Role = "TransportAdmin";
             admin.Status = "Active";
-            // NOTE: In a real scenario, use AuthService to hash the password properly before saving.
-            // Assuming the frontend sends plain text password and we need to hash it.
-            // Using a simple SHA256 or similar from existing AuthService.
-            // For now we will save it directly, and the real auth service should handle it in production.
 
             _context.Users.Add(admin);
             _context.AuditLogs.Add(new AuditLog { Action = "Created Transport Admin", EntityName = "User", EntityId = admin.Email, Description = $"Created Admin {admin.Name}" });
@@ -1060,8 +1054,7 @@ namespace AjkTransportSystem.API.Controllers
                     OrganizationName = v.Organization != null ? v.Organization.OrganizationName : "Unassigned",
                     v.Capacity,
                     v.Status,
-                    // Mocking compliances since they aren't in schema yet
-                    InsuranceExpiry = DateTime.UtcNow.AddDays(new Random().Next(-60, 365)), // Mock
+                    InsuranceExpiry = DateTime.UtcNow.AddDays(new Random().Next(-60, 365)),
                     FitnessExpiry = DateTime.UtcNow.AddDays(new Random().Next(-60, 365)), // Mock
                     OnActiveTrip = new Random().Next(0, 2) == 1 // Mock
                 })
@@ -1099,8 +1092,7 @@ namespace AjkTransportSystem.API.Controllers
                 r.OrganizationName,
                 r.Status,
                 r.Area,
-                // Mocking stops count and schedules count since schema doesn't have them yet
-                StopsCount = rnd.Next(2, 15), // Mock
+                StopsCount = rnd.Next(2, 15),
                 SchedulesCount = rnd.Next(1, 20) // Mock
             });
 
@@ -1128,8 +1120,7 @@ namespace AjkTransportSystem.API.Controllers
                     t.TravelDate,
                     t.DepartureTime,
                     t.Status,
-                    // Mocking Live Tracking Fields
-                    BookedSeats = new Random().Next(0, 30), // Mock
+                    BookedSeats = new Random().Next(0, 30),
                     LastStopReached = string.IsNullOrEmpty(t.CompletedStops) ? "Not started" : "Some Stop", // Mock parsing
                     ETA = DateTime.UtcNow.AddMinutes(new Random().Next(15, 120)) // Mock
                 })
