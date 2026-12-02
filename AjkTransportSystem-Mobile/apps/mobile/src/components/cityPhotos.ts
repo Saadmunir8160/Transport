@@ -45,6 +45,14 @@ export const cityPhotos: Record<string, CityPhoto> = {
     license: 'used with permission',
     url: '',
   },
+  bagh: {
+    // Supplied by the project team; source and licence still to be recorded.
+    source: require('../../assets/cities/bagh.jpg'),
+    title: 'Hill meadows above Bagh',
+    author: 'supplied by the AJK Transport team',
+    license: 'used with permission',
+    url: '',
+  },
   sudhanoti: {
     // Supplied by the project team; source and licence still to be recorded.
     source: require('../../assets/cities/sudhanoti.webp'),
