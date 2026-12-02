@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
@@ -21,9 +21,17 @@ export default function FindingScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { ride, restoring, cancel, clear, setAccepted } = useRide();
+  // set when this screen itself navigates away, so clearing the ride does not also send it home
+  const leaving = useRef(false);
+
+  const leave = (to: '/quote' | '/home') => {
+    leaving.current = true;
+    clear();
+    router.replace(to);
+  };
 
   useEffect(() => {
-    if (restoring) return;
+    if (restoring || leaving.current) return;
     if (!ride) router.replace('/home');
     // a driver just accepted: show the confirmation once, then the live trip
     else if (ride.status === 'accepted') router.replace('/booked');
@@ -39,21 +47,33 @@ export default function FindingScreen() {
       <View
         style={[
           styles.fill,
-          { backgroundColor: colors.background, paddingTop: insets.top + spacing.xxxl },
+          {
+            backgroundColor: colors.background,
+            paddingTop: insets.top,
+            paddingBottom: insets.bottom + spacing.xl,
+          },
         ]}
       >
         <Backdrop height={520 + insets.top} />
-        <StateView
-          kind="error"
-          icon="search"
-          title={t('finding.noDriverTitle')}
-          body={t('finding.noDriverBody')}
-          actionLabel={t('common.retry')}
-          onAction={() => {
-            clear();
-            router.replace('/quote');
-          }}
-        />
+        <View style={styles.center}>
+          <StateView
+            kind="error"
+            icon="search"
+            title={t('finding.noDriverTitle')}
+            body={t('finding.noDriverBody')}
+            actionLabel={t('common.retry')}
+            onAction={() => leave('/quote')}
+          />
+        </View>
+        {/* a way out besides retrying: back to the map to change the trip or book later */}
+        <View style={styles.footer}>
+          <Button
+            label={t('common.back')}
+            variant="secondary"
+            fullWidth
+            onPress={() => leave('/home')}
+          />
+        </View>
       </View>
     );
   }

@@ -1,5 +1,5 @@
 import type { Language } from '@azadmove/shared';
-import { Segmented, Text, useLocale } from '@azadmove/ui';
+import { Segmented, useLocale } from '@azadmove/ui';
 import { Screen } from '@azadmove/app-core';
 import { useSession } from '@/state/session';
 
@@ -23,7 +23,6 @@ export default function LanguageSettingScreen() {
         value={lang}
         onChange={change}
       />
-      <Text color="textMuted">{t('ride.whereTo')}</Text>
     </Screen>
   );
 }

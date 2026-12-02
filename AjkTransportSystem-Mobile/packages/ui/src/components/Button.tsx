@@ -72,7 +72,8 @@ export function Button({
         ) : (
           icon && <Icon name={icon} size={20} tint={fg} />
         )}
-        <Text variant="bodyStrong" style={{ color: fg }}>
+        {/* a long label wraps centred inside the button instead of hugging the left edge */}
+        <Text variant="bodyStrong" style={[styles.label, { color: fg }]}>
           {label}
         </Text>
       </View>
@@ -131,6 +132,7 @@ const styles = StyleSheet.create({
   },
   lg: { minHeight: 54 },
   md: { minHeight: 48, paddingHorizontal: spacing.lg },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm, paddingVertical: spacing.sm },
+  label: { textAlign: 'center', flexShrink: 1 },
   icon: { borderRadius: radius.pill, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 });

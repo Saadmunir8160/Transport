@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { BackHandler, Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { BackHandler, Platform, Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
   Easing,
   interpolate,
@@ -73,7 +73,8 @@ export function BottomSheet({
 
   // Android Back closes the sheet first instead of leaving the screen behind it
   useEffect(() => {
-    if (!visible) return;
+    // a hardware Back key exists only on Android (the web build has none and warns)
+    if (!visible || Platform.OS !== 'android') return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       onClose();
       return true;

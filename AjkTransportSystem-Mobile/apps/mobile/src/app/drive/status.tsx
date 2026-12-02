@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { router, useFocusEffect } from 'expo-router';
+import { Redirect, router, useFocusEffect } from 'expo-router';
 import {
   Button,
   Backdrop,
@@ -46,7 +46,7 @@ export default function StatusScreen() {
     }, [session, setProfile])
   );
 
-  if (!session) return null;
+  if (!session) return <Redirect href="/" />;
   const status = session.driver.verification;
   const approved = status === 'approved';
 

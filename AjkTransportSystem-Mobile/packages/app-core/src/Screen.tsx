@@ -53,7 +53,8 @@ export function Screen({
               {title}
             </Text>
           )}
-          {right}
+          {/* wrapped: a Button sets its own alignSelf, which would lift it to the top of the band */}
+          {right && <View style={styles.right}>{right}</View>}
         </View>
       )}
       {body}
@@ -80,6 +81,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.lg,
   },
   title: { flex: 1 },
+  right: { alignSelf: 'flex-end' },
   body: { ...readableColumn, paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg },
   footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, borderTopWidth: StyleSheet.hairlineWidth },
   footerInner: { ...readableColumn, gap: spacing.sm },

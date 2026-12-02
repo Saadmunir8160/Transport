@@ -57,8 +57,10 @@ export function OtpInput({
 
 export function RatingStars({ value, onChange, size = 40 }: { value: number; onChange?: (v: number) => void; size?: number }) {
   const { colors } = useTheme();
+  const { t } = useLocale();
   return (
-    <View style={styles.stars} accessibilityRole="adjustable" accessibilityValue={{ min: 1, max: 5, now: value }}>
+    // five plain buttons: an "adjustable" wrapper around them would hide them from TalkBack
+    <View style={styles.stars}>
       {[1, 2, 3, 4, 5].map((n) => (
         <PressableScale
           key={n}
@@ -68,7 +70,7 @@ export function RatingStars({ value, onChange, size = 40 }: { value: number; onC
           pressedScale={0.85}
           accessibilityRole="button"
           accessibilityState={{ selected: n <= value, disabled: !onChange }}
-          accessibilityLabel={`${n} ★`}>
+          accessibilityLabel={t('common.stars', { n })}>
           <Icon name="star" size={size} tint={n <= value ? colors.warning : colors.borderStrong} strokeWidth={n <= value ? 2.4 : 1.75} />
         </PressableScale>
       ))}

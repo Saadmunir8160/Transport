@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { formatPKR } from '@azadmove/i18n';
 import {
   Button,
   Card,
-  Icon,
   RiverRoute,
   StatusPill,
   Text,
@@ -22,7 +21,7 @@ import { useRide } from '@/state/ride';
 /** Trip summary, cash reminder, rating and feedback. */
 export default function CompleteScreen() {
   const { t, lang } = useLocale();
-  const { ride, rate, clear } = useRide();
+  const { ride, restoring, rate, clear } = useRide();
   const draft = useDraft();
   const [stars, setStars] = useState(0);
   const [feedback, setFeedback] = useState('');
@@ -35,7 +34,8 @@ export default function CompleteScreen() {
     router.replace('/home');
   };
 
-  if (!ride) return null;
+  // opened with no finished ride (a stale link or after clearing): back to the map, never a blank page
+  if (!ride) return restoring ? null : <Redirect href="/home" />;
 
   const submit = async () => {
     setBusy(true);
@@ -47,6 +47,7 @@ export default function CompleteScreen() {
 
   return (
     <Screen
+      title={t('complete.title')}
       back={false}
       footer={
         thanks ? null : (
@@ -63,13 +64,6 @@ export default function CompleteScreen() {
         )
       }
     >
-      <View style={{ alignItems: 'center', gap: spacing.md, marginTop: spacing.xl }}>
-        <Icon name="check" size={48} color="accent" strokeWidth={2.4} />
-        <Text variant="title" align="center">
-          {t('complete.title')}
-        </Text>
-      </View>
-
       <Card>
         <RiverRoute from={ride.pickup.label} to={ride.dropoff.label} />
         <View

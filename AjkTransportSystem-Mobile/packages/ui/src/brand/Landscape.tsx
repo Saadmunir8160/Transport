@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import { useTheme } from '../providers';
+import { useSvgId } from './svgId';
 import { seededRandom } from './contours';
 
 /**
@@ -12,6 +13,9 @@ import { seededRandom } from './contours';
 export function Landscape({ width, height, style, fadeTo }: { width: number; height: number; style?: StyleProp<ViewStyle>; fadeTo?: string }) {
   const { colors, name } = useTheme();
   const night = name === 'dark';
+  const id_sky = useSvgId('sky');
+  const id_river = useSvgId('river');
+  const id_fade = useSvgId('fade');
 
   const p = night
     ? { skyTop: '#050B16', skyBottom: '#0E2034', far: '#1B2F49', mid: '#123726', near: '#0B2A1C', snow: '#C9D8EA', river: '#1F5F7A', road: '#3B4C66', glow: colors.accent }
@@ -26,20 +30,20 @@ export function Landscape({ width, height, style, fadeTo }: { width: number; hei
     <View style={[{ width, height, overflow: 'hidden' }, style]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <Svg width={width} height={height} viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
         <Defs>
-          <LinearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <LinearGradient id={id_sky} x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0" stopColor={p.skyTop} />
             <Stop offset="1" stopColor={p.skyBottom} />
           </LinearGradient>
-          <LinearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+          <LinearGradient id={id_river} x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0" stopColor={p.river} stopOpacity={0.55} />
             <Stop offset="1" stopColor={p.river} stopOpacity={1} />
           </LinearGradient>
-          <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+          <LinearGradient id={id_fade} x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0.6" stopColor={fadeTo ?? colors.background} stopOpacity={0} />
             <Stop offset="1" stopColor={fadeTo ?? colors.background} stopOpacity={1} />
           </LinearGradient>
         </Defs>
-        <Rect x={0} y={0} width={400} height={300} fill="url(#sky)" />
+        <Rect x={0} y={0} width={400} height={300} fill={`url(#${id_sky})`} />
 
         {night ? (
           <G>
@@ -61,7 +65,7 @@ export function Landscape({ width, height, style, fadeTo }: { width: number; hei
         <Path d="M0 210 C40 180 70 168 110 178 C150 188 170 160 210 162 C250 164 270 190 310 182 C350 174 372 160 400 168 L400 300 L0 300 Z" fill={p.mid} />
 
         {/* river with the road along it */}
-        <Path d="M150 300 C170 262 230 252 214 228 C202 210 238 200 262 196 L276 198 C250 206 222 214 236 232 C254 256 206 270 196 300 Z" fill="url(#river)" />
+        <Path d="M150 300 C170 262 230 252 214 228 C202 210 238 200 262 196 L276 198 C250 206 222 214 236 232 C254 256 206 270 196 300 Z" fill={`url(#${id_river})`} />
         <Path d="M120 300 C142 258 196 246 186 224 C178 206 214 194 244 190" fill="none" stroke={p.road} strokeWidth={5} strokeLinecap="round" />
 
         {/* near slopes with pines */}
@@ -75,7 +79,7 @@ export function Landscape({ width, height, style, fadeTo }: { width: number; hei
         {/* a soft glow on the road at night, like headlights in the valley */}
         {night && <Circle cx={186} cy={224} r={3} fill={p.glow} opacity={0.9} />}
 
-        <Rect x={0} y={0} width={400} height={300} fill="url(#fade)" />
+        <Rect x={0} y={0} width={400} height={300} fill={`url(#${id_fade})`} />
       </Svg>
     </View>
   );

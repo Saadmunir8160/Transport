@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { Button, StatusPill, Text, useLocale } from '@azadmove/ui';
 import { Screen } from '@azadmove/app-core';
 import { OtpInput } from '@/components/Bits';
@@ -78,6 +78,9 @@ export default function VerifyScreen() {
       setError(errorText(e));
     }
   };
+
+  // reached without a code request (a stale link): nothing to verify, go back to sign-in
+  if (!params.id || !params.target) return <Redirect href="/sign-in" />;
 
   return (
     <Screen title={t('auth.verifyTitle')} footer={<Button label={t('auth.verify')} fullWidth loading={busy} disabled={code.length !== 6} onPress={() => submit()} />}>

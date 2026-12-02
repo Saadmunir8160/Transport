@@ -2,6 +2,7 @@ import { Image, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { useTheme } from '../providers';
 import { radius } from '../tokens';
+import { useSvgId } from './svgId';
 
 const styles = StyleSheet.create({
   sheetPhoto: {
@@ -21,6 +22,9 @@ const styles = StyleSheet.create({
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const VALLEY = require('./backdrop.jpg');
 
+// each wash gets its own gradient id (see svgId.ts)
+const useGradientId = useSvgId;
+
 /**
  * The valley photograph at full strength for the top of the intro and city
  * screens, fading into `fadeTo` (the page colour) along its bottom edge.
@@ -28,6 +32,7 @@ const VALLEY = require('./backdrop.jpg');
 export function HeroPhoto({ width, height, fadeTo }: { width: number; height: number; fadeTo?: string }) {
   const { colors } = useTheme();
   const to = fadeTo ?? colors.background;
+  const id = useGradientId('hero');
   return (
     <View
       pointerEvents="none"
@@ -38,7 +43,7 @@ export function HeroPhoto({ width, height, fadeTo }: { width: number; height: nu
       <Image source={VALLEY} style={{ width, height: Math.round(height * 0.96) }} resizeMode="cover" />
       <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
         <Defs>
-          <LinearGradient id="hero-fade" x1="0" y1="0" x2="0" y2="1">
+          <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0" stopColor={to} stopOpacity={0.7} />
             <Stop offset="0.35" stopColor={to} stopOpacity={0} />
             <Stop offset="0.6" stopColor={to} stopOpacity={0} />
@@ -49,7 +54,7 @@ export function HeroPhoto({ width, height, fadeTo }: { width: number; height: nu
             <Stop offset="1" stopColor={to} stopOpacity={1} />
           </LinearGradient>
         </Defs>
-        <Rect x={0} y={0} width={width} height={height} fill="url(#hero-fade)" />
+        <Rect x={0} y={0} width={width} height={height} fill={`url(#${id})`} />
       </Svg>
     </View>
   );
@@ -64,6 +69,7 @@ export function SheetPhoto({ height = 170 }: { height?: number }) {
   const { colors, name } = useTheme();
   const night = name === 'dark';
   const to = colors.surfaceRaised;
+  const id = useGradientId('sheet');
   return (
     <View
       pointerEvents="none"
@@ -73,7 +79,7 @@ export function SheetPhoto({ height = 170 }: { height?: number }) {
       <Image source={VALLEY} style={{ width: '100%', height: Math.round(height * 0.96) }} resizeMode="cover" />
       <Svg width="100%" height={height} style={StyleSheet.absoluteFill}>
         <Defs>
-          <LinearGradient id="sheet-wash" x1="0" y1="0" x2="0" y2="1">
+          <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0" stopColor={to} stopOpacity={night ? 0.55 : 0.48} />
             <Stop offset="0.3" stopColor={to} stopOpacity={night ? 0.68 : 0.64} />
             <Stop offset="0.5" stopColor={to} stopOpacity={0.8} />
@@ -83,7 +89,7 @@ export function SheetPhoto({ height = 170 }: { height?: number }) {
             <Stop offset="1" stopColor={to} stopOpacity={1} />
           </LinearGradient>
         </Defs>
-        <Rect x={0} y={0} width="100%" height={height} fill="url(#sheet-wash)" />
+        <Rect x={0} y={0} width="100%" height={height} fill={`url(#${id})`} />
       </Svg>
     </View>
   );
@@ -120,7 +126,7 @@ export function Backdrop({ height = 280, band = false }: { height?: number; band
         [0.92, 1],
         [1, 1],
       ];
-  const id = band ? 'bd-band' : 'bd-wash';
+  const id = useGradientId(band ? 'band' : 'wash');
 
   return (
     <View
