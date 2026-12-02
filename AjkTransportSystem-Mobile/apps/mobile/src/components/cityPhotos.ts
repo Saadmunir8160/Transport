@@ -29,6 +29,14 @@ export const cityPhotos: Record<string, CityPhoto> = {
     license: 'CC BY 2.0',
     url: 'https://www.flickr.com/photos/32072133@N06/5991107387',
   },
+  kotli: {
+    // Supplied by the project team; source and licence still to be recorded.
+    source: require('../../assets/cities/kotli.webp'),
+    title: 'Kotli and the Poonch river',
+    author: 'supplied by the AJK Transport team',
+    license: 'used with permission',
+    url: '',
+  },
   rawalakot: {
     source: require('../../assets/cities/rawalakot.jpg'),
     title: 'Banjosa lake, Rawalakot',

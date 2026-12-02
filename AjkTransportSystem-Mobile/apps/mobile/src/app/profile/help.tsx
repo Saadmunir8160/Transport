@@ -17,11 +17,11 @@ export default function HelpScreen() {
       <Card>
         {Object.values(cityPhotos).map((p) => (
           <Text
-            key={p.url}
+            key={p.title}
             variant="caption"
             color="textMuted"
-            accessibilityRole="link"
-            onPress={() => Linking.openURL(p.url)}
+            accessibilityRole={p.url ? 'link' : 'text'}
+            onPress={p.url ? () => Linking.openURL(p.url) : undefined}
             style={{ paddingVertical: spacing.xs }}>
             {p.title}, {p.author}, {p.license}
           </Text>
