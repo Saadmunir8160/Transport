@@ -267,7 +267,12 @@ namespace AjkTransportSystem.API.Mobile.Controllers
                 version = "1.0.0",
                 uptimeSec = (int)(DateTime.UtcNow - Started).TotalSeconds,
                 database = dbOk ? "connected" : "disconnected",
-                features = new { intercity = false },
+                features = new
+                {
+                    intercity = false,
+                    // road-shaped route lines from Google (GoogleMaps__ServerKey set on the server)
+                    roadRoutes = HttpContext.RequestServices.GetService<Services.GoogleRoutes>()?.Configured ?? false,
+                },
             });
         }
 

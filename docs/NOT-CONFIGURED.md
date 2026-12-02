@@ -34,6 +34,7 @@ Branch `android-app`, 2026-12-02. The web dashboards used to fill gaps with made
 
 | Feature | What is missing |
 |---|---|
+| Google Maps (app map and road-shaped routes) | Two Google keys. Until then the app shows the OpenStreetMap map and the road-network route. See `docs/GOOGLE-MAPS.md`. |
 | Online payment (Easypaisa, JazzCash, card) | A gateway merchant account. Passengers book and pay at the counter. |
 | SOS alerts | The `EmergencyAlerts` table does not exist in any migration, so the alert fails. The passenger then sees "call 1122 or 15". The alert never called Rescue 1122. |
 | Cargo tracking | The `CargoShipments` table does not exist in any migration. |

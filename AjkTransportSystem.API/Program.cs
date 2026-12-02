@@ -135,6 +135,7 @@ builder.Services.AddScoped<AjkTransportSystem.API.Repositories.IUnitOfWork, AjkT
 
 // Ride-hailing module for the AJK Transport Android app (AjkTransportSystem.API/Mobile, routes under /m/api)
 builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RoadNetwork>();
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.GoogleRoutes>();
 builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RideTimers>();
 builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RideRealtime>();
 builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RideNotifier>();

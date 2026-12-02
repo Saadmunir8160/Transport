@@ -95,13 +95,18 @@ namespace AjkTransportSystem.API.Mobile.Services
             };
             _db.RideQuotes.Add(quote);
             await _db.SaveChangesAsync();
+
+            // road-shaped line from Google when configured; otherwise the app draws the Dijkstra path
+            var roads = _sp.GetService<GoogleRoutes>();
+            var shape = roads == null ? null
+                : await roads.RoadShape(new LatLng(input.Pickup.Lat, input.Pickup.Lng), new LatLng(input.Dropoff.Lat, input.Dropoff.Lng));
             return new
             {
                 id = quote.Id.ToString(),
                 pickup = input.Pickup,
                 dropoff = input.Dropoff,
                 route = plan,
-                shape = (object?)null, // no road-shaped line provider: the app draws the Dijkstra path
+                shape,
                 options,
                 bookingMode = city.BookingMode,
                 paymentMethods = await _payments.Available(city),

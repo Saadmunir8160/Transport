@@ -69,6 +69,7 @@ The app sends its GPS with the hub method `DriverLocation(lat, lng, heading, acc
 | `ConnectionStrings__DefaultConnection`, `Jwt__Key`, `Smtp__Password` | already needed by the API (see `SECURITY-NOTE.md`) |
 | `Mobile__DocumentDir` | optional: folder for driver document photos; default `App_Data/driver-documents` (private, never served directly; back it up) |
 | `Mobile__ExposeDevCodes` | development only; leave unset in production |
+| `GoogleMaps__ServerKey` | optional: Routes API key for road-shaped route lines (see `GOOGLE-MAPS.md`) |
 
 On the first start the ride module creates its tables (through the migrations), seeds the AJK road network and 8 service cities, and resumes rides that were searching. Fares and bidding limits are set by an admin in **Ride-hailing (app) → Fares & bidding**.
 

@@ -2,7 +2,7 @@
 
 One Android app with two modes: **passenger** (book a ride, offer your fare, track the driver, pay cash) and **driver** (go online, get requests, accept or counter, run the trip with GPS and PIN). It talks to the AJK Transport API's mobile module (`/m/api`, SignalR `/m/hubs/rides`); see `../docs/RIDE-HAILING.md`.
 
-- Expo SDK 58, React Native, Expo Router, MapLibre (OpenStreetMap tiles, no key needed)
+- Expo SDK 58, React Native, Expo Router; Google Maps when built with `GOOGLE_MAPS_ANDROID_KEY` (see `../docs/GOOGLE-MAPS.md`), otherwise MapLibre with OpenStreetMap tiles
 - English and Urdu (right-to-left), light and dark themes
 - npm workspace: `apps/mobile` (the app) and `packages/*` (UI kit, translations, API client, shared logic)
 

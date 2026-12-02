@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
+import Constants from 'expo-constants';
 import { StyleSheet, View } from 'react-native';
 import {
   Camera,
@@ -11,24 +12,33 @@ import {
 } from '@maplibre/maplibre-react-native';
 import { CarTop, Icon, MapPin, categoryIcon, useTheme, type MapMarker } from '@azadmove/ui';
 import type { LiveMapProps } from './LiveMap';
+import { GoogleLiveMap } from './GoogleLiveMap';
+import { useGlide } from './glide';
 
 export type { LiveMapProps } from './LiveMap';
 
+/** True when the APK was built with GOOGLE_MAPS_ANDROID_KEY (app.config.ts sets extra.googleMaps). */
+const GOOGLE_MAPS = Constants.expoConfig?.extra?.googleMaps === true;
+
 /**
- * Android map: a real street map of OpenStreetMap data, drawn by MapLibre with
- * OpenFreeMap's free vector tiles (no API key, no billing). MapLibre adds the
- * required "© OpenMapTiles, data from OpenStreetMap" attribution itself.
+ * Android map. With a Google Maps key in the build: Google's map (GoogleLiveMap).
+ * Without one: a real street map of OpenStreetMap data, drawn by MapLibre with
+ * OpenFreeMap's free vector tiles (no key, no billing).
  *
- * On top: the route (Dijkstra path, or the road-shaped line when the server
- * has one), pickup / drop-off pins and the live driver marker.
+ * On top: the route (the road-shaped line from the server when it has one, else
+ * the road-network path), pickup / drop-off pins and the live driver marker.
  */
+export function LiveMap(props: LiveMapProps) {
+  return GOOGLE_MAPS ? <GoogleLiveMap {...props} /> : <MapLibreLiveMap {...props} />;
+}
+
 const STYLE = {
   // muted light map so the emerald route stays the strongest thing on screen
   light: 'https://tiles.openfreemap.org/styles/positron',
   dark: 'https://tiles.openfreemap.org/styles/dark',
 };
 
-export function LiveMap({
+function MapLibreLiveMap({
   width,
   height,
   route = [],
@@ -176,32 +186,6 @@ function StaticMarker({ m }: { m: MapMarker }) {
       {body}
     </Marker>
   );
-}
-
-const GLIDE_MS = 900;
-
-/**
- * Glides between real GPS fixes (900 ms) instead of jumping, and never moves
- * past the last real fix. A stale fix (> 20 s) is drawn grey (§10).
- */
-function useGlide(lat: number, lng: number) {
-  const [pos, setPos] = useState({ lat, lng });
-  const from = useRef(pos);
-  useEffect(() => {
-    const a = from.current;
-    const started = Date.now();
-    let raf = 0;
-    const step = () => {
-      const t = Math.min(1, (Date.now() - started) / GLIDE_MS);
-      const next = { lat: a.lat + (lat - a.lat) * t, lng: a.lng + (lng - a.lng) * t };
-      from.current = next;
-      setPos(next);
-      if (t < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [lat, lng]);
-  return pos;
 }
 
 function DriverMarker({ m }: { m: MapMarker }) {
