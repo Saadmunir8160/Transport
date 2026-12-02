@@ -8,7 +8,7 @@
   display: flex;
   min-height: 100vh;
   background: var(--bg-main);
-  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Instrument Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Sidebar Redesign - Light Theme */
@@ -314,15 +314,15 @@
   font-weight: 600;
 }
 .badge-danger {
-  background: #EF4444;
+  background: #C2412D;
   color: #FFFFFF;
-  border-color: #EF4444;
+  border-color: #C2412D;
   font-weight: 600;
 }
 .badge-amber {
-  background: #F59E0B;
+  background: #C9821F;
   color: #FFFFFF;
-  border-color: #F59E0B;
+  border-color: #C9821F;
   font-weight: 600;
 }
 
@@ -388,18 +388,18 @@
 
 .logout-icon-btn {
   margin-left: auto;
-  color: #F87171 !important;
+  color: #D96A58 !important;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 6px;
   border-radius: 6px;
-  background: rgba(239, 68, 68, 0.1) !important;
+  background: rgba(194, 65, 45, 0.1) !important;
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 .profile-card:hover .logout-icon-btn {
-  color: #F87171 !important;
-  background: rgba(239, 68, 68, 0.15) !important;
+  color: #D96A58 !important;
+  background: rgba(194, 65, 45, 0.15) !important;
 }
 
 .profile-card:hover .logout-icon-btn {
@@ -413,8 +413,8 @@
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 .profile-card:hover .logout-icon-btn {
-  color: #F87171 !important;
-  background: rgba(239, 68, 68, 0.15) !important;
+  color: #D96A58 !important;
+  background: rgba(194, 65, 45, 0.15) !important;
 }
 
 
@@ -584,7 +584,6 @@
 }
 
 .stat-card:hover {
-  transform: translateY(-4px);
   box-shadow: var(--shadow-xl);
 }
 
@@ -622,7 +621,7 @@
   color: var(--text-muted);
   font-size: 0.925rem;
   font-weight: 500;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Instrument Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* Content Card */
@@ -976,7 +975,6 @@
 .add-btn:hover {
   background: #0F4D34 !important;
   border-color: #0F4D34 !important;
-  transform: translateY(-1px);
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
 }
 

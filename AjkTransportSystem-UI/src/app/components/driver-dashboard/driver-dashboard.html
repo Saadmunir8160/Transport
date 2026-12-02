@@ -715,7 +715,7 @@
 
                 <div style="text-align: right;">
                   <div style="font-size: 0.85rem; font-weight: 600; color: #14201B;">+{{ stop.boardingCount }} Boarding</div>
-                  <div style="font-size: 0.85rem; font-weight: 600; color: #ef4444;">-{{ stop.droppingCount }} Drop-off</div>
+                  <div style="font-size: 0.85rem; font-weight: 600; color: #C2412D;">-{{ stop.droppingCount }} Drop-off</div>
                 </div>
               </div>
 
@@ -1047,48 +1047,48 @@
               <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1rem;">
                 
                 <li style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #E2EAE5; border-radius: 6px;"
-                    [ngStyle]="{'background-color': myVehicleData.documents.insurance.isExpired ? '#fef2f2' : '#F3F8F5', 'border-color': myVehicleData.documents.insurance.isExpired ? '#f87171' : '#E2EAE5'}">
+                    [ngStyle]="{'background-color': myVehicleData.documents.insurance.isExpired ? '#fef2f2' : '#F3F8F5', 'border-color': myVehicleData.documents.insurance.isExpired ? '#D96A58' : '#E2EAE5'}">
                   <div>
                     <strong style="color: #14201B;">Insurance</strong>
-                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.insurance.isExpired ? '#ef4444' : '#5E6B65'}">
+                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.insurance.isExpired ? '#C2412D' : '#5E6B65'}">
                       {{ myVehicleData.documents.insurance.expiry ? 'Expires: ' + myVehicleData.documents.insurance.expiry : 'Not Uploaded' }}
                     </div>
                   </div>
-                  <span *ngIf="myVehicleData.documents.insurance.isExpired" style="color: #ef4444; font-weight: 600;">Expired</span>
+                  <span *ngIf="myVehicleData.documents.insurance.isExpired" style="color: #C2412D; font-weight: 600;">Expired</span>
                   <span *ngIf="!myVehicleData.documents.insurance.isExpired && myVehicleData.documents.insurance.expiry" style="color: #14201B; font-weight: 600;">VALID ({{ myVehicleData.documents.insurance.daysRemaining }} days)</span>
                 </li>
 
                 <li style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #E2EAE5; border-radius: 6px;"
-                    [ngStyle]="{'background-color': myVehicleData.documents.fitness.isExpired ? '#fef2f2' : '#F3F8F5', 'border-color': myVehicleData.documents.fitness.isExpired ? '#f87171' : '#E2EAE5'}">
+                    [ngStyle]="{'background-color': myVehicleData.documents.fitness.isExpired ? '#fef2f2' : '#F3F8F5', 'border-color': myVehicleData.documents.fitness.isExpired ? '#D96A58' : '#E2EAE5'}">
                   <div>
                     <strong style="color: #14201B;">Fitness certificate</strong>
-                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.fitness.isExpired ? '#ef4444' : '#5E6B65'}">
+                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.fitness.isExpired ? '#C2412D' : '#5E6B65'}">
                       {{ myVehicleData.documents.fitness.expiry ? 'Expires: ' + myVehicleData.documents.fitness.expiry : 'Not Uploaded' }}
                     </div>
                   </div>
-                  <span *ngIf="myVehicleData.documents.fitness.isExpired" style="color: #ef4444; font-weight: 600;">Expired</span>
+                  <span *ngIf="myVehicleData.documents.fitness.isExpired" style="color: #C2412D; font-weight: 600;">Expired</span>
                 </li>
 
                 <li style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #E2EAE5; border-radius: 6px;"
-                    [ngStyle]="{'background-color': myVehicleData.documents.permit.isExpired ? '#fef2f2' : '#F3F8F5', 'border-color': myVehicleData.documents.permit.isExpired ? '#f87171' : '#E2EAE5'}">
+                    [ngStyle]="{'background-color': myVehicleData.documents.permit.isExpired ? '#fef2f2' : '#F3F8F5', 'border-color': myVehicleData.documents.permit.isExpired ? '#D96A58' : '#E2EAE5'}">
                   <div>
                     <strong style="color: #14201B;">Permit</strong>
-                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.permit.isExpired ? '#ef4444' : '#5E6B65'}">
+                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.permit.isExpired ? '#C2412D' : '#5E6B65'}">
                       {{ myVehicleData.documents.permit.expiry ? 'Expires: ' + myVehicleData.documents.permit.expiry : 'Not Uploaded' }}
                     </div>
                   </div>
-                  <span *ngIf="myVehicleData.documents.permit.isExpired" style="color: #ef4444; font-weight: 600;">Expired</span>
+                  <span *ngIf="myVehicleData.documents.permit.isExpired" style="color: #C2412D; font-weight: 600;">Expired</span>
                 </li>
 
                 <li style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #E2EAE5; border-radius: 6px;"
-                    [ngStyle]="{'background-color': myVehicleData.documents.puc.isExpired ? '#fef2f2' : '#F3F8F5', 'border-color': myVehicleData.documents.puc.isExpired ? '#f87171' : '#E2EAE5'}">
+                    [ngStyle]="{'background-color': myVehicleData.documents.puc.isExpired ? '#fef2f2' : '#F3F8F5', 'border-color': myVehicleData.documents.puc.isExpired ? '#D96A58' : '#E2EAE5'}">
                   <div>
                     <strong style="color: #14201B;">PUC (pollution)</strong>
-                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.puc.isExpired ? '#ef4444' : '#5E6B65'}">
+                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.puc.isExpired ? '#C2412D' : '#5E6B65'}">
                       {{ myVehicleData.documents.puc.expiry ? 'Expires: ' + myVehicleData.documents.puc.expiry : 'Not Uploaded' }}
                     </div>
                   </div>
-                  <span *ngIf="myVehicleData.documents.puc.isExpired" style="color: #ef4444; font-weight: 600;">Expired</span>
+                  <span *ngIf="myVehicleData.documents.puc.isExpired" style="color: #C2412D; font-weight: 600;">Expired</span>
                 </li>
 
               </ul>
@@ -1104,7 +1104,7 @@
               <div class="stat-label">Trips Completed (with this vehicle)</div>
               <div class="stat-value">{{ myVehicleData.tripsCompleted }}</div>
              </div>
-             <div class="stat-card" [ngStyle]="{'border-left': myVehicleData.openIssues.length > 0 ? '4px solid #ef4444' : '4px solid #22A06B'}">
+             <div class="stat-card" [ngStyle]="{'border-left': myVehicleData.openIssues.length > 0 ? '4px solid #C2412D' : '4px solid #22A06B'}">
               <div class="stat-label">Open issues</div>
               <div class="stat-value" [ngClass]="{'text-danger': myVehicleData.openIssues.length > 0, 'text-success': myVehicleData.openIssues.length === 0}">
                 {{ myVehicleData.openIssues.length }}
@@ -1130,7 +1130,7 @@
           </div>
 
           <div style="grid-column: 1 / -1; display: flex; gap: 1rem; margin-top: 1.5rem;">
-            <button class="btn btn-primary" style="flex: 1; background-color: #ef4444;" (click)="setActiveTab('report_issue')">Report a Problem</button>
+            <button class="btn btn-primary" style="flex: 1; background-color: #C2412D;" (click)="setActiveTab('report_issue')">Report a Problem</button>
           </div>
 
         </div>
@@ -1290,7 +1290,7 @@
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
                 <div style="font-size: 0.85rem; color: #5E6B65;">Dropping here</div>
-                <div style="font-weight: 600; color: #ef4444; font-size: 1.2rem;">-{{ s.droppingCount }}</div>
+                <div style="font-weight: 600; color: #C2412D; font-size: 1.2rem;">-{{ s.droppingCount }}</div>
               </div>
               <div style="padding-top: 1rem; border-top: 1px solid #E2EAE5; display: flex; justify-content: space-between; align-items: center;">
                 <div style="font-size: 0.85rem; color: #5E6B65;">On-board after</div>
@@ -1334,7 +1334,7 @@
                       </td>
                       <td style="padding: 1rem;">
                         <button *ngIf="!p.isNoShow" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.4rem 0.8rem; margin-right: 0.5rem;" title="View Ticket">Detail</button>
-                        <button *ngIf="!p.isNoShow" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.4rem 0.8rem; color: #ef4444; border-color: #fca5a5;" (click)="markNoShow(p.id)" title="Report No-Show">No-Show</button>
+                        <button *ngIf="!p.isNoShow" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.4rem 0.8rem; color: #C2412D; border-color: #fca5a5;" (click)="markNoShow(p.id)" title="Report No-Show">No-Show</button>
                       </td>
                     </tr>
                     <tr *ngIf="filteredPassengers.length === 0">
@@ -1403,7 +1403,7 @@
                   <div style="font-weight: 600; color: #14201B; font-size: 1rem;">Vehicle issues</div>
                   <div style="font-size: 0.85rem; color: #5E6B65; margin-top: 0.2rem;">Unresolved maintenance tickets</div>
                 </div>
-                <div [ngStyle]="{'color': startTripData.unresolvedIssues > 0 ? '#ef4444' : '#22A06B'}" style="font-weight: 600; font-size: 1.1rem;">
+                <div [ngStyle]="{'color': startTripData.unresolvedIssues > 0 ? '#C2412D' : '#22A06B'}" style="font-weight: 600; font-size: 1.1rem;">
                   <i *ngIf="startTripData.unresolvedIssues > 0" class="fas fa-exclamation-circle" style="margin-right: 0.25rem;"></i>
                   {{ startTripData.unresolvedIssues }}
                 </div>
@@ -1423,7 +1423,7 @@
                       [title]="startTripData.unresolvedIssues > 0 ? 'Cannot start trip with unresolved vehicle issues' : ''">
                 <i class="fas fa-play-circle"></i> Start trip
               </button>
-              <div *ngIf="startTripData.unresolvedIssues > 0" style="text-align: center; color: #ef4444; font-size: 0.85rem; font-weight: 600;">
+              <div *ngIf="startTripData.unresolvedIssues > 0" style="text-align: center; color: #C2412D; font-size: 0.85rem; font-weight: 600;">
                 Critical: You cannot start this trip until the vehicle issues are resolved by Admin.
               </div>
             </div>
@@ -1800,7 +1800,7 @@
             <div class="conn-cap-card cap-required">
               <div class="cap-card-header">
                 <div class="cap-header-icon bg-red-soft">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2412D" stroke-width="2.2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
                 </div>
                 <div>
                   <h3 class="cap-card-title text-red">Requires active internet</h3>
@@ -1879,7 +1879,7 @@
 
               <div class="sq-metric-item">
                 <div class="sq-icon-circle bg-red-soft">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2412D" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
                 </div>
                 <div class="sq-metric-text">
                   <span class="sq-metric-label">Failed records</span>
@@ -2480,7 +2480,7 @@
             </div>
 
             <!-- Validation Result Alert Card -->
-            <div *ngIf="scanResult && !scanResult.valid" style="background: rgba(220, 38, 38, 0.12); border: 1px solid #DC2626; border-radius: 16px; padding: 1.2rem;">
+            <div *ngIf="scanResult && !scanResult.valid" style="background: rgba(220, 38, 38, 0.12); border: 1px solid #C2412D; border-radius: 16px; padding: 1.2rem;">
                 <strong style="color: #FCA5A5; font-size: 1rem;">Not on this trip's passenger list</strong>
                 <p style="margin: 6px 0 0; color: #E2EAE5; font-size: 0.85rem;">Code {{ scanResult.code }}. Check the ticket's date and route, or ask the transport office.</p>
               </div>
@@ -2500,7 +2500,7 @@
                 </div>
                 <div>
                   <span style="color: #8A968F; font-size: 0.75rem; text-transform: none;">Seat</span>
-                  <div style="font-weight: 600; color: #FBBF24;">{{ scanResult.seat }}</div>
+                  <div style="font-weight: 600; color: #D9912B;">{{ scanResult.seat }}</div>
                 </div>
                 <div style="grid-column: span 2; margin-top: 4px;">
                   <span style="color: #8A968F; font-size: 0.75rem; text-transform: none;">Route segment</span>

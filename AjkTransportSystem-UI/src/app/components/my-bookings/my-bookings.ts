@@ -85,7 +85,7 @@ export class MyBookingsComponent implements OnInit {
                   <p><strong>QR Code:</strong></p>
                   <p style="font-size: 12px;">${ticket.qrCode}</p>
                 </div>
-                <p style="text-align: center; margin-top: 20px; font-size: 12px;">Thank you for choosing AJK Transport! Safe Journey!</p>
+                <p style="text-align: center; margin-top: 20px; font-size: 12px;">Thank you for travelling with AJK Transport. Have a safe journey.</p>
                 <button onclick="window.print()" style="width: 100%; padding: 10px; background: #17704D; color: white; border: none; cursor: pointer; margin-top: 20px;">Print Ticket</button>
               </div>
             </body>
@@ -107,7 +107,7 @@ export class MyBookingsComponent implements OnInit {
         },
         error: (err) => {
           console.error('Error cancelling booking:', err);
-          alert('Failed to cancel booking! ' + (err.error?.message || err.message));
+          alert('Could not cancel the booking. ' + (err.error?.message || err.message));
         }
       });
     }

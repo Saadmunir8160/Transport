@@ -78,7 +78,7 @@
 }
 
 .route-header {
-  background: linear-gradient(135deg, var(--navy-dark) 0%, #0F4D34 100%);
+  background: #0E2A20;
   color: #FFFFFF;
   padding: 2rem 2.5rem;
   display: flex;
@@ -222,7 +222,6 @@ form {
   border-color: var(--primary);
   background: var(--primary-light);
   color: var(--primary);
-  transform: translateY(-2px);
 }
 
 .seat-btn.selected {

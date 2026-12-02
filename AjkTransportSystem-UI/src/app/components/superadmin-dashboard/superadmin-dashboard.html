@@ -1674,7 +1674,7 @@
                     {{ org.name }} ({{ org.id }})
                   </option>
                 </select>
-                <small *ngIf="existingAdminWarning" style="color: #ef4444; margin-top: 5px; display: block;">
+                <small *ngIf="existingAdminWarning" style="color: #C2412D; margin-top: 5px; display: block;">
                   Warning: This organization already has an active admin.
                 </small>
               </div>
@@ -4329,7 +4329,7 @@
             </div>
           </div>
           <div class="stat-card">
-            <div class="stat-icon" style="background: #fecaca; color: #dc2626;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z"/><path d="M12 2v2"/><path d="m4.9 6.3 1.4 1.4"/><path d="m19.1 6.3-1.4 1.4"/></svg></div>
+            <div class="stat-icon" style="background: #fecaca; color: #C2412D;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z"/><path d="M12 2v2"/><path d="m4.9 6.3 1.4 1.4"/><path d="m19.1 6.3-1.4 1.4"/></svg></div>
             <div class="stat-content">
               <h3>{{ getExpiredFitnessCount() }}</h3>
               <p>Expired fitness cert</p>
@@ -5607,7 +5607,7 @@
               Set threshold
             </button>
             <button class="action-btn-clean" (click)="toggleMaintenanceMode()"
-              [style.background]="isMaintenanceModeActive ? '#DC2626' : '#125C3F'"
+              [style.background]="isMaintenanceModeActive ? '#C2412D' : '#125C3F'"
               style="height: 34px; padding: 0 14px; font-size: 12px; font-weight: 600; width: auto; color: #FFFFFF; border: none; border-radius: 6px; cursor: pointer;">
               {{ isMaintenanceModeActive ? 'Exit Maintenance' : 'Maintenance Mode' }}
             </button>

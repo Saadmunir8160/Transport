@@ -5,7 +5,7 @@
 }
 
 body {
-  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-family: 'Instrument Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
   background: #F3F8F5; /* Fallback */
 }
 
@@ -48,8 +48,7 @@ body {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background: none;
   pointer-events: none;
 }
 
@@ -164,11 +163,10 @@ body {
 .stat-box:nth-child(4) { animation-delay: 0.4s; }
 
 .stat-box:hover {
-  transform: translateY(-5px);
 }
 
 .stat-box:hover .stat-number {
-  color: #fbbf24;
+  color: #D9912B;
   text-shadow: none;
 }
 
@@ -249,7 +247,7 @@ body {
 }
 
 .header-action a::before {
-  content: '👤';
+  content: none;
   font-size: 1.1rem;
 }
 
@@ -399,7 +397,6 @@ body {
 }
 
 .btn-pill:hover {
-  transform: translateY(-2px);
   background: #0F4D34;
   box-shadow: var(--shadow-md);
 }
@@ -414,7 +411,6 @@ body {
 
 .btn-google:hover {
   background: #EAF2EE;
-  transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
 

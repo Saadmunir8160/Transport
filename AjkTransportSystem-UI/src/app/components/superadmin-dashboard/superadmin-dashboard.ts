@@ -2344,8 +2344,8 @@ export class SuperAdminDashboardComponent implements OnInit {
     const diffMs = expiry.getTime() - now.getTime();
     const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
     
-    if (diffDays < 0) return '#ef4444'; // Red for expired
-    if (diffDays <= 30) return '#f59e0b'; // Orange for expiring soon
+    if (diffDays < 0) return '#C2412D'; // Red for expired
+    if (diffDays <= 30) return '#C9821F'; // Orange for expiring soon
     return '#22A06B'; // Green for valid
   }
 

@@ -207,7 +207,7 @@
         <button class="nav-item" [class.active]="activeTab === 'complaints' && activeComplaintSubTab === 'drivers'" (click)="setActiveTab('complaints', 'drivers')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <span class="item-label">Driver issue reports</span>
-          <span class="nav-badge" style="background:#f59e0b; color:white; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:auto;">2</span>
+          <span class="nav-badge" style="background:#C9821F; color:white; font-size:10px; padding:2px 6px; border-radius:10px; margin-left:auto;">2</span>
         </button>
       </div>
 
@@ -984,7 +984,7 @@
           <div class="stat-card" style="padding: 1.25rem;">
             <div class="stat-icon orange" style="width: 48px; height: 48px; font-size: 1.25rem;">⏱️</div>
             <div class="stat-info">
-              <h3 style="font-size: 1.6rem; color: #f59e0b;">+{{ etaAvgDelay ?? '—' }} min</h3>
+              <h3 style="font-size: 1.6rem; color: #C9821F;">+{{ etaAvgDelay ?? '—' }} min</h3>
               <p>Avg system-wide delay</p>
             </div>
           </div>
@@ -1069,7 +1069,7 @@
                 <p style="margin-bottom: 1.5rem; font-weight: 600; color: #14201B;">{{ orgProfile.subdomain }}.ajktransport.com</p>
                 
                 <p style="margin-bottom: 0.5rem; color: #5E6B65; font-size: 0.9rem;">Platform status</p>
-                <span [ngStyle]="{'background': orgProfile.status === 'Active' ? '#22A06B' : '#ef4444', 'color': 'white', 'padding': '4px 10px', 'border-radius': '99px', 'font-size': '0.85rem', 'font-weight': '600'}">
+                <span [ngStyle]="{'background': orgProfile.status === 'Active' ? '#22A06B' : '#C2412D', 'color': 'white', 'padding': '4px 10px', 'border-radius': '99px', 'font-size': '0.85rem', 'font-weight': '600'}">
                   {{ orgProfile.status }}
                 </span>
               </div>
@@ -1172,7 +1172,7 @@
                 <button style="border: none; background: none; color: #14201B; font-size: 0.85rem; font-weight: 600; cursor: pointer;">Mark read</button>
               </div>
               
-              <div style="display: flex; gap: 1rem; padding: 1rem; border-bottom: 1px solid #EAF2EE; align-items: flex-start; background: #F3F8F5; border-left: 3px solid #f59e0b;">
+              <div style="display: flex; gap: 1rem; padding: 1rem; border-bottom: 1px solid #EAF2EE; align-items: flex-start; background: #F3F8F5; border-left: 3px solid #C9821F;">
                 <div style="font-size: 1.5rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
                 <div style="flex: 1;">
                   <h4 style="margin: 0 0 0.25rem 0; color: #14201B;">New driver complaint</h4>
@@ -1747,7 +1747,7 @@
                   <div style="position: relative; z-index: 2; text-align: center; flex: 1;">
                     <div style="width: 10px; height: 10px; border-radius: 50%; background: #125C3F; box-shadow: 0 0 0 3px rgba(15, 45, 32, 0.12); margin: -25px auto 10px auto;"></div>
                     <p style="margin: 0; font-size: 0.85rem; color: #5E6B65;">Next stop</p>
-                    <p style="margin: 0; font-weight: 600; font-size: 0.85rem;">Murree toll<br><span style="color: #f59e0b; font-size: 0.8rem;">(ETA 10:45)</span></p>
+                    <p style="margin: 0; font-weight: 600; font-size: 0.85rem;">Murree toll<br><span style="color: #C9821F; font-size: 0.8rem;">(ETA 10:45)</span></p>
                   </div>
                 </div>
               </div>
@@ -1850,7 +1850,7 @@
                 <td>TRP-1045<br><span style="color: #5E6B65; font-size: 0.8rem;">Oct 6, 2024</span></td>
                 <td><strong>12</strong></td>
                 <td>Kohala<br>&darr;<br>Rawalpindi</td>
-                <td>Rs. 450<br><span style="color: #f59e0b; font-size: 0.8rem; font-weight: 600;">Pending (cash)</span></td>
+                <td>Rs. 450<br><span style="color: #C9821F; font-size: 0.8rem; font-weight: 600;">Pending (cash)</span></td>
                 <td><span style="color: #2980b9; font-weight: 600; background: #F3F8F5; padding: 4px 8px; border-radius: 4px;">Reserved</span></td>
                 <td>
                   <select style="padding: 4px 8px; border-radius: 4px; border: 1px solid #C9D6CF; font-size: 0.85rem;" (change)="handleBookingAction($event, 510)">
@@ -1941,7 +1941,7 @@
                 <td>Ali raza<br><span style="color: #5E6B65; font-size: 0.8rem;">AJK-1111</span></td>
                 <td>TRP-1040<br><span style="color: #5E6B65; font-size: 0.8rem;">Oct 5, 2024</span></td>
                 <td><span style="font-weight: 600;">Mechanical breakdown</span><br><span style="background: #fef3c7; color: #b45309; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem;">High severity</span></td>
-                <td><span style="color: #f59e0b; font-weight: 600;">In progress</span></td>
+                <td><span style="color: #C9821F; font-weight: 600;">In progress</span></td>
                 <td>Oct 5, 09:30 am</td>
                 <td>
                   <select style="padding: 4px 8px; border-radius: 4px; border: 1px solid #C9D6CF; font-size: 0.85rem;" (change)="handleComplaintAction($event, 44, 'driver')">
@@ -2016,7 +2016,7 @@
           </div>
         </div>
 
-        <p style="font-size: 0.95rem; color: #DC2626; font-weight: 600; margin: 0 0 14px 0; background: #FEF2F2; padding: 10px 14px; border-radius: 8px; border: 1px solid #FCA5A5;">
+        <p style="font-size: 0.95rem; color: #C2412D; font-weight: 600; margin: 0 0 14px 0; background: #FEF2F2; padding: 10px 14px; border-radius: 8px; border: 1px solid #FCA5A5;">
           Share this with the driver. It will not be shown again.
         </p>
 

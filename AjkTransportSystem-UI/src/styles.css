@@ -4,7 +4,7 @@
    Inspired by Microsoft Fluent 2 & Kashmir Transport Regional Identity
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 @import 'leaflet/dist/leaflet.css';
 @import './styles-responsive.css';
 
@@ -63,7 +63,7 @@
   --warning-border: #FDE68A;
   --warning-text: #92400E;
 
-  --danger: #EF4444;
+  --danger: #C2412D;
   --danger-bg: #FEF2F2;
   --danger-border: #FECACA;
   --danger-text: #991B1B;
@@ -158,7 +158,7 @@ html, body {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Instrument Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-main);
   color: var(--text-body);
   line-height: 1.5;
@@ -169,7 +169,7 @@ body {
 
 /* Typography Hierarchy */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-family: 'Bricolage Grotesque', 'Instrument Sans', sans-serif;
   color: var(--text-main);
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -347,7 +347,6 @@ button, .btn {
   background-color: var(--primary-hover);
   border-color: var(--primary-hover);
   box-shadow: var(--shadow-sm);
-  transform: translateY(-1px);
 }
 
 .btn-primary:active:not(:disabled), button[type="submit"]:active:not(:disabled) {
