@@ -1,291 +1,255 @@
-<div class="home-container">
-  <!-- NAVBAR -->
-  <nav class="navbar">
-    <a routerLink="/" class="nav-logo">
-      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-      AJK Transport
-    </a>
+<!--
+  Kind: software (bus seat booking across AJK). Main action: Search buses.
+  Deal: hero centred (window = the search) · nav-centre (nav-cards re-dealt: one photograph only) ·
+  footer-dark · close-type · rhythm space · buttons solid · mark dots ·
+  moment giant-type-pass (the Kashmir photograph through the words).
+  Palette: the app's own (brand): ground #F3F8F5, ink #14201B, action #125C3F.
+-->
+<div class="page" id="top">
+  <a class="skip" href="#search">Skip to the search</a>
 
-    <div class="nav-auth">
-      <button class="btn-ghost" routerLink="/login">Log in</button>
-      <button class="btn-primary" routerLink="/register">Sign up</button>
+  <header class="nav">
+    <div class="wrap nav__row">
+      <a class="brand" href="#top" aria-label="AJK Transport, top of the page">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        AJK Transport
+      </a>
+      <nav class="nav__words" aria-label="Sections">
+        <a href="#seats">Seats</a>
+        <a href="#trip">Tickets</a>
+        <a href="#operators">Operators</a>
+      </nav>
+      <div class="nav__end">
+        <a class="link" routerLink="/login">Log in</a>
+        <a class="btn" href="#search" (click)="goToSearch($event)">Search buses</a>
+      </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- HERO SECTION -->
-  <section class="hero">
-    <div class="hero-content">
-      <p class="hero-kicker">Azad Jammu and Kashmir</p>
-      <h1>Bus seats across AJK, booked and tracked in one place</h1>
-      <p class="hero-sub">Search trips from Muzaffarabad, Mirpur, Kotli and more, pick your seat, and follow your bus to the stop</p>
-    </div>
-  </section>
-  <!-- SEARCH WIDGET -->
-  <div class="search-widget">
-    <div class="search-row">
-      <div class="search-field">
-        <label>From</label>
-        <select>
-          <option>Muzaffarabad</option>
-          <option>Mirpur</option>
-          <option>Kotli</option>
-          <option>Rawalakot</option>
-          <option>Bagh</option>
-          <option>Bhimber</option>
-        </select>
+  <main>
+    <!-- HERO -->
+    <section class="hero" data-enter>
+      <div class="wrap hero__text">
+        <a class="pill" href="#trip">Road advisories show before you book</a>
+        <h1>Bus seats across Azad Kashmir</h1>
+        <p class="lead">Search the trips of six AJK operators, Muzaffarabad to Bhimber, then pick your seat on the bus map.</p>
       </div>
-      <div class="search-field">
-        <label>To</label>
-        <select>
-          <option>Mirpur</option>
-          <option>Muzaffarabad</option>
-          <option>Kotli</option>
-          <option>Rawalakot</option>
-          <option>Bagh</option>
-          <option>Bhimber</option>
-        </select>
-      </div>
-    </div>
-    <div class="search-row">
-      <div class="search-field">
-        <label>Date</label>
-        <input type="date" [value]="today" [min]="today">
-      </div>
-      <div class="search-field">
-        <label>Passengers</label>
-        <select>
-          <option>1 passenger</option>
-          <option>2 passengers</option>
-          <option>3 passengers</option>
-          <option>4 passengers</option>
-        </select>
-      </div>
-    </div>
-    
-    <button class="btn-search" routerLink="/passenger">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      Search buses
-    </button>
-    
-    <div class="highlights">
-      <span class="highlight-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Secure booking</span>
-      <span class="highlight-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M4 12V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8"/></svg> Digital ticket</span>
-      <span class="highlight-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Offline ticket</span>
-    </div>
-  </div>
 
-  <!-- POPULAR ROUTES -->
-  <section class="popular-routes">
-    <h2 class="section-title">Popular routes</h2>
-    <p class="section-subtitle">Common trips between AJK towns</p>
-    
-    <div class="routes-grid">
-      <!-- Route 1 -->
-      <div class="route-card" routerLink="/passenger">
-        <div class="route-locations">Muzaffarabad <span class="route-sep" aria-hidden="true"></span><span class="sr-only">to</span> Mirpur</div>
-        <div class="route-meta">See trips</div>
+      <div class="wrap">
+        <div class="frame">
+          <form class="window" id="search" #search (ngSubmit)="searchBuses()" aria-label="Search buses">
+            <div class="window__bar">
+              <span class="window__title">Search trips</span>
+              <span class="window__meta">{{ seats }} {{ seats === 1 ? 'passenger' : 'passengers' }}</span>
+            </div>
+            <div class="fields">
+              <label class="field">
+                <span>From</span>
+                <select name="from" [(ngModel)]="from">
+                  @for (t of towns; track t) { <option [value]="t">{{ t }}</option> }
+                </select>
+              </label>
+              <label class="field">
+                <span>To</span>
+                <select name="to" [(ngModel)]="to">
+                  @for (t of towns; track t) { <option [value]="t">{{ t }}</option> }
+                </select>
+              </label>
+              <label class="field">
+                <span>Date</span>
+                <input type="date" name="date" [(ngModel)]="date" [min]="today">
+              </label>
+              <label class="field field--small">
+                <span>Passengers</span>
+                <select name="seats" [(ngModel)]="seats">
+                  @for (n of [1, 2, 3, 4]; track n) { <option [ngValue]="n">{{ n }}</option> }
+                </select>
+              </label>
+              <button class="btn btn--lg" type="submit">Search buses</button>
+            </div>
+            <div class="quick">
+              <span class="quick__label">Often searched</span>
+              @for (r of quickRoutes; track r[0] + r[1]) {
+                <button type="button" class="chip" [class.is-on]="from === r[0] && to === r[1]" (click)="pick(r)">
+                  {{ r[0] }} <span aria-hidden="true">→</span><span class="sr-only">to</span> {{ r[1] }}
+                </button>
+              }
+            </div>
+          </form>
+        </div>
       </div>
-      <!-- Route 2 -->
-      <div class="route-card" routerLink="/passenger">
-        <div class="route-locations">Muzaffarabad <span class="route-sep" aria-hidden="true"></span><span class="sr-only">to</span> Kotli</div>
-        <div class="route-meta">See trips</div>
-      </div>
-      <!-- Route 3 -->
-      <div class="route-card" routerLink="/passenger">
-        <div class="route-locations">Mirpur <span class="route-sep" aria-hidden="true"></span><span class="sr-only">to</span> Rawalakot</div>
-        <div class="route-meta">See trips</div>
-      </div>
-      <!-- Route 4 -->
-      <div class="route-card" routerLink="/passenger">
-        <div class="route-locations">Muzaffarabad <span class="route-sep" aria-hidden="true"></span><span class="sr-only">to</span> Bagh</div>
-        <div class="route-meta">See trips</div>
-      </div>
-      <!-- Route 5 -->
-      <div class="route-card" routerLink="/passenger">
-        <div class="route-locations">Bagh <span class="route-sep" aria-hidden="true"></span><span class="sr-only">to</span> Rawalakot</div>
-        <div class="route-meta">See trips</div>
-      </div>
-      <!-- Route 6 -->
-      <div class="route-card" routerLink="/passenger">
-        <div class="route-locations">Kotli <span class="route-sep" aria-hidden="true"></span><span class="sr-only">to</span> Bhimber</div>
-        <div class="route-meta">See trips</div>
-      </div>
-      <!-- Route 7 -->
-      <div class="route-card" routerLink="/passenger">
-        <div class="route-locations">Rawalakot <span class="route-sep" aria-hidden="true"></span><span class="sr-only">to</span> Islamabad</div>
-        <div class="route-meta">See trips</div>
-      </div>
-      <!-- Route 8 -->
-      <div class="route-card" routerLink="/passenger">
-        <div class="route-locations">Muzaffarabad <span class="route-sep" aria-hidden="true"></span><span class="sr-only">to</span> Rawalpindi</div>
-        <div class="route-meta">See trips</div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- HOW IT WORKS -->
-  <section class="how-it-works">
-    <h2 class="section-title">How it works</h2>
-    <p class="section-subtitle" style="margin-bottom: 0;">From search to boarding</p>
-    <div class="steps-container">
-      <div class="step">
-        <div class="step-number">1</div>
-        <h4>Search</h4>
-        <p>Enter origin, destination<br>and date</p>
-      </div>
-      <div class="step">
-        <div class="step-number">2</div>
-        <h4>Select trip</h4>
-        <p>Pick a bus and view seat<br>map</p>
-      </div>
-      <div class="step">
-        <div class="step-number">3</div>
-        <h4>Pay</h4>
-        <p>Easypaisa, JazzCash, card or cash</p>
-      </div>
-      <div class="step">
-        <div class="step-number">4</div>
-        <h4>Travel</h4>
-        <p>Show QR code to board</p>
-      </div>
-    </div>
-  </section>
+    <!-- SEATS: the product's own screen -->
+    <section class="sec" id="seats">
+      <div class="wrap split">
+        <div class="split__text">
+          <h2>Choose your seat on the bus map</h2>
+          <p>Every trip opens on its seat map. Free seats are white, a seat someone is booking is held for a few minutes, and booked seats are grey.</p>
+          <p>The seat you choose is printed on your ticket, so nobody argues over it at the adda.</p>
+          <a class="link link--arrow" routerLink="/register">Make a passenger account</a>
+        </div>
 
-  <!-- WHY AJK Transport -->
-  <section class="why-us">
-    <h2 class="section-title">Why AJK Transport</h2>
-    <p class="section-subtitle">Built for AJK's roads and connectivity</p>
-    
-    <div class="features-grid">
-      <div class="feature">
-        <div class="feature-icon-box">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <div class="app" aria-label="Seat map of a 32-seat coach, seat 14 chosen">
+          <div class="app__bar">
+            <span>Muzaffarabad <span aria-hidden="true">→</span> Mirpur</span>
+            <span class="app__meta">Coach, 2 + 2</span>
+          </div>
+          <div class="app__body">
+            <div class="coach">
+              <div class="coach__front"><span>Driver</span><span>Door</span></div>
+              @for (row of seatRows; track $index; let r = $index) {
+                <div class="coach__row">
+                  @for (s of row; track $index; let c = $index) {
+                    <span class="seat"
+                          [class.seat--held]="s === 1"
+                          [class.seat--booked]="s === 2"
+                          [class.seat--mine]="seatNo(r, c) === pickedSeat">{{ seatNo(r, c) }}</span>
+                  }
+                </div>
+              }
+            </div>
+            <dl class="legend">
+              <div><dt><span class="seat seat--key"></span></dt><dd>Free</dd></div>
+              <div><dt><span class="seat seat--key seat--held"></span></dt><dd>Held while someone books</dd></div>
+              <div><dt><span class="seat seat--key seat--booked"></span></dt><dd>Booked</dd></div>
+              <div><dt><span class="seat seat--key seat--mine"></span></dt><dd>Your seat, 14</dd></div>
+            </dl>
+          </div>
         </div>
-        <h4>Offline tickets</h4>
-        <p>QR works without internet on mountain routes</p>
       </div>
-      <div class="feature">
-        <div class="feature-icon-box">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
-        </div>
-        <h4>Arrival estimates</h4>
-        <p>Estimated from past trips on the same road</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon-box">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        </div>
-        <h4>Road advisories</h4>
-        <p>Landslide and snow alerts before you book</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon-box">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-        </div>
-        <h4>Seat selection</h4>
-        <p>Live seat map with real-time hold</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon-box">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/></svg>
-        </div>
-        <h4>Live tracking</h4>
-        <p>See your bus approach your stop</p>
-      </div>
-      <div class="feature">
-        <div class="feature-icon-box">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <h4>Every operator</h4>
-        <p>All AJK operators on one platform</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- TRANSPORT ORGANIZATIONS -->
-  <section class="orgs-section">
-    <h2 class="section-title">Transport organizations</h2>
-    <p class="section-subtitle">Choose your region to book directly</p>
-    
-    <div class="org-grid">
-      <div class="org-card" routerLink="/passenger">
-        <div class="org-avatar"><span>MZ</span></div>
-        <div class="org-info">
-          <h4>Muzaffarabad Transport</h4>
-          <p>Muzaffarabad Division</p>
-        </div>
-      </div>
-      <div class="org-card" routerLink="/passenger">
-        <div class="org-avatar"><span>MR</span></div>
-        <div class="org-info">
-          <h4>Mirpur Transport</h4>
-          <p>Mirpur Division</p>
-        </div>
-      </div>
-      <div class="org-card" routerLink="/passenger">
-        <div class="org-avatar"><span>KT</span></div>
-        <div class="org-info">
-          <h4>Kotli Transport</h4>
-          <p>Mirpur Division</p>
-        </div>
-      </div>
-      <div class="org-card" routerLink="/passenger">
-        <div class="org-avatar"><span>RW</span></div>
-        <div class="org-info">
-          <h4>Rawalakot Transport</h4>
-          <p>Poonch Division</p>
-        </div>
-      </div>
-      <div class="org-card" routerLink="/passenger">
-        <div class="org-avatar"><span>BG</span></div>
-        <div class="org-info">
-          <h4>Bagh Transport</h4>
-          <p>Poonch Division</p>
-        </div>
-      </div>
-      <div class="org-card" routerLink="/passenger">
-        <div class="org-avatar"><span>BM</span></div>
-        <div class="org-info">
-          <h4>Bhimber Transport</h4>
-          <p>Mirpur Division</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- MOMENT: giant type, the photograph passing through the letters -->
+    <section class="moment" #moment aria-label="AJK by bus">
+      <h2 class="moment__type">AJK<br>by bus</h2>
+    </section>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <h2>
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
-          AJK Transport
-        </h2>
-        <p>A centralized transport platform for Azad Jammu and Kashmir. Every operator in one place, with tickets that work offline.</p>
+    <!-- THE TRIP -->
+    <section class="sec" id="trip">
+      <div class="wrap">
+        <div class="head">
+          <h2>Your ticket, your bus and the road ahead</h2>
+          <p>What you have with you from booking to the last stop.</p>
+        </div>
+
+        <div class="grid2">
+          <article class="card">
+            <div class="card__ui">
+              <div class="ticket">
+                <div class="ticket__main">
+                  <span class="t-label">Seat</span>
+                  <span class="ticket__seat">14</span>
+                  <span class="ticket__route">Muzaffarabad → Mirpur</span>
+                </div>
+                <svg class="qr" viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges">
+                  <path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h2v2H9zM12 4h1v3h-1zM8 6h2v2H8zM0 8h2v1H0zM3 8h3v1H3zM7 9h3v2H7zM11 8h2v2h-2zM14 8h2v1h-2zM17 8h4v1h-4zM1 10h2v2H1zM4 11h2v1H4zM12 11h3v1h-3zM16 10h2v3h-2zM19 10h2v2h-2zM8 12h2v1H8zM8 14h3v1H8zM12 13h2v3h-2zM15 14h2v1h-2zM18 14h3v2h-3zM9 16h2v2H9zM15 16h2v3h-2zM8 19h3v2H8zM12 18h2v3h-2zM18 17h1v4h-1zM20 19h1v2h-1z"/>
+                </svg>
+              </div>
+            </div>
+            <h3>A ticket that opens without signal</h3>
+            <p>Download the ticket with its QR code. It sits on your phone, so the conductor can scan it where the road has no network.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__ui">
+              <ol class="stops" aria-label="Trip progress">
+                <li class="is-done">Muzaffarabad</li>
+                <li class="is-done">Kohala</li>
+                <li class="is-now">Dhirkot</li>
+                <li>Bagh</li>
+              </ol>
+            </div>
+            <h3>Your bus on the map</h3>
+            <p>Once the driver starts the trip, the bus shows on the map and each stop is ticked as it passes. Before that there is nothing to follow.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__ui">
+              <div class="advisory">
+                <span class="advisory__tag">Road advisory</span>
+                <span class="advisory__title">Snow on the pass</span>
+                <span class="advisory__body">Posted by the operator. Shown on every trip that uses this road.</span>
+              </div>
+            </div>
+            <h3>Road advisories before you pay</h3>
+            <p>When operators post a landslide or a snow closure, it shows on the trips it affects, before you book a seat.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__ui">
+              <div class="receipt">
+                <div><span>Seat 14</span><span>Booked</span></div>
+                <div><span>Payment</span><span class="receipt__due">At the counter</span></div>
+              </div>
+            </div>
+            <h3>Pay at the counter</h3>
+            <p>Online payment is not switched on yet. Book the seat here, then pay the operator at the adda before you board.</p>
+          </article>
+        </div>
       </div>
-      <div class="footer-links">
-        <div class="footer-col">
-          <h4>Passengers</h4>
-          <a routerLink="/login">Passenger login</a>
-          <a routerLink="/passenger">Search trips</a>
+    </section>
+
+    <!-- OPERATORS -->
+    <section class="sec sec--calm" id="operators">
+      <div class="wrap">
+        <div class="head head--row">
+          <h2>Six operators, one search</h2>
+          <p>Each division runs its own buses. Open one to see its trips.</p>
+        </div>
+        <ul class="rows">
+          @for (o of operators; track o.name) {
+            <li>
+              <a routerLink="/passenger" class="row">
+                <span class="row__name">{{ o.name }}</span>
+                <span class="row__div">{{ o.division }}</span>
+                <span class="row__go">See trips <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="closing" id="contact">
+    <div class="wrap close">
+      <h2>Find a seat for your next trip</h2>
+      <p>Choose the towns and the date. The seat map opens on the next screen.</p>
+      <a class="btn btn--wide" href="#search" (click)="goToSearch($event)">Search buses</a>
+    </div>
+
+    <div class="foot">
+      <div class="wrap foot__grid">
+        <div class="foot__brand">
+          <a class="brand brand--inv" href="#top">
+            <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            AJK Transport
+          </a>
+          <p>Bus seat booking and live tracking for the operators of Azad Jammu and Kashmir.</p>
+        </div>
+        <div class="foot__col">
+          <h3>Passengers</h3>
+          <a routerLink="/login">Log in</a>
+          <a routerLink="/register">Sign up</a>
           <a routerLink="/my-bookings">My bookings</a>
-          <a routerLink="/passenger">Track my bus</a>
-          <a routerLink="/help">Help and support</a>
+          <a routerLink="/help">Help</a>
         </div>
-        <div class="footer-col">
-          <h4>Organizations</h4>
-          <a routerLink="/admin-login">Admin login</a>
-          <a routerLink="/login">Driver login</a>
-          <a routerLink="/superadmin-login">Contact Super admin</a>
+        <div class="foot__col">
+          <h3>Operators</h3>
+          <a routerLink="/admin-login">Admin log in</a>
+          <a routerLink="/login">Driver log in</a>
+          <a routerLink="/superadmin-login">Platform admin</a>
         </div>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <div>&copy; 2026 AJK Transport</div>
-      <div class="footer-bottom-links">
-        <a routerLink="/">Privacy</a>
-        <a routerLink="/">Terms</a>
+      <div class="wrap foot__legal">
+        <span>© 2026 AJK Transport</span>
+        <a class="link link--inv" href="#top">Back to top</a>
       </div>
     </div>
   </footer>
+
+  <nav class="actionbar" [class.is-on]="phoneBar" aria-label="Main action">
+    <a class="btn btn--wide" href="#search" (click)="goToSearch($event)">Search buses</a>
+  </nav>
 </div>
