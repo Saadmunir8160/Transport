@@ -1,4 +1,4 @@
-import { Stack } from 'expo-router';
+import { router, Stack, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts } from 'expo-font';
 import { useEffect, type ReactNode } from 'react';
@@ -54,9 +54,27 @@ function Ready({ children }: { children: ReactNode }) {
   return ready ? children : null;
 }
 
+/** Screens that work without an account: onboarding and the sign-in / sign-up / reset flow. */
+const PUBLIC = new Set(['', 'language', 'intro', 'role', 'location', 'city', 'sign-in', 'sign-up', 'forgot', 'verify', 'reset']);
+
+/**
+ * Signed out (or signed out elsewhere), an account screen opened from a link or
+ * left in the history goes back through the entry gate instead of showing an
+ * empty profile or a "could not load" error.
+ */
+function useAccountGuard() {
+  const segments = useSegments();
+  const { session } = useSession();
+  const open = PUBLIC.has(segments[0] ?? '');
+  useEffect(() => {
+    if (!session && !open) router.replace('/');
+  }, [session, open]);
+}
+
 /** Screen background follows the theme, so no white edge flashes during a dark slide. */
 function AppStack() {
   const { colors } = useTheme();
+  useAccountGuard();
   return (
     <View style={[styles.fill, { backgroundColor: colors.background }]}>
       <ThemedStatusBar />

@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.xs + 2,
-    minHeight: 40,
+    minHeight: 48,
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: 'transparent',

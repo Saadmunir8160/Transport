@@ -18,7 +18,7 @@ import Animated, {
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { scheduleOnRN } from 'react-native-worklets';
 import { useLocale, useTheme } from '../providers';
-import { motion, radius, spacing } from '../tokens';
+import { motion, radius, readableColumn, spacing } from '../tokens';
 import { RidgeHandle } from './BottomSheet';
 import { SheetPhoto } from '../brand/Backdrop';
 
@@ -119,6 +119,8 @@ export function DraggableSheet({
           accessibilityRole="button"
           accessibilityState={{ expanded: !collapsed }}
           accessibilityLabel={collapsed ? t('common.next') : t('common.close')}
+          // the 30 dp handle row reaches a 48 dp touch target through its slop
+          hitSlop={{ top: 10, bottom: 8 }}
           style={styles.grip}
         >
           <RidgeHandle />
@@ -144,5 +146,5 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: -4 },
   },
   grip: { paddingTop: spacing.xs },
-  body: { paddingHorizontal: spacing.xl, gap: spacing.md, paddingBottom: spacing.lg },
+  body: { ...readableColumn, paddingHorizontal: spacing.xl, gap: spacing.md, paddingBottom: spacing.lg },
 });

@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { router } from 'expo-router';
 import { formatPKR } from '@azadmove/i18n';
-import { Button, Card, Backdrop, Icon, Text, radius, spacing, useLocale, useTheme } from '@azadmove/ui';
+import { Button, Card, Backdrop, Icon, Text, radius, readableColumn, spacing, useLocale, useTheme } from '@azadmove/ui';
 import { bookingId, DriverCard } from '@/components/Bits';
 import { useRide } from '@/state/ride';
 
@@ -68,5 +68,5 @@ const styles = StyleSheet.create({
   fill: { flex: 1, justifyContent: 'space-between' },
   body: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.xl, paddingHorizontal: spacing.xl },
   check: { width: 72, height: 72, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
-  footer: { paddingHorizontal: spacing.xl, gap: spacing.sm },
+  footer: { ...readableColumn, paddingHorizontal: spacing.xl, gap: spacing.sm },
 });

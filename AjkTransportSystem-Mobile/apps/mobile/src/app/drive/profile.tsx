@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import Constants from 'expo-constants';
 import type { Language, VerificationStatus } from '@azadmove/shared';
 import type { MessageKey } from '@azadmove/i18n';
@@ -37,7 +37,8 @@ export default function DriverProfileScreen() {
   const duty = useDuty();
   const toPassenger = useSwitchToPassenger();
   const [confirm, setConfirm] = useState(false);
-  if (!session) return null;
+  // not in driver mode (signed out, or a passenger account): the start screen sends it to the right place
+  if (!session) return <Redirect href="/" />;
   const d = session.driver;
   const st = STATUS[d.verification];
 

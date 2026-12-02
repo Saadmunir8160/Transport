@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { formatPKR } from '@azadmove/i18n';
 import { RatingStars, Screen } from '@azadmove/app-core';
-import { Button, Card, Icon, RiverRoute, StatusPill, Text, spacing, useLocale } from '@azadmove/ui';
+import { Button, Card, RiverRoute, StatusPill, Text, spacing, useLocale } from '@azadmove/ui';
 import { driverOnly } from '@/driver/components/DriverOnly';
 import { driverService } from '@/driver/services';
 import { useDuty } from '@/driver/state/duty';
@@ -19,7 +19,7 @@ function CollectScreen() {
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  if (!trip) return null;
+  if (!trip) return <Redirect href="/drive/home" />;
   const fare = trip.finalFare ?? trip.agreedFare ?? trip.offer.fare.total;
   // a digital payment is confirmed by the gateway to the server, never by the driver
   const digital = trip.paymentMethod === 'jazzcash' || trip.paymentMethod === 'easypaisa';
@@ -48,6 +48,7 @@ function CollectScreen() {
 
   return (
     <Screen
+      title={digital ? t(`pay.${trip.paymentMethod}`) : t('driver.collectTitle')}
       back={false}
       footer={
         done || digital ? (
@@ -63,11 +64,7 @@ function CollectScreen() {
         )
       }
     >
-      <View style={{ alignItems: 'center', gap: spacing.md, marginTop: spacing.xl }}>
-        <Icon name="cash" size={48} color="accent" />
-        <Text variant="title" align="center">
-          {digital ? t(`pay.${trip.paymentMethod}`) : t('driver.collectTitle')}
-        </Text>
+      <View style={{ alignItems: 'center', gap: spacing.md }}>
         <Text variant="display" numeric style={{ fontSize: 44, lineHeight: 52 }}>
           {formatPKR(fare, lang)}
         </Text>

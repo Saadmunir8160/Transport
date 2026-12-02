@@ -65,6 +65,8 @@ export interface ThemeColors {
   text: string;
   textMuted: string;
   textOnPrimary: string;
+  /** text on a danger fill, e.g. the unread count badge */
+  textOnDanger: string;
   border: string;
   borderStrong: string;
   primary: string;
@@ -98,13 +100,14 @@ export const lightColors: ThemeColors = {
   text: palette.ink900,
   textMuted: palette.ink500,
   textOnPrimary: '#FFFFFF',
+  textOnDanger: '#FFFFFF',
   border: palette.line200,
   borderStrong: palette.line300,
   primary: palette.pine800,
   primaryPressed: palette.pine900,
   accent: palette.leaf500,
   accentSoft: palette.leaf100,
-  warning: '#C9821F',
+  warning: '#94600A', // 5.0:1 on the page, 4.7:1 on warningSoft; the old #C9821F failed as text
   warningSoft: '#FBEFD9',
   danger: palette.red500,
   dangerSoft: palette.red100,
@@ -130,6 +133,7 @@ export const darkColors: ThemeColors = {
   text: palette.frost100,
   textMuted: palette.frost400,
   textOnPrimary: '#04140E',
+  textOnDanger: '#1A0603', // white on the night coral is only 2.8:1
   border: palette.navy700,
   borderStrong: palette.navy600,
   primary: palette.neon500,
@@ -152,6 +156,13 @@ export const darkColors: ThemeColors = {
 export const spacing = { xxs: 2, xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32, xxxl: 48 } as const;
 
 export const radius = { sm: 8, md: 12, lg: 18, sheet: 26, pill: 999 } as const;
+
+/**
+ * Content column on wide windows (tablets, unfolded foldables, Android 16
+ * large screens that ignore the portrait lock): forms and sheets stay a
+ * readable width, centred, instead of stretching edge to edge.
+ */
+export const readableColumn = { width: '100%', maxWidth: 600, alignSelf: 'center' } as const;
 
 export const motion = {
   // one easing curve everywhere ("settle")

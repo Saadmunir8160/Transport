@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.xs,
     gap: 1,
-    minHeight: 44,
+    minHeight: 48,
     justifyContent: 'center',
   },
   check: {

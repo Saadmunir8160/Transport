@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Language } from '@azadmove/shared';
-import { Button, Backdrop, Emblem, Flag, Icon, PressableScale, Text, radius, spacing, useLocale, useTheme } from '@azadmove/ui';
+import { Button, Backdrop, Emblem, Flag, Icon, PressableScale, Text, radius, readableColumn, spacing, useLocale, useTheme } from '@azadmove/ui';
 import { usePreferences } from './preferences';
 
 const OPTIONS: { lang: Language; label: string; sample: string }[] = [
@@ -78,8 +78,8 @@ export function LanguageChooser({ onContinue }: { onContinue: () => void }) {
 
 const styles = StyleSheet.create({
   fill: { flex: 1, justifyContent: 'space-between' },
-  body: { paddingHorizontal: spacing.xl, gap: spacing.xl },
+  body: { ...readableColumn, paddingHorizontal: spacing.xl, gap: spacing.xl },
   option: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg, borderRadius: radius.lg, borderWidth: 1.5 },
   radio: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-  footer: { paddingHorizontal: spacing.xl },
+  footer: { ...readableColumn, paddingHorizontal: spacing.xl },
 });

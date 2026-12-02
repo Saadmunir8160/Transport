@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import { useTheme } from '../providers';
+import { useSvgId } from './svgId';
 
 export type VehicleKind = 'bike' | 'rickshaw' | 'car' | 'car_ac';
 
@@ -18,6 +19,7 @@ export function VehicleArt({ kind, width = 92 }: { kind: VehicleKind; width?: nu
   const tyre = night ? '#05080F' : '#1E2326';
   const rim = night ? '#7C8899' : '#9AA3AB';
   const height = width * (56 / 120);
+  const id_body = useSvgId('body');
 
   const wheel = (cx: number, r = 8.5) => (
     <G key={cx}>
@@ -32,7 +34,7 @@ export function VehicleArt({ kind, width = 92 }: { kind: VehicleKind; width?: nu
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
     <Svg width={width} height={height} viewBox="0 0 120 56">
       <Defs>
-        <LinearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+        <LinearGradient id={id_body} x1="0" y1="0" x2="0" y2="1">
           <Stop offset="0" stopColor={body} />
           <Stop offset="1" stopColor={shade} />
         </LinearGradient>
@@ -42,7 +44,7 @@ export function VehicleArt({ kind, width = 92 }: { kind: VehicleKind; width?: nu
 
       {(kind === 'car' || kind === 'car_ac') && (
         <G>
-          <Path d="M8 40 C8 33 12 31 20 30 L36 28 L48 18 C51 15.5 54 15 60 15 L80 15 C86 15 89 16.5 93 20 L102 28 L108 30 C112 31 114 34 114 38 L114 42 C114 44 113 45 111 45 L8 45 Z" fill="url(#body)" />
+          <Path d="M8 40 C8 33 12 31 20 30 L36 28 L48 18 C51 15.5 54 15 60 15 L80 15 C86 15 89 16.5 93 20 L102 28 L108 30 C112 31 114 34 114 38 L114 42 C114 44 113 45 111 45 L8 45 Z" fill={`url(#${id_body})`} />
           <Path d="M50 20 C52 18 54 17.5 58 17.5 L66 17.5 L66 28 L41 28 Z" fill={glass} />
           <Path d="M69 17.5 L80 17.5 C84.5 17.5 87 18.5 90 21.5 L96 28 L69 28 Z" fill={glass} />
           <Path d="M10 34 L18 33" stroke="#F4D06F" strokeWidth={2.4} strokeLinecap="round" />
@@ -64,7 +66,7 @@ export function VehicleArt({ kind, width = 92 }: { kind: VehicleKind; width?: nu
           <Path d="M30 44 L30 22 C30 16 34 13 42 13 L86 13 C92 13 96 16 96 22 L96 44 Z" fill={colors.accent} opacity={night ? 0.85 : 0.9} />
           <Path d="M34 18 L60 18 L60 33 L34 33 Z" fill={glass} opacity={0.85} />
           <Path d="M64 18 L90 18 L90 33 L64 33 Z" fill={glass} opacity={0.6} />
-          <Path d="M96 30 L108 34 L108 44 L96 44 Z" fill="url(#body)" />
+          <Path d="M96 30 L108 34 L108 44 L96 44 Z" fill={`url(#${id_body})`} />
           <Path d="M24 44 L100 44" stroke={shade} strokeWidth={2} />
           {wheel(36, 7.5)}
           {wheel(88, 7.5)}
@@ -74,7 +76,7 @@ export function VehicleArt({ kind, width = 92 }: { kind: VehicleKind; width?: nu
 
       {kind === 'bike' && (
         <G>
-          <Path d="M40 36 L56 26 L76 26 L84 34 L66 36 Z" fill="url(#body)" />
+          <Path d="M40 36 L56 26 L76 26 L84 34 L66 36 Z" fill={`url(#${id_body})`} />
           <Path d="M56 26 L50 18 L58 18" fill="none" stroke={shade} strokeWidth={2.4} strokeLinecap="round" />
           <Path d="M76 26 L82 20 L90 20" fill="none" stroke={rim} strokeWidth={2.4} strokeLinecap="round" />
           <Path d="M60 24 C62 20 70 20 74 24 Z" fill={colors.accent} />

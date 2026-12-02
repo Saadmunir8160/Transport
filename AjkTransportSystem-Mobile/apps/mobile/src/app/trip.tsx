@@ -192,7 +192,8 @@ export default function TripScreen() {
                 icon="phone"
                 variant="secondary"
                 size="md"
-                style={{ flex: 1 }}
+                // three across a phone: slim side padding keeps each label on one line
+                style={{ flex: 1, paddingHorizontal: spacing.sm }}
                 disabled={!ride.driver.phone}
                 onPress={() => ride.driver?.phone && call(ride.driver.phone)}
               />
@@ -201,7 +202,8 @@ export default function TripScreen() {
                 icon="route"
                 variant="secondary"
                 size="md"
-                style={{ flex: 1 }}
+                // three across a phone: slim side padding keeps each label on one line
+                style={{ flex: 1, paddingHorizontal: spacing.sm }}
                 onPress={share}
               />
               <Button
@@ -209,7 +211,8 @@ export default function TripScreen() {
                 icon="shield"
                 variant="secondary"
                 size="md"
-                style={{ flex: 1 }}
+                // three across a phone: slim side padding keeps each label on one line
+                style={{ flex: 1, paddingHorizontal: spacing.sm }}
                 onPress={() => setSos(true)}
               />
             </View>
@@ -391,7 +394,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    minHeight: 44,
+    minHeight: 48,
     paddingHorizontal: spacing.lg,
     borderRadius: radius.pill,
     ...float,

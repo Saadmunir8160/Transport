@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { router, useFocusEffect } from 'expo-router';
+import { Redirect, router, useFocusEffect } from 'expo-router';
 import {
   Button,
   Backdrop,
@@ -9,7 +9,7 @@ import {
   Icon,
   Text,
   radius,
-  spacing,
+  readableColumn, spacing,
   useLocale,
   useTheme,
 } from '@azadmove/ui';
@@ -46,7 +46,7 @@ export default function StatusScreen() {
     }, [session, setProfile])
   );
 
-  if (!session) return null;
+  if (!session) return <Redirect href="/" />;
   const status = session.driver.verification;
   const approved = status === 'approved';
 
@@ -128,7 +128,7 @@ export default function StatusScreen() {
 
 const styles = StyleSheet.create({
   fill: { flex: 1, justifyContent: 'space-between' },
-  body: { paddingHorizontal: spacing.xl, gap: spacing.lg },
+  body: { ...readableColumn, paddingHorizontal: spacing.xl, gap: spacing.lg },
   tile: {
     width: 104,
     height: 104,
@@ -136,5 +136,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  footer: { paddingHorizontal: spacing.xl, gap: spacing.sm },
+  footer: { ...readableColumn, paddingHorizontal: spacing.xl, gap: spacing.sm },
 });

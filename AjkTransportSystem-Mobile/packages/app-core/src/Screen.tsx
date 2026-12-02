@@ -2,7 +2,10 @@ import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { Backdrop, IconButton, Text, spacing, useLocale, useTheme } from '@azadmove/ui';
+import { Backdrop, IconButton, Text, readableColumn, spacing, useLocale, useTheme } from '@azadmove/ui';
+
+/** height of the photo header band, below the status bar */
+const HEADER = 112;
 
 /**
  * Standard screen: safe areas, optional back button and title, scrolling
@@ -40,20 +43,26 @@ export function Screen({
 
   return (
     <KeyboardAvoidingView behavior="height" style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-      <Backdrop height={360 + insets.top} />
+      {/* a clear photo band behind the title; forms and lists sit on the plain page below */}
+      <Backdrop band height={HEADER + 28 + insets.top} />
       {(back || title || right) && (
         <View style={styles.header}>
           {back && router.canGoBack() && <IconButton icon="back" accessibilityLabel={t('common.back')} onPress={() => router.back()} />}
           {title && (
-            <Text variant="heading" style={styles.title} numberOfLines={1} accessibilityRole="header">
+            <Text variant="title" style={styles.title} numberOfLines={1} accessibilityRole="header">
               {title}
             </Text>
           )}
-          {right}
+          {/* wrapped: a Button sets its own alignSelf, which would lift it to the top of the band */}
+          {right && <View style={styles.right}>{right}</View>}
         </View>
       )}
       {body}
-      {footer && <View style={[styles.footer, { paddingBottom: (nav ? 0 : insets.bottom) + spacing.lg, borderTopColor: colors.border }]}>{footer}</View>}
+      {footer && (
+        <View style={[styles.footer, { paddingBottom: (nav ? 0 : insets.bottom) + spacing.lg, borderTopColor: colors.border }]}>
+          <View style={styles.footerInner}>{footer}</View>
+        </View>
+      )}
       {nav}
     </KeyboardAvoidingView>
   );
@@ -61,8 +70,19 @@ export function Screen({
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.xl, paddingVertical: spacing.md },
+  // the header owns the photo band: back button and title sit at its foot, content starts below it
+  header: {
+    ...readableColumn,
+    minHeight: HEADER,
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: spacing.md,
+    paddingHorizontal: spacing.xl,
+    paddingBottom: spacing.lg,
+  },
   title: { flex: 1 },
-  body: { paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg },
-  footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, gap: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth },
+  right: { alignSelf: 'flex-end' },
+  body: { ...readableColumn, paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg },
+  footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, borderTopWidth: StyleSheet.hairlineWidth },
+  footerInner: { ...readableColumn, gap: spacing.sm },
 });

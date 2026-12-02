@@ -1,6 +1,7 @@
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 import { useLocale, useTheme } from '../providers';
+import { useSvgId } from './svgId';
 import { fontFamily } from '../tokens';
 import { Text } from '../components/Text';
 
@@ -17,22 +18,24 @@ export function Emblem({ size = 72, style }: { size?: number; style?: StyleProp<
   const peakNear = night ? colors.primary : colors.primary;
   const road = night ? '#F4E9CF' : '#FFFFFF';
   const pin = night ? '#E8A33C' : colors.primary;
+  const id_peakNear = useSvgId('peakNear');
+  const id_peakFar = useSvgId('peakFar');
   return (
     <View style={style} accessible accessibilityRole="image" accessibilityLabel="AJK Transport">
       <Svg width={size} height={size * 0.82} viewBox="0 0 100 82">
         <Defs>
-          <LinearGradient id="peakNear" x1="0" y1="0" x2="0" y2="1">
+          <LinearGradient id={id_peakNear} x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0" stopColor={peakNear} stopOpacity={1} />
             <Stop offset="1" stopColor={peakNear} stopOpacity={0.82} />
           </LinearGradient>
-          <LinearGradient id="peakFar" x1="0" y1="0" x2="0" y2="1">
+          <LinearGradient id={id_peakFar} x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0" stopColor={peakFar} stopOpacity={0.95} />
             <Stop offset="1" stopColor={peakFar} stopOpacity={0.6} />
           </LinearGradient>
         </Defs>
         {/* far peak (right) and near peak (left) */}
-        <Path d="M38 74 L66 30 L76 42 L82 36 L98 74 Z" fill="url(#peakFar)" />
-        <Path d="M2 74 L34 22 L46 40 L52 33 L74 74 Z" fill="url(#peakNear)" />
+        <Path d="M38 74 L66 30 L76 42 L82 36 L98 74 Z" fill={`url(#${id_peakFar})`} />
+        <Path d="M2 74 L34 22 L46 40 L52 33 L74 74 Z" fill={`url(#${id_peakNear})`} />
         {/* snow lines */}
         <Path d="M27.5 32.5 L34 22 L40 31.5 L36 29.5 L33 33 L30.5 30.5 Z" fill={night ? '#DFFBF0' : '#FFFFFF'} opacity={0.92} />
         <Path d="M61 38 L66 30 L70.6 37 L67.6 35.6 L65 38.6 Z" fill={night ? '#DFFBF0' : '#FFFFFF'} opacity={0.85} />

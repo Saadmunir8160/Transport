@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { haversineKm, type RideCategory } from '@azadmove/shared';
 import { formatDistanceKm, formatMinutes, formatPKR } from '@azadmove/i18n';
 import {
@@ -146,6 +146,9 @@ export default function QuoteScreen() {
   const change = (field: 'pickup' | 'dropoff') =>
     router.push({ pathname: '/search', params: { field } });
 
+  // without both ends there is nothing to price, and the sheet would spin forever
+  if (!pickup || !dropoff) return <Redirect href="/home" />;
+
   return (
     <View style={[styles.fill, { backgroundColor: colors.background }]}>
       <LiveMap
@@ -249,7 +252,8 @@ export default function QuoteScreen() {
       >
         <ScrollView
           contentContainerStyle={{ gap: spacing.md }}
-          style={{ maxHeight: height * 0.5 }}
+          // short enough that the route stays visible between the top panel and the sheet; the rest scrolls
+          style={{ maxHeight: height * 0.32 }}
           keyboardShouldPersistTaps="handled"
           bounces={false}
         >

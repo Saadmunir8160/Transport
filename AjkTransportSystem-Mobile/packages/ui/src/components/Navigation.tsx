@@ -39,7 +39,7 @@ export function BottomNav({ items, active, bottomInset = 0 }: { items: NavItem[]
               <Icon name={it.icon} size={22} tint={on ? colors.primary : colors.textMuted} strokeWidth={on ? 2.1 : 1.8} />
               {!!it.badge && (
                 <View style={[styles.badge, { backgroundColor: colors.danger, borderColor: colors.surface }]}>
-                  <Text style={{ color: '#FFFFFF', fontSize: 10, lineHeight: 13, fontWeight: '600' }}>{it.badge > 9 ? '9+' : it.badge}</Text>
+                  <Text style={{ color: colors.textOnDanger, fontSize: 11, lineHeight: 14, fontWeight: '600' }}>{it.badge > 9 ? '9+' : it.badge}</Text>
                 </View>
               )}
             </View>
@@ -131,6 +131,8 @@ export function Toggle({ value, onChange, label, disabled }: { value: boolean; o
       accessibilityLabel={label}
       accessibilityState={{ checked: value, disabled }}
       aria-checked={value}
+      // the 30 dp track reaches the 48 dp touch target through its slop
+      hitSlop={{ top: 9, bottom: 9, left: 4, right: 4 }}
       style={[styles.toggle, { backgroundColor: value ? colors.accent : colors.borderStrong, opacity: disabled ? 0.5 : 1 }]}>
       <Animated.View style={[styles.knob, { backgroundColor: '#FFFFFF' }, knob]} />
     </PressableScale>

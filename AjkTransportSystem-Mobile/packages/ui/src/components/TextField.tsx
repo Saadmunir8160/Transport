@@ -1,5 +1,5 @@
 import { useState, type ComponentRef, type Ref } from 'react';
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { Platform, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle, useDerivedValue, withTiming } from 'react-native-reanimated';
 import { hasArabicScript } from '@azadmove/i18n';
 import { useLocale, useTheme } from '../providers';
@@ -110,7 +110,8 @@ const styles = StyleSheet.create({
     minHeight: 54,
   },
   prefix: { writingDirection: 'ltr' },
-  input: { flex: 1, fontSize: 16, paddingVertical: spacing.md },
+  // the frame already draws the focus ring; on the web the browser would add a second one inside it
+  input: { flex: 1, fontSize: 16, paddingVertical: spacing.md, ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null) },
   helpRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   help: { flexShrink: 1 },
 });

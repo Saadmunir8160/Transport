@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { router } from 'expo-router';
 import type { MessageKey } from '@azadmove/i18n';
-import { Button, Emblem, HeroPhoto, Text, Wordmark, spacing, useLocale, useTheme } from '@azadmove/ui';
+import { Button, Emblem, HeroPhoto, Text, Wordmark, readableColumn, spacing, useLocale, useTheme } from '@azadmove/ui';
 
 const FEATURES: MessageKey[] = ['brand.localRides', 'brand.realRoutes', 'brand.safe'];
 
@@ -48,5 +48,5 @@ export default function WelcomeScreen() {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   body: { flex: 1, paddingHorizontal: spacing.xl, gap: spacing.xl, alignItems: 'center' },
-  footer: { paddingHorizontal: spacing.xl, gap: spacing.sm },
+  footer: { ...readableColumn, paddingHorizontal: spacing.xl, gap: spacing.sm },
 });

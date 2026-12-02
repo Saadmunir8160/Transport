@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Location from 'expo-location';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Backdrop, Button, Icon, Text, radius, spacing, useLocale, useTheme } from '@azadmove/ui';
+import { Backdrop, Button, Icon, Text, radius, readableColumn, spacing, useLocale, useTheme } from '@azadmove/ui';
 import { usePreferences } from '@azadmove/app-core';
 
 /**
@@ -67,7 +67,7 @@ export default function LocationScreen() {
 
 const styles = StyleSheet.create({
   fill: { flex: 1, justifyContent: 'space-between' },
-  body: { paddingHorizontal: spacing.xl, gap: spacing.lg },
+  body: { ...readableColumn, paddingHorizontal: spacing.xl, gap: spacing.lg },
   tile: { width: 104, height: 104, borderRadius: radius.lg + 8, alignItems: 'center', justifyContent: 'center' },
-  footer: { paddingHorizontal: spacing.xl, gap: spacing.sm },
+  footer: { ...readableColumn, paddingHorizontal: spacing.xl, gap: spacing.sm },
 });

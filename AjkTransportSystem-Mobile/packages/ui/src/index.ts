@@ -1,4 +1,4 @@
-﻿// AZAD MOVE design system - "Ridge & River" (ARCHITECTURE.md §14)
+// AZAD MOVE design system - "Ridge & River" (ARCHITECTURE.md §14)
 
 export * from './tokens';
 export { fontAssets } from './fonts';
@@ -29,7 +29,6 @@ export { Backdrop, HeroPhoto } from './brand/Backdrop';
 export { VehicleArt, type VehicleKind } from './brand/VehicleArt';
 export { generateContours, ridgePath, seededRandom } from './brand/contours';
 
-export { DesignGuide } from './guide/DesignGuide';
 
 export { RouteMap, categoryIcon, type RouteMapProps, type MapMarker, type MapPlace } from './map/RouteMap';
 export { fitProjection } from './map/projection';
