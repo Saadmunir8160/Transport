@@ -2,8 +2,6 @@
   <!-- Mobile Backdrop Overlay -->
   <div class="mobile-backdrop" [class.active]="sidebarActive" (click)="sidebarActive = false"></div>
 
-  <!-- Mobile Menu Toggle -->
-  <button class="mobile-menu-toggle" (click)="toggleSidebar()"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></svg></button>
 
   <!-- Sidebar -->
   <div class="sidebar" [class.active]="sidebarActive">
@@ -1260,7 +1258,7 @@
               </div>
               <h3 class="ticket-route">{{ selectedTrip.startPoint }} to {{ selectedTrip.endPoint }}</h3>
               <div class="ticket-date-time">
-                <span>&#128197; {{ selectedTrip.travelDate | date:'fullDate' }}</span>
+                <span>&#17704D; {{ selectedTrip.travelDate | date:'fullDate' }}</span>
                 <span>&#128338; {{ selectedTrip.departureTime }}</span>
               </div>
             </div>
@@ -1326,7 +1324,7 @@
             </button>
           </div>
           <div class="secondary-actions">
-            <button class="action-chip" (click)="printTicketReceipt()">&#128190; Download PDF / Print</button>
+            <button class="action-chip" (click)="printTicketReceipt()">&#17704D; Download PDF / Print</button>
             <button class="action-chip" (click)="setActiveTab('track-bus')">&#128205; Live Map Tracking</button>
             <button class="action-chip" (click)="shareTicketViaWhatsApp()">&#128241; WhatsApp PNR</button>
           </div>
@@ -1524,7 +1522,7 @@
               </div>
               <h3 class="ticket-route">{{ selectedTrip.startPoint }} to {{ selectedTrip.endPoint }}</h3>
               <div class="ticket-date-time">
-                <span>&#128197; {{ selectedTrip.travelDate | date:'fullDate' }}</span>
+                <span>&#17704D; {{ selectedTrip.travelDate | date:'fullDate' }}</span>
                 <span>&#128338; {{ selectedTrip.departureTime }}</span>
               </div>
             </div>
@@ -2144,7 +2142,7 @@
                   <span class="sec-arrow">&#10140;</span>
                 </button>
                 <button class="btn-sec-item" (click)="downloadData()">
-                  <span>&#128190; Download My Data (GDPR)</span>
+                  <span>&#17704D; Download My Data (GDPR)</span>
                   <span class="sec-arrow">&#10140;</span>
                 </button>
               </div>
