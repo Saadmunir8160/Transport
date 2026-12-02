@@ -21,13 +21,18 @@ export function HeroPhoto({ width, height, fadeTo }: { width: number; height: nu
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={{ width, height, overflow: 'hidden' }}>
-      <Image source={VALLEY} style={{ width, height }} resizeMode="cover" />
+      {/* the photo stops inside the fully covered band, so its last row never shows as a line */}
+      <Image source={VALLEY} style={{ width, height: Math.round(height * 0.96) }} resizeMode="cover" />
       <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
         <Defs>
           <LinearGradient id="hero-fade" x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0" stopColor={to} stopOpacity={0.7} />
             <Stop offset="0.35" stopColor={to} stopOpacity={0} />
-            <Stop offset="0.65" stopColor={to} stopOpacity={0} />
+            <Stop offset="0.6" stopColor={to} stopOpacity={0} />
+            <Stop offset="0.75" stopColor={to} stopOpacity={0.35} />
+            <Stop offset="0.85" stopColor={to} stopOpacity={0.7} />
+            <Stop offset="0.9" stopColor={to} stopOpacity={0.93} />
+            <Stop offset="0.94" stopColor={to} stopOpacity={1} />
             <Stop offset="1" stopColor={to} stopOpacity={1} />
           </LinearGradient>
         </Defs>
@@ -53,12 +58,18 @@ export function Backdrop({ height = 280 }: { height?: number }) {
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={[StyleSheet.absoluteFill, { height }]}>
-      <Image source={VALLEY} style={{ width, height }} resizeMode="cover" />
+      <Image source={VALLEY} style={{ width, height: Math.round(height * 0.96) }} resizeMode="cover" />
       <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
         <Defs>
           <LinearGradient id="bd-wash" x1="0" y1="0" x2="0" y2="1">
+            {/* eased fade: a straight ramp that stops at full shows a seam where the photo ends */}
             <Stop offset="0" stopColor={colors.background} stopOpacity={night ? 0.45 : 0.3} />
-            <Stop offset="0.55" stopColor={colors.background} stopOpacity={night ? 0.62 : 0.55} />
+            <Stop offset="0.4" stopColor={colors.background} stopOpacity={night ? 0.55 : 0.45} />
+            <Stop offset="0.58" stopColor={colors.background} stopOpacity={night ? 0.68 : 0.62} />
+            <Stop offset="0.7" stopColor={colors.background} stopOpacity={0.78} />
+            <Stop offset="0.8" stopColor={colors.background} stopOpacity={0.9} />
+            <Stop offset="0.88" stopColor={colors.background} stopOpacity={0.97} />
+            <Stop offset="0.94" stopColor={colors.background} stopOpacity={1} />
             <Stop offset="1" stopColor={colors.background} stopOpacity={1} />
           </LinearGradient>
         </Defs>
