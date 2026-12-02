@@ -105,7 +105,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
           loginTime: new Date().getTime()
         };
         localStorage.setItem('user', JSON.stringify(storedUser));
-        this.message = 'Google Login successful!';
+        this.message = 'Google Login successful';
 
         if (userData.role === 'SuperAdmin') {
           this.router.navigate(['/superadmin']);
@@ -142,7 +142,7 @@ export class LoginComponent implements OnInit, AfterViewInit {
             loginTime: new Date().getTime()
           };
           localStorage.setItem('user', JSON.stringify(storedUser));
-          this.message = 'Login successful!';
+          this.message = 'Login successful';
           
           if (userData.role === 'SuperAdmin') {
             console.log('Redirecting to SuperAdmin dashboard');
@@ -162,13 +162,13 @@ export class LoginComponent implements OnInit, AfterViewInit {
           console.error(`Login error [HTTP ${err.status}] [URL: ${err.url || `${environment.apiUrl}/Auth/login`}]:`, err.statusText || err.message);
           this.loading = false;
           if (err.status === 400 || err.status === 401) {
-            this.message = 'Invalid credentials!';
+            this.message = 'Invalid credentials';
           } else if (err.status === 0) {
             this.message = 'Cannot reach server';
           } else if (err.status >= 500) {
             this.message = 'Server error, try again';
           } else {
-            this.message = err.error?.message || 'Invalid credentials!';
+            this.message = err.error?.message || 'Invalid credentials';
           }
         }
       });

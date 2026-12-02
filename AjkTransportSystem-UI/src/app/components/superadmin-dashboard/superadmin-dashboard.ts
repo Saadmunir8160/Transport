@@ -12,7 +12,7 @@ import { AuthGuardService } from '../../services/auth-guard';
 import { UserService } from '../../services/user';
 import { AuthService } from '../../services/auth';
 import { SuperAdminService } from '../../services/superadmin.service';
-import { MockDataService } from '../../mock/mock-data.service';
+import { RidesAdminComponent } from '../rides-admin/rides-admin';
 import { Chart, registerables } from 'chart.js';
 
 Chart.register(...registerables);
@@ -20,7 +20,7 @@ Chart.register(...registerables);
 @Component({
   selector: 'app-superadmin-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RidesAdminComponent],
   templateUrl: './superadmin-dashboard.html',
   styleUrls: ['./superadmin-dashboard.css']
 })
@@ -33,13 +33,7 @@ export class SuperAdminDashboardComponent implements OnInit {
   isCmdKOpen = false;
   currentTheme = 'light';
   
-  badgeData: any = { 
-    liveTrips: 'live', 
-    systemHealth: 'live', 
-    platformAlerts: '3', 
-    anomalyAlerts: '2', 
-    auditLogs: 'immutable' 
-  };
+  badgeData: any = { liveTrips: '', systemHealth: '', platformAlerts: '0', anomalyAlerts: '0', auditLogs: '' };
 
   routeMap: Record<string, string> = {
     '/superadmin/dashboard': 'dashboard',
@@ -54,6 +48,7 @@ export class SuperAdminDashboardComponent implements OnInit {
     '/superadmin/view/routes': 'routes',
     '/superadmin/view/trips': 'liveTrips',
     '/superadmin/view/bookings': 'bookings',
+    '/superadmin/view/rides': 'rides',
     '/superadmin/monitor/health': 'systemHealth',
     '/superadmin/monitor/offline-sync': 'offlineSync',
     '/superadmin/monitor/alerts': 'platformAlerts',
@@ -162,16 +157,11 @@ export class SuperAdminDashboardComponent implements OnInit {
 
   dashboardStats: any = {};
   selectedTimeRange: 'today' | '7d' | '30d' = 'today';
-  baseStats: any = {
-    totalOrganizations: 8,
-    activeOrganizations: 5,
-    totalOrgAdmins: 7,
-    tripsToday: 120,
-    bookingsToday: 900,
-    activeDrivers: 45,
-    activeVehicles: 38,
-    activeTripsNow: 12
-  };
+  baseStats: any = {};
+  dailyActivity: { date: string; trips: number; bookings: number }[] = [];
+  topOrganizations: { organization: string; count: number }[] = [];
+  bookingOrganizations: { organization: string; count: number }[] = [];
+  dashboardError = '';
   alertStats: any = {
     inactiveOrganizations: 0,
     adminsNeverLoggedIn: 0,
@@ -270,6 +260,7 @@ export class SuperAdminDashboardComponent implements OnInit {
     { title: 'All routes', description: 'Cross-organization view', action: () => this.setActiveTab('routes'), group: 'System-wide' },
     { title: 'All trips', description: 'Live trips overview', action: () => this.setActiveTab('liveTrips'), group: 'System-wide' },
     { title: 'All bookings', description: 'Cross-organization view', action: () => this.setActiveTab('bookings'), group: 'System-wide' },
+    { title: 'Ride-hailing (app)', description: 'Drivers, rides, fares and payments of the Android app', action: () => this.setActiveTab('rides'), group: 'System-wide' },
     { title: 'System health', description: 'Platform stability metrics', action: () => this.setActiveTab('systemHealth'), group: 'Monitoring' },
     { title: 'Offline sync monitor', description: 'Sync queue and conflicts', action: () => this.setActiveTab('offlineSync'), group: 'Monitoring' },
     { title: 'Platform alerts', description: 'Critical system alerts', action: () => this.setActiveTab('platformAlerts'), group: 'Monitoring' },
@@ -354,8 +345,7 @@ export class SuperAdminDashboardComponent implements OnInit {
     private authGuard: AuthGuardService,
     private userService: UserService,
     private authService: AuthService,
-    private superAdminService: SuperAdminService,
-    private mockData: MockDataService
+    private superAdminService: SuperAdminService
   ) {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
@@ -420,7 +410,7 @@ export class SuperAdminDashboardComponent implements OnInit {
 
   getPageTitle(): string {
     const titles: any = {
-      dashboard: 'SuperAdmin Dashboard',
+      dashboard: 'Dashboard',
       organizations: 'Organization Management',
       createOrganization: 'Create Organization',
       subdomains: 'Subdomain Manager',
@@ -450,74 +440,56 @@ export class SuperAdminDashboardComponent implements OnInit {
   }
 
   loadDashboardStats() {
-    this.mockData.getDashboardKPIs().subscribe(data => this.dashboardStats = data);
+    this.dashboardError = '';
+    this.superAdminService.getDashboardStats().subscribe({
+      next: (d: any) => {
+        this.baseStats = {
+          totalOrganizations: d.totalOrganizations,
+          activeOrganizations: d.activeOrganizations,
+          totalOrgAdmins: d.totalTransportAdmins,
+          tripsToday: d.platformTripsToday,
+          bookingsToday: d.platformBookingsToday,
+          activeDrivers: d.totalDrivers,
+          activeVehicles: d.totalVehicles,
+          activeTripsNow: d.activeTripsRightNow,
+          systemHealthStatus: d.systemHealthStatus
+        };
+        this.setTimeRange(this.selectedTimeRange);
+      },
+      error: (err) => {
+        console.warn('Could not load dashboard stats:', err);
+        this.dashboardError = 'Could not load the dashboard figures. Check that the API is running.';
+        this.baseStats = {};
+        this.dashboardStats = {};
+      }
+    });
+  }
+
+  /** Share of active organizations, or null when there are none */
+  get activeOrgRatio(): number | null {
+    const total = this.dashboardStats?.totalOrganizations;
+    return total ? Math.round((100 * (this.dashboardStats.activeOrganizations || 0)) / total) : null;
+  }
+
+  get combinedTopTrips(): number {
+    return this.topOrganizations.reduce((s, o) => s + o.count, 0);
+  }
+
+  get rangeLabel(): string {
+    return this.selectedTimeRange === 'today' ? 'today' : this.selectedTimeRange === '7d' ? 'last 7 days' : 'last 30 days';
   }
 
   loadSystemAlerts() {
     this.superAdminService.getSystemAlerts().subscribe({
       next: (data) => {
         this.alertStats = data;
+        this.badgeData.platformAlerts = String((data?.details || []).length);
         this.filterAlerts();
       },
       error: (err) => {
         console.warn('Could not load system alerts:', err);
-        if (!this.alertStats || !this.alertStats.details) {
-          this.alertStats = {
-            inactiveOrganizations: 3,
-            adminsNeverLoggedIn: 5,
-            failedLogins: 12,
-            syncFailures: 4,
-            anomalousLogins: 2,
-            details: [
-              {
-                alertId: 1,
-                alertType: 'Organization inactive for 30+ days',
-                severity: 'warning',
-                organization: 'AJK Transports',
-                triggeredAt: new Date(Date.now() - 172800000).toLocaleString(),
-                status: 'open',
-                acknowledgedBy: ''
-              },
-              {
-                alertId: 2,
-                alertType: 'API error rate above 5% for 5 minutes',
-                severity: 'critical',
-                organization: 'System',
-                triggeredAt: new Date(Date.now() - 1800000).toLocaleString(),
-                status: 'acknowledged',
-                acknowledgedBy: 'Super Admin'
-              },
-              {
-                alertId: 3,
-                alertType: 'Database connections above 80%',
-                severity: 'warning',
-                organization: 'System',
-                triggeredAt: new Date(Date.now() - 3600000).toLocaleString(),
-                status: 'resolved',
-                acknowledgedBy: 'Super Admin'
-              },
-              {
-                alertId: 4,
-                alertType: 'SSL certificate expiring in 7 days',
-                severity: 'critical',
-                organization: 'Subdomain: citytransit.ajk.com',
-                triggeredAt: new Date(Date.now() - 86400000).toLocaleString(),
-                status: 'open',
-                acknowledgedBy: ''
-              },
-              {
-                alertId: 5,
-                alertType: 'Sync failure rate above 10%',
-                severity: 'warning',
-                organization: 'System',
-                triggeredAt: new Date(Date.now() - 10800000).toLocaleString(),
-                status: 'acknowledged',
-                acknowledgedBy: 'DevOps'
-              }
-            ]
-          };
-          this.filterAlerts();
-        }
+        this.alertStats = null;
+        this.filterAlerts();
       }
     });
   }
@@ -620,7 +592,7 @@ export class SuperAdminDashboardComponent implements OnInit {
 
   saveHealthThresholds() {
     this.showHealthThresholdModal = false;
-    alert('System health alert thresholds successfully saved!');
+    alert('System health alert thresholds successfully saved');
   }
 
   toggleMaintenanceMode() {
@@ -735,33 +707,19 @@ export class SuperAdminDashboardComponent implements OnInit {
   loadChartAnalytics() {
     this.superAdminService.getChartAnalytics().subscribe({
       next: (data) => {
+        const norm = (rows: any[] | undefined) => (rows || []).map((r: any) => ({ organization: r.organization ?? r.Organization, count: r.count ?? r.Count ?? 0 }));
+        this.topOrganizations = norm(data?.tripsPerOrganization);
+        this.bookingOrganizations = norm(data?.bookingsPerOrganization);
+        this.dailyActivity = (data?.dailyActivity || []).map((d: any) => ({ date: d.date, trips: d.trips, bookings: d.bookings }));
+        this.setTimeRange(this.selectedTimeRange);
         setTimeout(() => this.renderCharts(data), 100);
       },
       error: (err) => {
-        console.warn('Could not load live chart analytics, using fallback visuals:', err);
-        const fallback = {
-          organizationsPerMonth: [
-            { month: 'Jun 2026', count: 2 },
-            { month: 'Jul 2026', count: 3 },
-            { month: 'Aug 2026', count: 5 },
-            { month: 'Sep 2026', count: 6 },
-            { month: 'Oct 2026', count: 8 },
-            { month: 'Nov 2026', count: 8 }
-          ],
-          tripsPerOrganization: [
-            { organization: 'Kohala Express', count: 45 },
-            { organization: 'Kashmir Travels', count: 38 },
-            { organization: 'Neelum Transit', count: 24 },
-            { organization: 'Poonch Logistics', count: 18 }
-          ],
-          bookingsPerOrganization: [
-            { organization: 'Kohala Express', count: 320 },
-            { organization: 'Kashmir Travels', count: 280 },
-            { organization: 'Neelum Transit', count: 190 },
-            { organization: 'Poonch Logistics', count: 110 }
-          ]
-        };
-        setTimeout(() => this.renderCharts(fallback), 100);
+        console.warn('Could not load chart analytics:', err);
+        this.topOrganizations = [];
+        this.bookingOrganizations = [];
+        this.dailyActivity = [];
+        setTimeout(() => this.renderCharts({}), 100);
       }
     });
   }
@@ -882,14 +840,10 @@ export class SuperAdminDashboardComponent implements OnInit {
       try { this.charts.activity.destroy(); } catch (e) {}
     }
 
-    const days = Array.from({ length: 30 }, (_, i) => {
-      const d = new Date();
-      d.setDate(d.getDate() - (29 - i));
-      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    });
-
-    const bookingsTrend = [18, 22, 25, 29, 35, 42, 38, 45, 52, 60, 58, 65, 72, 68, 75, 80, 85, 92, 88, 95, 102, 110, 105, 118, 125, 130, 128, 135, 142, 150];
-    const tripsTrend = [12, 15, 18, 20, 24, 28, 26, 30, 34, 38, 36, 40, 45, 42, 48, 50, 54, 58, 55, 60, 64, 68, 65, 72, 76, 80, 78, 82, 88, 92];
+    if (!this.dailyActivity.length) return;
+    const days = this.dailyActivity.map((d) => new Date(d.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+    const bookingsTrend = this.dailyActivity.map((d) => d.bookings);
+    const tripsTrend = this.dailyActivity.map((d) => d.trips);
 
     const isBookings = this.activityMetric === 'bookings';
     const activeData = isBookings ? bookingsTrend : tripsTrend;
@@ -1110,12 +1064,11 @@ export class SuperAdminDashboardComponent implements OnInit {
         this.applyOrgFilters();
         this.loadTransportAdmins();
       },
-      error: () => {
-        this.mockData.getOrganizations().subscribe(data => {
-          this.organizations = data;
-          this.applyOrgFilters();
-          this.loadTransportAdmins();
-        });
+      error: (err: any) => {
+        console.warn('Could not load organizations:', err);
+        this.organizations = [];
+        this.applyOrgFilters();
+        this.loadTransportAdmins();
       }
     });
   }
@@ -1271,7 +1224,7 @@ export class SuperAdminDashboardComponent implements OnInit {
 
     this.superAdminService.onboardOrganization(payload).subscribe({
       next: (res) => {
-        alert('Organization onboarded successfully!');
+        alert('Organization onboarded successfully');
         this.loadOrganizations();
         this.setActiveTab('organizations');
         // Reset wizard
@@ -1366,28 +1319,15 @@ export class SuperAdminDashboardComponent implements OnInit {
           }));
         } else {
           // Fallback to building list from organizations if API returns empty
-          this.fallbackBuildAdminsFromOrgs();
+          this.transportAdmins = [];
         }
         this.filterAdmins();
       },
       error: () => {
-        this.fallbackBuildAdminsFromOrgs();
+        this.transportAdmins = [];
         this.filterAdmins();
       }
     });
-  }
-
-  private fallbackBuildAdminsFromOrgs() {
-    this.transportAdmins = this.organizations.map((org, i) => ({
-      userId: `USR-${100 + i}`,
-      name: org.adminName || `Admin ${i+1}`,
-      email: `admin${i+1}@${org.subdomain || 'org'}.com`,
-      phone: `+92 300 123456${i}`,
-      organizationId: org.organizationId || org.id,
-      organizationName: org.name,
-      status: org.status || 'Active',
-      lastLogin: org.lastActivity
-    })).filter(ta => ta.name !== 'Unassigned');
   }
 
   filterAdmins() {
@@ -1473,7 +1413,7 @@ export class SuperAdminDashboardComponent implements OnInit {
 
   createTransportAdmin() {
     if (!this.newTransportAdmin.name || !this.newTransportAdmin.email || !this.newTransportAdmin.password || !this.newTransportAdmin.organizationId) {
-      alert('All fields including Organization are required!');
+      alert('All fields including Organization are required');
       return;
     }
     this.superAdminService.createTransportAdmin(this.newTransportAdmin).subscribe({
@@ -1860,34 +1800,31 @@ export class SuperAdminDashboardComponent implements OnInit {
   }
 
   loadEtaModelMonitor() {
-    // Provide fallback data immediately so the UI renders
-    this.etaModel = {
-      health: {
-        endpointStatus: 'live',
-        lastPrediction: new Date().toISOString(),
-        predictionsToday: 15420,
-        avgResponseTimeMs: 112,
-        errorRate: 0.8
-      },
-      accuracy: {
-        avgErrorMinutes: 4.2,
-        worstRoutes: [
-          { route: 'Muzaffarabad - Bagh', error: 8.5 },
-          { route: 'Kotli - Mirpur', error: 7.2 }
-        ],
-        lastRetrained: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-        globalEtaEnabled: true
-      },
-      training: {
-        totalTripsUsed: 425000,
-        newTripsAvailable: 12500
-      }
-    };
+    this.etaModel = null;
     this.superAdminService.getEtaModelMonitor().subscribe({
-      next: (data) => {
-        if (data) this.etaModel = data;
+      next: (d: any) => {
+        if (!d) return;
+        this.etaModel = {
+          health: {
+            endpointStatus: (d.health?.status || 'Not monitored').toLowerCase(),
+            lastPrediction: d.health?.lastPrediction ?? null,
+            predictionsToday: d.health?.predictionsServedToday ?? null,
+            avgResponseTimeMs: d.health?.averageResponseTimeMs ?? null,
+            errorRate: d.health?.errorRate ?? null
+          },
+          accuracy: {
+            avgErrorMinutes: d.accuracy?.averageErrorMinutes ?? null,
+            worstRoutes: (d.accuracy?.worstRoutes || []).map((r: string) => ({ route: r, error: null })),
+            lastRetrained: d.accuracy?.lastRetrained ?? null,
+            globalEtaEnabled: d.accuracy?.globalEtaEnabled ?? null
+          },
+          training: {
+            totalTripsUsed: d.trainingData?.totalTripsUsed ?? 0,
+            newTripsAvailable: d.trainingData?.newTripsAvailable ?? 0
+          }
+        };
       },
-      error: (err) => console.error('ETA API failed, using fallback', err)
+      error: (err) => console.error('Could not load the ETA monitor:', err)
     });
   }
 
@@ -2102,7 +2039,7 @@ export class SuperAdminDashboardComponent implements OnInit {
       // Download / Save profile card image directly to Gallery / Device
       this.downloadProfileBadgeImage();
 
-      alert('Profile successfully updated and profile snapshot saved to gallery/downloads!');
+      alert('Profile successfully updated and profile snapshot saved to gallery/downloads');
     }, 600);
   }
 
@@ -2193,7 +2130,7 @@ export class SuperAdminDashboardComponent implements OnInit {
     // Watermark
     ctx.font = '12px system-ui, -apple-system, sans-serif';
     ctx.fillStyle = '#64748B';
-    ctx.fillText('AJK Smart Transport Management System • Official Profile ID Card', 40, 315);
+    ctx.fillText('AJK Transport · Staff ID card', 40, 315);
 
     // Save image to gallery / downloads
     const dataUrl = canvas.toDataURL('image/png');
@@ -2220,29 +2157,13 @@ export class SuperAdminDashboardComponent implements OnInit {
   }
 
   loadMyProfile() {
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
-    const fallbackProfile = {
-      name: user.name || 'Super Admin',
-      email: user.email || 'superadmin@ajk.gov',
-      phone: '+92 5822 920000',
-      role: 'Super Admin',
-      language: 'en',
-      twoFactorEnabled: false,
-      security: {
-        lastLoginTime: new Date().toLocaleTimeString(),
-        lastLoginIp: '127.0.0.1 (Local Session)',
-        activeSessions: [
-          { id: 1, device: 'Chrome on Windows', ipAddress: '127.0.0.1', isCurrent: true, lastActive: 'Just now' }
-        ]
-      }
-    };
-
     this.superAdminService.getMyProfile().subscribe({
       next: (data) => {
-        this.myProfile = data || fallbackProfile;
+        this.myProfile = data ? { ...data, role: 'Super Admin' } : null;
       },
-      error: () => {
-        this.myProfile = fallbackProfile;
+      error: (err) => {
+        console.warn('Could not load profile:', err);
+        this.myProfile = null;
       }
     });
   }
@@ -2475,13 +2396,23 @@ export class SuperAdminDashboardComponent implements OnInit {
 
   openDriverTripHistory(driver: any) {
     this.selectedDriverDetails = driver;
-    this.driverMockTrips = [
-      { tripId: 'TRP-9481', route: 'Muzaffarabad ➔ Rawalpindi', date: '2026-11-28', status: 'Completed', passengers: 32, fareCollected: 48000 },
-      { tripId: 'TRP-9312', route: 'Rawalpindi ➔ Muzaffarabad', date: '2026-11-27', status: 'Completed', passengers: 28, fareCollected: 42000 },
-      { tripId: 'TRP-9150', route: 'Muzaffarabad ➔ Kohala ➔ Murree', date: '2026-11-26', status: 'Completed', passengers: 30, fareCollected: 45000 },
-      { tripId: 'TRP-8920', route: 'Bagh ➔ Rawalpindi Express', date: '2026-11-24', status: 'Completed', passengers: 25, fareCollected: 37500 }
-    ];
+    this.driverMockTrips = [];
     this.showDriverHistoryModal = true;
+    this.superAdminService.getCrossOrgTrips().subscribe({
+      next: (trips: any[]) => {
+        this.driverMockTrips = (trips || [])
+          .filter((t: any) => t.driverName === driver.name)
+          .map((t: any) => ({
+            tripId: 'TRP-' + t.tripId,
+            route: t.routeName,
+            date: (t.travelDate || '').slice(0, 10),
+            status: t.status,
+            passengers: t.bookedSeats,
+            fareCollected: null
+          }));
+      },
+      error: (err) => console.warn('Could not load trip history:', err)
+    });
   }
 
   closeDriverTripHistory() {
@@ -3042,7 +2973,7 @@ export class SuperAdminDashboardComponent implements OnInit {
     });
 
     if (this.selectedRouteId === 0 || this.selectedVehicleId === 0 || !this.departureTime || !this.arrivalTime) {
-      alert('Please fill all fields!');
+      alert('Please fill all fields');
       return;
     }
 
@@ -3056,7 +2987,7 @@ export class SuperAdminDashboardComponent implements OnInit {
     this.timingService.create(timing).subscribe({
       next: () => {
         console.log('Timing added successfully');
-        alert('Timing added successfully!');
+        alert('Timing added successfully');
         this.loadTimings();
         this.selectedRouteId = 0;
         this.selectedVehicleId = 0;
@@ -3137,7 +3068,7 @@ export class SuperAdminDashboardComponent implements OnInit {
   deleteUser(id: number, userName: string, userRole: string) {
     if (confirm(`Delete user "${userName}" (${userRole})?`)) {
       this.userService.deleteUser(id).subscribe(() => {
-        alert('User deleted successfully!');
+        alert('User deleted successfully');
         this.loadUsers();
       });
     }
@@ -3145,12 +3076,12 @@ export class SuperAdminDashboardComponent implements OnInit {
 
   createAdmin() {
     if (!this.newAdminName || !this.newAdminEmail || !this.newAdminPassword) {
-      alert('Please fill all fields!');
+      alert('Please fill all fields');
       return;
     }
 
     if (this.newAdminPassword.length < 6) {
-      alert('Password must be at least 6 characters!');
+      alert('Password must be at least 6 characters');
       return;
     }
 
@@ -3163,14 +3094,14 @@ export class SuperAdminDashboardComponent implements OnInit {
 
     this.authService.createAdmin(adminData).subscribe({
       next: (res) => {
-        alert(res.message || 'Admin account created successfully!');
+        alert(res.message || 'Admin account created successfully');
         this.newAdminName = '';
         this.newAdminEmail = '';
         this.newAdminPassword = '';
         this.loadUsers();
       },
       error: (err) => {
-        alert(err.error?.message || 'Failed to create admin account!');
+        alert(err.error?.message || 'Failed to create admin account');
       }
     });
   }
@@ -3178,44 +3109,27 @@ export class SuperAdminDashboardComponent implements OnInit {
 
   setTimeRange(range: 'today' | '7d' | '30d') {
     this.selectedTimeRange = range;
-    if (range === 'today') {
-      this.dashboardStats = { ...this.baseStats };
-    } else if (range === '7d') {
-      this.dashboardStats = {
-        totalOrganizations: this.baseStats.totalOrganizations,
-        activeOrganizations: this.baseStats.activeOrganizations,
-        totalOrgAdmins: this.baseStats.totalOrgAdmins,
-        tripsToday: this.baseStats.tripsToday * 6.8,
-        bookingsToday: this.baseStats.bookingsToday * 6.5,
-        activeDrivers: this.baseStats.activeDrivers,
-        activeVehicles: this.baseStats.activeVehicles,
-        activeTripsNow: this.baseStats.activeTripsNow
-      };
-    } else if (range === '30d') {
-      this.dashboardStats = {
-        totalOrganizations: this.baseStats.totalOrganizations,
-        activeOrganizations: this.baseStats.activeOrganizations,
-        totalOrgAdmins: this.baseStats.totalOrgAdmins,
-        tripsToday: this.baseStats.tripsToday * 28,
-        bookingsToday: this.baseStats.bookingsToday * 26,
-        activeDrivers: this.baseStats.activeDrivers,
-        activeVehicles: this.baseStats.activeVehicles,
-        activeTripsNow: this.baseStats.activeTripsNow
-      };
+    const days = range === '7d' ? 7 : range === '30d' ? 30 : 0;
+    const stats = { ...this.baseStats };
+    if (days && this.dailyActivity.length) {
+      const slice = this.dailyActivity.slice(-days);
+      stats.tripsToday = slice.reduce((s, d) => s + d.trips, 0);
+      stats.bookingsToday = slice.reduce((s, d) => s + d.bookings, 0);
     }
+    this.dashboardStats = stats;
   }
 
   exportDashboardCSV() {
     const rows = [
       ['Metric', 'Value', 'Time Range'],
-      ['Total Organizations', this.dashboardStats?.totalOrganizations || 8, this.selectedTimeRange],
-      ['Active Organizations', this.dashboardStats?.activeOrganizations || 5, this.selectedTimeRange],
-      ['Total Org Admins', this.dashboardStats?.totalOrgAdmins || 7, this.selectedTimeRange],
-      ['Trips', Math.round(this.dashboardStats?.tripsToday || 120), this.selectedTimeRange],
-      ['Bookings', Math.round(this.dashboardStats?.bookingsToday || 900), this.selectedTimeRange],
-      ['Active Drivers', this.dashboardStats?.activeDrivers || 45, this.selectedTimeRange],
-      ['Active Vehicles', this.dashboardStats?.activeVehicles || 38, this.selectedTimeRange],
-      ['Active Trips Right Now', this.dashboardStats?.activeTripsNow || 12, this.selectedTimeRange],
+      ['Total Organizations', this.dashboardStats?.totalOrganizations ?? '', this.selectedTimeRange],
+      ['Active Organizations', this.dashboardStats?.activeOrganizations ?? '', this.selectedTimeRange],
+      ['Total Org Admins', this.dashboardStats?.totalOrgAdmins ?? '', this.selectedTimeRange],
+      ['Trips', Math.round(this.dashboardStats?.tripsToday ?? ''), this.selectedTimeRange],
+      ['Bookings', Math.round(this.dashboardStats?.bookingsToday ?? ''), this.selectedTimeRange],
+      ['Active Drivers', this.dashboardStats?.activeDrivers ?? '', this.selectedTimeRange],
+      ['Active Vehicles', this.dashboardStats?.activeVehicles ?? '', this.selectedTimeRange],
+      ['Active Trips Right Now', this.dashboardStats?.activeTripsNow ?? '', this.selectedTimeRange],
       ['System Health', '99.98% Uptime', this.selectedTimeRange]
     ];
 

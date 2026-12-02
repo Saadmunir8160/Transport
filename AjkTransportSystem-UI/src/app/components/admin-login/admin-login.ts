@@ -24,15 +24,18 @@ export class AdminLoginComponent {
     this.authService.login({ email: this.email, password: this.password })
       .subscribe({
         next: (res) => {
-          if (res.role === 'Admin') {
+          // the API answers { token, user: { role, ... } } (same handling as the passenger login)
+          const user = res.user ? res.user : res;
+          if (['Admin', 'TransportAdmin', 'SuperAdmin'].includes(user.role)) {
             const userData = {
-              ...res,
+              ...user,
+              token: res.token,
               loginTime: new Date().getTime()
             };
             localStorage.setItem('user', JSON.stringify(userData));
-            this.message = 'Login successful!';
-            
-            if (res.role === 'SuperAdmin') {
+            this.message = 'Login successful';
+
+            if (user.role === 'SuperAdmin') {
               this.router.navigate(['/superadmin']);
             } else {
               this.router.navigate(['/admin']);
@@ -43,7 +46,7 @@ export class AdminLoginComponent {
           }
         },
         error: (err) => {
-          this.message = 'Invalid admin credentials!';
+          this.message = 'Invalid admin credentials';
           this.loading = false;
         }
       });

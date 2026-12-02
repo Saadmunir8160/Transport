@@ -1,0 +1,245 @@
+<section class="ra">
+  <header class="ra-head">
+    <div>
+      <h2>Ride-hailing (Android app)</h2>
+      <p class="muted">Passenger rides and drivers from the AJK Transport app: inDrive-style fare offers, live dispatch, cash payments.</p>
+    </div>
+    <div class="ra-kpis" *ngIf="overview">
+      <div class="kpi"><span>{{ overview.driversPending }}</span>drivers waiting</div>
+      <div class="kpi"><span>{{ overview.driversOnline }}</span>drivers online</div>
+      <div class="kpi"><span>{{ overview.ridesActive }}</span>active rides</div>
+      <div class="kpi"><span>{{ overview.completedToday }}</span>completed today</div>
+      <div class="kpi"><span>{{ overview.cashPending }}</span>cash to confirm</div>
+    </div>
+  </header>
+
+  <nav class="ra-tabs" role="tablist">
+    <button *ngFor="let t of tabs" role="tab" [class.active]="tab === t.id" [attr.aria-selected]="tab === t.id" (click)="open(t.id)">{{ t.label }}</button>
+  </nav>
+
+  <div class="ra-alert error" *ngIf="error" role="alert">{{ error }} <button class="link" (click)="error = ''">Dismiss</button></div>
+  <div class="ra-alert ok" *ngIf="notice" role="status">{{ notice }}</div>
+  <p class="muted" *ngIf="loading">Loading…</p>
+
+  <!-- ===================================================== drivers -->
+  <div *ngIf="tab === 'drivers'" class="ra-split">
+    <div class="ra-list">
+      <div class="ra-toolbar">
+        <label>Status
+          <select [(ngModel)]="driverFilter" (change)="loadDrivers()">
+            <option value="pending">Waiting for approval</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="suspended">Suspended</option>
+            <option value="">All</option>
+          </select>
+        </label>
+      </div>
+      <p class="empty" *ngIf="!loading && drivers.length === 0">No drivers here. Drivers apply from the app (driver mode → vehicle and 5 document photos).</p>
+      <button class="row" *ngFor="let d of drivers" [class.selected]="selectedDriver?.id === d.id" (click)="selectDriver(d)">
+        <strong>{{ d.name }}</strong>
+        <span>{{ d.vehicle.make }} · {{ d.vehicle.plate }} · {{ categories[d.vehicle.category] }}</span>
+        <span class="badge" [attr.data-s]="d.verificationStatus">{{ d.verificationStatus }}</span>
+      </button>
+    </div>
+    <div class="ra-detail" *ngIf="selectedDriver as d">
+      <h3>{{ d.name }} <span class="badge" [attr.data-s]="d.verificationStatus">{{ d.verificationStatus }}</span></h3>
+      <dl>
+        <dt>Phone</dt><dd>{{ d.phone || '-' }}</dd>
+        <dt>Email</dt><dd>{{ d.email || '-' }}</dd>
+        <dt>CNIC</dt><dd>{{ d.cnic }}</dd>
+        <dt>Vehicle</dt><dd>{{ categories[d.vehicle.category] }} · {{ d.vehicle.make }} · {{ d.vehicle.colour }} · {{ d.vehicle.plate }} <span *ngIf="d.vehicle.year">({{ d.vehicle.year }})</span></dd>
+        <dt>Trips</dt><dd>{{ d.completedTrips }} completed · rating {{ d.rating ?? 'none yet' }}</dd>
+        <dt>Applied</dt><dd>{{ d.createdAt | date: 'medium' }}</dd>
+        <dt *ngIf="d.rejectionReason">Reason</dt><dd *ngIf="d.rejectionReason">{{ d.rejectionReason }}</dd>
+      </dl>
+      <h4>Documents</h4>
+      <div class="docs">
+        <figure *ngFor="let doc of d.documents">
+          <img *ngIf="docUrls[doc.id]" [src]="docUrls[doc.id]" [alt]="doc.kind" />
+          <div class="doc-loading" *ngIf="!docUrls[doc.id]">Loading…</div>
+          <figcaption>{{ doc.kind }}</figcaption>
+        </figure>
+      </div>
+      <label class="block">Reason (needed to reject or suspend; sent to the driver)
+        <textarea rows="2" [(ngModel)]="decisionReason" maxlength="300"></textarea>
+      </label>
+      <div class="actions">
+        <button class="btn primary" (click)="decide('approve')" [disabled]="d.verificationStatus === 'approved'">Approve</button>
+        <button class="btn" (click)="decide('reject')">Reject</button>
+        <button class="btn danger" (click)="decide('suspend')" [disabled]="d.verificationStatus !== 'approved'">Suspend</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== rides -->
+  <div *ngIf="tab === 'rides'" class="ra-split">
+    <div class="ra-list">
+      <div class="ra-toolbar">
+        <label>Show
+          <select [(ngModel)]="rideFilter" (change)="loadRides()">
+            <option value="active">Active</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="no_driver">No driver</option>
+            <option value="">All</option>
+          </select>
+        </label>
+        <button class="btn" (click)="loadRides()">Refresh</button>
+      </div>
+      <p class="empty" *ngIf="!loading && rides.length === 0">No rides.</p>
+      <button class="row" *ngFor="let r of rides" [class.selected]="selectedRide?.ride?.id === r.id" (click)="selectRide(r)">
+        <strong>{{ r.reference }} · {{ r.from }} → {{ r.to }}</strong>
+        <span>{{ r.passenger }}<ng-container *ngIf="r.driver"> · {{ r.driver }}</ng-container> · {{ r.createdAt | date: 'short' }}</span>
+        <span class="badge" [attr.data-s]="r.status">{{ r.status }}</span>
+      </button>
+    </div>
+    <div class="ra-detail" *ngIf="selectedRide as s">
+      <h3>{{ s.ride.pickup.label }} → {{ s.ride.dropoff.label }} <span class="badge" [attr.data-s]="s.ride.status">{{ s.ride.status }}</span></h3>
+      <dl>
+        <dt>Booking</dt><dd>{{ s.ride.bookingMode === 'offers' ? 'Passenger offers a fare' : 'Fixed fare' }} · {{ categories[s.ride.category] }}</dd>
+        <dt>Route</dt><dd>{{ s.ride.route.distanceKm }} km · {{ s.ride.route.durationMin }} min (Dijkstra){{ s.ride.route.approximate ? ' · estimated distances' : '' }}</dd>
+        <dt>Estimate</dt><dd>{{ money(s.ride.fareEstimate.total) }}<span *ngIf="s.ride.fareEstimate.isDemo"> (demo rates)</span></dd>
+        <dt *ngIf="s.ride.offeredFare">Offered</dt><dd *ngIf="s.ride.offeredFare">{{ money(s.ride.offeredFare) }}</dd>
+        <dt *ngIf="s.ride.agreedFare">Agreed</dt><dd *ngIf="s.ride.agreedFare">{{ money(s.ride.agreedFare) }} (locked {{ s.ride.fareLockedAt | date: 'short' }})</dd>
+        <dt>Final</dt><dd>{{ money(s.ride.fareFinal) }} <span *ngIf="s.ride.fareBasis">· {{ s.ride.fareBasis }}</span></dd>
+        <dt>Passenger</dt><dd>{{ s.ride.passenger?.name }}</dd>
+        <dt>Driver</dt><dd>{{ s.ride.driver ? s.ride.driver.name + ' · ' + s.ride.driver.vehicle.plate : '-' }}</dd>
+        <dt>Comment</dt><dd>{{ s.ride.comment || '-' }}</dd>
+        <dt>Payment</dt><dd>{{ s.ride.paymentMethod }}<span *ngIf="s.payment"> · {{ s.payment.payment.status }}</span></dd>
+        <dt *ngIf="s.ride.cancelReason">Cancelled</dt><dd *ngIf="s.ride.cancelReason">by {{ s.ride.cancelledBy }}: {{ s.ride.cancelReason }}</dd>
+      </dl>
+      <ng-container *ngIf="s.ride.bookingMode === 'offers'">
+        <h4>Driver offers ({{ s.bids.length }}) · {{ s.driversAsked }} driver(s) asked</h4>
+        <table class="tbl" *ngIf="s.bids.length">
+          <thead><tr><th>Driver</th><th>Vehicle</th><th>Offer</th><th>Kind</th><th>ETA</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let b of s.bids"><td>{{ b.driver.name }}</td><td>{{ b.driver.vehicle?.plate }}</td><td>{{ money(b.amount) }}</td><td>{{ b.kind }}</td><td>{{ b.etaMin ?? '-' }} min</td><td>{{ b.status }}</td></tr>
+          </tbody>
+        </table>
+      </ng-container>
+      <ng-container *ngIf="s.payment">
+        <h4>Payment history</h4>
+        <ol class="events">
+          <li *ngFor="let e of s.payment.events">{{ e.at | date: 'short' }} · <strong>{{ e.status }}</strong> by {{ e.by }}<span *ngIf="e.note"> ({{ e.note }})</span></li>
+        </ol>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- ===================================================== fares & bidding -->
+  <div *ngIf="tab === 'fares'">
+    <p class="muted">No rates are built in: a vehicle type without a fare can't be booked. Mark rates as demo if they are only for a demonstration (the app then says "Demo rates").</p>
+    <table class="tbl fares">
+      <thead><tr><th>Vehicle</th><th>Base (rs)</th><th>Per km</th><th>Per min</th><th>Minimum</th><th>Maximum</th><th>Seats</th><th>Active</th><th>Demo</th><th></th></tr></thead>
+      <tbody>
+        <tr *ngFor="let f of fares">
+          <td>{{ categories[f.category] }}<span class="muted" *ngIf="!f.configured"> (not set)</span></td>
+          <td><input type="number" min="0" [(ngModel)]="f.baseFare" /></td>
+          <td><input type="number" min="0" [(ngModel)]="f.perKm" /></td>
+          <td><input type="number" min="0" [(ngModel)]="f.perMin" /></td>
+          <td><input type="number" min="0" [(ngModel)]="f.minimumFare" /></td>
+          <td><input type="number" min="0" [(ngModel)]="f.maximumFare" placeholder="none" /></td>
+          <td><input type="number" min="1" max="8" [(ngModel)]="f.seats" /></td>
+          <td><input type="checkbox" [(ngModel)]="f.active" /></td>
+          <td><input type="checkbox" [(ngModel)]="f.isDemo" /></td>
+          <td><button class="btn primary" (click)="saveFare(f)">Save</button></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card" *ngIf="bidding">
+      <h4>Fare offer limits (cities in "passenger offers a fare" mode)</h4>
+      <div class="grid">
+        <label>Lowest offer, % of recommended<input type="number" [(ngModel)]="bidding.minOfferPct" /></label>
+        <label>Highest offer, % of recommended<input type="number" [(ngModel)]="bidding.maxOfferPct" /></label>
+        <label>Highest counter-offer, %<input type="number" [(ngModel)]="bidding.maxCounterPct" /></label>
+        <label>Counter-offers per driver<input type="number" [(ngModel)]="bidding.countersPerDriver" /></label>
+        <label>Round length (seconds)<input type="number" [(ngModel)]="bidding.requestWindowSec" /></label>
+        <label>Offer valid for (seconds)<input type="number" [(ngModel)]="bidding.bidValiditySec" /></label>
+        <label>Drivers asked per round<input type="number" [(ngModel)]="bidding.driversPerRound" /></label>
+        <label>Rounds<input type="number" [(ngModel)]="bidding.rounds" /></label>
+      </div>
+      <button class="btn primary" (click)="saveBidding()">Save limits</button>
+    </div>
+
+    <div class="card">
+      <h4>Payment methods</h4>
+      <ul class="methods">
+        <li *ngFor="let m of paymentMethods">
+          <strong>{{ m.method }}</strong>:
+          <span *ngIf="m.gateway === 'ready'">ready{{ m.enabled ? ', on' : ', off' }}</span>
+          <span *ngIf="m.gateway === 'not_configured'" class="warn">NOT CONFIGURED: needs a merchant account and the gateway's integration guide</span>
+          <span *ngIf="m.gateway === 'not_supported'" class="muted">future integration</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================================================== cities -->
+  <div *ngIf="tab === 'cities'">
+    <p class="muted">Rides can only start and end inside an enabled city. "Passenger offers a fare" is the inDrive-style mode; "Fixed fare" offers each ride to the nearest driver at the calculated fare.</p>
+    <table class="tbl">
+      <thead><tr><th>City</th><th>Radius (km)</th><th>Booking mode</th><th>Enabled</th><th>Visible</th><th></th></tr></thead>
+      <tbody>
+        <tr *ngFor="let c of cities">
+          <td>{{ c.nameEn }} <span class="muted">{{ c.nameUr }}</span></td>
+          <td><input type="number" min="1" max="60" [(ngModel)]="c.radiusKm" /></td>
+          <td>
+            <select [(ngModel)]="c.bookingMode">
+              <option value="fixed">Fixed fare</option>
+              <option value="offers">Passenger offers a fare</option>
+            </select>
+          </td>
+          <td><input type="checkbox" [(ngModel)]="c.enabled" /></td>
+          <td><input type="checkbox" [(ngModel)]="c.visible" /></td>
+          <td><button class="btn primary" (click)="saveCity(c)">Save</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===================================================== payments -->
+  <div *ngIf="tab === 'payments'">
+    <div class="ra-toolbar">
+      <label>Status
+        <select [(ngModel)]="paymentFilter" (change)="loadPayments()">
+          <option value="">All</option>
+          <option value="pending">Waiting (cash to confirm)</option>
+          <option value="paid">Paid</option>
+          <option value="failed">Failed</option>
+        </select>
+      </label>
+      <span class="totals"><span *ngFor="let t of payments.totals">{{ t.status }}: {{ t.count }} ({{ money(t.amount) }})</span></span>
+    </div>
+    <p class="empty" *ngIf="!loading && payments.items.length === 0">No payments yet. A payment is created when a ride is completed.</p>
+    <table class="tbl" *ngIf="payments.items.length">
+      <thead><tr><th>Created</th><th>Amount</th><th>Method</th><th>Status</th><th>Confirmed by</th><th>History</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let p of payments.items">
+          <td>{{ p.payment.createdAt | date: 'short' }}</td>
+          <td>{{ money(p.payment.amount) }}</td>
+          <td>{{ p.payment.method }}</td>
+          <td><span class="badge" [attr.data-s]="p.payment.status">{{ p.payment.status }}</span></td>
+          <td>{{ p.payment.verifiedVia === 'driver_cash' ? 'driver (cash)' : p.payment.verifiedVia || '-' }}</td>
+          <td class="small"><span *ngFor="let e of p.events; let last = last">{{ e.status }}/{{ e.by }}{{ last ? '' : ' → ' }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===================================================== complaints -->
+  <div *ngIf="tab === 'complaints'">
+    <p class="empty" *ngIf="!loading && complaints.length === 0">No complaints.</p>
+    <div class="card" *ngFor="let c of complaints">
+      <div class="row-head"><strong>{{ c.category }}</strong> <span class="badge" [attr.data-s]="c.status">{{ c.status }}</span> <span class="muted">{{ c.createdAt | date: 'short' }}</span></div>
+      <p class="pre">{{ c.message }}</p>
+      <p *ngIf="c.adminNote" class="muted">Note: {{ c.adminNote }}</p>
+      <div class="actions" *ngIf="c.status !== 'resolved'">
+        <input type="text" placeholder="What was done (sent to the passenger when resolved)" [(ngModel)]="complaintNotes[c.id]" />
+        <button class="btn" (click)="resolve(c, 'in_review')">In review</button>
+        <button class="btn primary" (click)="resolve(c, 'resolved')">Resolve</button>
+      </div>
+    </div>
+  </div>
+</section>

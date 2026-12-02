@@ -1,0 +1,25 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# expo / native (generated)
+.expo/
+android/
+ios/
+web-build/
+*.apk
+*.aab
+
+# signing: keystores and their passwords never go into Git
+*.jks
+*.keystore
+credentials.json
+signing.properties
+
+# Firebase config (not used by this app; never commit one)
+google-services.json

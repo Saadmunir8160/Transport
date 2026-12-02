@@ -1,0 +1,74 @@
+{
+  "expo": {
+    "name": "AJK Transport",
+    "slug": "ajk-transport",
+    "version": "1.0.0",
+    "platforms": [
+      "android"
+    ],
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "ajktransport",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "pk.ajktransport.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0E2A20",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0E2A20",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 76
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "In driver mode, AJK Transport uses the camera to photograph your CNIC, driving licence and vehicle documents for verification.",
+          "photosPermission": "In driver mode, AJK Transport lets you choose photos of your verification documents."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true,
+          "locationWhenInUsePermission": "AJK Transport uses your location to set your pickup and, in driver mode, to share your position with your passenger.",
+          "locationAlwaysAndWhenInUsePermission": "In driver mode, during a trip, AJK Transport shares your location with your passenger even when the screen is off. Sharing stops when the trip ends."
+        }
+      ],
+      "expo-localization",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true,
+            "kotlinVersion": "2.3.21"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

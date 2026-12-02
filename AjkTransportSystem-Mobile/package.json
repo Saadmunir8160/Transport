@@ -1,0 +1,24 @@
+{
+  "name": "ajk-transport-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AJK Transport - Android app (passenger and driver, inDrive-style fare offers) for the AJK Transport System API",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "start": "npm run start -w mobile",
+    "web": "npm run web -w mobile",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.1"
+  }
+}

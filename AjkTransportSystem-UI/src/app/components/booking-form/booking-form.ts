@@ -109,17 +109,17 @@ export class BookingFormComponent implements OnInit {
     this.passengerService.bookTrip(payload).subscribe({
       next: (response) => {
         alert(
-          '✅ BOOKING CONFIRMED!\n\n' +
-          '🎫 Booking ID: #' + response.bookingId + '\n' +
-          '🪑 Seats: ' + this.selectedSeatsList.join(', ') + '\n' +
-          '💰 Total: Rs. ' + response.totalFare + '\n\n' +
-          '✅ Check "My Bookings" to print your ticket!'
+          'Booking confirmed\n\n' +
+          'Booking ID: #' + response.bookingId + '\n' +
+          'Seats: ' + this.selectedSeatsList.join(', ') + '\n' +
+          'Total: Rs. ' + response.totalFare + '\n\n' +
+          'Open My bookings to print your ticket'
         );
         this.router.navigate(['/my-bookings']);
       },
       error: (err) => {
         console.error('Booking error:', err);
-        alert('❌ Booking failed!\n\nError: ' + (err.error?.message || err.message));
+        alert('Booking failed\n\nError: ' + (err.error?.message || err.message));
       }
     });
   }

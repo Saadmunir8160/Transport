@@ -40,27 +40,26 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowConfiguredOrigins", policy =>
     {
-        policy.WithOrigins(allowedOrigins)
+        // One check for both: SetIsOriginAllowed replaces the WithOrigins list, so the
+        // configured origins must be part of it (before, only *.vercel.app passed).
+        policy.SetIsOriginAllowed(origin =>
+              {
+                  if (string.IsNullOrWhiteSpace(origin)) return false;
+                  if (allowedOrigins.Contains(origin.TrimEnd('/'), StringComparer.OrdinalIgnoreCase)) return true;
+                  if (!allowVercelPreviews) return false;
+                  try
+                  {
+                      var uri = new Uri(origin);
+                      return uri.Host.EndsWith(".vercel.app", StringComparison.OrdinalIgnoreCase);
+                  }
+                  catch
+                  {
+                      return false;
+                  }
+              })
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
-
-        if (allowVercelPreviews)
-        {
-            policy.SetIsOriginAllowed(origin =>
-            {
-                if (string.IsNullOrWhiteSpace(origin)) return false;
-                try
-                {
-                    var uri = new Uri(origin);
-                    return uri.Host.EndsWith(".vercel.app", StringComparison.OrdinalIgnoreCase);
-                }
-                catch
-                {
-                    return false;
-                }
-            });
-        }
     });
 });
 
@@ -88,6 +87,20 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidIssuer = jwtIssuer,
             ValidAudience = jwtAudience,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+        };
+        // SignalR (WebSockets) can't send headers from the browser: the token comes in the query string
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                var accessToken = context.Request.Query["access_token"];
+                var path = context.HttpContext.Request.Path;
+                if (!string.IsNullOrEmpty(accessToken) && (path.StartsWithSegments("/hubs") || path.StartsWithSegments("/m/hubs")))
+                {
+                    context.Token = accessToken;
+                }
+                return Task.CompletedTask;
+            }
         };
     });
 
@@ -119,6 +132,23 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // Clean Architecture: Register Generic Repository & Unit of Work Services
 builder.Services.AddScoped(typeof(AjkTransportSystem.API.Repositories.IRepository<>), typeof(AjkTransportSystem.API.Repositories.Repository<>));
 builder.Services.AddScoped<AjkTransportSystem.API.Repositories.IUnitOfWork, AjkTransportSystem.API.Repositories.UnitOfWork>();
+
+// Ride-hailing module for the AJK Transport Android app (AjkTransportSystem.API/Mobile, routes under /m/api)
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RoadNetwork>();
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.GoogleRoutes>();
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RideTimers>();
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RideRealtime>();
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RideNotifier>();
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RideAudit>();
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.DriverLocationService>();
+builder.Services.AddSingleton<AjkTransportSystem.API.Mobile.Services.RideDispatch>();
+builder.Services.AddScoped<AjkTransportSystem.API.Mobile.Services.SettingsService>();
+builder.Services.AddScoped<AjkTransportSystem.API.Mobile.Services.CityService>();
+builder.Services.AddScoped<AjkTransportSystem.API.Mobile.Services.PaymentService>();
+builder.Services.AddScoped<AjkTransportSystem.API.Mobile.Services.RideViews>();
+builder.Services.AddScoped<AjkTransportSystem.API.Mobile.Services.RideService>();
+builder.Services.AddScoped<AjkTransportSystem.API.Mobile.Services.AppAuthService>();
+builder.Services.AddHostedService<AjkTransportSystem.API.Mobile.Services.RideStartup>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -327,6 +357,7 @@ app.UseMiddleware<AjkTransportSystem.API.Middleware.SessionValidationMiddleware>
 app.UseMiddleware<AjkTransportSystem.API.Middleware.AuditLoggingMiddleware>();
 app.MapControllers();
 app.MapHub<LiveTrackingHub>("/hubs/tracking");
+app.MapHub<AjkTransportSystem.API.Mobile.Services.RideHub>("/m/hubs/rides");
 
 app.Run();
 

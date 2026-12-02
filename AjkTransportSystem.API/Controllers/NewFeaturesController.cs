@@ -133,8 +133,8 @@ namespace AjkTransportSystem.API.Controllers
                 return Ok(new
                 {
                     alertId = newId,
-                    status = "Dispatched",
-                    message = "EMERGENCY BROADCAST DELIVERED: Rescue 1122 & Transport Control Room Notified with your GPS coordinates.",
+                    status = "Saved",
+                    message = "Alert saved for the transport office. Rescue 1122 is not called automatically: call 1122 if you are in danger.",
                     dispatchedAt = DateTime.UtcNow
                 });
             }
@@ -159,8 +159,8 @@ namespace AjkTransportSystem.API.Controllers
         public string? SenderRole { get; set; }
         public string? SenderPhone { get; set; }
         public string? EmergencyType { get; set; }
-        public decimal Latitude { get; set; }
-        public decimal Longitude { get; set; }
+        public decimal? Latitude { get; set; }
+        public decimal? Longitude { get; set; }
         public string? LocationDescription { get; set; }
         public string? VehicleNumber { get; set; }
         public string? RouteName { get; set; }

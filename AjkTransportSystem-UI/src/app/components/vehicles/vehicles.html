@@ -1,21 +1,21 @@
 <div class="card">
-  <h2>Vehicles Management</h2>
+  <h2>Vehicles management</h2>
   
   <form (ngSubmit)="addVehicle()" class="mt-4">
     <div class="form-group" style="display: flex; gap: 1rem; align-items: flex-end;">
       <div style="flex: 1;">
-        <label class="form-label">Vehicle Number</label>
+        <label class="form-label">Vehicle number</label>
         <input [(ngModel)]="vehicleNumber" name="vehicleNumber" class="input-field" placeholder="Vehicle Number" required>
       </div>
       <div style="flex: 1;">
-        <label class="form-label">Vehicle Type</label>
+        <label class="form-label">Vehicle type</label>
         <input [(ngModel)]="vehicleType" name="vehicleType" class="input-field" placeholder="Vehicle Type" required>
       </div>
       <div style="flex: 1;">
         <label class="form-label">Capacity</label>
         <input [(ngModel)]="capacity" name="capacity" type="number" class="input-field" placeholder="Capacity" required>
       </div>
-      <button type="submit" class="btn btn-primary">Add Vehicle</button>
+      <button type="submit" class="btn btn-primary">Add vehicle</button>
     </div>
   </form>
 

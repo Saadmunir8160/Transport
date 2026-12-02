@@ -327,6 +327,13 @@ namespace AjkTransportSystem.API.Controllers
                     return Unauthorized(new { message = "Invalid credentials" });
                 }
 
+                // replace an old unsalted hash with the salted one now that the password is known
+                if (AuthService.NeedsUpgrade(user.PasswordHash))
+                {
+                    user.PasswordHash = AuthService.HashPassword(dto.Password);
+                    _context.SaveChanges();
+                }
+
                 // Check inactive organization
                 if (user.OrganizationId != null)
                 {
@@ -530,7 +537,9 @@ namespace AjkTransportSystem.API.Controllers
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
 
+        // User administration: SuperAdmin only (these were open to anyone before)
         [HttpDelete("delete-user/{email}")]
+        [Authorize(Roles = "SuperAdmin")]
         public IActionResult DeleteUser(string email)
         {
             var user = _context.Users.FirstOrDefault(u => u.Email == email);
@@ -544,6 +553,7 @@ namespace AjkTransportSystem.API.Controllers
         }
 
         [HttpDelete("delete-all-admins")]
+        [Authorize(Roles = "SuperAdmin")]
         public IActionResult DeleteAllAdmins()
         {
             var admins = _context.Users.Where(u => u.Role == "Admin").ToList();
@@ -554,6 +564,7 @@ namespace AjkTransportSystem.API.Controllers
         }
 
         [HttpDelete("delete-all-superadmins")]
+        [Authorize(Roles = "SuperAdmin")]
         public IActionResult DeleteAllSuperAdmins()
         {
             var superAdmins = _context.Users.Where(u => u.Role == "SuperAdmin").ToList();
@@ -564,6 +575,7 @@ namespace AjkTransportSystem.API.Controllers
         }
 
         [HttpGet("users")]
+        [Authorize(Roles = "SuperAdmin")]
         public IActionResult GetAllUsers()
         {
             var users = _context.Users.Select(u => new
@@ -577,6 +589,7 @@ namespace AjkTransportSystem.API.Controllers
         }
 
         [HttpDelete("users/{id}")]
+        [Authorize(Roles = "SuperAdmin")]
         public IActionResult DeleteUserById(int id)
         {
             var user = _context.Users.Find(id);
@@ -590,6 +603,7 @@ namespace AjkTransportSystem.API.Controllers
         }
 
         [HttpPost("create-admin")]
+        [Authorize(Roles = "SuperAdmin")]
         public IActionResult CreateAdmin(RegisterDto dto)
         {
             // Validate email

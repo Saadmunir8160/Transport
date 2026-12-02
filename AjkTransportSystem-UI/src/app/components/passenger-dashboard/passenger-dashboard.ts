@@ -28,7 +28,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   private mapSimInterval: any = null;
   public mapSimulating: boolean = false;
   public busSpeedKmH: number = 42;
-  public busCurrentStop: string = 'Approaching Kohala Bridge';
+  public busCurrentStop: string = '';
   public lastGpsUpdate: string = 'Live';
 
   // Major AJK Route Coordinates
@@ -78,35 +78,11 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   sortOption = 'earliest';
   activeTab = 'home';
     cancelStep = 1;
-    cancellingBooking: any = { id: 'BKG-784321', route: 'Muzaffarabad to Rawalpindi Express', date: new Date().toISOString(), time: '08:30 AM', amountPaid: 3050, refundAmount: 3050, refundPolicy: 'More than 60 mins before departure' };
+    cancellingBooking: any = {};
   // AI Mountain Weather Delay Prediction State
-  public aiDelayPrediction: any = {
-    severityLevel: 'Moderate',
-    predictedDelayMinutes: 25,
-    terrainType: 'High Altitude Mountain Pass',
-    recommendation: '🌧️ Mountain Weather Advisory: Slippery turns near Kohala. Journey buffer of 25 mins estimated.',
-    hazardFactors: ['Steep mountain bends (+10m)', 'Active rainfall on Kohala sector (+15m)']
-  };
+  public aiDelayPrediction: any = null;
 
-  selectedTrip: any = {
-    id: 1,
-    routeName: 'Muzaffarabad to Rawalpindi Express',
-    startPoint: 'Muzaffarabad',
-    endPoint: 'Rawalpindi',
-    travelDate: new Date().toISOString(),
-    departureTime: '08:30 AM',
-    eta: '01:00 PM',
-    duration: '4h 30m',
-    fare: 1500,
-    availableSeats: 12,
-    registration: 'AJK-4402',
-    driverName: 'Ahmed',
-    advisory: 'Landslide reported near Muzaffarabad. Expect 30 mins delay.',
-    advisoryType: 'Landslide',
-    advisorySegment: 'Kohala Bridge to Muzaffarabad',
-    advisoryDelay: '30 - 45 minutes',
-    status: 'scheduled'
-  };
+  selectedTrip: any = {};
   selectedSeats: any[] = [];
   seatMap: any[][] = [];
 
@@ -114,14 +90,16 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   // New variables
   trackingBooking: any = null;
   trackingData: any = null;
-  bookingId = 'AJK-882104';
-  ticketCode = 'TKT-7492';
-  paymentMethod = 'Easypaisa';
+  bookingId = '';
+  ticketCode = '';
+  paymentMethod = 'Pay at the counter';
   showPaymentModal = false;
-  paymentAccountNo = '03451234567';
-  paymentCardNo = '4242 •••• •••• 4242';
-  paymentCardExpiry = '12/28';
-  paymentCardCvc = '321';
+  paymentAccountNo = '';
+  paymentCardNo = '';
+  paymentCardExpiry = '';
+  paymentCardCvc = '';
+  bookingInProgress = false;
+  bookingError = '';
   paymentOtp = '';
   paymentOtpSent = false;
   paymentProcessing = false;
@@ -136,92 +114,75 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   selectedEmoji = '';
   feedbackSubmitted = false;
 
-  upcomingTrip = {
-    routeName: 'Muzaffarabad to Rawalpindi Express',
-    travelDate: new Date(new Date().getTime() + 86400000), // Tomorrow
-    departureTime: '08:30 AM',
-    seatNumber: '14A',
-    boardingStop: 'Main Terminal MZ',
-    eta: '08:25 AM'
-  };
+  upcomingTrip: any = null;
 
-  recentRoutes = [
-    { startPoint: 'Muzaffarabad', endPoint: 'Mirpur' },
-    { startPoint: 'Rawalakot', endPoint: 'Islamabad' },
-    { startPoint: 'Bagh', endPoint: 'Muzaffarabad' },
-    { startPoint: 'Kotli', endPoint: 'Rawalpindi' },
-    { startPoint: 'Mirpur', endPoint: 'Lahore' },
-    { startPoint: 'Muzaffarabad', endPoint: 'Rawalpindi' }
-  ];
+  recentRoutes: { startPoint: string; endPoint: string }[] = [];
 
 
   activeBookingsTab = 'upcoming';
   selectedInvoice: any = null;
 
-  myBookings: any[] = [
-    {
-      id: 'AJK-839212',
-      route: 'Muzaffarabad to Rawalpindi Express',
-      date: new Date(new Date().getTime() + 86400000), // Tomorrow
-      time: '08:30 AM',
-      seats: '14A, 14B',
-      startPoint: 'Main Terminal MZ',
-      endPoint: 'RWP Central',
-      status: 'upcoming',
-      amount: 2450,
-      amountPaid: 2450,
-      paymentMethod: 'Easypaisa',
-      canCancel: true
-    },
-    {
-      id: 'AJK-839910',
-      route: 'Muzaffarabad to Rawalakot Express',
-      date: new Date(), // Today
-      time: '12:00 PM',
-      seats: '3C',
-      startPoint: 'Muzaffarabad Terminal',
-      endPoint: 'Rawalakot General Bus Stand',
-      status: 'active',
-      amount: 1550,
-      amountPaid: 1550,
-      paymentMethod: 'JazzCash',
-      canCancel: false
-    },
-    {
-      id: 'AJK-102931',
-      route: 'Bagh to Muzaffarabad',
-      date: new Date(new Date().getTime() - 86400000 * 5), // 5 days ago
-      time: '10:00 AM',
-      seats: '5A',
-      startPoint: 'Bagh Main',
-      endPoint: 'Terminal MZ',
-      status: 'completed',
-      amount: 800,
-      amountPaid: 800,
-      paymentMethod: 'Credit Card',
-      canCancel: false,
-      arrivalTime: '01:15 PM',
-      actualArrivalTime: '01:15 PM',
-      delay: '15 mins'
-    },
-    {
-      id: 'AJK-091823',
-      route: 'Mirpur to Bhimber',
-      date: new Date(new Date().getTime() - 86400000 * 10), // 10 days ago
-      time: '09:00 AM',
-      seats: '10B, 10C',
-      startPoint: 'Mirpur Chowk',
-      endPoint: 'Bhimber City',
-      status: 'cancelled',
-      amount: 1200,
-      amountPaid: 1200,
-      paymentMethod: 'Easypaisa',
-      canCancel: false,
-      reason: 'Passenger request',
-      cancelReason: 'Passenger request',
-      refundStatus: 'Refunded to UPI'
-    }
-  ];
+  myBookings: any[] = [];
+  bookingsLoading = false;
+
+  /** Loads the signed-in passenger's bookings from the API */
+  loadMyBookings() {
+    if (this.isGuest) return;
+    this.bookingsLoading = true;
+    this.passengerService.getMyBookings().subscribe({
+      next: (rows: any[]) => {
+        this.bookingsLoading = false;
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        this.myBookings = (rows || []).map((b: any) => {
+          const day = new Date(b.travelDate); day.setHours(0, 0, 0, 0);
+          const cancelled = (b.status || '').toLowerCase() === 'cancelled';
+          const status = cancelled ? 'cancelled'
+            : day.getTime() > today.getTime() ? 'upcoming'
+            : day.getTime() === today.getTime() ? 'active' : 'completed';
+          return {
+            id: b.bookingId,
+            tripId: b.tripId,
+            route: b.routeName,
+            date: b.travelDate,
+            time: b.departureTime ? String(b.departureTime).slice(0, 5) : '',
+            seats: (b.seatNumber || '').split(',').map((s: string) => s.trim()).filter(Boolean).join(', '),
+            startPoint: b.boardingStop || b.startPoint,
+            endPoint: b.droppingStop || b.endPoint,
+            status,
+            amount: b.totalFare,
+            amountPaid: b.totalFare,
+            paymentMethod: b.paymentStatus,
+            ticketCode: b.ticketCode,
+            canCancel: status === 'upcoming',
+            reason: b.cancelReason,
+            cancelReason: b.cancelReason
+          };
+        });
+        const next = this.myBookings
+          .filter((b) => b.status === 'upcoming' || b.status === 'active')
+          .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())[0];
+        this.upcomingTrip = next ? {
+          routeName: next.route,
+          travelDate: next.date,
+          departureTime: next.time,
+          seatNumber: next.seats,
+          boardingStop: next.startPoint,
+          eta: null
+        } : null;
+        const seen = new Set<string>();
+        this.recentRoutes = [];
+        for (const b of this.myBookings) {
+          const key = b.startPoint + '|' + b.endPoint;
+          if (!seen.has(key) && b.startPoint && b.endPoint) { seen.add(key); this.recentRoutes.push({ startPoint: b.startPoint, endPoint: b.endPoint }); }
+          if (this.recentRoutes.length === 6) break;
+        }
+      },
+      error: (err: any) => {
+        this.bookingsLoading = false;
+        console.warn('Could not load bookings:', err);
+      }
+    });
+  }
 
   viewInvoice(booking: any) {
     this.selectedInvoice = booking;
@@ -275,10 +236,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
       },
       error: (err: any) => {
         this.regLoading = false;
-        // Mock success for UI demo
-        this.regStep = 'otp';
-        this.regMessage = '';
-        this.startRegTimer();
+        this.regMessage = err?.error?.message || 'Could not send the code. Try again.';
       }
     });
   }
@@ -317,14 +275,12 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     this.authService.register(payload).subscribe({
       next: (res: any) => {
         this.regLoading = false;
-        alert('Registration successful! You are now logged in.');
-        this.activeTab = 'home';
+        alert('Account created. Sign in to continue.');
+        this.router.navigate(['/login']);
       },
       error: (err: any) => {
         this.regLoading = false;
-        // Mock success for UI demo
-        alert('Registration successful! You are now logged in.');
-        this.activeTab = 'home';
+        this.regMessage = err?.error?.message || 'Could not create the account. Check the code and try again.';
       }
     });
   }
@@ -351,13 +307,14 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     }
     this.loadRoutes();
     this.loadRecommendations();
+    this.loadMyBookings();
+    this.loadMyComplaints();
     this.loadDistrictWeather('Muzaffarabad');
-    if (!this.seatMap || this.seatMap.length === 0) { this.generateSeatMap(); }
   }
 
   getPageTitle(): string {
     const titles: any = {
-      home: 'Welcome back!',
+      home: 'Home',
       search: 'Search Routes',
       results: 'Trip Results',
       'trip-detail': 'Trip Details',
@@ -441,36 +398,39 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     }
   }
 
+  seatsLoading = false;
+
+  /** Builds the seat map from the trip's capacity and the seats already booked */
   generateSeatMap() {
     this.seatMap = [];
-    const rows = 10;
-    const cols = 4; // 2 seats, aisle, 2 seats
-    
-    for (let r = 0; r < rows; r++) {
-      let rowSeats: any[] = [];
-      let seatLetter = ['A', 'B', 'C', 'D'];
-      for (let c = 0; c < cols; c++) {
-        if (c === 2) {
-          // Aisle
-          rowSeats.push(null);
+    const tripId = this.selectedTrip?.tripId;
+    if (!tripId) return;
+    this.seatsLoading = true;
+    this.passengerService.getTripSeats(tripId).subscribe({
+      next: (res: any) => {
+        this.seatsLoading = false;
+        const capacity = Number(res?.totalCapacity) || 0;
+        const booked = new Set<string>((res?.bookedSeats || []).map((s: string) => s.trim().toUpperCase()));
+        const letters = ['A', 'B', 'C', 'D'];
+        const rows = Math.ceil(capacity / 4);
+        let count = 0;
+        for (let r = 0; r < rows; r++) {
+          const rowSeats: any[] = [];
+          for (let c = 0; c < 4; c++) {
+            if (c === 2) rowSeats.push(null); // aisle
+            if (count >= capacity) continue;
+            const seatId = (r + 1) + letters[c];
+            rowSeats.push({ id: seatId, type: (c === 0 || c === 3) ? 'Window' : 'Aisle', status: booked.has(seatId) ? 'booked' : 'available' });
+            count++;
+          }
+          this.seatMap.push(rowSeats);
         }
-        
-        let colIndex = c < 2 ? c : c - 1;
-        let seatId = (r + 1) + seatLetter[colIndex];
-        
-        // Randomly set some seats as booked or held for demo
-        let status = 'available';
-        if (Math.random() < 0.2) status = 'booked';
-        else if (Math.random() < 0.1) status = 'held';
-
-        rowSeats.push({
-          id: seatId,
-          type: (c === 0 || c === 3) ? 'Window' : 'Aisle',
-          status: status
-        });
+      },
+      error: (err: any) => {
+        this.seatsLoading = false;
+        console.warn('Could not load seats:', err);
       }
-      this.seatMap.push(rowSeats);
-    }
+    });
   }
 
   isSelected(seat: any) {
@@ -529,44 +489,23 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
 
 
   openPaymentModal() {
-    this.showPaymentModal = true;
-    this.paymentOtpSent = false;
-    this.paymentProcessing = false;
-    this.paymentSuccess = false;
-    this.paymentOtp = '';
-    this.paymentTxnId = 'TXN-' + Math.floor(10000000 + Math.random() * 90000000);
-    this.paymentReceiptDate = new Date().toLocaleString();
+    // Online payment is NOT CONFIGURED: the seat is booked and paid at the counter.
+    this.confirmPayment();
   }
 
   closePaymentModal() {
-    if (!this.paymentProcessing) {
-      this.showPaymentModal = false;
-    }
+    this.showPaymentModal = false;
   }
 
   sendPaymentOtp() {
-    this.paymentProcessing = true;
-    setTimeout(() => {
-      this.paymentProcessing = false;
-      this.paymentOtpSent = true;
-      this.paymentOtp = '4829';
-    }, 1200);
+    this.bookingError = 'Online payment is not configured yet. Book now and pay at the counter.';
   }
 
   processGatewayPayment() {
-    this.paymentProcessing = true;
-    setTimeout(() => {
-      this.paymentProcessing = false;
-      this.paymentSuccess = true;
-      this.bookingId = 'AJK-' + Math.floor(100000 + Math.random() * 900000);
-      this.ticketCode = 'TKT-' + Math.floor(1000 + Math.random() * 9000);
-      
-      setTimeout(() => {
-        this.showPaymentModal = false;
-        this.activeTab = 'booking-confirmed';
-      }, 1500);
-    }, 1800);
+    this.showPaymentModal = false;
+    this.confirmPayment();
   }
+
 
     saveTicketToGallery() {
     const canvas = document.createElement('canvas');
@@ -590,7 +529,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     // Header Monospace Info
     ctx.fillStyle = '#E0E7FF';
     ctx.font = '16px monospace';
-    ctx.fillText('ID: ' + (this.bookingId || 'AJK-882104'), 30, 45);
+    ctx.fillText('ID: ' + (this.bookingId || ''), 30, 45);
     ctx.fillText('Code: ' + (this.ticketCode || 'TKT-7492'), 420, 45);
 
     // Route Title
@@ -604,7 +543,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     const travelDate = this.selectedTrip?.travelDate ? new Date(this.selectedTrip.travelDate).toLocaleDateString() : 'Saturday, Nov 14, 2026';
     const travelTime = this.selectedTrip?.departureTime || '08:30 AM';
     ctx.font = '18px sans-serif';
-    ctx.fillText('📅 ' + travelDate + '    🕒 ' + travelTime, 30, 140);
+    ctx.fillText('' + travelDate + '    ' + travelTime, 30, 140);
 
     // Body Info Grid
     ctx.fillStyle = '#94A3B8';
@@ -627,7 +566,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     ctx.fillText(seatsText, 30, 425);
 
     ctx.fillStyle = '#1E293B';
-    ctx.fillText((this.selectedTrip?.registration || 'AJK-4402') + ' • Ahmed', 30, 485);
+    ctx.fillText((this.selectedTrip?.registration || ''), 30, 485);
 
     ctx.fillStyle = '#10B981';
     ctx.font = 'bold 22px sans-serif';
@@ -652,7 +591,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
 
       ctx.fillStyle = '#64748B';
       ctx.font = '13px sans-serif';
-      ctx.fillText('AJK Smart Transport System • Digital Travel Pass', 140, 640);
+      ctx.fillText('AJK Transport · Travel pass', 140, 640);
 
       // Download triggered
       const link = document.createElement('a');
@@ -677,9 +616,43 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     window.print();
   }
   confirmPayment() {
-    this.activeTab = 'booking-confirmed';
-    this.bookingId = 'AJK-' + Math.floor(Math.random() * 100000);
-    this.ticketCode = 'TKT-' + Math.floor(Math.random() * 10000);
+    if (this.bookingInProgress) return;
+    const tripId = this.selectedTrip?.tripId;
+    if (!tripId || !this.selectedSeats.length) {
+      this.bookingError = 'Choose a trip and at least one seat.';
+      return;
+    }
+    if (!this.passengerName || !this.passengerPhone) {
+      this.bookingError = 'Enter the passenger name and phone number.';
+      return;
+    }
+    this.bookingInProgress = true;
+    this.bookingError = '';
+    this.passengerService.bookTrip({
+      tripId,
+      passengerName: this.passengerName,
+      passengerPhone: this.passengerPhone,
+      passengerCNIC: this.passengerId || '',
+      selectedSeats: this.selectedSeats.map((s: any) => s.id)
+    }).subscribe({
+      next: (res: any) => {
+        this.bookingInProgress = false;
+        this.bookingId = String(res.bookingId);
+        this.selectedTrip = { ...this.selectedTrip, fare: this.selectedTrip.fare, totalFare: res.totalFare };
+        this.paymentMethod = 'Pay at the counter';
+        this.passengerService.getTicket(res.bookingId).subscribe({
+          next: (tk: any) => this.ticketCode = tk?.qrCode || '',
+          error: () => {}
+        });
+        this.activeTab = 'booking-confirmed';
+        this.loadMyBookings();
+      },
+      error: (err: any) => {
+        this.bookingInProgress = false;
+        this.bookingError = err?.error?.message || 'Booking failed. Try again.';
+        this.generateSeatMap();
+      }
+    });
   }
 
   swapSearchStops() {
@@ -737,25 +710,11 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   }
 
   getSmartRecommendation(trip: any, query: string): string {
-    if (trip.startPoint.toLowerCase().includes(query)) {
-      return `🌟 Perfect starting point from ${trip.startPoint}! Scenic route with comfortable journey.`;
-    } else if (trip.endPoint.toLowerCase().includes(query)) {
-      return `🎯 Great destination to ${trip.endPoint}! Popular choice among travelers.`;
-    } else {
-      return `✨ Highly recommended route with excellent service and safety.`;
-    }
+    return '';
   }
 
   getRecommendation(route: any): string {
-    const recommendations = [
-      '🌟 Highly recommended route with scenic views',
-      '⚡ Fastest route available',
-      '💰 Most economical option',
-      '🚌 Comfortable journey with modern buses',
-      '🎯 Popular choice among travelers',
-      '✨ Best rated route this month'
-    ];
-    return recommendations[Math.floor(Math.random() * recommendations.length)];
+    return '';
   }
 
   bookRoute(trip: any) {
@@ -777,7 +736,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   phoneChangeOtp = '';
 
   saveProfile() {
-    alert('Profile settings saved successfully!');
+    alert('Profile settings saved successfully');
   }
 
   requestPhoneChange() {
@@ -786,22 +745,23 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   }
 
   
-  myComplaints: any[] = [
-    {
-      id: 'CMP-10492',
-      category: 'vehicle condition',
-      status: 'resolved',
-      date: '2026-09-15',
-      adminResponse: 'We apologize for the AC issue. The vehicle has been sent to maintenance. A 20% discount coupon has been added to your account.'
-    },
-    {
-      id: 'CMP-10822',
-      category: 'driver behaviour',
-      status: 'open',
-      date: '2026-09-28',
-      adminResponse: 'Pending review by local transport manager.'
-    }
-  ];
+  myComplaints: any[] = [];
+
+  loadMyComplaints() {
+    if (this.isGuest) return;
+    this.passengerService.getMyComplaints().subscribe({
+      next: (rows: any[]) => {
+        this.myComplaints = (rows || []).map((c: any) => ({
+          id: c.id,
+          category: c.category,
+          status: (c.status || 'open').toLowerCase(),
+          date: (c.submittedAt || '').slice(0, 10),
+          adminResponse: c.adminResponse || 'Waiting for the transport office'
+        }));
+      },
+      error: (err: any) => console.warn('Could not load complaints:', err)
+    });
+  }
 
   getOpenComplaintsCount(): number {
     return this.myComplaints.filter(c => c.status === 'open' || c.status === 'in progress').length;
@@ -817,44 +777,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   complaintError = '';
 
   
-  notifications: any[] = [
-    {
-      id: 1,
-      title: 'Booking Confirmed!',
-      message: 'Your trip to Rawalpindi on 2026-10-02 is confirmed. Ticket TKT-1823.',
-      type: 'success',
-      date: 'Just now',
-      unread: true,
-      channels: ['In-App', 'SMS ??', 'Email ??']
-    },
-    {
-      id: 2,
-      title: 'Road Advisory: Jhelum Valley',
-      message: 'Expect 30 min delays due to heavy rain on the Jhelum Valley route tomorrow.',
-      type: 'warning',
-      date: '2 hours ago',
-      unread: true,
-      channels: ['In-App']
-    },
-    {
-      id: 3,
-      title: 'Trip Cancelled (Refunded)',
-      message: 'Admin has cancelled your Mirpur trip. Rs. 1200 has been refunded to your UPI.',
-      type: 'danger',
-      date: 'Yesterday',
-      unread: true,
-      channels: ['In-App', 'SMS ??']
-    },
-    {
-      id: 4,
-      title: 'Seat Hold Expiring',
-      message: 'Your hold on seat 14A expires in 2 minutes. Complete payment to secure it.',
-      type: 'info',
-      date: '3 days ago',
-      unread: false,
-      channels: ['In-App']
-    }
-  ];
+  notifications: any[] = [];
 
   get unreadCount() {
     return this.notifications.filter(n => n.unread).length;
@@ -874,16 +797,13 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
       return;
     }
 
-    // Mock successful submission
-    const c = {
-      id: 'CMP-' + Math.floor(Math.random() * 100000),
+    this.passengerService.createComplaint({
       category: this.newComplaint.category,
-      status: 'open',
-      date: new Date().toISOString().split('T')[0],
-      adminResponse: 'Pending review.'
-    };
-    
-    this.myComplaints.unshift(c);
+      description: this.newComplaint.description
+    }).subscribe({
+      next: () => this.loadMyComplaints(),
+      error: (err: any) => this.complaintError = err?.error?.message || 'Could not send the complaint. Try again.'
+    });
     
     // Reset form
     this.newComplaint = {
@@ -931,29 +851,26 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   startCancellation(booking: any) {
     this.cancellingBooking = booking;
     
-    // Mock refund calculation (Booking fee of 50 is non-refundable)
-    // Assuming > 60 mins for this mock
-    const baseAmount = booking.amount - 50; 
-    this.refundPercentage = 100; 
-    this.refundAmount = baseAmount;
+    this.refundPercentage = 0;
+    this.refundAmount = 0;
+    this.cancellingBooking = { ...booking, refundPolicy: 'Refunds are settled by the transport office' };
     
     this.activeTab = 'cancel-booking';
   }
 
   confirmCancellation() {
-    // Mark as cancelled in local array
-    const idx = this.myBookings.findIndex(b => b.id === this.cancellingBooking.id);
-    if (idx > -1) {
-      this.myBookings[idx].status = 'cancelled';
-      this.myBookings[idx].canCancel = false;
-      this.myBookings[idx].reason = 'Cancelled by Passenger';
-      this.myBookings[idx].refundStatus = "Refunded Rs. " + this.refundAmount + " (Processing 3-5 days)";
-    }
-    
-    alert('Booking cancelled successfully. Your seat has been released.');
-    this.cancellingBooking = null;
-    this.activeBookingsTab = 'cancelled';
-    this.activeTab = 'bookings';
+    const id = this.cancellingBooking?.id;
+    if (!id) return;
+    this.passengerService.cancelTrip(id).subscribe({
+      next: () => {
+        alert('Booking cancelled. Your seat has been released. Ask the transport office about the refund.');
+        this.cancellingBooking = {};
+        this.activeBookingsTab = 'cancelled';
+        this.activeTab = 'bookings';
+        this.loadMyBookings();
+      },
+      error: (err: any) => alert(err?.error?.message || 'Could not cancel the booking.')
+    });
   }
 
   viewTicket(booking: any) {
@@ -963,14 +880,14 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
       endPoint: booking.endPoint,
       travelDate: booking.date,
       departureTime: booking.time,
-      registration: 'AJK-4402',
+      registration: '',
       fare: booking.amount,
       status: booking.status
     };
-    this.bookingId = booking.id;
-    this.ticketCode = 'TKT-' + Math.floor(Math.random() * 10000);
-    this.selectedSeats = booking.seats.split(', ').map((s: string) => ({ id: s }));
-    this.paymentMethod = 'Easypaisa';
+    this.bookingId = String(booking.id);
+    this.ticketCode = booking.ticketCode || '';
+    this.selectedSeats = (booking.seats || '').split(', ').filter(Boolean).map((s: string) => ({ id: s }));
+    this.paymentMethod = booking.paymentMethod || '';
     this.activeTab = 'ticket';
   }
 
@@ -1007,30 +924,22 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
 
       const startIcon = L.divIcon({
         className: "custom-map-pin start-pin",
-        html: '<div style="background:#0D766E;color:white;padding:5px 10px;border-radius:12px;font-weight:700;font-size:11px;border:2px solid white;box-shadow:0 3px 8px rgba(0,0,0,0.3);">🟢 Start: ' + (this.selectedTrip?.startPoint || "Origin") + '</div>',
+        html: '<div style="background:#0F766E;color:white;padding:5px 10px;border-radius:12px;font-weight: 600;font-size:11px;border:2px solid white;box-shadow:0 3px 8px rgba(0,0,0,0.3);">Start: ' + (this.selectedTrip?.startPoint || "Origin") + '</div>',
         iconSize: [120, 30],
         iconAnchor: [60, 15]
       });
 
       const endIcon = L.divIcon({
         className: "custom-map-pin end-pin",
-        html: '<div style="background:#DC2626;color:white;padding:5px 10px;border-radius:12px;font-weight:700;font-size:11px;border:2px solid white;box-shadow:0 3px 8px rgba(0,0,0,0.3);">🔴 End: ' + (this.selectedTrip?.endPoint || "Destination") + '</div>',
+        html: '<div style="background:#DC2626;color:white;padding:5px 10px;border-radius:12px;font-weight: 600;font-size:11px;border:2px solid white;box-shadow:0 3px 8px rgba(0,0,0,0.3);">End: ' + (this.selectedTrip?.endPoint || "Destination") + '</div>',
         iconSize: [120, 30],
         iconAnchor: [60, 15]
-      });
-
-      const busDivIcon = L.divIcon({
-        className: "custom-bus-marker",
-        html: '<div style="background:#0F172A;color:#10B981;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px;border:2px solid #10B981;box-shadow:0 4px 12px rgba(16,185,129,0.4);display:flex;align-items:center;gap:6px;">🚐 ' + (this.selectedTrip?.registration || "AJK-4402") + ' (' + this.busSpeedKmH + ' km/h)</div>',
-        iconSize: [150, 32],
-        iconAnchor: [75, 16]
       });
 
       L.marker(startCoord, { icon: startIcon }).addTo(this.liveMap);
       L.marker(endCoord, { icon: endIcon }).addTo(this.liveMap);
 
-      const kohalaCoord: L.LatLngTuple = [34.0950, 73.4975];
-      const routePoints: L.LatLngTuple[] = [startCoord, kohalaCoord, endCoord];
+      const routePoints: L.LatLngTuple[] = [startCoord, endCoord];
 
       this.routePolyline = L.polyline(routePoints, {
         color: "#0D766E",
@@ -1041,51 +950,39 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
 
       this.liveMap.fitBounds(this.routePolyline.getBounds(), { padding: [50, 50] });
 
-      const busPos: L.LatLngTuple = [
-        startCoord[0] * 0.45 + endCoord[0] * 0.55,
-        startCoord[1] * 0.45 + endCoord[1] * 0.55
-      ];
-      this.busMarker = L.marker(busPos, { icon: busDivIcon }).addTo(this.liveMap);
-
-      this.startBusSimulation(startCoord, endCoord);
+      // The bus appears when its driver sends a position (see subscribeToLiveLocation)
     }, 250);
   }
 
-  startBusSimulation(start: L.LatLngTuple, end: L.LatLngTuple) {
-    if (this.mapSimInterval) clearInterval(this.mapSimInterval);
-    let progress = 0.45;
-    let forward = true;
+  private liveLocationSub: any = null;
 
-    this.mapSimInterval = setInterval(() => {
-      if (forward) {
-        progress += 0.02;
-        if (progress >= 0.88) forward = false;
-      } else {
-        progress -= 0.02;
-        if (progress <= 0.2) forward = true;
-      }
-
-      const curLat = start[0] + (end[0] - start[0]) * progress;
-      const curLng = start[1] + (end[1] - start[1]) * progress;
-      this.busSpeedKmH = Math.floor(40 + Math.random() * 15);
-
-      if (this.busMarker) {
-        this.busMarker.setLatLng([curLat, curLng]);
-        const updatedIcon = L.divIcon({
-          className: "custom-bus-marker",
-          html: '<div style="background:#0F172A;color:#10B981;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px;border:2px solid #10B981;box-shadow:0 4px 12px rgba(16,185,129,0.4);display:flex;align-items:center;gap:6px;">🚐 ' + (this.selectedTrip?.registration || "AJK-4402") + ' (' + this.busSpeedKmH + ' km/h)</div>',
-          iconSize: [150, 32],
-          iconAnchor: [75, 16]
-        });
-        this.busMarker.setIcon(updatedIcon);
-      }
-      this.lastGpsUpdate = "Just now (GPS Synced)";
-    }, 2500);
+  /** Moves the bus marker with the positions its driver sends over the tracking hub */
+  subscribeToLiveLocation() {
+    if (this.liveLocationSub) this.liveLocationSub.unsubscribe();
+    this.lastGpsUpdate = '';
+    this.busSpeedKmH = null as any;
+    this.liveLocationSub = this.realtimeService.location$.subscribe((p: any) => {
+      if (!this.liveMap || String(p.tripId) !== String(this.selectedTrip?.tripId)) return;
+      const pos: L.LatLngTuple = [p.latitude, p.longitude];
+      const icon = L.divIcon({
+        className: 'custom-bus-marker',
+        html: '<div style="background:#0F172A;color:#FFFFFF;padding:6px 12px;border-radius:20px;font-weight:500;font-size:12px;border:2px solid #FFFFFF;box-shadow:0 1px 3px rgba(15,23,42,0.2);">' + (this.selectedTrip?.registration || 'Bus') + '</div>',
+        iconSize: [120, 32],
+        iconAnchor: [60, 16]
+      });
+      if (this.busMarker) { this.busMarker.setLatLng(pos); this.busMarker.setIcon(icon); }
+      else { this.busMarker = L.marker(pos, { icon }).addTo(this.liveMap); }
+      this.busSpeedKmH = Math.round(p.speed);
+      this.busCurrentStop = p.currentStop || '';
+      this.lastGpsUpdate = new Date(p.timestamp || Date.now()).toLocaleTimeString();
+    });
   }
 
   ngOnDestroy() {
     if (this.breakCheckInterval) clearInterval(this.breakCheckInterval);
     if (this.mapSimInterval) clearInterval(this.mapSimInterval);
+    if (this.liveLocationSub) this.liveLocationSub.unsubscribe();
+    this.realtimeService.stopConnection();
     if (this.liveMap) this.liveMap.remove();
   }
 
@@ -1097,7 +994,11 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
       return;
     }
     this.activeTab = tab;
-    if (tab === 'track-bus') { this.initLiveMap(); this.realtimeService.startConnection(this.selectedTrip?.id || '1'); }
+    if (tab === 'track-bus') {
+      this.busMarker = null;
+      this.initLiveMap();
+      if (this.selectedTrip?.tripId) { this.realtimeService.startConnection(String(this.selectedTrip.tripId)); this.subscribeToLiveLocation(); }
+    }
     if (window.innerWidth <= 768) {
       this.sidebarActive = false;
     }
@@ -1105,7 +1006,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
 
   submitFeedback() {
     if (this.feedbackRating === 0) {
-      alert('Please select a rating!');
+      alert('Please select a rating');
       return;
     }
     const feedback = {
@@ -1135,11 +1036,11 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   getRatingText(): string {
     const texts: any = {
       0: 'Select your rating',
-      1: '😞 Poor - We can do better',
-      2: '😕 Below Average - Needs improvement',
-      3: '😐 Average - It was okay',
-      4: '😊 Good - We\'re glad you enjoyed!',
-      5: '🤩 Excellent - Thank you so much!'
+      1: 'Poor - We can do better',
+      2: 'Below Average - Needs improvement',
+      3: 'Average - It was okay',
+      4: 'Good - We\'re glad you enjoyed',
+      5: 'Excellent - Thank you so much'
     };
     return texts[this.feedbackRating] || '';
   }
@@ -1163,17 +1064,17 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   // ==========================================
   shareTicketViaWhatsApp(booking: any = null) {
     const b = booking || {
-      id: this.bookingId || 'AJK-784321',
-      route: this.selectedTrip?.routeName || 'Muzaffarabad to Rawalpindi Express',
+      id: this.bookingId || '',
+      route: this.selectedTrip?.routeName || '',
       date: this.selectedTrip?.travelDate || new Date().toISOString(),
       departureTime: this.selectedTrip?.departureTime || '08:30 AM',
       seats: this.selectedSeats.map(s => s.id).join(', ') || '14A, 14B',
       fare: (this.selectedTrip?.fare * (this.selectedSeats.length || 1)) + 50,
-      busNo: this.selectedTrip?.registration || 'AJK-4402'
+      busNo: this.selectedTrip?.registration || ''
     };
 
     const travelDateFormatted = new Date(b.date).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' });
-    const msg = `*AJK SMART TRANSPORT - E-TICKET CONFIRMATION* 🎫%0A` +
+    const msg = `*AJK Transport e-ticket*%0A` +
       `━━━━━━━━━━━━━━━━━━━━%0A` +
       `*PNR / Booking ID:* ${b.id}%0A` +
       `*Route:* ${b.route}%0A` +
@@ -1190,7 +1091,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   }
 
   shareETAAlert() {
-    const route = this.selectedTrip?.routeName || 'Muzaffarabad to Rawalpindi Express';
+    const route = this.selectedTrip?.routeName || '';
     const eta = this.selectedTrip?.eta || '01:15 PM';
     const msg = `*AJK Bus Arrival Alert* ⏱️%0A` +
       `Dear Passenger, your bus on *${route}* is approaching. Estimated arrival at your boarding point is *${eta}*. Live tracking active on https://transport-bleo.vercel.app`;
@@ -1204,9 +1105,10 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   public sosSending: boolean = false;
   public sosSentSuccess: boolean = false;
   public sosEmergencyType: string = 'Breakdown / Landslide Trap';
-  public sosLatitude: number = 34.1200;
-  public sosLongitude: number = 73.5100;
-  public sosLocationDescription: string = 'Near Kohala River Gorge Highway';
+  public sosLatitude: number | null = null;
+  public sosLongitude: number | null = null;
+  public sosLocationDescription: string = '';
+  public sosError: string = '';
 
   openSosModal() {
     this.showSosModal = true;
@@ -1222,7 +1124,8 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
           this.sosLocationDescription = `GPS: ${this.sosLatitude}, ${this.sosLongitude} (Live Coordinate Fix)`;
         },
         (err) => {
-          console.warn('Geolocation permission not granted or timeout; using fallback mountain sector coordinates.', err);
+          console.warn('Location not available:', err);
+          this.sosError = 'Location is off. Describe where you are before sending.';
         },
         { enableHighAccuracy: true, timeout: 5000 }
       );
@@ -1234,17 +1137,22 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   }
 
   dispatchEmergencySOS() {
+    this.sosError = '';
+    if (this.sosLatitude === null && !this.sosLocationDescription.trim()) {
+      this.sosError = 'Describe where you are, or allow location access.';
+      return;
+    }
     this.sosSending = true;
     const req = {
       senderName: this.userName || 'AJK Passenger',
       senderRole: 'Passenger',
-      senderPhone: this.regPhone || '+923451234567',
+      senderPhone: this.regPhone || '',
       emergencyType: this.sosEmergencyType,
       latitude: this.sosLatitude,
       longitude: this.sosLongitude,
       locationDescription: this.sosLocationDescription,
-      vehicleNumber: this.selectedTrip?.registration || 'AJK-4402',
-      routeName: this.selectedTrip?.routeName || 'Muzaffarabad - Rawalpindi Sector'
+      vehicleNumber: this.selectedTrip?.registration || '',
+      routeName: this.selectedTrip?.routeName || ''
     };
 
     this.cargoEmergencyService.broadcastEmergency(req).subscribe({
@@ -1253,11 +1161,9 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
         this.sosSentSuccess = true;
       },
       error: () => {
-        // Fallback simulation for offline/demo robustness
-        setTimeout(() => {
-          this.sosSending = false;
-          this.sosSentSuccess = true;
-        }, 1000);
+        this.sosSending = false;
+        this.sosSentSuccess = false;
+        this.sosError = 'The alert could not be sent. Call 1122 (Rescue) or 15 (Police) now.';
       }
     });
   }
@@ -1290,7 +1196,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   // ==========================================
   // Feature 5: Cargo / Luggage Tracking System
   // ==========================================
-  public cargoTrackingQuery: string = 'AJK-CRG-7019';
+  public cargoTrackingQuery: string = '';
   public cargoLoading: boolean = false;
   public cargoError: string = '';
   public activeCargoShipment: CargoShipment | null = null;
@@ -1311,33 +1217,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         this.cargoLoading = false;
-        // Seeded fallback demonstration if network disconnected
-        if (this.cargoTrackingQuery.toUpperCase().includes('7019')) {
-          this.activeCargoShipment = {
-            cargoId: 1,
-            trackingNumber: 'AJK-CRG-7019',
-            senderName: 'Sardar Tariq Khan',
-            senderPhone: '+923001234567',
-            receiverName: 'Mirza Naveed',
-            receiverPhone: '+923129876543',
-            originCity: 'Rawalpindi',
-            destinationCity: 'Muzaffarabad',
-            weightKg: 18.5,
-            packageType: 'Luggage / Apple Cartons',
-            itemDescription: 'Fragile Kashmiri apples & family luggage',
-            assignedVehicleNo: 'AJK-4402',
-            driverName: 'Muhammad Ahmed',
-            driverPhone: '+923335551212',
-            status: 'In Transit',
-            currentLocation: 'Approaching Kohala Bridge Checkpost',
-            estimatedDelivery: 'Today by 02:30 PM',
-            charges: 750,
-            paymentStatus: 'Paid',
-            createdAt: new Date().toISOString()
-          };
-        } else {
-          this.cargoError = 'Shipment not found. Please check tracking code (e.g. AJK-CRG-7019).';
-        }
+        this.cargoError = err?.status === 404 ? 'No shipment with that tracking number.' : 'Could not reach the server. Try again.';
       }
     });
   }

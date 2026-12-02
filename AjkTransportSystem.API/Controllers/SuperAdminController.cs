@@ -12,7 +12,7 @@ namespace AjkTransportSystem.API.Controllers
 {
     [Route("api/admin")]
     [ApiController]
-    // [Authorize(Roles = "SuperAdmin")] // Uncomment when auth is fully tested
+    [Authorize(Roles = "SuperAdmin")] // was commented out: every superadmin action was open to anyone
     public class SuperAdminController : ControllerBase
     {
         private readonly AppDbContext _context;
@@ -95,10 +95,34 @@ namespace AjkTransportSystem.API.Controllers
                 bookingsPerOrg.Add(new { Organization = orgName, Count = item.BookingCount });
             }
 
+            // Daily activity, last 30 days (trips by travel date, bookings by booking date)
+            var from = DateTime.UtcNow.Date.AddDays(-29);
+            var tripDays = await _context.Trips
+                .Where(t => t.TravelDate >= from)
+                .GroupBy(t => t.TravelDate.Date)
+                .Select(g => new { Day = g.Key, Count = g.Count() })
+                .ToListAsync();
+            var bookingDays = await _context.Bookings
+                .Where(b => b.BookingDate >= from)
+                .GroupBy(b => b.BookingDate.Date)
+                .Select(g => new { Day = g.Key, Count = g.Count() })
+                .ToListAsync();
+            var dailyActivity = Enumerable.Range(0, 30).Select(i =>
+            {
+                var day = from.AddDays(i);
+                return new
+                {
+                    Date = day.ToString("yyyy-MM-dd"),
+                    Trips = tripDays.FirstOrDefault(d => d.Day == day)?.Count ?? 0,
+                    Bookings = bookingDays.FirstOrDefault(d => d.Day == day)?.Count ?? 0
+                };
+            }).ToList();
+
             return Ok(new {
                 OrganizationsPerMonth = orgsPerMonth,
                 TripsPerOrganization = tripsPerOrg,
-                BookingsPerOrganization = bookingsPerOrg
+                BookingsPerOrganization = bookingsPerOrg,
+                DailyActivity = dailyActivity
             });
         }
 
@@ -385,15 +409,15 @@ namespace AjkTransportSystem.API.Controllers
                 })
                 .ToListAsync();
                 
-            var rnd = new Random();
+            // DNS and SSL are not checked by this system, so nothing is claimed about them.
             var subdomains = orgs.Select(o => new {
                 o.OrganizationId,
                 o.OrganizationName,
                 o.Subdomain,
                 FullUrl = string.IsNullOrEmpty(o.Subdomain) ? null : $"{o.Subdomain}.transport-system.com",
-                SslStatus = o.Status == "Inactive" ? "Suspended" : (string.IsNullOrEmpty(o.Subdomain) ? "Not Configured" : "Valid"),
-                LastDnsCheck = DateTime.UtcNow.AddMinutes(-rnd.Next(5, 120)), // Evaluated in memory now
-                DnsVerified = !string.IsNullOrEmpty(o.Subdomain),
+                SslStatus = o.Status == "Inactive" ? "Suspended" : (string.IsNullOrEmpty(o.Subdomain) ? "Not Configured" : "Not checked"),
+                LastDnsCheck = (DateTime?)null,
+                DnsVerified = (bool?)null,
                 o.Status
             });
 
@@ -406,7 +430,7 @@ namespace AjkTransportSystem.API.Controllers
             var org = await _context.Organizations.FindAsync(id);
             if (org == null) return NotFound();
 
-            return Ok(new { message = "DNS checked successfully", dnsVerified = true, lastCheck = DateTime.UtcNow });
+            return StatusCode(501, new { message = "DNS checks are not configured on this server." });
         }
 
         [HttpPut("subdomains/{id}")]
@@ -441,23 +465,13 @@ namespace AjkTransportSystem.API.Controllers
                     u.Phone,
                     Status = u.Status ?? "Active",
                     u.OrganizationId,
-                    OrganizationName = u.Organization != null ? u.Organization.OrganizationName : "Unassigned"
+                    OrganizationName = u.Organization != null ? u.Organization.OrganizationName : "Unassigned",
+                    CreatedDate = u.JoiningDate,
+                    LastLogin = _context.UserSessions.Where(s => s.UserId == u.UserId).Max(s => (DateTime?)s.LoginTime),
+                    LoginCount = _context.UserSessions.Count(s => s.UserId == u.UserId)
                 }).ToListAsync();
 
-            var rnd = new Random();
-            var admins = users.Select(u => new {
-                u.UserId,
-                u.Name,
-                u.Email,
-                u.Phone,
-                u.Status,
-                u.OrganizationId,
-                u.OrganizationName,
-                CreatedDate = DateTime.UtcNow.AddMonths(-rnd.Next(1, 12)),
-                LastLogin = DateTime.UtcNow.AddHours(-rnd.Next(1, 48)),
-                LoginCount = rnd.Next(5, 500)
-            });
-            return Ok(admins);
+            return Ok(users);
         }
 
         [HttpPost("transport-admins/{id}/reset-password")]
@@ -466,10 +480,8 @@ namespace AjkTransportSystem.API.Controllers
             var admin = await _context.Users.FindAsync(id);
             if (admin == null || admin.Role != "TransportAdmin") return NotFound();
 
-            // Mock sending a magic link
-            _context.AuditLogs.Add(new AuditLog { Action = "Password Reset Requested", EntityName = "User", EntityId = admin.Email, Description = $"Magic link sent to {admin.Email}" });
-            await _context.SaveChangesAsync();
-            return Ok(new { message = "Magic link sent successfully. Valid for 1 hour." });
+            // No reset link is sent yet; say so instead of claiming it was.
+            return StatusCode(501, new { message = "Password reset links are not configured yet. The admin can use \"Forgot password\" on the sign-in page." });
         }
 
         [HttpPost("transport-admins/{id}/toggle-status")]
@@ -521,271 +533,190 @@ namespace AjkTransportSystem.API.Controllers
         // 4. AUDIT LOGS
         // ==========================================
         [HttpGet("audit-logs")]
-        public IActionResult GetAuditLogs()
+        public async Task<IActionResult> GetAuditLogs([FromQuery] int take = 200)
         {
-            var logs = new[]
-            {
-                new {
-                    AuditLogId = 1042,
-                    Timestamp = DateTime.UtcNow.AddMinutes(-5).ToString("yyyy-MM-dd HH:mm:ss"),
-                    ActorName = "Alice Smith",
-                    ActorRole = "Super Admin",
-                    Organization = "System",
-                    Action = "update",
-                    EntityType = "Organization",
-                    EntityId = "ORG-001",
-                    Result = "success",
+            take = Math.Clamp(take, 1, 1000);
+            var logs = await _context.AuditLogs
+                .OrderByDescending(a => a.Timestamp)
+                .Take(take)
+                .Select(a => new
+                {
+                    a.AuditLogId,
+                    Timestamp = a.Timestamp,
+                    ActorName = a.UserId != null
+                        ? _context.Users.Where(u => u.UserId == a.UserId).Select(u => u.Name).FirstOrDefault() ?? "Unknown user"
+                        : "System",
+                    ActorRole = a.UserId != null
+                        ? _context.Users.Where(u => u.UserId == a.UserId).Select(u => u.Role).FirstOrDefault() ?? ""
+                        : "System",
+                    Organization = a.OrganizationId != null
+                        ? _context.Organizations.Where(o => o.OrganizationId == a.OrganizationId).Select(o => o.OrganizationName).FirstOrDefault() ?? "Unknown"
+                        : "System",
+                    a.Action,
+                    EntityType = a.EntityName,
+                    a.EntityId,
+                    Result = "success", // only completed actions are written to the audit log
                     Reason = "",
-                    IpAddress = "192.168.1.55",
-                    Device = "Chrome / Windows 11",
-                    OldValue = "Status: Inactive",
-                    NewValue = "Status: Active",
-                    Description = "Re-activated organization AJK Transports"
-                },
-                new {
-                    AuditLogId = 1041,
-                    Timestamp = DateTime.UtcNow.AddMinutes(-15).ToString("yyyy-MM-dd HH:mm:ss"),
-                    ActorName = "Bob Johnson",
-                    ActorRole = "Org Admin",
-                    Organization = "AJK Transports",
-                    Action = "login",
-                    EntityType = "User",
-                    EntityId = "USER-105",
-                    Result = "failed",
-                    Reason = "Invalid credentials",
-                    IpAddress = "203.0.113.42",
-                    Device = "Safari / macOS",
+                    IpAddress = (string?)null,
+                    Device = (string?)null,
                     OldValue = "",
                     NewValue = "",
-                    Description = "Failed login attempt (Invalid credentials)"
-                },
-                new {
-                    AuditLogId = 1040,
-                    Timestamp = DateTime.UtcNow.AddHours(-1).ToString("yyyy-MM-dd HH:mm:ss"),
-                    ActorName = "Alice Smith",
-                    ActorRole = "Super Admin",
-                    Organization = "System",
-                    Action = "delete",
-                    EntityType = "Route",
-                    EntityId = "RT-459",
-                    Result = "failed",
-                    Reason = "Route has active trips",
-                    IpAddress = "192.168.1.55",
-                    Device = "Chrome / Windows 11",
-                    OldValue = "",
-                    NewValue = "",
-                    Description = "Attempted to delete route RT-459"
-                },
-                new {
-                    AuditLogId = 1039,
-                    Timestamp = DateTime.UtcNow.AddHours(-2).ToString("yyyy-MM-dd HH:mm:ss"),
-                    ActorName = "System",
-                    ActorRole = "System",
-                    Organization = "System",
-                    Action = "export",
-                    EntityType = "Booking",
-                    EntityId = "ALL",
-                    Result = "success",
-                    Reason = "",
-                    IpAddress = "127.0.0.1",
-                    Device = "Server Background Job",
-                    OldValue = "",
-                    NewValue = "",
-                    Description = "Daily booking export job completed"
-                },
-                new {
-                    AuditLogId = 1038,
-                    Timestamp = DateTime.UtcNow.AddHours(-4).ToString("yyyy-MM-dd HH:mm:ss"),
-                    ActorName = "Charlie Davis",
-                    ActorRole = "Transport Admin",
-                    Organization = "City Transit",
-                    Action = "create",
-                    EntityType = "Vehicle",
-                    EntityId = "VEH-992",
-                    Result = "success",
-                    Reason = "",
-                    IpAddress = "198.51.100.22",
-                    Device = "Edge / Windows 10",
-                    OldValue = "",
-                    NewValue = "Plate: ABC-123, Model: Toyota Coaster",
-                    Description = "Added new vehicle VEH-992"
-                }
-            };
+                    a.Description
+                })
+                .ToListAsync();
             return Ok(logs);
         }
 
+        // Sign-ins recorded in UserSessions. Failed sign-ins are not stored, so they are not listed.
         [HttpGet("access-logs")]
-        public IActionResult GetAccessLogs()
+        public async Task<IActionResult> GetAccessLogs([FromQuery] int take = 200)
         {
-            var logs = new[]
-            {
-                new {
-                    AccessLogId = 5001,
-                    Timestamp = DateTime.UtcNow.AddMinutes(-2).ToString("yyyy-MM-dd HH:mm:ss"),
-                    UserName = "Alice Smith",
-                    UserId = 1,
-                    Role = "Super Admin",
-                    Organization = "System",
-                    Event = "login success",
-                    IpAddress = "192.168.1.55",
-                    Device = "Chrome / Windows 11",
-                    Location = "Islamabad, PK"
-                },
-                new {
-                    AccessLogId = 5002,
-                    Timestamp = DateTime.UtcNow.AddMinutes(-12).ToString("yyyy-MM-dd HH:mm:ss"),
-                    UserName = "Bob Johnson",
-                    UserId = 105,
-                    Role = "Org Admin",
-                    Organization = "AJK Transports",
-                    Event = "login failed",
-                    IpAddress = "203.0.113.42",
-                    Device = "Safari / macOS",
-                    Location = "Lahore, PK"
-                },
-                new {
-                    AccessLogId = 5003,
-                    Timestamp = DateTime.UtcNow.AddMinutes(-30).ToString("yyyy-MM-dd HH:mm:ss"),
-                    UserName = "Unknown",
-                    UserId = 0,
-                    Role = "Unknown",
-                    Organization = "Unknown",
-                    Event = "login failed",
-                    IpAddress = "45.22.11.90",
-                    Device = "Python-requests/2.26",
-                    Location = "Moscow, RU"
-                },
-                new {
-                    AccessLogId = 5004,
-                    Timestamp = DateTime.UtcNow.AddHours(-1).ToString("yyyy-MM-dd HH:mm:ss"),
-                    UserName = "Charlie Davis",
-                    UserId = 22,
-                    Role = "Transport Admin",
-                    Organization = "City Transit",
-                    Event = "password reset",
-                    IpAddress = "198.51.100.22",
-                    Device = "Edge / Windows 10",
-                    Location = "Muzaffarabad, PK"
-                },
-                new {
-                    AccessLogId = 5005,
-                    Timestamp = DateTime.UtcNow.AddHours(-2).ToString("yyyy-MM-dd HH:mm:ss"),
-                    UserName = "David Lee",
-                    UserId = 88,
-                    Role = "Driver",
-                    Organization = "AJK Transports",
-                    Event = "session expired",
-                    IpAddress = "111.222.33.44",
-                    Device = "Mobile App / Android 13",
-                    Location = "Rawalpindi, PK"
-                }
-            };
+            take = Math.Clamp(take, 1, 1000);
+            var logs = await _context.UserSessions
+                .OrderByDescending(s => s.LoginTime)
+                .Take(take)
+                .Select(s => new
+                {
+                    AccessLogId = s.SessionId,
+                    Timestamp = s.LoginTime,
+                    UserName = s.User != null ? s.User.Name : "Unknown",
+                    s.UserId,
+                    Role = s.User != null ? s.User.Role : "",
+                    Organization = s.User != null && s.User.Organization != null ? s.User.Organization.OrganizationName : "System",
+                    Event = s.IsRevoked ? "session revoked" : (s.ExpiresAt < DateTime.UtcNow ? "session expired" : "login success"),
+                    s.IpAddress,
+                    s.Device,
+                    Location = (string?)null
+                })
+                .ToListAsync();
             return Ok(logs);
         }
 
+        // No anomaly detection runs yet, so there is nothing to report.
         [HttpGet("anomaly-alerts")]
         public IActionResult GetAnomalyAlerts()
         {
-            var alerts = new[]
-            {
-                new {
-                    AnomalyId = 6001,
-                    Timestamp = DateTime.UtcNow.AddMinutes(-45).ToString("yyyy-MM-dd HH:mm:ss"),
-                    AnomalyType = "Spike in failed logins",
-                    Severity = "critical",
-                    Organization = "AJK Transports",
-                    EntityInvolved = "Multiple IP Addresses",
-                    Status = "open"
-                },
-                new {
-                    AnomalyId = 6002,
-                    Timestamp = DateTime.UtcNow.AddHours(-1).ToString("yyyy-MM-dd HH:mm:ss"),
-                    AnomalyType = "Bulk booking creation in a short window",
-                    Severity = "warning",
-                    Organization = "City Transit",
-                    EntityInvolved = "Passenger ID: 8991",
-                    Status = "open"
-                },
-                new {
-                    AnomalyId = 6003,
-                    Timestamp = DateTime.UtcNow.AddHours(-3).ToString("yyyy-MM-dd HH:mm:ss"),
-                    AnomalyType = "Driver marking trips complete without starting",
-                    Severity = "warning",
-                    Organization = "AJK Transports",
-                    EntityInvolved = "Driver ID: 442",
-                    Status = "investigating"
-                },
-                new {
-                    AnomalyId = 6004,
-                    Timestamp = DateTime.UtcNow.AddDays(-1).ToString("yyyy-MM-dd HH:mm:ss"),
-                    AnomalyType = "Admin deleting many records in short time",
-                    Severity = "critical",
-                    Organization = "City Transit",
-                    EntityInvolved = "Admin ID: 22",
-                    Status = "false positive"
-                }
-            };
-            return Ok(alerts);
+            return Ok(Array.Empty<object>());
         }
 
         [HttpGet("platform-analytics")]
-        public IActionResult GetPlatformAnalytics()
+        public async Task<IActionResult> GetPlatformAnalytics()
         {
-            var analytics = new
+            var now = DateTime.UtcNow;
+            var monthStart = new DateTime(now.Year, now.Month, 1, 0, 0, 0, DateTimeKind.Utc);
+
+            var orgTotal = await _context.Organizations.CountAsync(o => !o.IsSoftDeleted);
+            var orgActive = await _context.Organizations.CountAsync(o => !o.IsSoftDeleted && o.Status == "Active");
+            var orgNew = await _context.Organizations.CountAsync(o => !o.IsSoftDeleted && o.CreatedAt >= monthStart);
+
+            var adminTotal = await _context.Users.CountAsync(u => u.Role == "TransportAdmin");
+            var adminActive = await _context.Users.CountAsync(u => u.Role == "TransportAdmin" && (u.Status == null || u.Status == "Active"));
+
+            var driverTotal = await _context.Users.CountAsync(u => u.Role == "Driver");
+            var driverActive = await _context.Users.CountAsync(u => u.Role == "Driver" && (u.Status == null || u.Status == "Active"));
+
+            var vehicleTotal = await _context.Vehicles.CountAsync();
+            var vehicleActive = await _context.Vehicles.CountAsync(v => v.Status == "Active");
+            var vehicleCompliant = await _context.Vehicles.CountAsync(v =>
+                v.InsuranceExpiry != null && v.InsuranceExpiry > now && v.FitnessExpiry != null && v.FitnessExpiry > now);
+
+            var tripTotal = await _context.Trips.CountAsync();
+            var tripActive = await _context.Trips.CountAsync(t => t.Status == "InTransit");
+            var tripCompleted = await _context.Trips.CountAsync(t => t.Status == "Completed");
+            var tripCancelled = await _context.Trips.CountAsync(t => t.Status == "Cancelled");
+
+            var bookingTotal = await _context.Bookings.CountAsync();
+            var bookingConfirmed = await _context.Bookings.CountAsync(b => b.Status == "Confirmed");
+            var bookingCancelled = await _context.Bookings.CountAsync(b => b.Status == "Cancelled");
+
+            var passengerCounts = await _context.Bookings.GroupBy(b => b.UserId).Select(g => g.Count()).ToListAsync();
+
+            // Seat occupancy of completed trips: booked seats over the vehicle's capacity
+            var occupancy = await _context.Trips
+                .Where(t => t.Status == "Completed" && t.Vehicle != null && t.Vehicle.Capacity > 0)
+                .Select(t => new { t.BookedSeats, t.Vehicle!.Capacity })
+                .ToListAsync();
+            string? seatOccupancy = occupancy.Count == 0
+                ? null
+                : $"{Math.Round(100.0 * occupancy.Sum(o => o.BookedSeats) / occupancy.Sum(o => o.Capacity))}%";
+
+            return Ok(new
             {
-                Organizations = new { Total = 12, Active = 10, NewThisMonth = 2 },
-                Admins = new { Total = 35, Active = 30, Inactive = 5 },
-                Drivers = new { Total = 450, Active = 380 },
-                Vehicles = new { Total = 320, Active = 300, ComplianceRate = "95%" },
-                Trips = new { Total = 15000, ByStatus = new { Active = 50, Completed = 14500, Cancelled = 450 } },
-                Bookings = new { Total = 45000, Confirmed = 42000, Cancelled = 3000 },
-                Passengers = new { Unique = 25000, Repeat = 18000 },
-                SeatOccupancy = "78%",
-                EtaAccuracy = "92%"
-            };
-            return Ok(analytics);
+                Organizations = new { Total = orgTotal, Active = orgActive, NewThisMonth = orgNew },
+                Admins = new { Total = adminTotal, Active = adminActive, Inactive = adminTotal - adminActive },
+                Drivers = new { Total = driverTotal, Active = driverActive },
+                Vehicles = new
+                {
+                    Total = vehicleTotal,
+                    Active = vehicleActive,
+                    ComplianceRate = vehicleTotal == 0 ? null : $"{Math.Round(100.0 * vehicleCompliant / vehicleTotal)}%"
+                },
+                Trips = new { Total = tripTotal, ByStatus = new { Active = tripActive, Completed = tripCompleted, Cancelled = tripCancelled } },
+                Bookings = new { Total = bookingTotal, Confirmed = bookingConfirmed, Cancelled = bookingCancelled },
+                Passengers = new { Unique = passengerCounts.Count, Repeat = passengerCounts.Count(c => c > 1) },
+                SeatOccupancy = seatOccupancy,
+                EtaAccuracy = (string?)null // predictions are not compared with arrivals yet
+            });
         }
 
+        // The ETA model has no monitoring yet. What the trips table really holds is reported; the rest is null.
         [HttpGet("eta-model")]
-        public IActionResult GetEtaModelMonitor()
+        public async Task<IActionResult> GetEtaModelMonitor()
         {
-            var etaModel = new
+            var completedWithArrival = await _context.Trips.CountAsync(t => t.Status == "Completed" && t.ActualArrivalTime != null);
+            var withPrediction = await _context.Trips.CountAsync(t => t.PredictedETA != null);
+            var mostDelayed = await _context.Trips
+                .Where(t => t.Status == "Completed" && t.DelayInMinutes > 0 && t.Route != null)
+                .GroupBy(t => t.Route!.RouteName)
+                .Select(g => new { Route = g.Key, AvgDelay = g.Average(t => t.DelayInMinutes) })
+                .OrderByDescending(x => x.AvgDelay)
+                .Take(3)
+                .ToListAsync();
+
+            return Ok(new
             {
                 Health = new
                 {
-                    Status = "Live",
-                    LastPrediction = DateTime.UtcNow.AddSeconds(-12).ToString("yyyy-MM-dd HH:mm:ss"),
-                    PredictionsServedToday = 8450,
-                    AverageResponseTimeMs = 45,
-                    ErrorRate = "0.2%"
+                    Status = "Not monitored",
+                    LastPrediction = (string?)null,
+                    PredictionsServedToday = (int?)null,
+                    AverageResponseTimeMs = (int?)null,
+                    ErrorRate = (string?)null
                 },
                 Accuracy = new
                 {
-                    AverageErrorMinutes = 3.5,
-                    WorstRoutes = new[] { "R-105 (Mountain Pass)", "R-022 (City Center)", "R-099 (North Highway)" },
-                    LastRetrained = DateTime.UtcNow.AddDays(-14).ToString("yyyy-MM-dd"),
-                    GlobalEtaEnabled = true
+                    AverageErrorMinutes = (double?)null,
+                    WorstRoutes = mostDelayed.Select(d => $"{d.Route} (avg delay {Math.Round(d.AvgDelay)} min)").ToArray(),
+                    LastRetrained = (string?)null,
+                    GlobalEtaEnabled = (bool?)null
                 },
                 TrainingData = new
                 {
-                    TotalTripsUsed = 125000,
-                    NewTripsAvailable = 8500
+                    TotalTripsUsed = completedWithArrival,
+                    NewTripsAvailable = withPrediction
                 }
-            };
-            return Ok(etaModel);
+            });
         }
 
+        // Platform defaults. They are not stored in the database yet, so they cannot be changed (see PUT).
         [HttpGet("settings")]
-        public IActionResult GetSystemSettings()
+        public IActionResult GetSystemSettings([FromServices] Microsoft.Extensions.Configuration.IConfiguration config)
         {
+            var smtpHost = config["Smtp:Host"];
             var settings = new
             {
-                General = new { PlatformName = "AJK Transport System", Language = "English", Timezone = "Asia/Karachi", DateFormat = "YYYY-MM-DD", LogoUrl = "/assets/logo.png" },
-                Booking = new { MaxSeatsPerBooking = 4, SeatHoldTimeoutMinutes = 10, CancellationWindowMinutes = 60, AutoCancelNoShow = true },
-                Offline = new { SyncIntervalMinutes = 15, MaxOfflineDataAgeHours = 48, AllowedData = new[] { "trip info", "tickets", "routes", "schedules" } },
-                Security = new { SessionTimeoutMinutes = 30, MaxFailedLogins = 5, LockoutDurationMinutes = 15, PasswordRequirements = "Minimum 8 chars, 1 uppercase, 1 symbol", Enforce2FA = "required for admins" },
-                Notifications = new { SmtpServer = "smtp.mailgun.org", SmsGateway = "Twilio", AlertEmail = "superadmin@ajktransport.com", RetryPolicy = "Exponential backoff up to 5 times" },
-                EtaModel = new { EtaEnabled = true, RetrainSchedule = "weekly", MinimumTripsRequired = 50, SeasonalFlags = "Dec-Feb (Snow)" }
+                General = new { PlatformName = "AJK Transport", Language = "English", Timezone = "Asia/Karachi", DateFormat = "YYYY-MM-DD", LogoUrl = (string?)null },
+                Booking = new { MaxSeatsPerBooking = 4, SeatHoldTimeoutMinutes = 10, CancellationWindowMinutes = 60, AutoCancelNoShow = false },
+                Offline = new { SyncIntervalMinutes = (int?)null, MaxOfflineDataAgeHours = (int?)null, AllowedData = Array.Empty<string>() },
+                Security = new { SessionTimeoutMinutes = (int?)null, MaxFailedLogins = (int?)null, LockoutDurationMinutes = (int?)null, PasswordRequirements = "Minimum 8 characters", Enforce2FA = "not available" },
+                Notifications = new
+                {
+                    SmtpServer = string.IsNullOrWhiteSpace(smtpHost) ? "NOT CONFIGURED" : smtpHost,
+                    SmsGateway = "NOT CONFIGURED",
+                    AlertEmail = (string?)null,
+                    RetryPolicy = (string?)null
+                },
+                EtaModel = new { EtaEnabled = (bool?)null, RetrainSchedule = (string?)null, MinimumTripsRequired = (int?)null, SeasonalFlags = (string?)null }
             };
             return Ok(settings);
         }
@@ -793,49 +724,55 @@ namespace AjkTransportSystem.API.Controllers
         [HttpPut("settings")]
         public IActionResult UpdateSystemSettings([FromBody] object updatedSettings)
         {
-            // Mock updating settings
-            return Ok(new { message = "Settings updated successfully." });
+            return StatusCode(501, new { message = "Platform settings can't be saved yet: there is no settings table. Change them in the server configuration." });
         }
 
+        // No notification rules are configured or sent yet.
         [HttpGet("notification-config")]
         public IActionResult GetNotificationConfig()
         {
-            var config = new[]
-            {
-                new { Id = 1, Category = "System health", Channel = "Email", Recipients = "Super Admin only", Frequency = "real-time" },
-                new { Id = 2, Category = "New organization created", Channel = "Email", Recipients = "Super Admin only", Frequency = "digest (daily)" },
-                new { Id = 3, Category = "Org admin never logged in after 7 days", Channel = "Email", Recipients = "Super Admin + Org Admin", Frequency = "weekly" },
-                new { Id = 4, Category = "Document expiry", Channel = "Email", Recipients = "Org Admin only", Frequency = "weekly" },
-                new { Id = 5, Category = "Audit anomaly", Channel = "Email + In-app", Recipients = "Super Admin only", Frequency = "real-time" },
-                new { Id = 6, Category = "Failed login spike", Channel = "Email + SMS", Recipients = "Super Admin only", Frequency = "real-time" },
-                new { Id = 7, Category = "ETA model down", Channel = "Email + SMS", Recipients = "Super Admin only", Frequency = "real-time" },
-                new { Id = 8, Category = "Sync failure spike", Channel = "Email", Recipients = "Super Admin only", Frequency = "real-time" }
-            };
-            return Ok(config);
+            return Ok(Array.Empty<object>());
         }
 
         [HttpGet("my-profile")]
-        public IActionResult GetMyProfile()
+        public async Task<IActionResult> GetMyProfile()
         {
-            var profile = new
+            if (!int.TryParse(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value, out var userId))
+                return Unauthorized();
+            var user = await _context.Users.FindAsync(userId);
+            if (user == null) return NotFound();
+
+            var currentSession = User.FindFirst("SessionId")?.Value;
+            var sessions = await _context.UserSessions
+                .Where(s => s.UserId == userId && !s.IsRevoked && s.ExpiresAt > DateTime.UtcNow)
+                .OrderByDescending(s => s.LastActivity)
+                .ToListAsync();
+            var lastLogin = await _context.UserSessions
+                .Where(s => s.UserId == userId)
+                .OrderByDescending(s => s.LoginTime)
+                .FirstOrDefaultAsync();
+
+            return Ok(new
             {
-                Name = "John Doe",
-                Email = "superadmin@ajktransport.com",
-                Phone = "+92 300 1234567",
-                Language = "English",
+                user.Name,
+                user.Email,
+                user.Phone,
+                Language = user.LanguagePreference ?? "English",
                 TwoFactorEnabled = false,
                 Security = new
                 {
-                    LastLoginTime = DateTime.UtcNow.AddHours(-2).ToString("yyyy-MM-dd HH:mm:ss"),
-                    LastLoginIp = "192.168.1.105",
-                    ActiveSessions = new[]
+                    LastLoginTime = lastLogin?.LoginTime.ToString("yyyy-MM-dd HH:mm:ss"),
+                    LastLoginIp = lastLogin?.IpAddress,
+                    ActiveSessions = sessions.Select(s => new
                     {
-                        new { Id = 101, Device = "Windows 11 / Chrome", IpAddress = "192.168.1.105", LastActive = "Just now", IsCurrent = true },
-                        new { Id = 102, Device = "iPhone 14 / Safari", IpAddress = "172.16.254.1", LastActive = "2 hours ago", IsCurrent = false }
-                    }
+                        Id = s.SessionId,
+                        s.Device,
+                        s.IpAddress,
+                        LastActive = s.LastActivity.ToString("yyyy-MM-dd HH:mm"),
+                        IsCurrent = s.SessionId.ToString() == currentSession
+                    }).ToArray()
                 }
-            };
-            return Ok(profile);
+            });
         }
 
         // ==========================================
@@ -980,23 +917,10 @@ namespace AjkTransportSystem.API.Controllers
         public async Task<IActionResult> ResetUserPassword(int userId)
         {
             var user = await _context.Users.FindAsync(userId);
-            if (user == null)
-            {
-                // In demo / mock scenarios, return success
-                return Ok(new { message = "Password reset instructions dispatched successfully." });
-            }
+            if (user == null) return NotFound(new { message = "User not found." });
 
-            _context.AuditLogs.Add(new AuditLog 
-            { 
-                Action = "Password Reset Requested", 
-                EntityName = "User", 
-                EntityId = user.Email ?? userId.ToString(), 
-                Description = $"Super Admin initiated password reset for {user.Name} ({user.Email})" 
-            });
-
-            await _context.SaveChangesAsync();
-
-            return Ok(new { message = $"Password reset instructions dispatched to {user.Email}." });
+            // Nothing is sent yet; say so instead of claiming instructions were dispatched.
+            return StatusCode(501, new { message = $"Password reset emails are not configured yet. {user.Name} can use \"Forgot password\" on the sign-in page." });
         }
 
         // ==========================================
@@ -1015,26 +939,16 @@ namespace AjkTransportSystem.API.Controllers
                     OrganizationName = u.Organization != null ? u.Organization.OrganizationName : "Unassigned",
                     u.LicenseNumber,
                     u.LicenseExpiryDate,
-                    Status = u.Status ?? "Active"
+                    Status = u.Status ?? "Active",
+                    AssignedVehicle = u.AssignedVehicleId != null
+                        ? _context.Vehicles.Where(v => v.VehicleId == u.AssignedVehicleId).Select(v => v.RegistrationNumber ?? v.VehicleNumber).FirstOrDefault()
+                        : null,
+                    TripsCompleted = _context.Trips.Count(t => t.DriverId == u.UserId && t.Status == "Completed"),
+                    HasActiveTrip = _context.Trips.Any(t => t.DriverId == u.UserId && t.Status == "InTransit")
                 })
                 .ToListAsync();
 
-            var rnd = new Random();
-            var drivers = dbDrivers.Select(d => new
-            {
-                d.UserId,
-                d.Name,
-                d.Phone,
-                d.OrganizationName,
-                d.LicenseNumber,
-                d.LicenseExpiryDate,
-                d.Status,
-                AssignedVehicle = "VEH-" + rnd.Next(100, 999),
-                TripsCompleted = rnd.Next(10, 500),
-                HasActiveTrip = rnd.Next(0, 2) == 1
-            });
-
-            return Ok(drivers);
+            return Ok(dbDrivers);
         }
 
         // ==========================================
@@ -1054,9 +968,9 @@ namespace AjkTransportSystem.API.Controllers
                     OrganizationName = v.Organization != null ? v.Organization.OrganizationName : "Unassigned",
                     v.Capacity,
                     v.Status,
-                    InsuranceExpiry = DateTime.UtcNow.AddDays(new Random().Next(-60, 365)),
-                    FitnessExpiry = DateTime.UtcNow.AddDays(new Random().Next(-60, 365)), // Mock
-                    OnActiveTrip = new Random().Next(0, 2) == 1 // Mock
+                    v.InsuranceExpiry,
+                    v.FitnessExpiry,
+                    OnActiveTrip = _context.Trips.Any(t => t.VehicleId == v.VehicleId && t.Status == "InTransit")
                 })
                 .ToListAsync();
 
@@ -1079,24 +993,13 @@ namespace AjkTransportSystem.API.Controllers
                     Destination = r.EndPoint,
                     OrganizationName = r.Organization != null ? r.Organization.OrganizationName : "Unassigned",
                     Status = string.IsNullOrEmpty(r.Status) ? "Active" : r.Status,
-                    Area = r.Organization != null ? r.Organization.District : "Unknown"
+                    Area = r.Organization != null ? r.Organization.District : "Unknown",
+                    StopsCount = _context.RouteStops.Count(s => s.RouteId == r.RouteId),
+                    SchedulesCount = _context.Timings.Count(t => t.RouteId == r.RouteId)
                 })
                 .ToListAsync();
 
-            var rnd = new Random();
-            var routes = dbRoutes.Select(r => new {
-                r.RouteId,
-                r.RouteName,
-                r.Origin,
-                r.Destination,
-                r.OrganizationName,
-                r.Status,
-                r.Area,
-                StopsCount = rnd.Next(2, 15),
-                SchedulesCount = rnd.Next(1, 20) // Mock
-            });
-
-            return Ok(routes);
+            return Ok(dbRoutes);
         }
 
         // ==========================================
@@ -1120,9 +1023,9 @@ namespace AjkTransportSystem.API.Controllers
                     t.TravelDate,
                     t.DepartureTime,
                     t.Status,
-                    BookedSeats = new Random().Next(0, 30),
-                    LastStopReached = string.IsNullOrEmpty(t.CompletedStops) ? "Not started" : "Some Stop", // Mock parsing
-                    ETA = DateTime.UtcNow.AddMinutes(new Random().Next(15, 120)) // Mock
+                    t.BookedSeats,
+                    LastStopReached = string.IsNullOrEmpty(t.LastStopReached) ? "Not started" : t.LastStopReached,
+                    ETA = t.PredictedETA
                 })
                 .OrderByDescending(t => t.TravelDate)
                 .ThenByDescending(t => t.DepartureTime)
@@ -1144,7 +1047,7 @@ namespace AjkTransportSystem.API.Controllers
                 .Select(b => new
                 {
                     b.BookingId,
-                    TicketCode = "TKT-" + b.BookingId.ToString().PadLeft(6, '0'), // Mock ticket code
+                    b.TicketCode,
                     b.PassengerName,
                     OrganizationName = b.Organization != null ? b.Organization.OrganizationName : "Unassigned",
                     TripReference = b.TripId != null ? "TRP-" + b.TripId : "Unassigned",
@@ -1152,7 +1055,7 @@ namespace AjkTransportSystem.API.Controllers
                     Seat = string.IsNullOrEmpty(b.SeatNumber) ? b.Seats.ToString() + " Seats" : b.SeatNumber,
                     b.TotalFare,
                     b.Status,
-                    PaymentStatus = b.Status == "Confirmed" ? "Paid" : "Pending", // Mock payment status
+                    b.PaymentStatus,
                     b.BookingDate
                 })
                 .OrderByDescending(b => b.BookingDate)
@@ -1164,218 +1067,129 @@ namespace AjkTransportSystem.API.Controllers
         // ==========================================
         // 11. SYSTEM HEALTH
         // ==========================================
+        // Alerts computed from the data. Failed sign-ins, sync failures and anomalies are not recorded yet (null).
         [HttpGet("system-alerts")]
-        public IActionResult GetSystemAlerts()
+        public async Task<IActionResult> GetSystemAlerts()
         {
-            var alerts = new
+            var now = DateTime.UtcNow;
+            var monthAgo = now.AddDays(-30);
+            var soon = now.AddDays(30);
+
+            var inactiveOrgs = await _context.Organizations
+                .Where(o => !o.IsSoftDeleted && o.Status == "Active" && o.CreatedAt < monthAgo
+                    && !_context.Trips.Any(t => t.OrganizationId == o.OrganizationId && t.TravelDate >= monthAgo))
+                .Select(o => new { o.OrganizationName })
+                .ToListAsync();
+
+            var neverLoggedIn = await _context.Users
+                .Where(u => u.Role == "TransportAdmin" && !_context.UserSessions.Any(s => s.UserId == u.UserId))
+                .Select(u => new { u.Name, Org = u.Organization != null ? u.Organization.OrganizationName : "Unassigned" })
+                .ToListAsync();
+
+            var licences = await _context.Users
+                .Where(u => u.Role == "Driver" && u.LicenseExpiryDate != null && u.LicenseExpiryDate < soon)
+                .Select(u => new { u.Name, u.LicenseExpiryDate, Org = u.Organization != null ? u.Organization.OrganizationName : "Unassigned" })
+                .ToListAsync();
+
+            var vehicleDocs = await _context.Vehicles
+                .Where(v => (v.InsuranceExpiry != null && v.InsuranceExpiry < soon) || (v.FitnessExpiry != null && v.FitnessExpiry < soon))
+                .Select(v => new { Reg = v.RegistrationNumber ?? v.VehicleNumber, v.InsuranceExpiry, v.FitnessExpiry, Org = v.Organization != null ? v.Organization.OrganizationName : "Unassigned" })
+                .ToListAsync();
+
+            var details = new List<object>();
+            var id = 1;
+            foreach (var o in inactiveOrgs)
+                details.Add(new { AlertId = id++, AlertType = "Organization with no trips for 30+ days", Severity = "warning", Organization = o.OrganizationName, TriggeredAt = now.ToString("yyyy-MM-dd HH:mm:ss"), Status = "open", AcknowledgedBy = "" });
+            foreach (var a in neverLoggedIn)
+                details.Add(new { AlertId = id++, AlertType = $"Transport admin {a.Name} has never signed in", Severity = "warning", Organization = a.Org, TriggeredAt = now.ToString("yyyy-MM-dd HH:mm:ss"), Status = "open", AcknowledgedBy = "" });
+            foreach (var l in licences)
+                details.Add(new { AlertId = id++, AlertType = l.LicenseExpiryDate < now ? $"Driver licence expired: {l.Name}" : $"Driver licence expires {l.LicenseExpiryDate:yyyy-MM-dd}: {l.Name}", Severity = l.LicenseExpiryDate < now ? "critical" : "warning", Organization = l.Org, TriggeredAt = now.ToString("yyyy-MM-dd HH:mm:ss"), Status = "open", AcknowledgedBy = "" });
+            foreach (var v in vehicleDocs)
             {
-                InactiveOrganizations = 3,
-                AdminsNeverLoggedIn = 5,
-                FailedLogins = 12,
-                SyncFailures = 4,
-                AnomalousLogins = 2,
-                Details = new[]
-                {
-                    new {
-                        AlertId = 1,
-                        AlertType = "Organization inactive for 30+ days",
-                        Severity = "warning",
-                        Organization = "AJK Transports",
-                        TriggeredAt = DateTime.Now.AddDays(-2).ToString("yyyy-MM-dd HH:mm:ss"),
-                        Status = "open",
-                        AcknowledgedBy = ""
-                    },
-                    new {
-                        AlertId = 2,
-                        AlertType = "API error rate above 5% for 5 minutes",
-                        Severity = "critical",
-                        Organization = "System",
-                        TriggeredAt = DateTime.Now.AddMinutes(-30).ToString("yyyy-MM-dd HH:mm:ss"),
-                        Status = "acknowledged",
-                        AcknowledgedBy = "Super Admin"
-                    },
-                    new {
-                        AlertId = 3,
-                        AlertType = "Database connections above 80%",
-                        Severity = "warning",
-                        Organization = "System",
-                        TriggeredAt = DateTime.Now.AddHours(-1).ToString("yyyy-MM-dd HH:mm:ss"),
-                        Status = "resolved",
-                        AcknowledgedBy = "Super Admin"
-                    },
-                    new {
-                        AlertId = 4,
-                        AlertType = "SSL certificate expiring in 7 days",
-                        Severity = "critical",
-                        Organization = "Subdomain: citytransit.ajk.com",
-                        TriggeredAt = DateTime.Now.AddDays(-1).ToString("yyyy-MM-dd HH:mm:ss"),
-                        Status = "open",
-                        AcknowledgedBy = ""
-                    },
-                    new {
-                        AlertId = 5,
-                        AlertType = "Sync failure rate above 10%",
-                        Severity = "warning",
-                        Organization = "System",
-                        TriggeredAt = DateTime.Now.AddHours(-3).ToString("yyyy-MM-dd HH:mm:ss"),
-                        Status = "acknowledged",
-                        AcknowledgedBy = "DevOps"
-                    },
-                    new {
-                        AlertId = 6,
-                        AlertType = "Repeated login failures (possible brute force)",
-                        Severity = "critical",
-                        Organization = "System",
-                        TriggeredAt = DateTime.Now.AddMinutes(-10).ToString("yyyy-MM-dd HH:mm:ss"),
-                        Status = "open",
-                        AcknowledgedBy = ""
-                    },
-                    new {
-                        AlertId = 7,
-                        AlertType = "ETA model endpoint not responding",
-                        Severity = "critical",
-                        Organization = "System",
-                        TriggeredAt = DateTime.Now.AddMinutes(-5).ToString("yyyy-MM-dd HH:mm:ss"),
-                        Status = "open",
-                        AcknowledgedBy = ""
-                    }
-                }
-            };
-            return Ok(alerts);
+                var expired = (v.InsuranceExpiry != null && v.InsuranceExpiry < now) || (v.FitnessExpiry != null && v.FitnessExpiry < now);
+                details.Add(new { AlertId = id++, AlertType = expired ? $"Vehicle {v.Reg}: insurance or fitness expired" : $"Vehicle {v.Reg}: insurance or fitness expires within 30 days", Severity = expired ? "critical" : "warning", Organization = v.Org, TriggeredAt = now.ToString("yyyy-MM-dd HH:mm:ss"), Status = "open", AcknowledgedBy = "" });
+            }
+
+            return Ok(new
+            {
+                InactiveOrganizations = inactiveOrgs.Count,
+                AdminsNeverLoggedIn = neverLoggedIn.Count,
+                ExpiringLicences = licences.Count,
+                ExpiringVehicleDocuments = vehicleDocs.Count,
+                FailedLogins = (int?)null,
+                SyncFailures = (int?)null,
+                AnomalousLogins = (int?)null,
+                Details = details
+            });
         }
 
         // ==========================================
         // 12. SYSTEM HEALTH
         // ==========================================
+        // Only what this server can measure itself; everything else says "Not monitored".
         [HttpGet("system-health")]
-        public IActionResult GetSystemHealth()
+        public async Task<IActionResult> GetSystemHealth([FromServices] Microsoft.Extensions.Configuration.IConfiguration config,
+                                                         [FromServices] Microsoft.AspNetCore.Hosting.IWebHostEnvironment env)
         {
-            var health = new
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            var dbOk = await CheckDatabaseHealth();
+            sw.Stop();
+            var dbMs = (int)sw.ElapsedMilliseconds;
+
+            var started = System.Diagnostics.Process.GetCurrentProcess().StartTime.ToUniversalTime();
+            var up = DateTime.UtcNow - started;
+            var uptime = up.TotalDays >= 1 ? $"{(int)up.TotalDays} d {up.Hours} h" : $"{up.Hours} h {up.Minutes} min";
+
+            int? diskUsage = null;
+            try
             {
-                Database = new
+                var root = System.IO.Path.GetPathRoot(env.ContentRootPath);
+                if (!string.IsNullOrEmpty(root))
                 {
-                    Status = "Healthy",
-                    ResponseTime = 45,
-                    ActiveConnections = 120
-                },
-                ApiServer = new
-                {
-                    Status = "Healthy",
-                    Uptime = "99.9%",
-                    RequestsPerMinute = 1450,
-                    ErrorRate = "0.1%"
-                },
-                FileStorage = new
-                {
-                    Status = "Healthy",
-                    DiskUsage = 45
-                },
-                BackgroundJobs = new
-                {
-                    Status = "Healthy",
-                    Pending = 5,
-                    Failed = 0,
-                    Running = 12
-                },
-                SyncService = new
-                {
-                    Status = "Degraded",
-                    OfflineDataQueued = 1500,
-                    LastSyncBatch = "2 mins ago"
-                },
-                SslCertificates = new
-                {
-                    Status = "Healthy",
-                    DaysToExpiry = 45
-                },
-                Cache = new
-                {
-                    Status = "Healthy",
-                    HitRate = "94%"
-                },
-                ExternalServices = new
-                {
-                    Status = "Healthy",
-                    EmailDelivery = "Operational",
-                    EtaModel = "Operational"
-                },
+                    var drive = new System.IO.DriveInfo(root);
+                    if (drive.IsReady && drive.TotalSize > 0)
+                        diskUsage = (int)Math.Round(100.0 * (drive.TotalSize - drive.AvailableFreeSpace) / drive.TotalSize);
+                }
+            }
+            catch { /* some hosts don't allow reading drive info */ }
+
+            var smtpConfigured = !string.IsNullOrWhiteSpace(config["Smtp:Host"]) && !string.IsNullOrWhiteSpace(config["Smtp:Password"]);
+
+            return Ok(new
+            {
+                Database = new { Status = dbOk ? "Healthy" : "Down", ResponseTime = dbMs, ActiveConnections = (int?)null },
+                ApiServer = new { Status = "Healthy", Uptime = uptime, RequestsPerMinute = (int?)null, ErrorRate = (string?)null },
+                FileStorage = new { Status = diskUsage == null ? "Not monitored" : (diskUsage > 90 ? "Degraded" : "Healthy"), DiskUsage = diskUsage },
+                BackgroundJobs = new { Status = "Not monitored", Pending = (int?)null, Failed = (int?)null, Running = (int?)null },
+                SyncService = new { Status = "Not monitored", OfflineDataQueued = (int?)null, LastSyncBatch = (string?)null },
+                SslCertificates = new { Status = "Not monitored", DaysToExpiry = (int?)null },
+                Cache = new { Status = "Not monitored", HitRate = (string?)null },
+                ExternalServices = new { Status = smtpConfigured ? "Healthy" : "Not configured", EmailDelivery = smtpConfigured ? "Configured" : "NOT CONFIGURED", EtaModel = "Not monitored" },
                 Metrics = new
                 {
-                    ApiRequestsHistory = new[] { 1200, 1300, 1250, 1400, 1450, 1500, 1480, 1550, 1600, 1520, 1450, 1490 },
-                    AvgResponseTime = 45,
-                    ErrorRate = 0.1,
-                    ActiveDbConnections = 120,
-                    DiskUsage = 45,
-                    QueueDepth = 5
+                    ApiRequestsHistory = Array.Empty<int>(),
+                    AvgResponseTime = dbMs,
+                    ErrorRate = (double?)null,
+                    ActiveDbConnections = (int?)null,
+                    DiskUsage = diskUsage,
+                    QueueDepth = (int?)null
                 }
-            };
-            return Ok(health);
+            });
         }
 
         // ==========================================
         // 12. OFFLINE SYNC MONITOR
         // ==========================================
+        // Offline sync records are not stored on the server yet.
         [HttpGet("offline-sync")]
         public IActionResult GetOfflineSyncLogs()
         {
-            var syncData = new
+            return Ok(new
             {
-                Summary = new
-                {
-                    PendingSync = 45,
-                    SyncedLast24h = 1250,
-                    SyncFailures = 12,
-                    DevicesOffline = 8
-                },
-                Logs = new[]
-                {
-                    new {
-                        SyncId = 1,
-                        RecordType = "Trip Status",
-                        Device = "Driver-Phone-01",
-                        DriverName = "John Doe",
-                        Organization = "AJK Transports",
-                        CreatedLocallyAt = DateTime.Now.AddHours(-2).ToString("yyyy-MM-dd HH:mm:ss"),
-                        SyncedAt = (string)null,
-                        Status = "Pending",
-                        ConflictReason = ""
-                    },
-                    new {
-                        SyncId = 2,
-                        RecordType = "Stop Log",
-                        Device = "Driver-Tablet-04",
-                        DriverName = "Ali Khan",
-                        Organization = "City Transit",
-                        CreatedLocallyAt = DateTime.Now.AddHours(-5).ToString("yyyy-MM-dd HH:mm:ss"),
-                        SyncedAt = DateTime.Now.AddHours(-1).ToString("yyyy-MM-dd HH:mm:ss"),
-                        Status = "Synced",
-                        ConflictReason = ""
-                    },
-                    new {
-                        SyncId = 3,
-                        RecordType = "Issue Report",
-                        Device = "Driver-Phone-12",
-                        DriverName = "Hamza Ali",
-                        Organization = "AJK Transports",
-                        CreatedLocallyAt = DateTime.Now.AddHours(-10).ToString("yyyy-MM-dd HH:mm:ss"),
-                        SyncedAt = DateTime.Now.AddHours(-9).ToString("yyyy-MM-dd HH:mm:ss"),
-                        Status = "Failed",
-                        ConflictReason = "Network timeout"
-                    },
-                    new {
-                        SyncId = 4,
-                        RecordType = "Trip Status",
-                        Device = "Driver-Phone-02",
-                        DriverName = "Umer Farooq",
-                        Organization = "City Transit",
-                        CreatedLocallyAt = DateTime.Now.AddHours(-24).ToString("yyyy-MM-dd HH:mm:ss"),
-                        SyncedAt = DateTime.Now.AddHours(-20).ToString("yyyy-MM-dd HH:mm:ss"),
-                        Status = "Conflict",
-                        ConflictReason = "Trip cancelled on server"
-                    }
-                }
-            };
-            return Ok(syncData);
+                Tracked = false,
+                Summary = new { PendingSync = (int?)null, SyncedLast24h = (int?)null, SyncFailures = (int?)null, DevicesOffline = (int?)null },
+                Logs = Array.Empty<object>()
+            });
         }
     }
 }

@@ -177,10 +177,46 @@ export class AdminDashboardComponent implements OnInit {
     private authGuard: AuthGuardService
   ) {}
 
+  bookingDays: { date: string; count: number }[] = [];
+  tripStatusCounts: { status: string; count: number }[] = [];
+  topRoutes: { routeName: string; count: number }[] = [];
+  reportsError = '';
+
+  get bookings7d(): number { return this.bookingDays.slice(-7).reduce((s, d) => s + d.count, 0); }
+  get bookings30d(): number { return this.bookingDays.reduce((s, d) => s + d.count, 0); }
+  get maxBookingDay(): number { return Math.max(1, ...this.bookingDays.map((d) => d.count)); }
+  get maxTripStatus(): number { return Math.max(1, ...this.tripStatusCounts.map((d) => d.count)); }
+  get maxRoute(): number { return Math.max(1, ...this.topRoutes.map((d) => d.count)); }
+
+  /** Bookings per day (last 30 days), trips by status and the top routes, from the API */
+  loadOverviewReports() {
+    this.reportsError = '';
+    this.transportAdminService.getBookingsTimeline().subscribe({
+      next: (rows: any[]) => {
+        const byDay = new Map<string, number>((rows || []).map((r: any) => [r.date, r.totalBookings]));
+        this.bookingDays = Array.from({ length: 30 }, (_, i) => {
+          const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (29 - i));
+          const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          return { date: key, count: byDay.get(key) || 0 };
+        });
+      },
+      error: () => this.reportsError = 'Could not load the reports.'
+    });
+    this.transportAdminService.getTripsByStatus().subscribe({
+      next: (rows: any[]) => this.tripStatusCounts = (rows || []).map((r: any) => ({ status: r.status || 'Unknown', count: r.count })).sort((a, b) => b.count - a.count),
+      error: () => this.reportsError = 'Could not load the reports.'
+    });
+    this.transportAdminService.getPopularRoutes().subscribe({
+      next: (rows: any[]) => this.topRoutes = (rows || []).map((r: any) => ({ routeName: r.routeName, count: r.totalBookings })),
+      error: () => this.reportsError = 'Could not load the reports.'
+    });
+  }
+
   ngOnInit() {
     const user = JSON.parse(localStorage.getItem('user') || '{}');
     this.userName = user.name || 'Admin';
     this.loadDashboardStats();
+    this.loadOverviewReports();
     this.loadRoutes();
     this.loadVehicles();
     this.loadDrivers();
@@ -503,7 +539,7 @@ export class AdminDashboardComponent implements OnInit {
 
   addTiming() {
     if (this.selectedRouteId === 0 || this.selectedVehicleId === 0 || !this.departureTime || !this.arrivalTime) {
-      alert('Please fill all required fields!');
+      alert('Please fill all required fields');
       return;
     }
 
@@ -521,7 +557,7 @@ export class AdminDashboardComponent implements OnInit {
     
     this.timingService.create(payload).subscribe({
       next: (response) => {
-        alert('Schedule added successfully!');
+        alert('Schedule added successfully');
         this.loadTimings();
         this.selectedRouteId = 0;
         this.selectedVehicleId = 0;
@@ -554,7 +590,7 @@ export class AdminDashboardComponent implements OnInit {
     } else if (action === 'generate') {
       if (confirm('Generate trips for the next 7 days based on this schedule?')) {
         this.timingService.generateTrips(timingId, 7).subscribe({
-          next: (res) => alert(res.message || 'Trips generated successfully!'),
+          next: (res) => alert(res.message || 'Trips generated successfully'),
           error: (err) => alert('Error generating trips: ' + (err.error?.message || 'Unknown'))
         });
       }
@@ -601,7 +637,7 @@ export class AdminDashboardComponent implements OnInit {
     });
 
     if (this.fareRouteId === 0 || !this.passengerType || this.fareAmount === 0) {
-      alert('Please fill all fields!');
+      alert('Please fill all fields');
       return;
     }
 
@@ -614,7 +650,7 @@ export class AdminDashboardComponent implements OnInit {
     this.fareService.create(fare).subscribe({
       next: () => {
         console.log('Fare added successfully');
-        alert('Fare added successfully!');
+        alert('Fare added successfully');
         this.loadFares();
         this.fareRouteId = 0;
         this.fareAmount = 0;
@@ -622,7 +658,7 @@ export class AdminDashboardComponent implements OnInit {
       },
       error: (err) => {
         console.error('Error adding fare:', err);
-        alert('Failed to add fare!');
+        alert('Failed to add fare');
       }
     });
   }
@@ -642,7 +678,7 @@ export class AdminDashboardComponent implements OnInit {
 
   addAdvisory() {
     if (!this.advRoad || !this.advReason || !this.advStartedAt) {
-      alert('Fill required advisory fields!');
+      alert('Fill required advisory fields');
       return;
     }
     const payload = {
@@ -654,7 +690,7 @@ export class AdminDashboardComponent implements OnInit {
       source: this.advSource
     };
     this.advisoryService.create(payload).subscribe(() => {
-      alert('Advisory published!');
+      alert('Advisory published');
       this.loadAdvisories();
       this.advRoad = '';
       this.advReason = 'landslide';
@@ -712,7 +748,7 @@ export class AdminDashboardComponent implements OnInit {
       if (Object.keys(payload).length > 0) {
         this.tripService.reassign(tripId, payload).subscribe({
           next: () => {
-            alert('Reassigned successfully!');
+            alert('Reassigned successfully');
             this.loadTrips();
           },
           error: (err) => alert('Reassignment failed: ' + err.error?.message)
@@ -725,7 +761,7 @@ export class AdminDashboardComponent implements OnInit {
 
   addTrip() {
     if (!this.tripRouteId || !this.tripDate || !this.tripDeparture) {
-      alert('Fill all required fields!');
+      alert('Fill all required fields');
       return;
     }
     const trip = {
@@ -739,7 +775,7 @@ export class AdminDashboardComponent implements OnInit {
     };
     this.tripService.create(trip).subscribe({
       next: () => {
-        alert('Trip added successfully!');
+        alert('Trip added successfully');
         this.loadTrips();
         this.tripRouteId = 0;
         this.tripDriverId = 0;
@@ -844,7 +880,7 @@ export class AdminDashboardComponent implements OnInit {
             error: (err) => alert('Failed to resolve: ' + err.error?.message)
         });
       } else {
-        alert('Resolution note is required!');
+        alert('Resolution note is required');
       }
     } else if (action === 'in_progress') {
         this.complaintService.resolve(id, { status: 'In progress', resolutionNote: '' }).subscribe({
@@ -1002,7 +1038,7 @@ export class AdminDashboardComponent implements OnInit {
     };
 
     this.orgService.updateProfile(dto).subscribe({
-        next: () => alert('Organization profile updated!'),
+        next: () => alert('Organization profile updated'),
         error: (err) => alert('Failed to update: ' + err.message)
     });
   }
@@ -1017,7 +1053,7 @@ export class AdminDashboardComponent implements OnInit {
     if (subdomain || status) {
         this.orgService.updateSuperAdminFields({ subdomain, status }).subscribe({
             next: (data) => {
-                alert('Super Admin fields updated!');
+                alert('Super Admin fields updated');
                 this.orgProfile = data;
             },
             error: (err) => alert('Failed: ' + (err.error?.message || err.message))
@@ -1040,7 +1076,7 @@ export class AdminDashboardComponent implements OnInit {
   updateMyProfile() {
     if (!this.myProfile) return;
     this.profileService.updateProfile(this.myProfile).subscribe({
-        next: () => alert('Profile updated!'),
+        next: () => alert('Profile updated'),
         error: (err) => alert('Failed to update profile: ' + err.message)
     });
   }
@@ -1050,7 +1086,7 @@ export class AdminDashboardComponent implements OnInit {
     const newPassword = prompt('Enter New Password:');
     if (oldPassword && newPassword) {
         this.profileService.changePassword({ oldPassword, newPassword }).subscribe({
-            next: () => alert('Password changed successfully!'),
+            next: () => alert('Password changed successfully'),
             error: (err) => alert('Failed to change password: ' + (err.error?.message || err.message))
         });
     }
@@ -1116,7 +1152,7 @@ export class AdminDashboardComponent implements OnInit {
         fileUrl: 'https://example.com/doc.pdf'
       }).subscribe({
         next: () => {
-          alert('Document uploaded/replaced successfully!');
+          alert('Document uploaded/replaced successfully');
           this.loadComplianceDashboard();
         },
         error: (err) => alert('Failed: ' + err.message)

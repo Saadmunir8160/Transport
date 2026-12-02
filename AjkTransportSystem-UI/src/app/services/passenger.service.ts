@@ -42,6 +42,14 @@ export class PassengerService {
     return this.http.get(`${this.apiUrl}/bookings/${bookingId}/ticket`, { headers: this.getHeaders() });
   }
 
+  getMyComplaints(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/complaints`, { headers: this.getHeaders() });
+  }
+
+  createComplaint(payload: { category: string; description: string; bookingId?: number }): Observable<any> {
+    return this.http.post(`${this.apiUrl}/complaints`, payload, { headers: this.getHeaders() });
+  }
+
   cancelTrip(bookingId: number): Observable<any> {
     return this.http.delete(`${this.apiUrl}/bookings/${bookingId}`, { headers: this.getHeaders() });
   }

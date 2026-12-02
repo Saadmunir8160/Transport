@@ -25,7 +25,7 @@
   --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
   --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.03);
   
-  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
@@ -99,7 +99,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #38BDF8 !important;
+  color: #5EEAD4 !important;
   flex-shrink: 0;
   border: 1px solid #233557;
 }
@@ -111,7 +111,7 @@ body {
 
 .brand-name {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: #FFFFFF !important;
   line-height: 1.2;
 }
@@ -134,7 +134,7 @@ body {
   gap: 10px;
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(0,0,0,0.02);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .scope-card:hover {
@@ -200,15 +200,15 @@ body {
   background: transparent !important;
   border-radius: 6px;
   font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
   color: #8FA2BF !important;
   margin-top: 14px;
   margin-bottom: 4px;
   padding: 6px 10px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
   gap: 8px;
   flex-shrink: 0;
 }
@@ -275,7 +275,7 @@ body {
   font-size: 13.5px;
   font-weight: 500;
   font-family: inherit;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
   position: relative;
   margin-bottom: 3px;
 }
@@ -314,7 +314,7 @@ body {
   background: #0F172A !important;
   color: #FFFFFF !important;
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(36, 87, 214, 0.35);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 .nav-item.active .nav-icon {
   color: #FFFFFF !important;
@@ -392,9 +392,9 @@ body {
   height: 24px;
   border-radius: 50%;
   background: #1E293B !important;
-  color: #38BDF8 !important;
+  color: #5EEAD4 !important;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -410,9 +410,9 @@ body {
 
 .profile-name {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   color: #F1F5F9 !important;
-  letter-spacing: 0.3px;
+  letter-spacing: normal;
 }
 
 .profile-email {
@@ -432,7 +432,7 @@ body {
   padding: 6px;
   border-radius: 6px;
   background: rgba(239, 68, 68, 0.1) !important;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 .profile-card:hover .logout-icon-btn {
   color: #F87171 !important;
@@ -448,7 +448,7 @@ body {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
 }
 
 .top-bar {
@@ -494,7 +494,7 @@ body {
 .top-bar h1 {
   font-family: 'Outfit', sans-serif;
   font-size: 1.4rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
   margin: 0;
 }
@@ -503,12 +503,12 @@ body {
   background: var(--primary-light);
   color: var(--primary);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 3px 10px;
   border-radius: var(--radius-full);
   border: 1px solid rgba(13, 118, 110, 0.2);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .user-section {
@@ -544,9 +544,9 @@ body {
   align-items: center;
   justify-content: center;
   color: white;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.95rem;
-  box-shadow: 0 2px 5px rgba(13, 118, 110, 0.2);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .logout-btn {
@@ -614,8 +614,8 @@ body {
   border-radius: var(--radius-full);
   font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .badge.live { background: #0F172A; color: #FFFFFF; }
@@ -679,7 +679,7 @@ body {
 
 .trip-route {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
   margin-bottom: 1.5rem;
 }
@@ -854,7 +854,7 @@ body {
 
 .trip-time-block .time {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
 }
 
@@ -916,7 +916,7 @@ body {
 
 .trip-action-block .fare {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
   margin-bottom: 1rem;
 }
@@ -947,7 +947,7 @@ body {
 
 .fare-row.grand-total {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
 }
 
@@ -1008,7 +1008,7 @@ body {
   justify-content: center;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
   border: 2px solid transparent;
 }
 
@@ -1108,7 +1108,7 @@ body {
 }
 .stat-icon.blue {
   background: rgba(59, 130, 246, 0.1);
-  color: #3b82f6;
+  color: #0F766E;
 }
 .stat-icon.orange {
   background: rgba(245, 158, 11, 0.1);
@@ -1119,7 +1119,7 @@ body {
   font-size: 2rem;
   margin: 0;
   color: var(--text-main);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .stat-info p {
@@ -1443,7 +1443,7 @@ body {
 }
 
 .stop-time {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
   font-size: 1.1rem;
 }
@@ -1485,7 +1485,7 @@ body {
 
 .fare-row.grand-total {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
   margin-top: 1rem;
 }
@@ -1556,11 +1556,11 @@ body {
   background: #cbd5e1;
   color: #475569;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.5rem 1rem;
   border-radius: var(--radius-sm);
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .seats-area {
@@ -1593,7 +1593,7 @@ body {
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   user-select: none;
   box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
@@ -1643,7 +1643,7 @@ body {
   border: 2px solid var(--primary-hover);
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .aisle {
@@ -1711,7 +1711,7 @@ body {
   align-items: center;
   margin: 2rem 0;
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
 }
 
@@ -1798,7 +1798,7 @@ body {
 .home-input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
 }
 
 .payment-options {
@@ -1827,7 +1827,7 @@ body {
 .payment-radio.selected {
   border-color: var(--primary);
   background: #f8fafc;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.05);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .radio-circle {
@@ -1872,7 +1872,7 @@ body {
   background: #fef3c7;
   color: #d97706;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-full);
 }
@@ -1970,7 +1970,7 @@ body {
 .success-header h2 {
   font-family: 'Outfit', sans-serif;
   font-size: 1.45rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   margin: 0 0 0.25rem 0;
   letter-spacing: -0.3px;
@@ -2010,7 +2010,7 @@ body {
   font-family: 'Courier New', Courier, monospace;
   opacity: 0.9;
   margin-bottom: 0.75rem;
-  letter-spacing: 0.5px;
+  letter-spacing: normal;
 }
 
 .ticket-ids .booking-id, .ticket-ids .ticket-code {
@@ -2022,7 +2022,7 @@ body {
   font-family: 'Outfit', sans-serif;
   font-size: 1.25rem;
   margin: 0 0 0.65rem 0;
-  font-weight: 800;
+  font-weight: 600;
   color: #FFFFFF;
   letter-spacing: -0.2px;
 }
@@ -2100,13 +2100,13 @@ body {
 .t-item .label {
   font-size: 0.68rem;
   color: #94A3B8;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 600;
 }
 
 .t-item .value {
-  font-weight: 700;
+  font-weight: 600;
   color: #1E293B;
   font-size: 0.84rem;
   line-height: 1.2;
@@ -2115,12 +2115,12 @@ body {
 .seats-val {
   color: #1E293B !important;
   font-size: 0.85rem !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
 }
 
 .payment-val {
   color: #0F172A !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
 }
 
 .qr-section {
@@ -2183,13 +2183,13 @@ body {
   justify-content: center;
   padding: 0 0.5rem;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   border-radius: 8px;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   white-space: nowrap;
   text-align: center;
 }
@@ -2218,12 +2218,12 @@ body {
 
 .primary-actions .btn-all-bookings {
   background: #0F172A;
-  border: 1px solid #2457D6;
+  border: 1px solid #0F766E;
   color: #ffffff;
 }
 
 .primary-actions .btn-all-bookings:hover {
-  background: #1D4ED8;
+  background: #0F766E;
 }
 
 .secondary-actions {
@@ -2245,7 +2245,7 @@ body {
   font-weight: 600;
   color: #475569;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2340,16 +2340,16 @@ body {
   color: var(--text-muted);
   font-size: 0.9rem;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: normal;
 }
 
 .bc-status {
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-full);
   font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .bc-status.upcoming { background: #0F172A; color: #FFFFFF; }
@@ -2460,7 +2460,7 @@ body {
 .bc-detail-item.amount span:last-child {
   color: #0F172A !important;
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .bc-footer {
@@ -2546,7 +2546,7 @@ body {
 
 .cmp-title {
   font-size: 1.45rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   margin: 0 0 0.25rem 0;
   font-family: 'Outfit', sans-serif;
@@ -2574,7 +2574,7 @@ body {
 
 .cmp-stats-pill strong {
   color: #0F172A;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .cmp-stat-badge-total {
@@ -2640,7 +2640,7 @@ body {
 .my-complaints-header h3 {
   margin: 0 0 0.25rem 0;
   font-size: 1.1rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   font-family: 'Outfit', sans-serif;
 }
@@ -2660,7 +2660,7 @@ body {
 .submit-card-header h3 {
   margin: 0 0 0.25rem 0;
   font-size: 1.1rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   font-family: 'Outfit', sans-serif;
 }
@@ -2680,7 +2680,7 @@ body {
 
 .cmp-form-group label {
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #334155;
 }
 
@@ -2692,7 +2692,7 @@ body {
   font-size: 0.85rem;
   color: #1E293B;
   background: #FFFFFF;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   outline: none;
   font-family: inherit;
 }
@@ -2748,9 +2748,9 @@ body {
   padding: 0.75rem 1rem;
   border-radius: 8px;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
@@ -2770,7 +2770,7 @@ body {
 .my-complaints-header h3 {
   margin: 0 0 0.2rem 0;
   font-size: 1.1rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   font-family: 'Outfit', sans-serif;
 }
@@ -2797,7 +2797,7 @@ body {
 .cmp-empty-state h4 {
   margin: 0 0 0.25rem 0;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
 }
 
@@ -2819,7 +2819,7 @@ body {
   padding: 1.25rem 1.4rem;
   border: 1px solid #E2E8F0;
   box-shadow: 0 2px 8px rgba(0,0,0,0.02);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .complaint-card:hover {
@@ -2840,7 +2840,7 @@ body {
 }
 
 .c-id {
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   font-size: 0.95rem;
   font-family: monospace;
@@ -2849,18 +2849,18 @@ body {
 .c-category {
   color: #64748B;
   font-size: 0.72rem;
-  text-transform: uppercase;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: normal;
 }
 
 .c-status {
   padding: 0.2rem 0.65rem;
   border-radius: 9999px;
   font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .status-resolved {
@@ -2898,11 +2898,11 @@ body {
 
 .ar-title {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
   margin-bottom: 0.35rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .ar-text {
@@ -2950,7 +2950,7 @@ body {
 
 .seat-map-card h3, .seat-summary-card h3 {
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-main);
   margin: 0 0 0.5rem 0;
 }
@@ -2980,7 +2980,7 @@ body {
 .steering-wheel {
   background: #CBD5E1;
   color: #475569;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.75rem;
   padding: 0.5rem 1rem;
   border-radius: 12px;
@@ -3011,10 +3011,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   user-select: none;
 }
 
@@ -3060,7 +3060,7 @@ body {
   background: var(--primary);
   border: 2px solid var(--primary);
   color: white;
-  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   transform: translateY(-2px);
 }
 
@@ -3095,7 +3095,7 @@ body {
 
 .selected-seats-list h4 {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
   margin-bottom: 1rem;
 }
@@ -3103,7 +3103,7 @@ body {
 .empty-seats-msg {
   color: #94A3B8;
   font-size: 0.9rem;
-  font-style: italic;
+  font-style: normal;
   margin-bottom: 1rem;
 }
 
@@ -3120,7 +3120,7 @@ body {
   flex-direction: column;
 }
 .seat-id {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-main);
 }
 .seat-type {
@@ -3144,26 +3144,26 @@ body {
    ========================================================================== */
 @keyframes sosPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
     transform: scale(1);
   }
   50% {
-    box-shadow: 0 0 0 15px rgba(220, 38, 38, 0);
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
     transform: scale(1.04);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
     transform: scale(1);
   }
 }
 
 .emergency-sos-btn:hover {
   transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 12px 30px rgba(220, 38, 38, 0.6) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .action-chip {
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .action-chip:hover {
@@ -3277,15 +3277,15 @@ body {
 
 .upcoming-title {
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0;
 }
 
 .p-status-pill {
   font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: normal;
   padding: 4px 10px;
   border-radius: 20px;
 }
@@ -3301,7 +3301,7 @@ body {
 
 .trip-route-name {
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0 0 20px 0;
 }
@@ -3334,7 +3334,7 @@ body {
 
 .metric-value {
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
 }
 
@@ -3352,7 +3352,7 @@ body {
   font-weight: 600;
   color: #334155;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .p-btn-view-ticket:hover {
@@ -3370,7 +3370,7 @@ body {
   color: #FFFFFF;
   cursor: pointer;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .p-btn-track-bus:hover {
@@ -3388,7 +3388,7 @@ body {
 
 .quick-search-title {
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0 0 16px 0;
 }
@@ -3459,7 +3459,7 @@ body {
   cursor: pointer;
   white-space: nowrap;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .p-btn-search-trips:hover {
@@ -3473,7 +3473,7 @@ body {
 
 .recent-heading {
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0 0 16px 0;
 }
@@ -3499,7 +3499,7 @@ body {
   align-items: center;
   gap: 12px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   box-shadow: 0 1px 2px rgba(0,0,0,0.03);
 }
 
@@ -3528,7 +3528,7 @@ body {
 
 .recent-route-title {
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0;
 }
@@ -3560,16 +3560,16 @@ body {
   color: #FFFFFF;
   border: none;
   border-radius: 50%; /* Circular button for icon only */
-  box-shadow: 0 4px 14px rgba(185, 28, 28, 0.45);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   padding: 0;
 }
 
 .p-sos-action-btn:hover {
   background: #991b1b;
   transform: scale(1.08);
-  box-shadow: 0 6px 18px rgba(185, 28, 28, 0.6);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .sos-siren-icon {
@@ -3647,7 +3647,7 @@ body {
 
 .p-stat-num {
   font-size: 1.05rem; /* Reduced from 1.25rem */
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0;
   line-height: 1.15;
@@ -3675,17 +3675,17 @@ body {
 
 .p-search-title {
   font-size: 0.9375rem; /* Reduced from 1.05rem */
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0 0 2px 0;
 }
 
 .p-badge-ai {
   font-size: 0.5625rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #64748B;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .p-search-grid {
@@ -3744,7 +3744,7 @@ body {
   font-size: 0.75rem; /* Reduced font size */
   color: #182230;
   outline: none;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   box-sizing: border-box;
 }
 
@@ -3847,11 +3847,11 @@ body {
   border: none;
   border-radius: 6px;
   font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: normal;
   cursor: pointer;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3904,7 +3904,7 @@ body {
   color: #182230;
   cursor: pointer;
   outline: none;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
@@ -3914,7 +3914,7 @@ body {
 
 .sort-custom-select:focus {
   border-color: #0F172A;
-  box-shadow: 0 0 0 3px rgba(36, 87, 214, 0.12);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
 }
 
 .dropdown-chevron {
@@ -3990,7 +3990,7 @@ body {
 
 .td-ai-heading {
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #FFFFFF;
   margin: 0;
 }
@@ -4009,8 +4009,8 @@ body {
   border-radius: 20px;
   padding: 3px 12px;
   font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: normal;
 }
 
 .td-ai-content-row {
@@ -4065,13 +4065,13 @@ body {
 .td-eta-label {
   font-size: 0.625rem;
   color: #94A3B8;
-  letter-spacing: 0.05em;
+  letter-spacing: normal;
   font-weight: 600;
 }
 
 .td-eta-time {
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #FBBF24; /* Warm yellow ETA */
   line-height: 1.2;
   margin: 2px 0;
@@ -4106,7 +4106,7 @@ body {
 
 .td-route-title {
   font-size: 1.125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0 0 6px 0;
 }
@@ -4122,10 +4122,10 @@ body {
   background: #F1F5F9;
   color: #0F172A;
   font-size: 0.625rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 3px 8px;
   border-radius: 4px;
-  letter-spacing: 0.04em;
+  letter-spacing: normal;
 }
 
 .td-ai-pred-text {
@@ -4177,7 +4177,7 @@ body {
 
 .td-stop-time {
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
 }
 
@@ -4253,7 +4253,7 @@ details[open] .td-summary-link .td-arrow {
 
 .td-fare-title {
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0;
 }
@@ -4299,13 +4299,13 @@ details[open] .td-summary-link .td-arrow {
 
 .td-total-label {
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
 }
 
 .td-total-amount {
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #182230;
 }
 
@@ -4319,10 +4319,10 @@ details[open] .td-summary-link .td-arrow {
   border: none;
   border-radius: 8px;
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(29, 99, 216, 0.25);
-  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .td-btn-select-seats:hover {
@@ -4357,7 +4357,7 @@ details[open] .td-summary-link .td-arrow {
   border-radius: 12px;
   display: flex;
   flex-direction: column;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .td-kpi-box:hover {
@@ -4378,15 +4378,15 @@ details[open] .td-summary-link .td-arrow {
 
 .td-kpi-tag {
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #64748B;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  text-transform: none;
+  letter-spacing: normal;
 }
 
 .td-kpi-main {
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
   margin: 0 0 6px 0;
 }
@@ -4460,7 +4460,7 @@ details[open] .td-summary-link .td-arrow {
 .tk-brand-title {
   margin: 0;
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #FFFFFF;
   letter-spacing: -0.01em;
 }
@@ -4497,7 +4497,7 @@ details[open] .td-summary-link .td-arrow {
   align-items: center;
   justify-content: center;
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #94A3B8;
 }
 
@@ -4541,7 +4541,7 @@ details[open] .td-summary-link .td-arrow {
 .tk-mid-title {
   margin: 0;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
 }
 
@@ -4589,7 +4589,7 @@ details[open] .td-summary-link .td-arrow {
 .tk-summary-title {
   margin: 0;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
 }
 
@@ -4617,7 +4617,7 @@ details[open] .td-summary-link .td-arrow {
 
 .tk-m-val {
   color: #0F172A;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .tk-selected-area {
@@ -4629,7 +4629,7 @@ details[open] .td-summary-link .td-arrow {
 
 .tk-seats-count {
   font-size: 0.775rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
   margin-bottom: 6px;
 }
@@ -4674,13 +4674,13 @@ details[open] .td-summary-link .td-arrow {
 
 .tk-total-txt {
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
 }
 
 .tk-total-price {
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
 }
 
@@ -4689,10 +4689,10 @@ details[open] .td-summary-link .td-arrow {
   padding: 12px 16px;
   border-radius: 8px;
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   border: none;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   margin-bottom: 8px;
 }
 
@@ -4719,8 +4719,8 @@ details[open] .td-summary-link .td-arrow {
   background: #E2E8F0;
   color: #475569;
   font-size: 0.625rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  font-weight: 600;
+  letter-spacing: normal;
   padding: 4px 10px;
   border-radius: 6px;
 }
@@ -4752,9 +4752,9 @@ details[open] .td-summary-link .td-arrow {
   align-items: center;
   justify-content: center;
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
   user-select: none;
   box-sizing: border-box;
 }
@@ -4829,7 +4829,7 @@ details[open] .td-summary-link .td-arrow {
   align-items: center;
   justify-content: center;
   font-size: 0.5625rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .ind-available {
@@ -4861,7 +4861,7 @@ details[open] .td-summary-link .td-arrow {
 
 .ss-summary-title {
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0 0 14px 0;
 }
@@ -4902,7 +4902,7 @@ details[open] .td-summary-link .td-arrow {
 
 .ss-selected-heading {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #4A5568;
   margin: 0 0 8px 0;
 }
@@ -4932,7 +4932,7 @@ details[open] .td-summary-link .td-arrow {
 
 .seat-title {
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
 }
 
@@ -4943,7 +4943,7 @@ details[open] .td-summary-link .td-arrow {
 
 .seat-fare-val {
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
 }
 
@@ -4960,13 +4960,13 @@ details[open] .td-summary-link .td-arrow {
 
 .total-title {
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
 }
 
 .total-val {
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #182230;
 }
 
@@ -4976,17 +4976,17 @@ details[open] .td-summary-link .td-arrow {
   padding: 12px 16px;
   border-radius: 8px;
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   border: none;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   margin-bottom: 8px;
 }
 
 .btn-ready {
   background: #0F172A;
   color: #FFFFFF;
-  box-shadow: 0 2px 6px rgba(29, 99, 216, 0.25);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .btn-ready:hover {
@@ -5050,7 +5050,7 @@ details[open] .td-summary-link .td-arrow {
   background: #0F172A;
   color: #FFFFFF;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   border-radius: 50%;
 }
 
@@ -5100,7 +5100,7 @@ details[open] .td-summary-link .td-arrow {
 
 .co-card-title {
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0;
 }
@@ -5149,7 +5149,7 @@ details[open] .td-summary-link .td-arrow {
   color: #182230;
   outline: none;
   box-sizing: border-box;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .co-input:focus {
@@ -5173,7 +5173,7 @@ details[open] .td-summary-link .td-arrow {
   border: 1px solid #CBD5E1;
   border-radius: 10px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   user-select: none;
 }
 
@@ -5234,7 +5234,7 @@ details[open] .td-summary-link .td-arrow {
 
 .co-pay-title {
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
 }
 
@@ -5246,7 +5246,7 @@ details[open] .td-summary-link .td-arrow {
 /* Fee Badges - Pure Monochrome */
 .co-fee-badge {
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 3px 8px;
   border-radius: 4px;
 }
@@ -5277,7 +5277,7 @@ details[open] .td-summary-link .td-arrow {
 
 .co-order-heading {
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0 0 10px 0;
 }
@@ -5288,7 +5288,7 @@ details[open] .td-summary-link .td-arrow {
 
 .co-route-cities {
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
   margin: 0 0 4px 0;
 }
@@ -5334,13 +5334,13 @@ details[open] .td-summary-link .td-arrow {
 
 .co-total-label {
   font-size: 0.9375rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #182230;
 }
 
 .co-total-val {
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #182230;
 }
 
@@ -5353,18 +5353,18 @@ details[open] .td-summary-link .td-arrow {
   border: none;
   border-radius: 8px;
   font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 600;
+  letter-spacing: normal;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(29, 99, 216, 0.25);
-  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   margin-bottom: 10px;
 }
 
 .co-pay-btn:hover {
   opacity: 0.95;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(29, 99, 216, 0.35);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .co-secure-footer {
@@ -5432,7 +5432,7 @@ details[open] .td-summary-link .td-arrow {
 .invoice-brand h3 {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   font-family: 'Outfit', sans-serif;
 }
@@ -5470,7 +5470,7 @@ details[open] .td-summary-link .td-arrow {
 .inv-chip {
   font-family: 'Courier New', Courier, monospace;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #334155;
   background: #FFFFFF;
   padding: 0.2rem 0.5rem;
@@ -5480,10 +5480,10 @@ details[open] .td-summary-link .td-arrow {
 
 .inv-status-chip {
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.25rem 0.65rem;
   border-radius: 12px;
-  letter-spacing: 0.5px;
+  letter-spacing: normal;
 }
 
 .inv-status-chip.completed {
@@ -5517,15 +5517,15 @@ details[open] .td-summary-link .td-arrow {
 
 .inv-lbl {
   font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  text-transform: none;
+  letter-spacing: normal;
   color: #94A3B8;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .inv-val {
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #1E293B;
 }
 
@@ -5593,7 +5593,7 @@ details[open] .td-summary-link .td-arrow {
 .cancel-top-header h2 {
   font-family: 'Outfit', sans-serif;
   font-size: 1.65rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   margin: 0 0 0.25rem 0;
   letter-spacing: -0.3px;
@@ -5652,7 +5652,7 @@ details[open] .td-summary-link .td-arrow {
 .cancel-card-banner h3 {
   margin: 0 0 0.35rem 0;
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   font-family: 'Outfit', sans-serif;
 }
@@ -5672,7 +5672,7 @@ details[open] .td-summary-link .td-arrow {
 .cancel-card-body h4 {
   margin: 0 0 1rem 0;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
   font-family: 'Outfit', sans-serif;
 }
@@ -5695,14 +5695,14 @@ details[open] .td-summary-link .td-arrow {
 
 .cancel-details-box .c-label {
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #94A3B8;
-  letter-spacing: 0.5px;
+  letter-spacing: normal;
 }
 
 .cancel-details-box .c-val {
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #1E293B;
 }
 
@@ -5719,7 +5719,7 @@ details[open] .td-summary-link .td-arrow {
 .cancel-sidebar-card h4 {
   margin: 0 0 1rem 0;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
   text-align: center;
   font-family: 'Outfit', sans-serif;
@@ -5737,15 +5737,15 @@ details[open] .td-summary-link .td-arrow {
 .refund-highlight-box .rh-title {
   display: block;
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #64748B;
-  letter-spacing: 0.5px;
+  letter-spacing: normal;
   margin-bottom: 0.35rem;
 }
 
 .refund-highlight-box .rh-amount {
   font-size: 1.85rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   margin-bottom: 0.5rem;
   line-height: 1.1;
@@ -5784,10 +5784,10 @@ details[open] .td-summary-link .td-arrow {
   border: none;
   padding: 0.75rem 1rem;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .btn-confirm-cancel:hover {
@@ -5804,7 +5804,7 @@ details[open] .td-summary-link .td-arrow {
   font-weight: 600;
   border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .btn-keep-booking:hover {
@@ -5834,13 +5834,13 @@ details[open] .td-summary-link .td-arrow {
   justify-content: center;
   font-size: 1.75rem;
   margin-bottom: 1rem;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .cancel-success-box h2 {
   font-family: 'Outfit', sans-serif;
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   margin: 0 0 0.5rem 0;
 }
@@ -5864,14 +5864,14 @@ details[open] .td-summary-link .td-arrow {
 .refund-summary-box .rs-title {
   display: block;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #334155;
   margin-bottom: 0.25rem;
 }
 
 .refund-summary-box .rs-amount {
   font-size: 1.4rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #10B981;
 }
 
@@ -5918,7 +5918,7 @@ details[open] .td-summary-link .td-arrow {
 .track-title-wrap h2 {
   font-family: 'Outfit', sans-serif;
   font-size: 1.65rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   margin: 0 0 0.25rem 0;
   letter-spacing: -0.3px;
@@ -5943,7 +5943,7 @@ details[open] .td-summary-link .td-arrow {
   padding: 0.35rem 0.85rem;
   border-radius: 20px;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #166534;
 }
 
@@ -5952,7 +5952,7 @@ details[open] .td-summary-link .td-arrow {
   height: 8px;
   background: #10B981;
   border-radius: 50%;
-  box-shadow: 0 0 8px #10B981;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   animation: pulseDot 1.5s infinite;
 }
 
@@ -5990,7 +5990,7 @@ details[open] .td-summary-link .td-arrow {
 .advisory-text h4 {
   margin: 0 0 0.2rem 0;
   font-size: 0.84rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #92400E;
 }
 
@@ -6052,7 +6052,7 @@ details[open] .td-summary-link .td-arrow {
   align-items: center;
   gap: 5px;
   color: #34D399;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .tele-pulse {
@@ -6138,9 +6138,9 @@ details[open] .td-summary-link .td-arrow {
 
 .sc-title {
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #64748B;
-  letter-spacing: 0.5px;
+  letter-spacing: normal;
 }
 
 .sc-delay-badge {
@@ -6149,7 +6149,7 @@ details[open] .td-summary-link .td-arrow {
   padding: 0.2rem 0.55rem;
   border-radius: 10px;
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .sc-loc-lbl {
@@ -6160,7 +6160,7 @@ details[open] .td-summary-link .td-arrow {
 
 .sc-loc-name {
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   margin-bottom: 0.85rem;
   line-height: 1.25;
@@ -6182,7 +6182,7 @@ details[open] .td-summary-link .td-arrow {
 .timeline-card h4 {
   margin: 0 0 1rem 0;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
   font-family: 'Outfit', sans-serif;
 }
@@ -6224,12 +6224,12 @@ details[open] .td-summary-link .td-arrow {
 
 .ttl-item.passed .ttl-dot {
   background: #0F172A;
-  box-shadow: 0 0 0 1px #2457D6;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
 }
 
 .ttl-item.active .ttl-dot {
   background: #10B981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
 }
 
 .ttl-content {
@@ -6240,7 +6240,7 @@ details[open] .td-summary-link .td-arrow {
 
 .ttl-stop {
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #1E293B;
 }
 
@@ -6256,7 +6256,7 @@ details[open] .td-summary-link .td-arrow {
 
 .active-time {
   color: #059669 !important;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Mountain Weather & Landslide Watch Redesign - Modern Light Theme */
@@ -6285,7 +6285,7 @@ details[open] .td-summary-link .td-arrow {
 .w-title-wrap h2 {
   font-family: 'Outfit', sans-serif;
   font-size: 1.55rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   margin: 0 0 0.2rem 0;
   letter-spacing: -0.3px;
@@ -6313,7 +6313,7 @@ details[open] .td-summary-link .td-arrow {
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   box-shadow: 0 1px 2px rgba(0,0,0,0.02);
 }
 
@@ -6327,7 +6327,7 @@ details[open] .td-summary-link .td-arrow {
   background: #0F172A;
   border-color: #0F172A;
   color: #FFFFFF;
-  box-shadow: 0 2px 6px rgba(36, 87, 214, 0.25);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
 .weather-main-card {
@@ -6350,16 +6350,16 @@ details[open] .td-summary-link .td-arrow {
 
 .wmc-subtitle {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #94A3B8;
-  letter-spacing: 0.5px;
+  letter-spacing: normal;
   display: block;
 }
 
 .wmc-title {
   font-family: 'Outfit', sans-serif;
   font-size: 1.85rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   margin: 0.25rem 0 0.5rem 0;
   letter-spacing: -0.3px;
@@ -6373,7 +6373,7 @@ details[open] .td-summary-link .td-arrow {
 
 .wmc-temp {
   font-size: 1.6rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   letter-spacing: -0.5px;
 }
@@ -6384,14 +6384,14 @@ details[open] .td-summary-link .td-arrow {
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   border: 1px solid #CBD5E1;
 }
 
 .wmc-status-badge {
   padding: 0.45rem 1rem;
   border-radius: 20px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.8rem;
   display: inline-flex;
   align-items: center;
@@ -6438,14 +6438,14 @@ details[open] .td-summary-link .td-arrow {
 
 .m-lbl {
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #64748B;
-  letter-spacing: 0.5px;
+  letter-spacing: normal;
 }
 
 .m-val {
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -6514,15 +6514,15 @@ details[open] .td-summary-link .td-arrow {
   align-items: center;
   justify-content: center;
   font-size: 1.6rem;
-  font-weight: 800;
-  box-shadow: 0 4px 12px rgba(36, 87, 214, 0.25);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   flex-shrink: 0;
 }
 
 .ptb-details h2 {
   font-family: 'Outfit', sans-serif;
   font-size: 1.45rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   margin: 0 0 0.25rem 0;
   letter-spacing: -0.3px;
@@ -6543,10 +6543,10 @@ details[open] .td-summary-link .td-arrow {
 
 .ptb-badge {
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 0.2rem 0.55rem;
   border-radius: 6px;
-  letter-spacing: 0.5px;
+  letter-spacing: normal;
 }
 
 .ptb-badge.role {
@@ -6576,7 +6576,7 @@ details[open] .td-summary-link .td-arrow {
 
 .psi-val {
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   line-height: 1.2;
 }
@@ -6585,7 +6585,7 @@ details[open] .td-summary-link .td-arrow {
   font-size: 0.72rem;
   font-weight: 600;
   color: #94A3B8;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .profile-layout-grid {
@@ -6635,7 +6635,7 @@ details[open] .td-summary-link .td-arrow {
 .pcard-title h3 {
   margin: 0 0 0.15rem 0;
   font-size: 0.98rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   font-family: 'Outfit', sans-serif;
 }
@@ -6668,7 +6668,7 @@ details[open] .td-summary-link .td-arrow {
 
 .pform-group label {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #334155;
 }
 
@@ -6684,13 +6684,13 @@ details[open] .td-summary-link .td-arrow {
   font-size: 0.85rem;
   color: #1E293B;
   background: #FFFFFF;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   outline: none;
 }
 
 .pform-input:focus, .pform-select:focus {
   border-color: #0F172A;
-  box-shadow: 0 0 0 3px rgba(36, 87, 214, 0.12);
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
 }
 
 .phone-otp-row {
@@ -6712,10 +6712,10 @@ details[open] .td-summary-link .td-arrow {
   padding: 0.6rem 1rem;
   border-radius: 8px;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .btn-otp-action:hover {
@@ -6744,7 +6744,7 @@ details[open] .td-summary-link .td-arrow {
   padding: 0.6rem 1.4rem;
   border-radius: 8px;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: opacity 0.2s;
 }
@@ -6762,7 +6762,7 @@ details[open] .td-summary-link .td-arrow {
 .pnotif-section h4 {
   margin: 0 0 0.85rem 0;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
 }
 
@@ -6818,7 +6818,7 @@ details[open] .td-summary-link .td-arrow {
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .recent-route-pill:hover {
@@ -6861,7 +6861,7 @@ details[open] .td-summary-link .td-arrow {
   font-weight: 600;
   color: #0F172A;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   white-space: normal;
   text-align: left;
   gap: 0.75rem;
@@ -6922,9 +6922,9 @@ details[open] .td-summary-link .td-arrow {
   padding: 0.65rem 1rem;
   border-radius: 8px;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
 }
 
 .btn-delete-account:hover {
@@ -6940,9 +6940,9 @@ details[open] .td-summary-link .td-arrow {
   padding: 0.65rem 1rem;
   border-radius: 8px;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6975,7 +6975,7 @@ details[open] .td-summary-link .td-arrow {
 .notif-title {
   font-family: 'Outfit', sans-serif;
   font-size: 1.65rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   margin: 0 0 0.25rem 0;
   letter-spacing: -0.3px;
@@ -6988,7 +6988,7 @@ details[open] .td-summary-link .td-arrow {
 }
 
 .unread-highlight {
-  font-weight: 700;
+  font-weight: 600;
   color: #0F172A;
 }
 
@@ -7004,7 +7004,7 @@ details[open] .td-summary-link .td-arrow {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   box-shadow: 0 1px 2px rgba(0,0,0,0.02);
 }
 
@@ -7017,7 +7017,7 @@ details[open] .td-summary-link .td-arrow {
 .check-icon {
   font-size: 0.85rem;
   color: #10B981;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .notif-feed-list {
@@ -7035,7 +7035,7 @@ details[open] .td-summary-link .td-arrow {
   align-items: flex-start;
   gap: 1rem;
   box-shadow: 0 2px 8px rgba(0,0,0,0.02);
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
   position: relative;
 }
 
@@ -7097,7 +7097,7 @@ details[open] .td-summary-link .td-arrow {
   background: #F8FAFC;
   color: #0F172A;
   border: 1px solid #E2E8F0;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .notif-main-content {
@@ -7114,7 +7114,7 @@ details[open] .td-summary-link .td-arrow {
 .notif-item-title {
   margin: 0;
   font-size: 0.92rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #0F172A;
   font-family: 'Outfit', sans-serif;
 }
@@ -7159,14 +7159,14 @@ details[open] .td-summary-link .td-arrow {
   background: #F1F5F9;
   color: #0F172A;
   border: 1px solid #CBD5E1;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .n-chip.advisory {
   background: #F8FAFC;
   color: #334155;
   border: 1px solid #E2E8F0;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .n-chip.info-chip {
@@ -7187,5 +7187,5 @@ details[open] .td-summary-link .td-arrow {
   border-radius: 50%;
   margin-top: 0.35rem;
   flex-shrink: 0;
-  box-shadow: 0 0 6px rgba(36, 87, 214, 0.4);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
