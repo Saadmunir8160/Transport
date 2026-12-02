@@ -105,15 +105,7 @@ export default function DriverProfileScreen() {
             title={t('mode.switchToPassenger')}
             subtitle={toPassenger.blocked ? t('mode.finishTripFirst') : toPassenger.error}
             onPress={toPassenger.busy || toPassenger.blocked ? undefined : toPassenger.run}
-          />
-          {__DEV__ && (
-            <ListRow
-              icon="sliders"
-              title={t('profile.designSystem')}
-              onPress={() => router.push('/design')}
-            />
-          )}
-        </View>
+          />        </View>
 
         <Text variant="overline" color="textMuted">
           {t('profile.language')}

@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Location from 'expo-location';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Button, Icon, Text, radius, spacing, useLocale, useTheme } from '@azadmove/ui';
+import { Backdrop, Button, Icon, Text, radius, spacing, useLocale, useTheme } from '@azadmove/ui';
 import { usePreferences } from '@azadmove/app-core';
 
 /**
@@ -37,6 +37,7 @@ export default function LocationScreen() {
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top + spacing.xxxl, paddingBottom: insets.bottom + spacing.xl }]}>
+      <Backdrop height={520 + insets.top} />
       <View style={styles.body}>
         <View style={[styles.tile, { backgroundColor: colors.accentSoft }]}>
           <Icon name="locate" size={52} color="primary" strokeWidth={1.6} />

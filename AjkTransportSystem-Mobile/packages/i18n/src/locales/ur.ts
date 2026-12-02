@@ -197,7 +197,6 @@ export const ur: Messages = {
     signOutConfirm: 'اس فون پر اے جے کے ٹرانسپورٹ سے سائن آؤٹ کریں؟',
     savedOk: 'محفوظ ہو گیا',
     version: 'ورژن {v}',
-    designSystem: 'ڈیزائن سسٹم',
   },
   mode: {
     chooseTitle: 'آپ اے جے کے ٹرانسپورٹ کیسے استعمال کریں گے؟',

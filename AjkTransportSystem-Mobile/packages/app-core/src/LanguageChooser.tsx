@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Language } from '@azadmove/shared';
-import { Button, ContourField, Emblem, Flag, Icon, PressableScale, Text, radius, spacing, useLocale, useTheme } from '@azadmove/ui';
+import { Button, Backdrop, Emblem, Flag, Icon, PressableScale, Text, radius, spacing, useLocale, useTheme } from '@azadmove/ui';
 import { usePreferences } from './preferences';
 
 const OPTIONS: { lang: Language; label: string; sample: string }[] = [
@@ -18,7 +18,6 @@ export function LanguageChooser({ onContinue }: { onContinue: () => void }) {
   const { deviceLanguage, language, update } = usePreferences();
   const { t, setLang } = useLocale();
   const { colors } = useTheme();
-  const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const [choice, setChoice] = useState<Language>(language ?? deviceLanguage);
 
@@ -29,7 +28,7 @@ export function LanguageChooser({ onContinue }: { onContinue: () => void }) {
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top + spacing.xxxl, paddingBottom: insets.bottom + spacing.xl }]}>
-      <ContourField width={width} height={height} seed={9} />
+      <Backdrop height={520 + insets.top} />
       <View style={styles.body}>
         <View style={{ alignItems: 'center', gap: spacing.md }}>
           <Emblem size={92} />

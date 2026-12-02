@@ -57,8 +57,8 @@ export function Backdrop({ height = 280 }: { height?: number }) {
       <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
         <Defs>
           <LinearGradient id="bd-wash" x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor={colors.background} stopOpacity={night ? 0.55 : 0.5} />
-            <Stop offset="0.5" stopColor={colors.background} stopOpacity={night ? 0.7 : 0.72} />
+            <Stop offset="0" stopColor={colors.background} stopOpacity={night ? 0.45 : 0.3} />
+            <Stop offset="0.55" stopColor={colors.background} stopOpacity={night ? 0.62 : 0.55} />
             <Stop offset="1" stopColor={colors.background} stopOpacity={1} />
           </LinearGradient>
         </Defs>

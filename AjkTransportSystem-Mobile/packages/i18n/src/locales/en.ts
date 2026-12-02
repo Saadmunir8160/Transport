@@ -196,7 +196,6 @@ export const en = {
     signOutConfirm: 'Sign out of AJK Transport on this phone?',
     savedOk: 'Saved',
     version: 'Version {v}',
-    designSystem: 'Design system',
   },
   mode: {
     chooseTitle: 'How will you use AJK Transport?',
