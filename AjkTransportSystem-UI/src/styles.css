@@ -153,8 +153,11 @@ td, .stat-value, .kpi-value, .fare, .amount { font-variant-numeric: tabular-nums
   padding: 0;
 }
 
-html, body {
+html {
   height: 100%;
+}
+body {
+  min-height: 100%;
 }
 
 body {

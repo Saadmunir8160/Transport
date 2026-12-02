@@ -3,11 +3,13 @@
    Ensures 100% responsiveness on Mobile (320px - 768px), Tablet, & Desktop
    ========================================================================== */
 
-/* Fix viewport overflow across entire application */
+/* No sideways scrolling. `clip` (unlike `hidden`) doesn't turn body into a second
+   scroll container, so the page keeps a single scrollbar. */
 html, body {
-  overflow-x: hidden;
-  max-width: 100vw;
   width: 100%;
+}
+body {
+  overflow-x: clip;
 }
 
 /* Fluid Media & Tables */
