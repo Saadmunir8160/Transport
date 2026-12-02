@@ -163,8 +163,8 @@ export const motion = {
 
 /** Font family names as registered by expo-font (keys of fontAssets). */
 export const fontFamily = {
-  // Headings at 600: hierarchy comes from size and colour, not heavy weight.
-  display: 'BricolageGrotesque_600SemiBold',
+  // Headings at 500: hierarchy comes from size and colour, not heavy weight.
+  display: 'BricolageGrotesque_500Medium',
   // Only for the AZAD MOVE wordmark (the logo), never for interface text.
   displayHeavy: 'BricolageGrotesque_800ExtraBold',
   body: 'InstrumentSans_400Regular',

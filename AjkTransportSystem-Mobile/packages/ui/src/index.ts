@@ -25,6 +25,7 @@ export { ContourField, ContourLoader } from './brand/ContourArt';
 export { RiverRoute } from './brand/RiverRoute';
 export { Emblem, Wordmark } from './brand/Emblem';
 export { Landscape } from './brand/Landscape';
+export { Backdrop, generateRidge, seedFrom } from './brand/Backdrop';
 export { VehicleArt, type VehicleKind } from './brand/VehicleArt';
 export { generateContours, ridgePath, seededRandom } from './brand/contours';
 
