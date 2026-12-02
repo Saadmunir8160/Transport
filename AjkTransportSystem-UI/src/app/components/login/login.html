@@ -138,7 +138,7 @@
 
           <div class="form-group">
             <input type="email" [(ngModel)]="regEmail" name="regEmail" placeholder="Email Address (for OTP Code)" class="input-pill" required>
-            <small style="color: #6b7280; margin-left: 0.5rem; font-size: 0.75rem;">Verification code will be sent to this email</small>
+            <small style="color: #5E6B65; margin-left: 0.5rem; font-size: 0.75rem;">Verification code will be sent to this email</small>
           </div>
 
           <div class="form-group">
@@ -192,7 +192,7 @@
       <div *ngIf="step === 'otp'">
         <div style="text-align: center; margin-bottom: 2rem;">
           <h3 style="margin-bottom: 0.5rem;">Verify your email</h3>
-          <p style="color: #6b7280; font-size: 0.9rem;">We sent a 6-digit code to <strong style="color: #111827;">{{ regEmail }}</strong></p>
+          <p style="color: #5E6B65; font-size: 0.9rem;">We sent a 6-digit code to <strong style="color: #14201B;">{{ regEmail }}</strong></p>
         </div>
 
         <form (ngSubmit)="verifyOtp()">
@@ -200,7 +200,7 @@
             <input type="text" [(ngModel)]="otp" name="otp" maxlength="6" placeholder="------" class="input-pill" style="text-align: center; letter-spacing: normal; font-size: 1.25rem;" required autocomplete="one-time-code">
           </div>
 
-          <div style="text-align: center; margin-bottom: 1.5rem; font-weight: 500;" [ngStyle]="{'color': timer < 60 ? '#ef4444' : '#10b981'}">
+          <div style="text-align: center; margin-bottom: 1.5rem; font-weight: 500;" [ngStyle]="{'color': timer < 60 ? '#ef4444' : '#22A06B'}">
             {{ timer > 0 ? formattedTimer : 'Code expired' }}
           </div>
 
@@ -211,7 +211,7 @@
         </form>
 
         <div style="text-align: center; margin-top: 1.5rem;">
-          <button type="button" (click)="step = 'details'" style="background: none; border: none; color: #0F766E; font-size: 0.9rem; cursor: pointer; text-decoration: underline;">
+          <button type="button" (click)="step = 'details'" style="background: none; border: none; color: #17704D; font-size: 0.9rem; cursor: pointer; text-decoration: underline;">
             Edit details
           </button>
         </div>

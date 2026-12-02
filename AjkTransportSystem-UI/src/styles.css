@@ -10,45 +10,45 @@
 
 :root {
   /* Modern Enterprise SaaS Design Tokens - Monochrome Black & White Standard */
-  --primary-blue: #0F172A;
-  --primary: #0F172A;           /* Primary Black */
-  --primary-hover: #1E293B;     /* Dark Charcoal Hover */
-  --primary-active: #000000;    /* Pure Black Active State */
-  --primary-light: #F8FAFC;     /* Off-White Background */
+  --primary-blue: #125C3F;
+  --primary: #125C3F;           /* Primary Black */
+  --primary-hover: #0F4D34;     /* Dark Charcoal Hover */
+  --primary-active: #0F4D34;    /* Pure Black Active State */
+  --primary-light: #F3F8F5;     /* Off-White Background */
   --primary-contrast: #FFFFFF;
 
-  --sidebar-navy: #0F172A;      /* Pure Deep Slate/Black */
-  --navy-dark: #090D16;         /* Deepest Shell */
-  --navy-surface: #1E293B;      /* Elevated Slate */
-  --navy-border: #334155;       /* Slate Border */
+  --sidebar-navy: #125C3F;      /* Pure Deep Slate/Black */
+  --navy-dark: #0E2A20;         /* Deepest Shell */
+  --navy-surface: #0F4D34;      /* Elevated Slate */
+  --navy-border: #C9D6CF;       /* Slate Border */
 
-  --secondary: #0F172A;
-  --secondary-hover: #1E293B;
-  --secondary-light: #F1F5F9;
+  --secondary: #125C3F;
+  --secondary-hover: #0F4D34;
+  --secondary-light: #EAF2EE;
 
-  --accent: #0F766E;            /* River green: primary selection, key figures */
-  --accent-light: #F0FDFA;
-  --accent-ink: #115E59;        /* accent as text on light surfaces */
+  --accent: #17704D;            /* River green: primary selection, key figures */
+  --accent-light: #E2F4EA;
+  --accent-ink: #125C3F;        /* accent as text on light surfaces */
 
   /* Neutrals & Surfaces */
-  --bg-main: #F5F7FB;           /* Main Background */
+  --bg-main: #F3F8F5;           /* Main Background */
   --bg-surface: #FFFFFF;        /* Card Background */
-  --bg-subtle: #F0F3F9;         /* Form Backdrops & Table Headers */
-  --bg-muted: #E7EBF1;
+  --bg-subtle: #F3F8F5;         /* Form Backdrops & Table Headers */
+  --bg-muted: #E2EAE5;
 
   /* Typography Scale */
-  --text-main: #182230;         /* Main Text */
-  --text-body: #182230;         /* Main Text Body */
-  --text-muted: #718096;        /* Secondary Text */
-  --text-subtle: #718096;       /* Secondary Text */
-  --border-color: #E7EBF1;      /* Border */
-  --border-strong: #D3DBE6;     /* Interactive Element Borders */
+  --text-main: #14201B;         /* Main Text */
+  --text-body: #14201B;         /* Main Text Body */
+  --text-muted: #5E6B65;        /* Secondary Text */
+  --text-subtle: #5E6B65;       /* Secondary Text */
+  --border-color: #E2EAE5;      /* Border */
+  --border-strong: #C9D6CF;     /* Interactive Element Borders */
 
   /* Semantic Feedback Tokens */
-  --success: #0F9F6E;           /* Success Green */
-  --success-bg: #EDFBF5;
-  --success-border: #BCF0DA;
-  --success-text: #0B734F;
+  --success: #178A5B;           /* Success Green */
+  --success-bg: #E2F4EA;
+  --success-border: #CDEBDB;
+  --success-text: #17704D;
 
   --warning: #C27A12;           /* Warning Amber */
   --warning-bg: #FEF8E7;
@@ -68,17 +68,17 @@
   --danger-border: #FECACA;
   --danger-text: #991B1B;
 
-  --info: #0F766E;
+  --info: #17704D;
   --info-bg: #F0F9FF;
   --info-border: #BAE6FD;
   --info-text: #075985;
 
   /* Restrained Elevation & Shadows */
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
-  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.09), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  --shadow-xs: 0 1px 2px rgba(15, 45, 32, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 45, 32, 0.06), 0 1px 2px rgba(15, 45, 32, 0.03);
+  --shadow-md: 0 4px 6px -1px rgba(15, 45, 32, 0.07), 0 2px 4px -2px rgba(15, 45, 32, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 45, 32, 0.08), 0 4px 6px -4px rgba(15, 45, 32, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 45, 32, 0.09), 0 8px 10px -6px rgba(15, 45, 32, 0.04);
 
   /* Radius Tokens */
   --radius-xs: 4px;
@@ -271,13 +271,13 @@ input::placeholder, textarea::placeholder {
 }
 
 input:hover, select:hover, textarea:hover {
-  border-color: #0F172A;
+  border-color: #125C3F;
 }
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: #0F172A;
-  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.12);
+  border-color: #125C3F;
+  box-shadow: 0 0 0 2px rgba(15, 45, 32, 0.12);
   background-color: #FFFFFF;
 }
 
@@ -289,13 +289,13 @@ input:disabled, select:disabled, textarea:disabled {
 }
 
 select {
-  accent-color: #0F172A !important;
+  accent-color: #125C3F !important;
   color-scheme: dark !important;
 }
 
 select option {
   background-color: #FFFFFF !important;
-  color: #0F172A !important;
+  color: #14201B !important;
   padding: 8px 12px;
 }
 
@@ -303,15 +303,15 @@ select option:hover,
 select option:focus,
 select option:active,
 select option:checked {
-  background: #0F172A !important;
-  background-color: #0F172A !important;
+  background: #125C3F !important;
+  background-color: #125C3F !important;
   color: #FFFFFF !important;
-  box-shadow: 0 0 10px 100px #0F172A inset !important;
+  box-shadow: 0 0 10px 100px #125C3F inset !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
 
 ::selection {
-  background-color: #0F172A !important;
+  background-color: #125C3F !important;
   color: #FFFFFF !important;
 }
 
@@ -441,7 +441,7 @@ table.data-table tbody tr {
 }
 
 table.data-table tbody tr:hover {
-  background-color: #F8FAFC;
+  background-color: #F3F8F5;
 }
 
 table.data-table tbody tr:last-child td {
@@ -539,10 +539,10 @@ table.data-table tbody tr:last-child td {
   padding: 8px 12px;
   font-size: 0.85rem;
   cursor: pointer;
-  border-bottom: 1px solid #F1F5F9;
+  border-bottom: 1px solid #EAF2EE;
   font-weight: 500;
   background: #FFFFFF;
-  color: #0F172A;
+  color: #14201B;
   transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
   user-select: none;
 }
@@ -551,7 +551,7 @@ table.data-table tbody tr:last-child td {
 }
 .custom-dd-item:hover,
 .custom-dd-item.selected {
-  background: #0F172A !important;
+  background: #125C3F !important;
   color: #FFFFFF !important;
   font-weight: 600;
 }

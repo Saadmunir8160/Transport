@@ -35,14 +35,14 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.8125rem;
-  color: #94A3B8;
+  color: #8A968F;
   text-decoration: none;
   font-weight: 500;
   transition: var(--transition-fast);
 }
 
 .portal-back-btn:hover {
-  color: #5EEAD4;
+  color: #7CCBA6;
   text-decoration: none;
 }
 
@@ -323,12 +323,12 @@
   padding: 2rem;
   background: rgba(16, 185, 129, 0.05);
   border-radius: var(--radius-lg);
-  border: 2px dashed #10B981;
+  border: 2px dashed #22A06B;
 }
 
 .new-booking-message p {
   font-size: 1.25rem;
-  color: #10B981;
+  color: #22A06B;
   font-weight: 600;
   margin-bottom: 1.5rem;
 }

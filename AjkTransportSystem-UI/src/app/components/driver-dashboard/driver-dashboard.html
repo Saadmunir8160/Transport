@@ -247,7 +247,7 @@
             <path d="M13.73 21a2 2 0 0 1-3.46 0" />
           </svg>
           <span class="item-label">Notifications</span>
-          <span *ngIf="getUnreadCount() > 0" style="background: #0F172A; color: #FFFFFF; border-radius: 50%; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; margin-left: auto;">{{ getUnreadCount() }}</span>
+          <span *ngIf="getUnreadCount() > 0" style="background: #125C3F; color: #FFFFFF; border-radius: 50%; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; margin-left: auto;">{{ getUnreadCount() }}</span>
         </button>
       </div>
     </nav>
@@ -398,7 +398,7 @@
 
                   <div *ngIf="!homeData?.nextTrip" class="no-trip-standby">
                     <div class="standby-icon">
-                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0D766E" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><circle cx="12" cy="11" r="3"/></svg>
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#17704D" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><circle cx="12" cy="11" r="3"/></svg>
                     </div>
                     <div class="standby-text">
                       <h4>No active trips assigned yet</h4>
@@ -559,7 +559,7 @@
                   </div>
 
                   <div class="driver-safety-note">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D766E" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#17704D" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                     <span>Inspect tire pressure and hydraulic brakes before departure.</span>
                   </div>
                 </div>
@@ -596,7 +596,7 @@
           <div class="enterprise-card">
             <div class="card-header border-bottom">
               <div>
-                <span style="font-size: 0.8rem; color: #64748b; text-transform: none;">TRIP #{{ activeTripData.tripId }}</span>
+                <span style="font-size: 0.8rem; color: #5E6B65; text-transform: none;">TRIP #{{ activeTripData.tripId }}</span>
                 <h3 class="card-title">{{ activeTripData.routeName }}</h3>
               </div>
               <span class="status-badge badge-active">Active</span>
@@ -604,43 +604,43 @@
             <div class="card-body" style="padding-top: 1rem;">
               <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
                 <div>
-                  <div style="font-weight: 600; color: #0f172a;">{{ activeTripData.origin }} <span class="route-sep" aria-hidden="true"></span><span class="sr-only">to</span> {{ activeTripData.destination }}</div>
-                  <div style="color: #64748b; font-size: 0.9rem;">Vehicle: {{ activeTripData.vehicleRegistration }}</div>
+                  <div style="font-weight: 600; color: #14201B;">{{ activeTripData.origin }} <span class="route-sep" aria-hidden="true"></span><span class="sr-only">to</span> {{ activeTripData.destination }}</div>
+                  <div style="color: #5E6B65; font-size: 0.9rem;">Vehicle: {{ activeTripData.vehicleRegistration }}</div>
                 </div>
                 <div style="text-align: right;">
-                  <div style="font-weight: 600; color: #0f172a;">Plan: {{ activeTripData.plannedDepartureTime }}</div>
-                  <div style="color: #64748b; font-size: 0.9rem;">Actual: {{ activeTripData.actualDepartureTime }}</div>
+                  <div style="font-weight: 600; color: #14201B;">Plan: {{ activeTripData.plannedDepartureTime }}</div>
+                  <div style="color: #5E6B65; font-size: 0.9rem;">Actual: {{ activeTripData.actualDepartureTime }}</div>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- SMART ISLAMIC TRAVEL PROTOCOLS & SMART BREAK BAR -->
-          <div class="enterprise-card" style="border: 1px solid #0F172A; background: #FFFFFF;">
+          <div class="enterprise-card" style="border: 1px solid #125C3F; background: #FFFFFF;">
             <div class="card-header border-bottom" style="display: flex; justify-content: space-between; align-items: center;">
               <div style="display: flex; align-items: center; gap: 8px;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                <h3 class="card-title" style="margin: 0; font-size: 1rem; color: #0F172A;">Islamic travel & stoppage controls</h3>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <h3 class="card-title" style="margin: 0; font-size: 1rem; color: #14201B;">Islamic travel & stoppage controls</h3>
               </div>
-              <button class="btn btn-secondary" style="border: 1px solid #0F172A; color: #0F172A; font-weight: 600; padding: 0.35rem 0.8rem; font-size: 0.85rem;" (click)="openSafarDuaModal()">
+              <button class="btn btn-secondary" style="border: 1px solid #125C3F; color: #14201B; font-weight: 600; padding: 0.35rem 0.8rem; font-size: 0.85rem;" (click)="openSafarDuaModal()">
                 Recite / broadcast Safar Dua
               </button>
             </div>
             <div class="card-body" style="padding: 1.25rem;">
               
               <!-- Active Break Countdown Banner if running -->
-              <div *ngIf="activeBreakType" style="margin-bottom: 1.25rem; padding: 1rem 1.25rem; background: #0F172A; color: #FFFFFF; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+              <div *ngIf="activeBreakType" style="margin-bottom: 1.25rem; padding: 1rem 1.25rem; background: #125C3F; color: #FFFFFF; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
                 <div>
-                  <div style="font-size: 0.8rem; text-transform: none; letter-spacing: normal; color: #94A3B8;">Bus Stopped &middot; {{ activeBreakType === 'namaz' ? 'Namaz Break (' + breakPrayerName + ')' : 'Meal & Refreshment Break' }}</div>
+                  <div style="font-size: 0.8rem; text-transform: none; letter-spacing: normal; color: #8A968F;">Bus Stopped &middot; {{ activeBreakType === 'namaz' ? 'Namaz Break (' + breakPrayerName + ')' : 'Meal & Refreshment Break' }}</div>
                   <div style="font-size: 1.1rem; font-weight: 600; color: #FFFFFF; margin-top: 2px;">{{ breakHotelName }}</div>
-                  <div style="font-size: 0.85rem; color: #E2E8F0;">Passengers notified. Please resume journey on time.</div>
+                  <div style="font-size: 0.85rem; color: #E2EAE5;">Passengers notified. Please resume journey on time.</div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 1rem;">
-                  <div style="text-align: center; background: #1E293B; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid #334155;">
-                    <div style="font-size: 0.75rem; color: #94A3B8;">Remaining time</div>
+                  <div style="text-align: center; background: #0F4D34; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid #C9D6CF;">
+                    <div style="font-size: 0.75rem; color: #8A968F;">Remaining time</div>
                     <div style="font-size: 1.4rem; font-weight: 600; font-family: monospace; color: #FFFFFF;">{{ getFormattedBreakTimer() }}</div>
                   </div>
-                  <button class="btn btn-secondary" style="background: #FFFFFF; color: #0F172A; font-weight: 600; border: none; padding: 0.6rem 1rem;" (click)="endSmartBreak()">
+                  <button class="btn btn-secondary" style="background: #FFFFFF; color: #14201B; font-weight: 600; border: none; padding: 0.6rem 1rem;" (click)="endSmartBreak()">
                     Resume journey
                   </button>
                 </div>
@@ -649,37 +649,37 @@
               <!-- Action Buttons Row -->
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
                 <!-- Namaz Break trigger -->
-                <div style="border: 1px solid #E2E8F0; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between;">
+                <div style="border: 1px solid #E2EAE5; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between;">
                   <div>
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                      <span style="font-weight: 600; color: #0F172A; font-size: 0.95rem;">Prayer / Namaz break</span>
+                      <span style="font-weight: 600; color: #14201B; font-size: 0.95rem;">Prayer / Namaz break</span>
                     </div>
-                    <p style="font-size: 0.85rem; color: #64748B; margin: 0.4rem 0 0.8rem 0;">Stop at mosque for congregation prayer (Standard: 15-20 mins).</p>
+                    <p style="font-size: 0.85rem; color: #5E6B65; margin: 0.4rem 0 0.8rem 0;">Stop at mosque for congregation prayer (Standard: 15-20 mins).</p>
                   </div>
-                  <button class="btn btn-secondary" style="width: 100%; border: 1px solid #0F172A; color: #0F172A; font-weight: 600;" (click)="openBreakModal('namaz')">
+                  <button class="btn btn-secondary" style="width: 100%; border: 1px solid #125C3F; color: #14201B; font-weight: 600;" (click)="openBreakModal('namaz')">
                     Stop for Namaz
                   </button>
                 </div>
 
                 <!-- Food / Refreshment Break trigger -->
-                <div style="border: 1px solid #E2E8F0; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between;">
+                <div style="border: 1px solid #E2EAE5; border-radius: 8px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between;">
                   <div>
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                      <span style="font-weight: 600; color: #0F172A; font-size: 0.95rem;">Meal & hotel break</span>
-                      <span style="font-size: 0.75rem; border: 1px solid #64748B; color: #0F172A; padding: 2px 8px; border-radius: 12px; font-weight: 600;">Family rest area</span>
+                      <span style="font-weight: 600; color: #14201B; font-size: 0.95rem;">Meal & hotel break</span>
+                      <span style="font-size: 0.75rem; border: 1px solid #5E6B65; color: #14201B; padding: 2px 8px; border-radius: 12px; font-weight: 600;">Family rest area</span>
                     </div>
-                    <p style="font-size: 0.85rem; color: #64748B; margin: 0.4rem 0 0.8rem 0;">Stop at certified clean hotel for tea, lunch/dinner (25 mins).</p>
+                    <p style="font-size: 0.85rem; color: #5E6B65; margin: 0.4rem 0 0.8rem 0;">Stop at certified clean hotel for tea, lunch/dinner (25 mins).</p>
                   </div>
-                  <button class="btn btn-secondary" style="width: 100%; border: 1px solid #0F172A; color: #0F172A; font-weight: 600;" (click)="openBreakModal('meal')">
+                  <button class="btn btn-secondary" style="width: 100%; border: 1px solid #125C3F; color: #14201B; font-weight: 600;" (click)="openBreakModal('meal')">
                     Stop for Food / Hotel
                   </button>
                 </div>
               </div>
 
               <!-- Prayer Schedule on Route -->
-              <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #E2E8F0; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
-                <span style="font-size: 0.8rem; font-weight: 600; color: #64748B; text-transform: none;">Route prayer timings:</span>
-                <span *ngFor="let prayer of todayPrayerSchedule" style="font-size: 0.8rem; padding: 3px 8px; border-radius: 4px; border: 1px solid #CBD5E1; color: #0F172A; font-weight: 600;" [style.background]="prayer.alertActive ? '#0F172A' : '#F8FAFC'" [style.color]="prayer.alertActive ? '#FFFFFF' : '#0F172A'">
+              <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #E2EAE5; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+                <span style="font-size: 0.8rem; font-weight: 600; color: #5E6B65; text-transform: none;">Route prayer timings:</span>
+                <span *ngFor="let prayer of todayPrayerSchedule" style="font-size: 0.8rem; padding: 3px 8px; border-radius: 4px; border: 1px solid #C9D6CF; color: #14201B; font-weight: 600;" [style.background]="prayer.alertActive ? '#125C3F' : '#F3F8F5'" [style.color]="prayer.alertActive ? '#FFFFFF' : '#125C3F'">
                   {{ prayer.name }}: {{ prayer.time }}
                 </span>
               </div>
@@ -699,31 +699,31 @@
           <div class="enterprise-card">
             <div class="card-header border-bottom" style="display: flex; justify-content: space-between;">
               <h3 class="card-title">Route stops</h3>
-              <div style="font-size: 0.85rem; color: #64748b; font-weight: 600;">
+              <div style="font-size: 0.85rem; color: #5E6B65; font-weight: 600;">
                 {{ getCompletedCount() }} / {{ activeTripData.stops.length }} completed
               </div>
             </div>
             <div class="card-body" style="padding: 1.5rem;">
               
               <div *ngFor="let stop of activeTripData.stops; let i = index" 
-                   style="display: flex; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #f1f5f9; align-items: center;">
+                   style="display: flex; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #EAF2EE; align-items: center;">
                 
                 <div style="width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; flex-shrink: 0;"
-                     [ngStyle]="{'background': isStopCompleted(stop.stopId) ? '#10b981' : (getNextStop()?.stopId === stop.stopId ? '#0ea5e9' : '#e2e8f0'), 'color': isStopCompleted(stop.stopId) || getNextStop()?.stopId === stop.stopId ? '#fff' : '#64748b'}">
+                     [ngStyle]="{'background': isStopCompleted(stop.stopId) ? '#22A06B' : (getNextStop()?.stopId === stop.stopId ? '#0ea5e9' : '#E2EAE5'), 'color': isStopCompleted(stop.stopId) || getNextStop()?.stopId === stop.stopId ? '#fff' : '#5E6B65'}">
                   {{ isStopCompleted(stop.stopId) ? 'âœ“' : i + 1 }}
                 </div>
                 
                 <div style="flex: 1;">
-                  <div style="font-weight: 600; font-size: 1.1rem; color: #0f172a;" [style.color]="isStopCompleted(stop.stopId) ? '#94a3b8' : '#0f172a'">
+                  <div style="font-weight: 600; font-size: 1.1rem; color: #14201B;" [style.color]="isStopCompleted(stop.stopId) ? '#8A968F' : '#125C3F'">
                     {{ stop.name }}
                   </div>
-                  <div style="color: #64748b; font-size: 0.85rem;">
+                  <div style="color: #5E6B65; font-size: 0.85rem;">
                     ETA: {{ stop.expectedTime }}
                   </div>
                 </div>
 
                 <div style="text-align: right;">
-                  <div style="font-size: 0.85rem; font-weight: 600; color: #0F172A;">+{{ stop.boardingCount }} Boarding</div>
+                  <div style="font-size: 0.85rem; font-weight: 600; color: #14201B;">+{{ stop.boardingCount }} Boarding</div>
                   <div style="font-size: 0.85rem; font-weight: 600; color: #ef4444;">-{{ stop.droppingCount }} Drop-off</div>
                 </div>
               </div>
@@ -736,7 +736,7 @@
             <button *ngIf="getNextStop()" class="btn btn-primary" style="flex: 2; padding: 1.25rem; font-size: 1.2rem; font-weight: 600;" (click)="markNextStop()">
               Mark "{{ getNextStop().name }}" as Reached
             </button>
-            <button *ngIf="!getNextStop()" class="btn btn-primary" style="flex: 2; padding: 1.25rem; font-size: 1.2rem; font-weight: 600; background-color: #0F172A;" (click)="endTrip()">
+            <button *ngIf="!getNextStop()" class="btn btn-primary" style="flex: 2; padding: 1.25rem; font-size: 1.2rem; font-weight: 600; background-color: #125C3F;" (click)="endTrip()">
               End trip
             </button>
             <button class="btn btn-secondary" style="flex: 1;" (click)="setActiveTab('passengers')">
@@ -972,7 +972,7 @@
                     <td colspan="6" class="p-0">
                       <div class="trips-empty-state">
                         <div class="empty-icon-circle">
-                          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0D766E" stroke-width="1.8">
+                          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#17704D" stroke-width="1.8">
                             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
                             <line x1="16" y1="2" x2="16" y2="6"/>
                             <line x1="8" y1="2" x2="8" y2="6"/>
@@ -1006,13 +1006,13 @@
           <p class="date-subtitle">Details of the vehicle assigned for your current trips.</p>
         </div>
 
-        <div *ngIf="isMyVehicleLoading" style="padding: 4rem 2rem; text-align: center; color: #64748b; font-size: 1.25rem;">
+        <div *ngIf="isMyVehicleLoading" style="padding: 4rem 2rem; text-align: center; color: #5E6B65; font-size: 1.25rem;">
           Loading vehicle details...
         </div>
 
-        <div *ngIf="!isMyVehicleLoading && !myVehicleData" style="padding: 4rem 2rem; text-align: center; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; margin-top: 2rem;">
-          <h2 style="color: #0f172a; font-size: 2rem; margin-bottom: 1rem;">No vehicle assigned</h2>
-          <p style="color: #64748b; font-size: 1.1rem; margin-bottom: 2rem;">You do not have any vehicle assigned to your profile at the moment. Contact your administrator if this is a mistake.</p>
+        <div *ngIf="!isMyVehicleLoading && !myVehicleData" style="padding: 4rem 2rem; text-align: center; background: #ffffff; border-radius: 12px; border: 1px solid #E2EAE5; margin-top: 2rem;">
+          <h2 style="color: #14201B; font-size: 2rem; margin-bottom: 1rem;">No vehicle assigned</h2>
+          <p style="color: #5E6B65; font-size: 1.1rem; margin-bottom: 2rem;">You do not have any vehicle assigned to your profile at the moment. Contact your administrator if this is a mistake.</p>
         </div>
 
         <div *ngIf="!isMyVehicleLoading && myVehicleData" class="enterprise-grid">
@@ -1025,24 +1025,24 @@
             <div class="card-body" style="padding: 1.5rem;">
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
                 <div>
-                  <div style="font-size: 0.85rem; color: #64748b;">Registration number</div>
-                  <div style="font-size: 1.1rem; font-weight: 600; color: #0f172a;">{{ myVehicleData.registrationNumber }}</div>
+                  <div style="font-size: 0.85rem; color: #5E6B65;">Registration number</div>
+                  <div style="font-size: 1.1rem; font-weight: 600; color: #14201B;">{{ myVehicleData.registrationNumber }}</div>
                 </div>
                 <div>
-                  <div style="font-size: 0.85rem; color: #64748b;">Make & model</div>
-                  <div style="font-size: 1.1rem; font-weight: 600; color: #0f172a;">{{ myVehicleData.make || 'Unknown' }} {{ myVehicleData.model || '' }} ({{ myVehicleData.year || 'N/A' }})</div>
+                  <div style="font-size: 0.85rem; color: #5E6B65;">Make & model</div>
+                  <div style="font-size: 1.1rem; font-weight: 600; color: #14201B;">{{ myVehicleData.make || 'Unknown' }} {{ myVehicleData.model || '' }} ({{ myVehicleData.year || 'N/A' }})</div>
                 </div>
                 <div>
-                  <div style="font-size: 0.85rem; color: #64748b;">Seat capacity</div>
-                  <div style="font-size: 1.1rem; font-weight: 600; color: #0f172a;">{{ myVehicleData.capacity }} Seats</div>
+                  <div style="font-size: 0.85rem; color: #5E6B65;">Seat capacity</div>
+                  <div style="font-size: 1.1rem; font-weight: 600; color: #14201B;">{{ myVehicleData.capacity }} Seats</div>
                 </div>
                 <div>
-                  <div style="font-size: 0.85rem; color: #64748b;">Seat layout</div>
-                  <div style="font-size: 1.1rem; font-weight: 600; color: #0f172a;">{{ myVehicleData.seatLayout }}</div>
+                  <div style="font-size: 0.85rem; color: #5E6B65;">Seat layout</div>
+                  <div style="font-size: 1.1rem; font-weight: 600; color: #14201B;">{{ myVehicleData.seatLayout }}</div>
                 </div>
                 <div>
-                  <div style="font-size: 0.85rem; color: #64748b;">Fuel type</div>
-                  <div style="font-size: 1.1rem; font-weight: 600; color: #0f172a;">{{ myVehicleData.fuelType }}</div>
+                  <div style="font-size: 0.85rem; color: #5E6B65;">Fuel type</div>
+                  <div style="font-size: 1.1rem; font-weight: 600; color: #14201B;">{{ myVehicleData.fuelType }}</div>
                 </div>
               </div>
             </div>
@@ -1055,45 +1055,45 @@
             <div class="card-body" style="padding: 1.5rem;">
               <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1rem;">
                 
-                <li style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 6px;"
-                    [ngStyle]="{'background-color': myVehicleData.documents.insurance.isExpired ? '#fef2f2' : '#f8fafc', 'border-color': myVehicleData.documents.insurance.isExpired ? '#f87171' : '#e2e8f0'}">
+                <li style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #E2EAE5; border-radius: 6px;"
+                    [ngStyle]="{'background-color': myVehicleData.documents.insurance.isExpired ? '#fef2f2' : '#F3F8F5', 'border-color': myVehicleData.documents.insurance.isExpired ? '#f87171' : '#E2EAE5'}">
                   <div>
-                    <strong style="color: #0f172a;">Insurance</strong>
-                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.insurance.isExpired ? '#ef4444' : '#64748b'}">
+                    <strong style="color: #14201B;">Insurance</strong>
+                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.insurance.isExpired ? '#ef4444' : '#5E6B65'}">
                       {{ myVehicleData.documents.insurance.expiry ? 'Expires: ' + myVehicleData.documents.insurance.expiry : 'Not Uploaded' }}
                     </div>
                   </div>
                   <span *ngIf="myVehicleData.documents.insurance.isExpired" style="color: #ef4444; font-weight: 600;">Expired</span>
-                  <span *ngIf="!myVehicleData.documents.insurance.isExpired && myVehicleData.documents.insurance.expiry" style="color: #0F172A; font-weight: 600;">VALID ({{ myVehicleData.documents.insurance.daysRemaining }} days)</span>
+                  <span *ngIf="!myVehicleData.documents.insurance.isExpired && myVehicleData.documents.insurance.expiry" style="color: #14201B; font-weight: 600;">VALID ({{ myVehicleData.documents.insurance.daysRemaining }} days)</span>
                 </li>
 
-                <li style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 6px;"
-                    [ngStyle]="{'background-color': myVehicleData.documents.fitness.isExpired ? '#fef2f2' : '#f8fafc', 'border-color': myVehicleData.documents.fitness.isExpired ? '#f87171' : '#e2e8f0'}">
+                <li style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #E2EAE5; border-radius: 6px;"
+                    [ngStyle]="{'background-color': myVehicleData.documents.fitness.isExpired ? '#fef2f2' : '#F3F8F5', 'border-color': myVehicleData.documents.fitness.isExpired ? '#f87171' : '#E2EAE5'}">
                   <div>
-                    <strong style="color: #0f172a;">Fitness certificate</strong>
-                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.fitness.isExpired ? '#ef4444' : '#64748b'}">
+                    <strong style="color: #14201B;">Fitness certificate</strong>
+                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.fitness.isExpired ? '#ef4444' : '#5E6B65'}">
                       {{ myVehicleData.documents.fitness.expiry ? 'Expires: ' + myVehicleData.documents.fitness.expiry : 'Not Uploaded' }}
                     </div>
                   </div>
                   <span *ngIf="myVehicleData.documents.fitness.isExpired" style="color: #ef4444; font-weight: 600;">Expired</span>
                 </li>
 
-                <li style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 6px;"
-                    [ngStyle]="{'background-color': myVehicleData.documents.permit.isExpired ? '#fef2f2' : '#f8fafc', 'border-color': myVehicleData.documents.permit.isExpired ? '#f87171' : '#e2e8f0'}">
+                <li style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #E2EAE5; border-radius: 6px;"
+                    [ngStyle]="{'background-color': myVehicleData.documents.permit.isExpired ? '#fef2f2' : '#F3F8F5', 'border-color': myVehicleData.documents.permit.isExpired ? '#f87171' : '#E2EAE5'}">
                   <div>
-                    <strong style="color: #0f172a;">Permit</strong>
-                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.permit.isExpired ? '#ef4444' : '#64748b'}">
+                    <strong style="color: #14201B;">Permit</strong>
+                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.permit.isExpired ? '#ef4444' : '#5E6B65'}">
                       {{ myVehicleData.documents.permit.expiry ? 'Expires: ' + myVehicleData.documents.permit.expiry : 'Not Uploaded' }}
                     </div>
                   </div>
                   <span *ngIf="myVehicleData.documents.permit.isExpired" style="color: #ef4444; font-weight: 600;">Expired</span>
                 </li>
 
-                <li style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 6px;"
-                    [ngStyle]="{'background-color': myVehicleData.documents.puc.isExpired ? '#fef2f2' : '#f8fafc', 'border-color': myVehicleData.documents.puc.isExpired ? '#f87171' : '#e2e8f0'}">
+                <li style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #E2EAE5; border-radius: 6px;"
+                    [ngStyle]="{'background-color': myVehicleData.documents.puc.isExpired ? '#fef2f2' : '#F3F8F5', 'border-color': myVehicleData.documents.puc.isExpired ? '#f87171' : '#E2EAE5'}">
                   <div>
-                    <strong style="color: #0f172a;">PUC (pollution)</strong>
-                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.puc.isExpired ? '#ef4444' : '#64748b'}">
+                    <strong style="color: #14201B;">PUC (pollution)</strong>
+                    <div style="font-size: 0.85rem;" [ngStyle]="{'color': myVehicleData.documents.puc.isExpired ? '#ef4444' : '#5E6B65'}">
                       {{ myVehicleData.documents.puc.expiry ? 'Expires: ' + myVehicleData.documents.puc.expiry : 'Not Uploaded' }}
                     </div>
                   </div>
@@ -1113,7 +1113,7 @@
               <div class="stat-label">Trips Completed (with this vehicle)</div>
               <div class="stat-value">{{ myVehicleData.tripsCompleted }}</div>
              </div>
-             <div class="stat-card" [ngStyle]="{'border-left': myVehicleData.openIssues.length > 0 ? '4px solid #ef4444' : '4px solid #10b981'}">
+             <div class="stat-card" [ngStyle]="{'border-left': myVehicleData.openIssues.length > 0 ? '4px solid #ef4444' : '4px solid #22A06B'}">
               <div class="stat-label">Open issues</div>
               <div class="stat-value" [ngClass]="{'text-danger': myVehicleData.openIssues.length > 0, 'text-success': myVehicleData.openIssues.length === 0}">
                 {{ myVehicleData.openIssues.length }}
@@ -1127,13 +1127,13 @@
               <h3 class="card-title">Open issues</h3>
             </div>
             <div class="card-body">
-              <div *ngFor="let issue of myVehicleData.openIssues" style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+              <div *ngFor="let issue of myVehicleData.openIssues" style="padding: 1rem; border-bottom: 1px solid #E2EAE5;">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
-                  <strong style="color: #0f172a;">{{ issue.category }}</strong>
+                  <strong style="color: #14201B;">{{ issue.category }}</strong>
                   <span class="status-badge" [ngClass]="{'badge-danger': issue.severity === 'High', 'badge-warning': issue.severity === 'Medium'}">{{ issue.severity }}</span>
                 </div>
-                <p style="color: #475569; font-size: 0.9rem; margin: 0 0 0.5rem 0;">{{ issue.description }}</p>
-                <div style="font-size: 0.8rem; color: #94a3b8;">Reported: {{ issue.reportedAt }}</div>
+                <p style="color: #46534D; font-size: 0.9rem; margin: 0 0 0.5rem 0;">{{ issue.description }}</p>
+                <div style="font-size: 0.8rem; color: #8A968F;">Reported: {{ issue.reportedAt }}</div>
               </div>
             </div>
           </div>
@@ -1153,13 +1153,13 @@
           <p class="date-subtitle">Full route map for today's assigned trip.</p>
         </div>
 
-        <div *ngIf="isRouteStopsLoading" style="padding: 4rem 2rem; text-align: center; color: #64748b; font-size: 1.25rem;">
+        <div *ngIf="isRouteStopsLoading" style="padding: 4rem 2rem; text-align: center; color: #5E6B65; font-size: 1.25rem;">
           Loading route details...
         </div>
 
-        <div *ngIf="!isRouteStopsLoading && !routeStopsData" style="padding: 4rem 2rem; text-align: center; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; margin-top: 2rem;">
-          <h2 style="color: #0f172a; font-size: 2rem; margin-bottom: 1rem;">No route found</h2>
-          <p style="color: #64748b; font-size: 1.1rem; margin-bottom: 2rem;">There is no route assigned for you to view at the moment.</p>
+        <div *ngIf="!isRouteStopsLoading && !routeStopsData" style="padding: 4rem 2rem; text-align: center; background: #ffffff; border-radius: 12px; border: 1px solid #E2EAE5; margin-top: 2rem;">
+          <h2 style="color: #14201B; font-size: 2rem; margin-bottom: 1rem;">No route found</h2>
+          <p style="color: #5E6B65; font-size: 1.1rem; margin-bottom: 2rem;">There is no route assigned for you to view at the moment.</p>
         </div>
 
         <div *ngIf="!isRouteStopsLoading && routeStopsData" class="enterprise-grid">
@@ -1190,24 +1190,24 @@
             <div class="card-body" style="padding: 1.5rem;">
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
                 <div>
-                  <div style="font-size: 0.85rem; color: #64748b;">Origin</div>
-                  <div style="font-size: 1.1rem; font-weight: 600; color: #0f172a;">{{ routeStopsData.origin }}</div>
+                  <div style="font-size: 0.85rem; color: #5E6B65;">Origin</div>
+                  <div style="font-size: 1.1rem; font-weight: 600; color: #14201B;">{{ routeStopsData.origin }}</div>
                 </div>
                 <div>
-                  <div style="font-size: 0.85rem; color: #64748b;">Destination</div>
-                  <div style="font-size: 1.1rem; font-weight: 600; color: #0f172a;">{{ routeStopsData.destination }}</div>
+                  <div style="font-size: 0.85rem; color: #5E6B65;">Destination</div>
+                  <div style="font-size: 1.1rem; font-weight: 600; color: #14201B;">{{ routeStopsData.destination }}</div>
                 </div>
                 <div>
-                  <div style="font-size: 0.85rem; color: #64748b;">Total distance</div>
-                  <div style="font-size: 1.1rem; font-weight: 600; color: #0f172a;">{{ routeStopsData.totalDistance }} km</div>
+                  <div style="font-size: 0.85rem; color: #5E6B65;">Total distance</div>
+                  <div style="font-size: 1.1rem; font-weight: 600; color: #14201B;">{{ routeStopsData.totalDistance }} km</div>
                 </div>
                 <div>
-                  <div style="font-size: 0.85rem; color: #64748b;">Baseline time</div>
-                  <div style="font-size: 1.1rem; font-weight: 600; color: #0f172a;">{{ routeStopsData.baselineTime }} mins</div>
+                  <div style="font-size: 0.85rem; color: #5E6B65;">Baseline time</div>
+                  <div style="font-size: 1.1rem; font-weight: 600; color: #14201B;">{{ routeStopsData.baselineTime }} mins</div>
                 </div>
                 <div>
-                  <div style="font-size: 0.85rem; color: #64748b;">Base fare</div>
-                  <div style="font-size: 1.1rem; font-weight: 600; color: #0f172a;">Rs. {{ routeStopsData.baseFare }}</div>
+                  <div style="font-size: 0.85rem; color: #5E6B65;">Base fare</div>
+                  <div style="font-size: 1.1rem; font-weight: 600; color: #14201B;">Rs. {{ routeStopsData.baseFare }}</div>
                 </div>
               </div>
             </div>
@@ -1223,7 +1223,7 @@
               <div style="overflow-x: auto;">
                 <table class="enterprise-table" style="width: 100%; border-collapse: collapse; min-width: 600px;">
                   <thead>
-                    <tr style="background-color: #f8fafc; border-bottom: 1px solid #e2e8f0; text-align: left;">
+                    <tr style="background-color: #F3F8F5; border-bottom: 1px solid #E2EAE5; text-align: left;">
                       <th style="padding: 1rem;">Stop #</th>
                       <th style="padding: 1rem;">Stop name</th>
                       <th style="padding: 1rem;">Time (from start)</th>
@@ -1233,21 +1233,21 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr *ngFor="let stop of routeStopsData.stops" style="border-bottom: 1px solid #e2e8f0;">
-                      <td style="padding: 1rem; font-weight: 600; color: #64748b;">{{ stop.stopNumber }}</td>
+                    <tr *ngFor="let stop of routeStopsData.stops" style="border-bottom: 1px solid #E2EAE5;">
+                      <td style="padding: 1rem; font-weight: 600; color: #5E6B65;">{{ stop.stopNumber }}</td>
                       <td style="padding: 1rem; font-weight: 600;">{{ stop.name }}</td>
-                      <td style="padding: 1rem; color: #0f172a;">+{{ stop.timeOffset || 0 }} mins</td>
-                      <td style="padding: 1rem; color: #0f172a;">{{ stop.distance || 0 }} km</td>
-                      <td style="padding: 1rem; color: #0f172a;">Rs. {{ stop.fare || 0 }}</td>
+                      <td style="padding: 1rem; color: #14201B;">+{{ stop.timeOffset || 0 }} mins</td>
+                      <td style="padding: 1rem; color: #14201B;">{{ stop.distance || 0 }} km</td>
+                      <td style="padding: 1rem; color: #14201B;">Rs. {{ stop.fare || 0 }}</td>
                       <td style="padding: 1rem;">
                         <a *ngIf="stop.lat && stop.lng" [href]="'https://www.google.com/maps/search/?api=1&query=' + stop.lat + ',' + stop.lng" target="_blank" class="btn btn-secondary" style="font-size: 0.8rem; padding: 0.4rem 0.8rem; text-decoration: none; display: inline-block;">
                           View on Map
                         </a>
-                        <span *ngIf="!stop.lat || !stop.lng" style="color: #94a3b8; font-size: 0.85rem; font-style: normal;">No pins</span>
+                        <span *ngIf="!stop.lat || !stop.lng" style="color: #8A968F; font-size: 0.85rem; font-style: normal;">No pins</span>
                       </td>
                     </tr>
                     <tr *ngIf="!routeStopsData.stops || routeStopsData.stops.length === 0">
-                      <td colspan="6" style="padding: 2rem; text-align: center; color: #64748b;">No stops configured for this route.</td>
+                      <td colspan="6" style="padding: 2rem; text-align: center; color: #5E6B65;">No stops configured for this route.</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1266,13 +1266,13 @@
           <p class="date-subtitle">Verify boarding & drop-off for your current trip.</p>
         </div>
 
-        <div *ngIf="isPassengersLoading" style="padding: 4rem 2rem; text-align: center; color: #64748b; font-size: 1.25rem;">
+        <div *ngIf="isPassengersLoading" style="padding: 4rem 2rem; text-align: center; color: #5E6B65; font-size: 1.25rem;">
           Loading passenger data...
         </div>
 
-        <div *ngIf="!isPassengersLoading && !passengersData" style="padding: 4rem 2rem; text-align: center; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; margin-top: 2rem;">
-          <h2 style="color: #0f172a; font-size: 2rem; margin-bottom: 1rem;">No passengers</h2>
-          <p style="color: #64748b; font-size: 1.1rem; margin-bottom: 2rem;">There is no passenger list available right now.</p>
+        <div *ngIf="!isPassengersLoading && !passengersData" style="padding: 4rem 2rem; text-align: center; background: #ffffff; border-radius: 12px; border: 1px solid #E2EAE5; margin-top: 2rem;">
+          <h2 style="color: #14201B; font-size: 2rem; margin-bottom: 1rem;">No passengers</h2>
+          <p style="color: #5E6B65; font-size: 1.1rem; margin-bottom: 2rem;">There is no passenger list available right now.</p>
         </div>
 
         <div *ngIf="!isPassengersLoading && passengersData" class="enterprise-grid">
@@ -1280,30 +1280,30 @@
           <!-- Filters -->
           <div class="enterprise-card" style="grid-column: 1 / -1; margin-bottom: 1rem; padding: 1.5rem;">
             <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
-              <select [(ngModel)]="passFilterStop" (change)="filterPassengers()" class="form-control" style="flex: 1; min-width: 150px; padding: 0.5rem; border: 1px solid #e2e8f0; border-radius: 6px;">
+              <select [(ngModel)]="passFilterStop" (change)="filterPassengers()" class="form-control" style="flex: 1; min-width: 150px; padding: 0.5rem; border: 1px solid #E2EAE5; border-radius: 6px;">
                 <option value="">All stops</option>
                 <option *ngFor="let s of passengersData.summaries" [value]="s.stopName">{{ s.stopName }}</option>
               </select>
-              <input type="text" [(ngModel)]="passFilterSeat" (input)="filterPassengers()" class="form-control" style="flex: 1; min-width: 120px; padding: 0.5rem; border: 1px solid #e2e8f0; border-radius: 6px;" placeholder="Filter by Seat #">
-              <input type="text" [(ngModel)]="passFilterName" (input)="filterPassengers()" class="form-control" style="flex: 2; min-width: 200px; padding: 0.5rem; border: 1px solid #e2e8f0; border-radius: 6px;" placeholder="Search Passenger Name">
+              <input type="text" [(ngModel)]="passFilterSeat" (input)="filterPassengers()" class="form-control" style="flex: 1; min-width: 120px; padding: 0.5rem; border: 1px solid #E2EAE5; border-radius: 6px;" placeholder="Filter by Seat #">
+              <input type="text" [(ngModel)]="passFilterName" (input)="filterPassengers()" class="form-control" style="flex: 2; min-width: 200px; padding: 0.5rem; border: 1px solid #E2EAE5; border-radius: 6px;" placeholder="Search Passenger Name">
             </div>
           </div>
 
           <!-- Stops Summary (Scrollable row of cards) -->
           <div style="grid-column: 1 / -1; display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1rem;">
             <div *ngFor="let s of passengersData.summaries" class="enterprise-card" style="min-width: 250px; padding: 1.5rem; flex-shrink: 0; display: flex; flex-direction: column; justify-content: space-between;">
-              <h4 style="margin: 0 0 1rem 0; font-size: 1rem; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" [title]="s.stopName">{{ s.stopName }}</h4>
+              <h4 style="margin: 0 0 1rem 0; font-size: 1rem; color: #14201B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" [title]="s.stopName">{{ s.stopName }}</h4>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                <div style="font-size: 0.85rem; color: #64748b;">Boarding here</div>
-                <div style="font-weight: 600; color: #0F172A; font-size: 1.2rem;">+{{ s.boardingCount }}</div>
+                <div style="font-size: 0.85rem; color: #5E6B65;">Boarding here</div>
+                <div style="font-weight: 600; color: #14201B; font-size: 1.2rem;">+{{ s.boardingCount }}</div>
               </div>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <div style="font-size: 0.85rem; color: #64748b;">Dropping here</div>
+                <div style="font-size: 0.85rem; color: #5E6B65;">Dropping here</div>
                 <div style="font-weight: 600; color: #ef4444; font-size: 1.2rem;">-{{ s.droppingCount }}</div>
               </div>
-              <div style="padding-top: 1rem; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
-                <div style="font-size: 0.85rem; color: #64748b;">On-board after</div>
-                <div style="font-weight: 600; color: #0f172a;">{{ s.onBoard }}</div>
+              <div style="padding-top: 1rem; border-top: 1px solid #E2EAE5; display: flex; justify-content: space-between; align-items: center;">
+                <div style="font-size: 0.85rem; color: #5E6B65;">On-board after</div>
+                <div style="font-weight: 600; color: #14201B;">{{ s.onBoard }}</div>
               </div>
             </div>
           </div>
@@ -1317,7 +1317,7 @@
               <div style="overflow-x: auto;">
                 <table class="enterprise-table" style="width: 100%; border-collapse: collapse; min-width: 800px;">
                   <thead>
-                    <tr style="background-color: #f8fafc; border-bottom: 1px solid #e2e8f0; text-align: left;">
+                    <tr style="background-color: #F3F8F5; border-bottom: 1px solid #E2EAE5; text-align: left;">
                       <th style="padding: 1rem;">Passenger name</th>
                       <th style="padding: 1rem;">Seat #</th>
                       <th style="padding: 1rem;">Boarding</th>
@@ -1327,18 +1327,18 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr *ngFor="let p of filteredPassengers" style="border-bottom: 1px solid #e2e8f0;" [ngStyle]="{'opacity': p.isNoShow ? '0.6' : '1'}">
+                    <tr *ngFor="let p of filteredPassengers" style="border-bottom: 1px solid #E2EAE5;" [ngStyle]="{'opacity': p.isNoShow ? '0.6' : '1'}">
                       <td style="padding: 1rem;">
-                        <div style="font-weight: 600; color: #0f172a;">{{ p.name }}</div>
-                        <div style="font-size: 0.8rem; color: #64748b; font-family: monospace;">TKT-{{ p.ticket }}</div>
+                        <div style="font-weight: 600; color: #14201B;">{{ p.name }}</div>
+                        <div style="font-size: 0.8rem; color: #5E6B65; font-family: monospace;">TKT-{{ p.ticket }}</div>
                       </td>
                       <td style="padding: 1rem; font-weight: 600;">
-                        <span style="display: inline-block; padding: 0.25rem 0.5rem; background: #e2e8f0; border-radius: 4px;">{{ p.seat }}</span>
+                        <span style="display: inline-block; padding: 0.25rem 0.5rem; background: #E2EAE5; border-radius: 4px;">{{ p.seat }}</span>
                       </td>
                       <td style="padding: 1rem;">{{ p.boarding }}</td>
                       <td style="padding: 1rem;">{{ p.dropping }}</td>
                       <td style="padding: 1rem;">
-                        <span *ngIf="!p.isNoShow" class="status-badge badge-active" style="background-color: #dcfce7; color: #166534;">Confirmed</span>
+                        <span *ngIf="!p.isNoShow" class="status-badge badge-active" style="background-color: #E2F4EA; color: #125C3F;">Confirmed</span>
                         <span *ngIf="p.isNoShow" class="status-badge badge-danger">No-Show</span>
                       </td>
                       <td style="padding: 1rem;">
@@ -1347,7 +1347,7 @@
                       </td>
                     </tr>
                     <tr *ngIf="filteredPassengers.length === 0">
-                      <td colspan="6" style="padding: 2rem; text-align: center; color: #64748b;">No passengers match the current filters.</td>
+                      <td colspan="6" style="padding: 2rem; text-align: center; color: #5E6B65;">No passengers match the current filters.</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1366,53 +1366,53 @@
           <p class="date-subtitle">Review before departing. Tap to start.</p>
         </div>
 
-        <div *ngIf="isStartTripLoading" style="padding: 4rem 2rem; text-align: center; color: #64748b; font-size: 1.25rem;">
+        <div *ngIf="isStartTripLoading" style="padding: 4rem 2rem; text-align: center; color: #5E6B65; font-size: 1.25rem;">
           Loading checklist...
         </div>
 
-        <div *ngIf="!isStartTripLoading && !startTripData" style="padding: 4rem 2rem; text-align: center; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; margin-top: 2rem;">
-          <h2 style="color: #0f172a; font-size: 2rem; margin-bottom: 1rem;">No pending checklist</h2>
-          <p style="color: #64748b; font-size: 1.1rem; margin-bottom: 2rem;">There are no pre-departure checks required at this time.</p>
+        <div *ngIf="!isStartTripLoading && !startTripData" style="padding: 4rem 2rem; text-align: center; background: #ffffff; border-radius: 12px; border: 1px solid #E2EAE5; margin-top: 2rem;">
+          <h2 style="color: #14201B; font-size: 2rem; margin-bottom: 1rem;">No pending checklist</h2>
+          <p style="color: #5E6B65; font-size: 1.1rem; margin-bottom: 2rem;">There are no pre-departure checks required at this time.</p>
         </div>
 
         <div *ngIf="!isStartTripLoading && startTripData" class="enterprise-grid" style="max-width: 700px; margin: 0 auto;">
           
           <div class="enterprise-card" style="grid-column: 1 / -1;">
             <div class="card-header border-bottom">
-              <h3 class="card-title"><i class="fas fa-clipboard-check" style="color: #0F172A; margin-right: 0.5rem;"></i> Pre-departure checks</h3>
+              <h3 class="card-title"><i class="fas fa-clipboard-check" style="color: #14201B; margin-right: 0.5rem;"></i> Pre-departure checks</h3>
             </div>
             <div class="card-body">
               
-              <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #f1f5f9;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #EAF2EE;">
                 <div>
-                  <div style="font-weight: 600; color: #0f172a; font-size: 1rem;">Assigned vehicle</div>
-                  <div style="font-size: 0.85rem; color: #64748b; margin-top: 0.2rem;">Ensure you are driving this vehicle</div>
+                  <div style="font-weight: 600; color: #14201B; font-size: 1rem;">Assigned vehicle</div>
+                  <div style="font-size: 0.85rem; color: #5E6B65; margin-top: 0.2rem;">Ensure you are driving this vehicle</div>
                 </div>
-                <div style="font-weight: 600; font-size: 1.1rem; color: #0F766E;">{{ startTripData.vehicleReg }}</div>
+                <div style="font-weight: 600; font-size: 1.1rem; color: #17704D;">{{ startTripData.vehicleReg }}</div>
               </div>
 
-              <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #f1f5f9;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #EAF2EE;">
                 <div>
-                  <div style="font-weight: 600; color: #0f172a; font-size: 1rem;">Departure time</div>
-                  <div style="font-size: 0.85rem; color: #64748b; margin-top: 0.2rem;">Planned start time</div>
+                  <div style="font-weight: 600; color: #14201B; font-size: 1rem;">Departure time</div>
+                  <div style="font-size: 0.85rem; color: #5E6B65; margin-top: 0.2rem;">Planned start time</div>
                 </div>
-                <div style="font-weight: 600; font-size: 1.1rem; color: #0f172a;">{{ startTripData.plannedDeparture }}</div>
+                <div style="font-weight: 600; font-size: 1.1rem; color: #14201B;">{{ startTripData.plannedDeparture }}</div>
               </div>
 
-              <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #f1f5f9;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #EAF2EE;">
                 <div>
-                  <div style="font-weight: 600; color: #0f172a; font-size: 1rem;">Passengers loaded</div>
-                  <div style="font-size: 0.85rem; color: #64748b; margin-top: 0.2rem;">Total confirmed for this trip</div>
+                  <div style="font-weight: 600; color: #14201B; font-size: 1rem;">Passengers loaded</div>
+                  <div style="font-size: 0.85rem; color: #5E6B65; margin-top: 0.2rem;">Total confirmed for this trip</div>
                 </div>
-                <div style="font-weight: 600; font-size: 1.1rem; color: #0F172A;">{{ startTripData.passengerCount }} PAX</div>
+                <div style="font-weight: 600; font-size: 1.1rem; color: #14201B;">{{ startTripData.passengerCount }} PAX</div>
               </div>
 
-              <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #f1f5f9;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #EAF2EE;">
                 <div>
-                  <div style="font-weight: 600; color: #0f172a; font-size: 1rem;">Vehicle issues</div>
-                  <div style="font-size: 0.85rem; color: #64748b; margin-top: 0.2rem;">Unresolved maintenance tickets</div>
+                  <div style="font-weight: 600; color: #14201B; font-size: 1rem;">Vehicle issues</div>
+                  <div style="font-size: 0.85rem; color: #5E6B65; margin-top: 0.2rem;">Unresolved maintenance tickets</div>
                 </div>
-                <div [ngStyle]="{'color': startTripData.unresolvedIssues > 0 ? '#ef4444' : '#10b981'}" style="font-weight: 600; font-size: 1.1rem;">
+                <div [ngStyle]="{'color': startTripData.unresolvedIssues > 0 ? '#ef4444' : '#22A06B'}" style="font-weight: 600; font-size: 1.1rem;">
                   <i *ngIf="startTripData.unresolvedIssues > 0" class="fas fa-exclamation-circle" style="margin-right: 0.25rem;"></i>
                   {{ startTripData.unresolvedIssues }}
                 </div>
@@ -1458,21 +1458,21 @@
             <div class="card-body">
               <table class="enterprise-table" style="width: 100%; text-align: left;">
                 <tbody>
-                  <tr style="border-bottom: 1px solid #e2e8f0;"><th style="padding: 1rem;">Trip ID</th><td style="padding: 1rem;">#{{ activeTripData.tripId }}</td></tr>
-                  <tr style="border-bottom: 1px solid #e2e8f0;"><th style="padding: 1rem;">Departure</th><td style="padding: 1rem;">Plan: {{ activeTripData.plannedDepartureTime }} | Actual: {{ activeTripData.actualDepartureTime }}</td></tr>
-                  <tr style="border-bottom: 1px solid #e2e8f0;"><th style="padding: 1rem;">Arrival</th><td style="padding: 1rem;">Plan: {{ activeTripData.stops[activeTripData.stops.length-1].expectedTime }} | Actual: Now</td></tr>
-                  <tr style="border-bottom: 1px solid #e2e8f0;"><th style="padding: 1rem;">Stops completed</th><td style="padding: 1rem;">{{ getCompletedCount() }} / {{ activeTripData.stops.length }}</td></tr>
+                  <tr style="border-bottom: 1px solid #E2EAE5;"><th style="padding: 1rem;">Trip ID</th><td style="padding: 1rem;">#{{ activeTripData.tripId }}</td></tr>
+                  <tr style="border-bottom: 1px solid #E2EAE5;"><th style="padding: 1rem;">Departure</th><td style="padding: 1rem;">Plan: {{ activeTripData.plannedDepartureTime }} | Actual: {{ activeTripData.actualDepartureTime }}</td></tr>
+                  <tr style="border-bottom: 1px solid #E2EAE5;"><th style="padding: 1rem;">Arrival</th><td style="padding: 1rem;">Plan: {{ activeTripData.stops[activeTripData.stops.length-1].expectedTime }} | Actual: Now</td></tr>
+                  <tr style="border-bottom: 1px solid #E2EAE5;"><th style="padding: 1rem;">Stops completed</th><td style="padding: 1rem;">{{ getCompletedCount() }} / {{ activeTripData.stops.length }}</td></tr>
                   <tr><th style="padding: 1rem;">Passengers carried</th><td style="padding: 1rem;">{{ getTotalPassengersCarried() }}</td></tr>
                 </tbody>
               </table>
               <div style="margin-top: 1.5rem;">
                 <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">End notes (optional)</label>
-                <textarea [(ngModel)]="endTripNotes" rows="3" class="form-control" placeholder="Delay reason, road conditions, remarks..." style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.375rem; resize: vertical;"></textarea>
+                <textarea [(ngModel)]="endTripNotes" rows="3" class="form-control" placeholder="Delay reason, road conditions, remarks..." style="width: 100%; padding: 0.75rem; border: 1px solid #C9D6CF; border-radius: 0.375rem; resize: vertical;"></textarea>
               </div>
             </div>
             <div class="card-footer" style="display: flex; justify-content: flex-end; gap: 1rem;">
               <button class="btn btn-secondary" (click)="setActiveTab('active_trip')">Go back</button>
-              <button class="btn btn-primary" style="background-color: #0F172A;" (click)="confirmEndTrip()">Confirm end trip</button>
+              <button class="btn btn-primary" style="background-color: #125C3F;" (click)="confirmEndTrip()">Confirm end trip</button>
             </div>
           </div>
         </div>
@@ -1643,7 +1643,7 @@
                     <td colspan="7" class="p-0">
                       <div class="trips-empty-state">
                         <div class="empty-icon-circle">
-                          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0D766E" stroke-width="1.8">
+                          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#17704D" stroke-width="1.8">
                             <circle cx="12" cy="12" r="10"/>
                             <polyline points="12 6 12 12 16 14"/>
                           </svg>
@@ -1759,7 +1759,7 @@
             <div class="conn-cap-card cap-available">
               <div class="cap-card-header">
                 <div class="cap-header-icon bg-green-soft">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#178A5B" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 </div>
                 <div>
                   <h3 class="cap-card-title text-green">Available offline</h3>
@@ -1899,7 +1899,7 @@
 
               <div class="sq-metric-item">
                 <div class="sq-icon-circle bg-green-soft">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#178A5B" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 </div>
                 <div class="sq-metric-text">
                   <span class="sq-metric-label">Synced successfully today</span>
@@ -1973,7 +1973,7 @@
                     <td colspan="5" class="p-0">
                       <div class="trips-empty-state">
                         <div class="empty-icon-circle green-circle">
-                          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2">
+                          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#178A5B" stroke-width="2">
                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
                             <polyline points="22 4 12 14.01 9 11.01"/>
                           </svg>
@@ -2044,7 +2044,7 @@
               <!-- Empty State -->
               <div *ngIf="!isNotificationsLoading && notifications.length === 0" class="trips-empty-state">
                 <div class="empty-icon-circle green-circle">
-                  <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2">
+                  <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#178A5B" stroke-width="2">
                     <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
                     <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
                   </svg>
@@ -2220,7 +2220,7 @@
                 <!-- Empty State -->
                 <div *ngIf="openIssues.length === 0" class="report-empty-state">
                   <div class="empty-icon-circle green-circle">
-                    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#178A5B" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                   </div>
                   <h4 class="empty-state-title">No active issues</h4>
                   <p class="empty-state-desc">All past incidents are cleared. There are currently no pending vehicle breakdowns or road hazards reported on your account.</p>
@@ -2443,9 +2443,9 @@
       <!-- ============================================== -->
       <!-- DRIVER MOBILE QR CODE TICKET SCANNER MODAL     -->
       <!-- ============================================== -->
-      <div *ngIf="showScannerModal" class="scanner-modal-backdrop" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 1rem; animation: fadeIn 0.2s ease-out;">
+      <div *ngIf="showScannerModal" class="scanner-modal-backdrop" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 45, 32, 0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 1rem; animation: fadeIn 0.2s ease-out;">
         
-        <div class="scanner-card" style="background: #0F172A; width: 100%; max-width: 480px; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); overflow: hidden; border: 1px solid rgba(255,255,255,0.1); color: white;">
+        <div class="scanner-card" style="background: #125C3F; width: 100%; max-width: 480px; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); overflow: hidden; border: 1px solid rgba(255,255,255,0.1); color: white;">
           
           <!-- Scanner Header -->
           <div style="padding: 1.5rem 1.75rem; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
@@ -2453,7 +2453,7 @@
               <span style="font-size: 1.5rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
               <div>
                 <h3 style="margin: 0; font-size: 1.2rem; font-weight: 600; color: white;">Driver QR validator</h3>
-                <div style="font-size: 0.8rem; color: #34D399;">High-speed optical / manual check-in</div>
+                <div style="font-size: 0.8rem; color: #7CCBA6;">High-speed optical / manual check-in</div>
               </div>
             </div>
             <button (click)="closeScannerModal()" style="background: rgba(255,255,255,0.1); border: none; color: white; width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;">✕</button>
@@ -2463,17 +2463,17 @@
           <div style="position: relative; height: 260px; background: #020617; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.08);">
             
             <!-- Animated Laser Scan Line -->
-            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: #10B981; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); animation: laserScan 2s infinite linear; z-index: 10;"></div>
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: #22A06B; box-shadow: 0 1px 3px rgba(15, 45, 32, 0.08); animation: laserScan 2s infinite linear; z-index: 10;"></div>
 
             <!-- Viewfinder Target Reticle -->
             <div style="width: 190px; height: 190px; border: 2px dashed rgba(16, 185, 129, 0.7); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(16, 185, 129, 0.04); position: relative;">
-              <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 4px solid #10B981; border-left: 4px solid #10B981; border-top-left-radius: 8px;"></div>
-              <div style="position: absolute; top: -2px; right: -2px; width: 20px; height: 20px; border-top: 4px solid #10B981; border-right: 4px solid #10B981; border-top-right-radius: 8px;"></div>
-              <div style="position: absolute; bottom: -2px; left: -2px; width: 20px; height: 20px; border-bottom: 4px solid #10B981; border-left: 4px solid #10B981; border-bottom-left-radius: 8px;"></div>
-              <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 4px solid #10B981; border-right: 4px solid #10B981; border-bottom-right-radius: 8px;"></div>
+              <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 4px solid #22A06B; border-left: 4px solid #22A06B; border-top-left-radius: 8px;"></div>
+              <div style="position: absolute; top: -2px; right: -2px; width: 20px; height: 20px; border-top: 4px solid #22A06B; border-right: 4px solid #22A06B; border-top-right-radius: 8px;"></div>
+              <div style="position: absolute; bottom: -2px; left: -2px; width: 20px; height: 20px; border-bottom: 4px solid #22A06B; border-left: 4px solid #22A06B; border-bottom-left-radius: 8px;"></div>
+              <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 4px solid #22A06B; border-right: 4px solid #22A06B; border-bottom-right-radius: 8px;"></div>
               
               <span style="font-size: 2.2rem; opacity: 0.85; margin-bottom: 0.4rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg></span>
-              <span style="font-size: 0.75rem; color: #94A3B8; text-align: center; padding: 0 10px;">Align passenger digital ticket QR inside frame</span>
+              <span style="font-size: 0.75rem; color: #8A968F; text-align: center; padding: 0 10px;">Align passenger digital ticket QR inside frame</span>
             </div>
           </div>
 
@@ -2482,8 +2482,8 @@
             
             <!-- Input & Verify Button -->
             <div style="display: flex; gap: 8px; margin-bottom: 1.2rem;">
-              <input type="text" [(ngModel)]="scanInputCode" placeholder="Enter Ticket Code (e.g. TKT-8492)" style="flex: 1; padding: 0.75rem 1rem; border-radius: 12px; border: 1px solid #334155; background: #1E293B; color: white; font-weight: 600; font-size: 0.95rem; outline: none;">
-              <button [disabled]="scanProcessing" (click)="verifyScannedTicket()" style="background: #0F766E; color: white; border: none; padding: 0.75rem 1.4rem; border-radius: 12px; font-weight: 600; cursor: pointer;">
+              <input type="text" [(ngModel)]="scanInputCode" placeholder="Enter Ticket Code (e.g. TKT-8492)" style="flex: 1; padding: 0.75rem 1rem; border-radius: 12px; border: 1px solid #C9D6CF; background: #0F4D34; color: white; font-weight: 600; font-size: 0.95rem; outline: none;">
+              <button [disabled]="scanProcessing" (click)="verifyScannedTicket()" style="background: #17704D; color: white; border: none; padding: 0.75rem 1.4rem; border-radius: 12px; font-weight: 600; cursor: pointer;">
                 {{ scanProcessing ? 'Verifying...' : 'Validate' }}
               </button>
             </div>
@@ -2491,29 +2491,29 @@
             <!-- Validation Result Alert Card -->
             <div *ngIf="scanResult && !scanResult.valid" style="background: rgba(220, 38, 38, 0.12); border: 1px solid #DC2626; border-radius: 16px; padding: 1.2rem;">
                 <strong style="color: #FCA5A5; font-size: 1rem;">Not on this trip's passenger list</strong>
-                <p style="margin: 6px 0 0; color: #E2E8F0; font-size: 0.85rem;">Code {{ scanResult.code }}. Check the ticket's date and route, or ask the transport office.</p>
+                <p style="margin: 6px 0 0; color: #E2EAE5; font-size: 0.85rem;">Code {{ scanResult.code }}. Check the ticket's date and route, or ask the transport office.</p>
               </div>
-              <div *ngIf="scanResult?.valid" style="background: rgba(16, 185, 129, 0.12); border: 1px solid #10B981; border-radius: 16px; padding: 1.2rem; animation: fadeIn 0.3s ease-out;">
+              <div *ngIf="scanResult?.valid" style="background: rgba(16, 185, 129, 0.12); border: 1px solid #22A06B; border-radius: 16px; padding: 1.2rem; animation: fadeIn 0.3s ease-out;">
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
                 <div style="display: flex; align-items: center; gap: 8px;">
-                  <span style="width: 24px; height: 24px; background: #0F172A; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 600;">✓</span>
-                  <strong style="color: #34D399; font-size: 1.1rem;">Valid ticket (boarded)</strong>
+                  <span style="width: 24px; height: 24px; background: #125C3F; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 600;">✓</span>
+                  <strong style="color: #7CCBA6; font-size: 1.1rem;">Valid ticket (boarded)</strong>
                 </div>
-                <span style="font-size: 0.75rem; color: #94A3B8;">{{ scanResult.time }}</span>
+                <span style="font-size: 0.75rem; color: #8A968F;">{{ scanResult.time }}</span>
               </div>
 
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.75rem;">
                 <div>
-                  <span style="color: #94A3B8; font-size: 0.75rem; text-transform: none;">Passenger</span>
+                  <span style="color: #8A968F; font-size: 0.75rem; text-transform: none;">Passenger</span>
                   <div style="font-weight: 600; color: white;">{{ scanResult.passengerName }}</div>
                 </div>
                 <div>
-                  <span style="color: #94A3B8; font-size: 0.75rem; text-transform: none;">Seat</span>
+                  <span style="color: #8A968F; font-size: 0.75rem; text-transform: none;">Seat</span>
                   <div style="font-weight: 600; color: #FBBF24;">{{ scanResult.seat }}</div>
                 </div>
                 <div style="grid-column: span 2; margin-top: 4px;">
-                  <span style="color: #94A3B8; font-size: 0.75rem; text-transform: none;">Route segment</span>
-                  <div style="color: #E2E8F0; font-weight: 600;">{{ scanResult.route }}</div>
+                  <span style="color: #8A968F; font-size: 0.75rem; text-transform: none;">Route segment</span>
+                  <div style="color: #E2EAE5; font-weight: 600;">{{ scanResult.route }}</div>
                 </div>
               </div>
             </div>
@@ -2521,9 +2521,9 @@
           </div>
 
           <!-- Modal Footer -->
-          <div style="padding: 0.8rem 1.5rem; background: #0B1120; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #94A3B8;">
+          <div style="padding: 0.8rem 1.5rem; background: #0E2A20; border-top: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: #8A968F;">
             <span>Checked against this trip's passenger list</span>
-            <span>Total verified: <strong style="color: #34D399;">{{ scannedHistory.length }}</strong></span>
+            <span>Total verified: <strong style="color: #7CCBA6;">{{ scannedHistory.length }}</strong></span>
           </div>
 
         </div>
@@ -2532,40 +2532,40 @@
       <!-- ============================================== -->
       <!-- SAFAR KI DUA BROADCAST MODAL (BLACK & WHITE)  -->
       <!-- ============================================== -->
-      <div *ngIf="showSafarDuaModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 1rem;">
-        <div style="background: #FFFFFF; width: 100%; max-width: 520px; border-radius: 16px; border: 2px solid #0F172A; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden;">
+      <div *ngIf="showSafarDuaModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 45, 32, 0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 1rem;">
+        <div style="background: #FFFFFF; width: 100%; max-width: 520px; border-radius: 16px; border: 2px solid #125C3F; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden;">
           
-          <div style="background: #0F172A; color: #FFFFFF; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+          <div style="background: #125C3F; color: #FFFFFF; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 10px;">
               <span style="font-size: 1.4rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4Z"/></svg></span>
               <div>
                 <h3 style="margin: 0; font-size: 1.15rem; font-weight: 600; color: #FFFFFF;">دعائے سفر (Safar ki Dua)</h3>
-                <div style="font-size: 0.8rem; color: #94A3B8;">Sunnah Protocol &middot; Passenger Safety Broadcast</div>
+                <div style="font-size: 0.8rem; color: #8A968F;">Sunnah Protocol &middot; Passenger Safety Broadcast</div>
               </div>
             </div>
             <button (click)="closeSafarDuaModal()" style="background: transparent; border: none; color: #FFFFFF; font-size: 1.25rem; cursor: pointer;">✕</button>
           </div>
 
           <div style="padding: 1.75rem 1.5rem; text-align: center;">
-            <div style="font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 1.55rem; line-height: 2.3rem; color: #0F172A; font-weight: 600; margin-bottom: 1.25rem; direction: rtl;">
+            <div style="font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 1.55rem; line-height: 2.3rem; color: #14201B; font-weight: 600; margin-bottom: 1.25rem; direction: rtl;">
               {{ duaTextArabic }}
             </div>
             
-            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 1rem; color: #334155; font-size: 0.95rem; line-height: 1.6rem; text-align: right; direction: rtl; margin-bottom: 1.5rem;">
+            <div style="background: #F3F8F5; border: 1px solid #E2EAE5; border-radius: 8px; padding: 1rem; color: #2F3D37; font-size: 0.95rem; line-height: 1.6rem; text-align: right; direction: rtl; margin-bottom: 1.5rem;">
               <strong>ترجمہ: </strong> {{ duaTextUrdu }}
             </div>
 
             <div style="display: flex; gap: 0.75rem; justify-content: center;">
-              <button (click)="isDuaAudioPlaying ? stopSafarDuaAudio() : playSafarDuaAudio()" style="background: #0F172A; color: #FFFFFF; border: none; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.95rem;">
+              <button (click)="isDuaAudioPlaying ? stopSafarDuaAudio() : playSafarDuaAudio()" style="background: #125C3F; color: #FFFFFF; border: none; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.95rem;">
                 <span>{{ isDuaAudioPlaying ? '⏹️ Stop Recitation' : 'Play / Broadcast Audio' }}</span>
               </button>
-              <button (click)="closeSafarDuaModal()" style="background: #FFFFFF; color: #0F172A; border: 1px solid #0F172A; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem;">
+              <button (click)="closeSafarDuaModal()" style="background: #FFFFFF; color: #14201B; border: 1px solid #125C3F; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem;">
                 Understood & close
               </button>
             </div>
           </div>
 
-          <div style="background: #F1F5F9; padding: 0.75rem 1.5rem; text-align: center; font-size: 0.8rem; color: #64748B; border-top: 1px solid #E2E8F0;">
+          <div style="background: #EAF2EE; padding: 0.75rem 1.5rem; text-align: center; font-size: 0.8rem; color: #5E6B65; border-top: 1px solid #E2EAE5;">
             ✓ Automatically sent to all boarded passengers on this trip
           </div>
 
@@ -2575,17 +2575,17 @@
       <!-- ============================================== -->
       <!-- SMART BREAK SELECTOR MODAL (BLACK & WHITE)     -->
       <!-- ============================================== -->
-      <div *ngIf="showBreakModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 1rem;">
-        <div style="background: #FFFFFF; width: 100%; max-width: 500px; border-radius: 16px; border: 2px solid #0F172A; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden;">
+      <div *ngIf="showBreakModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 45, 32, 0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 1rem;">
+        <div style="background: #FFFFFF; width: 100%; max-width: 500px; border-radius: 16px; border: 2px solid #125C3F; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden;">
           
-          <div style="background: #0F172A; color: #FFFFFF; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+          <div style="background: #125C3F; color: #FFFFFF; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 10px;">
               <span style="font-size: 1.3rem;">{{ activeBreakType === 'namaz' ? '' : '' }}</span>
               <div>
                 <h3 style="margin: 0; font-size: 1.15rem; font-weight: 600; color: #FFFFFF;">
                   {{ activeBreakType === 'namaz' ? 'Initiate Namaz Break' : 'Initiate Meal / Hotel Break' }}
                 </h3>
-                <div style="font-size: 0.8rem; color: #94A3B8;">Automatic passenger notification & countdown</div>
+                <div style="font-size: 0.8rem; color: #8A968F;">Automatic passenger notification & countdown</div>
               </div>
             </div>
             <button (click)="closeBreakModal()" style="background: transparent; border: none; color: #FFFFFF; font-size: 1.25rem; cursor: pointer;">✕</button>
@@ -2594,8 +2594,8 @@
           <div style="padding: 1.5rem;">
             
             <div *ngIf="activeBreakType === 'namaz'" style="margin-bottom: 1.2rem;">
-              <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #0F172A; margin-bottom: 0.4rem;">Select prayer:</label>
-              <select [(ngModel)]="breakPrayerName" style="width: 100%; padding: 0.65rem 0.8rem; border-radius: 8px; border: 1px solid #CBD5E1; color: #0F172A; font-weight: 600; outline: none;">
+              <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #14201B; margin-bottom: 0.4rem;">Select prayer:</label>
+              <select [(ngModel)]="breakPrayerName" style="width: 100%; padding: 0.65rem 0.8rem; border-radius: 8px; border: 1px solid #C9D6CF; color: #14201B; font-weight: 600; outline: none;">
                 <option value="Fajr">Fajr (فجر)</option>
                 <option value="Zuhr">Zuhr (ظہر)</option>
                 <option value="Asr">Asr (عصر)</option>
@@ -2605,10 +2605,10 @@
             </div>
 
             <div style="margin-bottom: 1.2rem;">
-              <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #0F172A; margin-bottom: 0.4rem;">
+              <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #14201B; margin-bottom: 0.4rem;">
                 {{ activeBreakType === 'namaz' ? 'Mosque / Location Name:' : 'Select Verified Hotel / Restaurant:' }}
               </label>
-              <select [(ngModel)]="breakHotelName" style="width: 100%; padding: 0.65rem 0.8rem; border-radius: 8px; border: 1px solid #CBD5E1; color: #0F172A; font-weight: 600; outline: none;">
+              <select [(ngModel)]="breakHotelName" style="width: 100%; padding: 0.65rem 0.8rem; border-radius: 8px; border: 1px solid #C9D6CF; color: #14201B; font-weight: 600; outline: none;">
                 <option *ngFor="let stop of recommendedRestStops" [value]="stop.name + ' (' + stop.km + ')'">
                   {{ stop.name }} &middot; {{ stop.km }} &middot; {{ stop.rating }}
                 </option>
@@ -2616,19 +2616,19 @@
             </div>
 
             <div style="margin-bottom: 1.5rem;">
-              <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #0F172A; margin-bottom: 0.4rem;">Break duration (minutes):</label>
+              <label style="display: block; font-size: 0.85rem; font-weight: 600; color: #14201B; margin-bottom: 0.4rem;">Break duration (minutes):</label>
               <div style="display: flex; gap: 0.5rem;">
-                <button type="button" *ngFor="let mins of [10, 15, 20, 25, 30]" (click)="breakDurationMinutes = mins" style="flex: 1; padding: 0.5rem; border-radius: 6px; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: 1px solid #0F172A;" [style.background]="breakDurationMinutes === mins ? '#0F172A' : '#FFFFFF'" [style.color]="breakDurationMinutes === mins ? '#FFFFFF' : '#0F172A'">
+                <button type="button" *ngFor="let mins of [10, 15, 20, 25, 30]" (click)="breakDurationMinutes = mins" style="flex: 1; padding: 0.5rem; border-radius: 6px; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: 1px solid #125C3F;" [style.background]="breakDurationMinutes === mins ? '#125C3F' : '#FFFFFF'" [style.color]="breakDurationMinutes === mins ? '#FFFFFF' : '#125C3F'">
                   {{ mins }}m
                 </button>
               </div>
             </div>
 
             <div style="display: flex; gap: 0.75rem;">
-              <button (click)="startSmartBreak()" style="flex: 2; background: #0F172A; color: #FFFFFF; border: none; padding: 0.85rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1rem;">
+              <button (click)="startSmartBreak()" style="flex: 2; background: #125C3F; color: #FFFFFF; border: none; padding: 0.85rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1rem;">
                 Confirm & stop bus
               </button>
-              <button (click)="closeBreakModal()" style="flex: 1; background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; padding: 0.85rem; border-radius: 8px; font-weight: 600; cursor: pointer;">
+              <button (click)="closeBreakModal()" style="flex: 1; background: #FFFFFF; color: #14201B; border: 1px solid #C9D6CF; padding: 0.85rem; border-radius: 8px; font-weight: 600; cursor: pointer;">
                 Cancel
               </button>
             </div>

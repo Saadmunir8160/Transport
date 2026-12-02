@@ -55,8 +55,8 @@ export class MyBookingsComponent implements OnInit {
               <title>Ticket - Booking #${ticket.bookingId}</title>
               <style>
                 body { font-family: Arial; padding: 20px; }
-                .ticket { border: 2px solid #000; padding: 30px; max-width: 600px; margin: 0 auto; }
-                .header { text-align: center; border-bottom: 2px dashed #000; padding-bottom: 20px; margin-bottom: 20px; }
+                .ticket { border: 2px solid #0F4D34; padding: 30px; max-width: 600px; margin: 0 auto; }
+                .header { text-align: center; border-bottom: 2px dashed #0F4D34; padding-bottom: 20px; margin-bottom: 20px; }
                 .header h1 { margin: 0; color: #2563eb; }
                 .row { display: flex; justify-content: space-between; margin: 10px 0; }
                 .label { font-weight: bold; }
@@ -86,7 +86,7 @@ export class MyBookingsComponent implements OnInit {
                   <p style="font-size: 12px;">${ticket.qrCode}</p>
                 </div>
                 <p style="text-align: center; margin-top: 20px; font-size: 12px;">Thank you for choosing AJK Transport! Safe Journey!</p>
-                <button onclick="window.print()" style="width: 100%; padding: 10px; background: #0F766E; color: white; border: none; cursor: pointer; margin-top: 20px;">Print Ticket</button>
+                <button onclick="window.print()" style="width: 100%; padding: 10px; background: #17704D; color: white; border: none; cursor: pointer; margin-top: 20px;">Print Ticket</button>
               </div>
             </body>
           </html>

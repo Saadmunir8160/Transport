@@ -1,14 +1,14 @@
 /* Kashmir Transport Platform - Enterprise Theme Variables */
 .home-container {
-  --bg-main: #0B132B;       /* Deep Kashmir Night Navy */
-  --bg-hero: #0F172A;       /* Slate 900 for hero/navbar */
-  --card-bg: #1E293B;       /* Slate 800 */
-  --card-border: #334155;   /* Slate 700 */
-  --text-primary: #F8FAFC;  /* Off-white */
-  --text-secondary: #94A3B8;/* Slate 400 */
-  --accent-blue: #0F766E;   /* Alpine Teal */
-  --accent-blue-hover: #0F514C;
-  --accent-light: #5EEAD4;
+  --bg-main: #F3F8F5;       /* app page background */
+  --bg-hero: #0E2A20;       /* app brand green: navbar */
+  --card-bg: #FFFFFF;
+  --card-border: #E2EAE5;
+  --text-primary: #14201B;
+  --text-secondary: #5E6B65;
+  --accent-blue: #17704D;
+  --accent-blue-hover: #125C3F;
+  --accent-light: #22A06B;
   --advisory-bg: #FEF3C7;   /* Amber 100 */
   --advisory-text: #92400E; /* Amber 800 */
 
@@ -83,14 +83,14 @@
   transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;
 }
 .btn-primary:hover {
-  background: #f1f5f9;
+  background: #EAF2EE;
 }
 
 /* HERO SECTION: text on the calm sky of the photo, left aligned */
 .hero {
   padding: 96px 5% 152px 5%;
   background:
-    linear-gradient(90deg, rgba(11, 19, 43, 0.88) 0%, rgba(11, 19, 43, 0.55) 55%, rgba(11, 19, 43, 0.25) 100%),
+    linear-gradient(90deg, rgba(14, 42, 32, 0.88) 0%, rgba(14, 42, 32, 0.55) 55%, rgba(14, 42, 32, 0.25) 100%),
     url('/images/kashmir-bg.jpg') center 30% / cover no-repeat;
   color: white;
   position: relative;
@@ -102,7 +102,7 @@
 .hero-kicker {
   font-size: 0.875rem !important;
   font-weight: 500;
-  color: #CBD5E1 !important;
+  color: #CFE0D6 !important;
   margin-bottom: 16px !important;
 }
 .hero h1 {
@@ -118,7 +118,7 @@
   max-width: 520px;
   font-size: 1.125rem;
   line-height: 1.5;
-  color: #E2E8F0 !important;
+  color: #E2EAE5 !important;
   margin-bottom: 0;
 }
 
@@ -136,7 +136,7 @@
   margin: -88px auto 0 auto;
   position: relative;
   z-index: 10;
-  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.35);
+  box-shadow: 0 12px 32px rgba(15, 45, 32, 0.12);
 }.search-row {
   display: flex;
   gap: 0.85rem;
@@ -161,7 +161,7 @@
 .search-field select, .search-field input {
   background: transparent;
   border: none;
-  color: white;
+  color: var(--text-primary);
   font-size: 1rem;
   font-weight: 600;
   outline: none;
@@ -173,12 +173,12 @@
 }
 /* For dark mode calendar icon override in some browsers */
 .search-field input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(1);
+  filter: none;
 }
 .btn-search {
-  background: #F8FAFC;
-  color: #0F172A;
-  border: 1px solid #F8FAFC;
+  background: #125C3F;
+  color: #FFFFFF;
+  border: 1px solid #125C3F;
   padding: 0.8rem 1rem;
   border-radius: 8px;
   font-weight: 600;
@@ -192,7 +192,7 @@
   width: 100%;
 }
 .btn-search:hover {
-  background: #E2E8F0;
+  background: #0F4D34;
 }
 
 .highlights {
@@ -267,7 +267,7 @@
   font-size: 1.75rem;
   font-weight: 600;
   margin-bottom: 0.25rem;
-  color: white;
+  color: var(--text-primary);
 }
 .section-subtitle {
   color: var(--text-secondary);
@@ -307,7 +307,7 @@
 .route-locations {
   font-weight: 500;
   font-size: 0.95rem;
-  color: white;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 2px;
@@ -349,15 +349,15 @@
 }
 .step-number {
   width: 50px; height: 50px;
-  background: white;
-  color: black;
+  background: #E2F4EA;
+  color: #125C3F;
   border-radius: 50%;
   margin: 0 auto 1.25rem auto;
   display: flex; align-items: center; justify-content: center;
   font-size: 1.25rem; font-weight: 600;
 }
 .step h4 {
-  font-size: 1.1rem; margin: 0 0 0.5rem 0; color: white;
+  font-size: 1.1rem; margin: 0 0 0.5rem 0; color: var(--text-primary);
 }
 .step p {
   color: var(--text-secondary); font-size: 0.9rem; margin: 0; line-height: 1.4;
@@ -383,24 +383,24 @@
 }
 .feature-icon-box {
   width: 42px; height: 42px;
-  background: var(--bg-main);
+  background: #E2F4EA;
   border: 1px solid var(--card-border);
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   margin: 0 0 12px 0;
 }
 .feature-icon-box svg { width: 20px; height: 20px; stroke-width: 1.5; }
-.feature h4 { color: white; margin-bottom: 4px; font-weight: 500; }
+.feature h4 { color: var(--text-primary); margin-bottom: 4px; font-weight: 500; }
 .feature p { color: var(--text-secondary); font-size: 0.9rem; }
 /* Clean Monochrome B&W Theme */
-.feature-icon-box { color: #FFFFFF; }
-.feature:nth-child(n) .feature-icon-box { color: #FFFFFF; }
+.feature-icon-box { color: #17704D; }
+.feature:nth-child(n) .feature-icon-box { color: #17704D; }
 
 .org-avatar {
   width: 42px; height: 42px;
-  background: #0F172A;
+  background: #0E2A20;
   color: #FFFFFF !important;
-  border: 1px solid #334155;
+  border: 1px solid #22352C;
   border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
 }
@@ -408,7 +408,7 @@
 .org-avatar span { font-weight: 600; font-size: 1rem; }
 
 .org-info h4 {
-  margin: 0 0 0.2rem 0; color: white; font-size: 0.95rem;
+  margin: 0 0 0.2rem 0; color: var(--text-primary); font-size: 0.95rem;
 }
 .org-info p {
   margin: 0; color: var(--text-secondary); font-size: 0.78rem;
@@ -450,7 +450,7 @@
   max-width: 1200px; margin: 0 auto 3rem auto;
 }
 .footer-brand h2 {
-  color: white; margin: 0 0 1rem 0; display: flex; align-items: center; gap: 8px; font-size: 1.2rem;
+  color: var(--text-primary); margin: 0 0 1rem 0; display: flex; align-items: center; gap: 8px; font-size: 1.2rem;
 }
 .footer-brand p {
   max-width: 300px; line-height: 1.6; color: var(--text-secondary);
@@ -462,7 +462,7 @@
   color: var(--text-secondary); margin: 0 0 1.25rem 0; font-size: 0.85rem; text-transform: none; letter-spacing: normal;
 }
 .footer-col a {
-  display: block; color: white; text-decoration: none; margin-bottom: 0.75rem; font-weight: 500;
+  display: block; color: var(--text-primary); text-decoration: none; margin-bottom: 0.75rem; font-weight: 500;
 }
 .footer-col a:hover {
   text-decoration: underline;
