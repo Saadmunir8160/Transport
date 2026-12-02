@@ -40,7 +40,7 @@ export function Screen({
 
   return (
     <KeyboardAvoidingView behavior="height" style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top }]}>
-      <Backdrop height={280 + insets.top} />
+      <Backdrop height={360 + insets.top} />
       {(back || title || right) && (
         <View style={styles.header}>
           {back && router.canGoBack() && <IconButton icon="back" accessibilityLabel={t('common.back')} onPress={() => router.back()} />}

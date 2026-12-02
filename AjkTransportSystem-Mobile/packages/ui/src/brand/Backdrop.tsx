@@ -1,6 +1,19 @@
 import { Image, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { useTheme } from '../providers';
+import { radius } from '../tokens';
+
+const styles = StyleSheet.create({
+  sheetPhoto: {
+    position: 'absolute',
+    top: 0,
+    start: 0,
+    end: 0,
+    overflow: 'hidden',
+    borderTopStartRadius: radius.sheet,
+    borderTopEndRadius: radius.sheet,
+  },
+});
 
 // Muzaffarabad from the hills, by haroonmughal on Flickr, CC BY 2.0
 // (https://www.flickr.com/photos/37373811@N05/34105145190). Listed in the
@@ -37,6 +50,40 @@ export function HeroPhoto({ width, height, fadeTo }: { width: number; height: nu
           </LinearGradient>
         </Defs>
         <Rect x={0} y={0} width={width} height={height} fill="url(#hero-fade)" />
+      </Svg>
+    </View>
+  );
+}
+
+/**
+ * The valley across the top of a sheet (the panels over the map and the
+ * pop-up sheets), fading into the sheet colour so the content stays plain to
+ * read. Clipped to the sheet's rounded corners; decorative only.
+ */
+export function SheetPhoto({ height = 170 }: { height?: number }) {
+  const { colors, name } = useTheme();
+  const night = name === 'dark';
+  const to = colors.surfaceRaised;
+  return (
+    <View
+      pointerEvents="none"
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={[styles.sheetPhoto, { height }]}>
+      <Image source={VALLEY} style={{ width: '100%', height: Math.round(height * 0.96) }} resizeMode="cover" />
+      <Svg width="100%" height={height} style={StyleSheet.absoluteFill}>
+        <Defs>
+          <LinearGradient id="sheet-wash" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={to} stopOpacity={night ? 0.5 : 0.38} />
+            <Stop offset="0.4" stopColor={to} stopOpacity={night ? 0.6 : 0.52} />
+            <Stop offset="0.62" stopColor={to} stopOpacity={0.72} />
+            <Stop offset="0.78" stopColor={to} stopOpacity={0.88} />
+            <Stop offset="0.9" stopColor={to} stopOpacity={0.97} />
+            <Stop offset="0.95" stopColor={to} stopOpacity={1} />
+            <Stop offset="1" stopColor={to} stopOpacity={1} />
+          </LinearGradient>
+        </Defs>
+        <Rect x={0} y={0} width="100%" height={height} fill="url(#sheet-wash)" />
       </Svg>
     </View>
   );

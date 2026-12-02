@@ -105,7 +105,8 @@ export default function DriverProfileScreen() {
             title={t('mode.switchToPassenger')}
             subtitle={toPassenger.blocked ? t('mode.finishTripFirst') : toPassenger.error}
             onPress={toPassenger.busy || toPassenger.blocked ? undefined : toPassenger.run}
-          />        </View>
+          />
+        </View>
 
         <Text variant="overline" color="textMuted">
           {t('profile.language')}
