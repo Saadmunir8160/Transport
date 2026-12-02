@@ -37,6 +37,14 @@ export const cityPhotos: Record<string, CityPhoto> = {
     license: 'used with permission',
     url: '',
   },
+  bhimber: {
+    // Supplied by the project team; source and licence still to be recorded.
+    source: require('../../assets/cities/bhimber.webp'),
+    title: 'A waterfall in the hills of Bhimber',
+    author: 'supplied by the AJK Transport team',
+    license: 'used with permission',
+    url: '',
+  },
   rawalakot: {
     source: require('../../assets/cities/rawalakot.jpg'),
     title: 'Banjosa lake, Rawalakot',
