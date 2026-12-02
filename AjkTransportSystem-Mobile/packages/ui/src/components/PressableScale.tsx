@@ -32,6 +32,8 @@ export function PressableScale({
 
   return (
     <AnimatedPressable
+      // anything tappable is announced as a button unless the caller names another role
+      accessibilityRole={onPress ? 'button' : undefined}
       {...rest}
       disabled={disabled}
       accessibilityState={{ disabled: !!disabled, ...rest.accessibilityState }}

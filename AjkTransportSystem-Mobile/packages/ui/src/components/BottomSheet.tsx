@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { BackHandler, Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
   Easing,
   interpolate,
@@ -14,7 +14,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useLocale, useTheme } from '../providers';
-import { motion, radius, spacing } from '../tokens';
+import { motion, radius, readableColumn, spacing } from '../tokens';
 import { SheetPhoto } from '../brand/Backdrop';
 
 const settle = Easing.bezier(...motion.easing);
@@ -42,8 +42,7 @@ export function RidgeHandle() {
 
 /**
  * Modal bottom sheet. Render it last inside a full-screen container.
- * Drag down (or tap the dimmed map) to dismiss; Android back is handled by
- * the screen that owns `visible`.
+ * Drag down, tap the dimmed map, or press Android Back to dismiss.
  */
 export function BottomSheet({
   visible,
@@ -71,6 +70,16 @@ export function BottomSheet({
   useEffect(() => {
     if (visible) setMounted(true);
   }, [visible]);
+
+  // Android Back closes the sheet first instead of leaving the screen behind it
+  useEffect(() => {
+    if (!visible) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      onClose();
+      return true;
+    });
+    return () => sub.remove();
+  }, [visible, onClose]);
 
   useEffect(() => {
     if (!mounted || height === 0) return;
@@ -141,7 +150,7 @@ export function BottomSheet({
           ]}>
           <SheetPhoto height={150} />
           <RidgeHandle />
-          {children}
+          <View style={styles.content}>{children}</View>
         </Animated.View>
       </GestureDetector>
     </View>
@@ -167,4 +176,5 @@ const styles = StyleSheet.create({
     elevation: 16,
   },
   handle: { alignItems: 'center', paddingVertical: spacing.sm },
+  content: { ...readableColumn, gap: spacing.md },
 });

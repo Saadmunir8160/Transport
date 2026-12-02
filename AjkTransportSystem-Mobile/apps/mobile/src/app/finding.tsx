@@ -8,7 +8,7 @@ import {
   ContourLoader,
   StateView,
   Text,
-  spacing,
+  readableColumn, spacing,
   useLocale,
   useTheme,
 } from '@azadmove/ui';
@@ -127,5 +127,5 @@ const styles = StyleSheet.create({
     gap: spacing.lg,
     paddingHorizontal: spacing.xl,
   },
-  footer: { paddingHorizontal: spacing.xl },
+  footer: { ...readableColumn, paddingHorizontal: spacing.xl },
 });

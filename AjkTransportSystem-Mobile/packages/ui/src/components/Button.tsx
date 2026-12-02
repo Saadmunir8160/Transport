@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xl,
   },
   lg: { minHeight: 54 },
-  md: { minHeight: 44, paddingHorizontal: spacing.lg },
+  md: { minHeight: 48, paddingHorizontal: spacing.lg },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
   icon: { borderRadius: radius.pill, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 });

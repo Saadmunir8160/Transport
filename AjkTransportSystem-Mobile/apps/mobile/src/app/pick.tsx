@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
-    minHeight: 44,
+    minHeight: 48,
     justifyContent: 'center',
     paddingHorizontal: spacing.lg,
     borderRadius: radius.pill,

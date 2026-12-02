@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { Backdrop, IconButton, Text, spacing, useLocale, useTheme } from '@azadmove/ui';
+import { Backdrop, IconButton, Text, readableColumn, spacing, useLocale, useTheme } from '@azadmove/ui';
 
 /**
  * Standard screen: safe areas, optional back button and title, scrolling
@@ -53,7 +53,11 @@ export function Screen({
         </View>
       )}
       {body}
-      {footer && <View style={[styles.footer, { paddingBottom: (nav ? 0 : insets.bottom) + spacing.lg, borderTopColor: colors.border }]}>{footer}</View>}
+      {footer && (
+        <View style={[styles.footer, { paddingBottom: (nav ? 0 : insets.bottom) + spacing.lg, borderTopColor: colors.border }]}>
+          <View style={styles.footerInner}>{footer}</View>
+        </View>
+      )}
       {nav}
     </KeyboardAvoidingView>
   );
@@ -61,8 +65,9 @@ export function Screen({
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.xl, paddingVertical: spacing.md },
+  header: { ...readableColumn, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.xl, paddingVertical: spacing.md },
   title: { flex: 1 },
-  body: { paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg },
-  footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, gap: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth },
+  body: { ...readableColumn, paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg },
+  footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.md, borderTopWidth: StyleSheet.hairlineWidth },
+  footerInner: { ...readableColumn, gap: spacing.sm },
 });

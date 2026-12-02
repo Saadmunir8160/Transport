@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Backdrop, Button, Icon, PressableScale, Text, radius, spacing, useLocale, useTheme, type IconName } from '@azadmove/ui';
+import { Backdrop, Button, Icon, PressableScale, Text, radius, readableColumn, spacing, useLocale, useTheme, type IconName } from '@azadmove/ui';
 import type { Mode } from '@/services';
 import { setChosenMode } from '@/state/mode';
 
@@ -76,8 +76,8 @@ export default function RoleScreen() {
 
 const styles = StyleSheet.create({
   fill: { flex: 1, justifyContent: 'space-between' },
-  body: { paddingHorizontal: spacing.xl, gap: spacing.lg },
+  body: { ...readableColumn, paddingHorizontal: spacing.xl, gap: spacing.lg },
   choice: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg, borderRadius: radius.lg, borderWidth: 1.5 },
   icon: { width: 56, height: 56, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
-  footer: { paddingHorizontal: spacing.xl, gap: spacing.sm },
+  footer: { ...readableColumn, paddingHorizontal: spacing.xl, gap: spacing.sm },
 });

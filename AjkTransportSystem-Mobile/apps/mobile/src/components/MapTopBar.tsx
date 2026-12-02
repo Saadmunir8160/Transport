@@ -79,7 +79,7 @@ export function MapTopBar({ leading = 'menu' }: { leading?: 'menu' | 'back' }) {
           >
             <Text
               variant="caption"
-              style={{ color: colors.textOnPrimary, fontSize: 10, lineHeight: 12 }}
+              style={{ color: colors.textOnDanger, fontSize: 11, lineHeight: 14, fontWeight: '600' }}
             >
               {unread > 9 ? '9+' : unread}
             </Text>
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
-    minHeight: 44,
+    minHeight: 48,
     paddingHorizontal: spacing.lg,
     borderRadius: radius.pill,
     borderWidth: 1,
