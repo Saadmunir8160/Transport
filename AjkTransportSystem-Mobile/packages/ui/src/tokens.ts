@@ -38,7 +38,7 @@ export const palette = {
   leaf100: '#E2F4EA',
   mint050: '#F3F8F5',
   ink900: '#14201B',
-  ink500: '#5E6B65',
+  ink500: '#515E58', // a shade darker so grey text also reads over the photo washes
   line200: '#E2EAE5',
   line300: '#C9D6CF',
 

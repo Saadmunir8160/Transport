@@ -74,12 +74,12 @@ export function SheetPhoto({ height = 170 }: { height?: number }) {
       <Svg width="100%" height={height} style={StyleSheet.absoluteFill}>
         <Defs>
           <LinearGradient id="sheet-wash" x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor={to} stopOpacity={night ? 0.5 : 0.38} />
-            <Stop offset="0.4" stopColor={to} stopOpacity={night ? 0.6 : 0.52} />
-            <Stop offset="0.62" stopColor={to} stopOpacity={0.72} />
-            <Stop offset="0.78" stopColor={to} stopOpacity={0.88} />
-            <Stop offset="0.9" stopColor={to} stopOpacity={0.97} />
-            <Stop offset="0.95" stopColor={to} stopOpacity={1} />
+            <Stop offset="0" stopColor={to} stopOpacity={night ? 0.55 : 0.48} />
+            <Stop offset="0.3" stopColor={to} stopOpacity={night ? 0.68 : 0.64} />
+            <Stop offset="0.5" stopColor={to} stopOpacity={0.8} />
+            <Stop offset="0.7" stopColor={to} stopOpacity={0.9} />
+            <Stop offset="0.85" stopColor={to} stopOpacity={0.97} />
+            <Stop offset="0.93" stopColor={to} stopOpacity={1} />
             <Stop offset="1" stopColor={to} stopOpacity={1} />
           </LinearGradient>
         </Defs>
@@ -109,14 +109,16 @@ export function Backdrop({ height = 280 }: { height?: number }) {
       <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
         <Defs>
           <LinearGradient id="bd-wash" x1="0" y1="0" x2="0" y2="1">
-            {/* eased fade: a straight ramp that stops at full shows a seam where the photo ends */}
-            <Stop offset="0" stopColor={colors.background} stopOpacity={night ? 0.45 : 0.3} />
-            <Stop offset="0.4" stopColor={colors.background} stopOpacity={night ? 0.55 : 0.45} />
-            <Stop offset="0.58" stopColor={colors.background} stopOpacity={night ? 0.68 : 0.62} />
-            <Stop offset="0.7" stopColor={colors.background} stopOpacity={0.78} />
-            <Stop offset="0.8" stopColor={colors.background} stopOpacity={0.9} />
-            <Stop offset="0.88" stopColor={colors.background} stopOpacity={0.97} />
-            <Stop offset="0.94" stopColor={colors.background} stopOpacity={1} />
+            {/* the photo shows clearly in the top strip; where body text sits the wash is
+                strong enough for small grey text, then it eases out with no seam */}
+            <Stop offset="0" stopColor={colors.background} stopOpacity={night ? 0.5 : 0.34} />
+            <Stop offset="0.12" stopColor={colors.background} stopOpacity={night ? 0.58 : 0.46} />
+            <Stop offset="0.26" stopColor={colors.background} stopOpacity={night ? 0.74 : 0.7} />
+            <Stop offset="0.4" stopColor={colors.background} stopOpacity={night ? 0.82 : 0.8} />
+            <Stop offset="0.55" stopColor={colors.background} stopOpacity={night ? 0.88 : 0.87} />
+            <Stop offset="0.7" stopColor={colors.background} stopOpacity={0.93} />
+            <Stop offset="0.82" stopColor={colors.background} stopOpacity={0.97} />
+            <Stop offset="0.92" stopColor={colors.background} stopOpacity={1} />
             <Stop offset="1" stopColor={colors.background} stopOpacity={1} />
           </LinearGradient>
         </Defs>
