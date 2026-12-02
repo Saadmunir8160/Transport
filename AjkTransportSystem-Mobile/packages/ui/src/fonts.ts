@@ -1,6 +1,6 @@
 // Import each weight from its own sub-path: importing the package root
 // would `require` every weight and bundle all of them into the APK.
-import { BricolageGrotesque_600SemiBold } from '@expo-google-fonts/bricolage-grotesque/600SemiBold';
+import { BricolageGrotesque_500Medium } from '@expo-google-fonts/bricolage-grotesque/500Medium';
 import { BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque/800ExtraBold';
 import { InstrumentSans_400Regular } from '@expo-google-fonts/instrument-sans/400Regular';
 import { InstrumentSans_500Medium } from '@expo-google-fonts/instrument-sans/500Medium';
@@ -12,7 +12,7 @@ import { NotoNastaliqUrdu_700Bold } from '@expo-google-fonts/noto-nastaliq-urdu/
 
 /** Pass to expo-font's useFonts() in each app's root layout. */
 export const fontAssets = {
-  BricolageGrotesque_600SemiBold,
+  BricolageGrotesque_500Medium,
   BricolageGrotesque_800ExtraBold, // the AZAD MOVE wordmark only
   InstrumentSans_400Regular,
   InstrumentSans_500Medium,

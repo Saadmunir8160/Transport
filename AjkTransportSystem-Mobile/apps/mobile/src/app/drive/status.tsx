@@ -1,10 +1,10 @@
 import { useCallback } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import {
   Button,
-  ContourField,
+  Backdrop,
   ContourLoader,
   Icon,
   Text,
@@ -21,7 +21,6 @@ import { useSwitchToPassenger } from '@/driver/useSwitchToPassenger';
 export default function StatusScreen() {
   const { t } = useLocale();
   const { colors } = useTheme();
-  const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { session, setProfile, signOut } = useSession();
   const toPassenger = useSwitchToPassenger();
@@ -62,7 +61,7 @@ export default function StatusScreen() {
         },
       ]}
     >
-      <ContourField width={width} height={height} seed={57} opacity={0.08} />
+      <Backdrop height={520 + insets.top} />
       <View style={styles.body} accessibilityLiveRegion="polite">
         {approved ? (
           <View style={[styles.tile, { backgroundColor: colors.accentSoft }]}>

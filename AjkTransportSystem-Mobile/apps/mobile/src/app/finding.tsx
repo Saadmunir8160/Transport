@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import {
   Button,
-  ContourField,
+  Backdrop,
   ContourLoader,
   StateView,
   Text,
@@ -19,7 +19,6 @@ import { OffersList } from '@/components/OffersList';
 export default function FindingScreen() {
   const { t } = useLocale();
   const { colors } = useTheme();
-  const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { ride, restoring, cancel, clear, setAccepted } = useRide();
 
@@ -43,6 +42,7 @@ export default function FindingScreen() {
           { backgroundColor: colors.background, paddingTop: insets.top + spacing.xxxl },
         ]}
       >
+        <Backdrop height={520 + insets.top} />
         <StateView
           kind="error"
           icon="search"
@@ -72,6 +72,7 @@ export default function FindingScreen() {
           },
         ]}
       >
+        <Backdrop height={520 + insets.top} />
         <Text variant="title" style={{ marginBottom: spacing.md }}>
           {t('offer.waiting')}
         </Text>
@@ -95,7 +96,7 @@ export default function FindingScreen() {
         },
       ]}
     >
-      <ContourField width={width} height={height} seed={31} opacity={0.08} />
+      <Backdrop height={520 + insets.top} />
       <View style={styles.center} accessibilityLiveRegion="polite">
         <ContourLoader size={140} accessibilityLabel={t('finding.title')} />
         <Text variant="title" align="center">

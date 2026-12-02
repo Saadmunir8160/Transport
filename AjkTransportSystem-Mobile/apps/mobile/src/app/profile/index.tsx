@@ -74,7 +74,6 @@ export default function ProfileScreen() {
           <ListRow icon="sliders" title={t('appearance.title')} subtitle={t(`appearance.${mode}`)} onPress={() => router.push('/profile/appearance')} />
           <ListRow icon="globe" title={t('profile.language')} subtitle={lang === 'ur' ? 'اردو' : 'English'} onPress={() => router.push('/profile/language')} />
           <ListRow icon="help" title={t('profile.help')} onPress={() => router.push('/profile/help')} />
-          {__DEV__ && <ListRow icon="sliders" title={t('profile.designSystem')} onPress={() => router.push('/design')} />}
         </View>
 
         <Button label={t('profile.signOut')} variant="secondary" icon="logout" fullWidth onPress={() => setConfirm(true)} />

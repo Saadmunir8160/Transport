@@ -9,7 +9,7 @@ import {
   ContourLoader,
   Icon,
   IconButton,
-  Landscape,
+  HeroPhoto,
   Logo,
   PressableScale,
   StateView,
@@ -37,8 +37,8 @@ const COLUMNS = 3;
  * "Where are you?" - the passenger's service city. The phone's position is
  * only used when the user taps "Detect my location", and the city found is
  * shown for confirmation: it is never picked silently. Cities and their
- * switches come from the server (admins add and enable them); each tile's
- * picture is our own vector artwork, not a photo.
+ * switches come from the server (admins add and enable them); each tile
+ * shows the city's photograph when we have a licensed one, else a drawing.
  */
 export default function CityScreen() {
   const { t, lang } = useLocale();
@@ -114,7 +114,7 @@ export default function CityScreen() {
     <View style={{ gap: spacing.lg, marginBottom: spacing.sm }}>
       {/* the valley illustration with the logo, full width */}
       <View style={{ marginHorizontal: -spacing.xl, height: heroH }}>
-        <Landscape width={width} height={heroH} fadeTo={colors.background} />
+        <HeroPhoto width={width} height={heroH} fadeTo={colors.background} />
         <View style={[styles.heroLogo, { top: insets.top + spacing.lg }]}>
           <Logo size={36} />
         </View>
@@ -140,7 +140,7 @@ export default function CityScreen() {
       {detect.state === 'found' ? (
         <Card tone="accent">
           <View style={styles.row}>
-            <CityArt kind={detect.r.city.artwork} size={48} />
+            <CityArt kind={detect.r.city.artwork} city={detect.r.city.id} size={48} />
             <View style={{ flex: 1, gap: 2 }}>
               <Text variant="bodyStrong">
                 {detect.r.area
@@ -271,7 +271,7 @@ export default function CityScreen() {
                     overflow: 'hidden',
                   }}
                 >
-                  <CityArt kind={c.artwork} size={tileW - 2} muted={!c.enabled} square />
+                  <CityArt kind={c.artwork} city={c.id} size={tileW - 2} muted={!c.enabled} square />
                 </View>
                 <View style={styles.tileText}>
                   <Text variant="label" numberOfLines={1} color={c.enabled ? 'text' : 'textMuted'}>

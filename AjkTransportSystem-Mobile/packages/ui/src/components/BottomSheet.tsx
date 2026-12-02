@@ -15,6 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { useLocale, useTheme } from '../providers';
 import { motion, radius, spacing } from '../tokens';
+import { SheetPhoto } from '../brand/Backdrop';
 
 const settle = Easing.bezier(...motion.easing);
 const CLOSE_DISTANCE = 0.3; // fraction of sheet height
@@ -138,6 +139,7 @@ export function BottomSheet({
             },
             sheetStyle,
           ]}>
+          <SheetPhoto height={150} />
           <RidgeHandle />
           {children}
         </Animated.View>

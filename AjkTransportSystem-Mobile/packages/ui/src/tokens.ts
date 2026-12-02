@@ -38,7 +38,7 @@ export const palette = {
   leaf100: '#E2F4EA',
   mint050: '#F3F8F5',
   ink900: '#14201B',
-  ink500: '#5E6B65',
+  ink500: '#515E58', // a shade darker so grey text also reads over the photo washes
   line200: '#E2EAE5',
   line300: '#C9D6CF',
 
@@ -163,8 +163,8 @@ export const motion = {
 
 /** Font family names as registered by expo-font (keys of fontAssets). */
 export const fontFamily = {
-  // Headings at 600: hierarchy comes from size and colour, not heavy weight.
-  display: 'BricolageGrotesque_600SemiBold',
+  // Headings at 500: hierarchy comes from size and colour, not heavy weight.
+  display: 'BricolageGrotesque_500Medium',
   // Only for the AZAD MOVE wordmark (the logo), never for interface text.
   displayHeavy: 'BricolageGrotesque_800ExtraBold',
   body: 'InstrumentSans_400Regular',

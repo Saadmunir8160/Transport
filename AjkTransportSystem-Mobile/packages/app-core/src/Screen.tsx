@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { IconButton, Text, spacing, useLocale, useTheme } from '@azadmove/ui';
+import { Backdrop, IconButton, Text, spacing, useLocale, useTheme } from '@azadmove/ui';
 
 /**
  * Standard screen: safe areas, optional back button and title, scrolling
@@ -40,6 +40,7 @@ export function Screen({
 
   return (
     <KeyboardAvoidingView behavior="height" style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+      <Backdrop height={360 + insets.top} />
       {(back || title || right) && (
         <View style={styles.header}>
           {back && router.canGoBack() && <IconButton icon="back" accessibilityLabel={t('common.back')} onPress={() => router.back()} />}

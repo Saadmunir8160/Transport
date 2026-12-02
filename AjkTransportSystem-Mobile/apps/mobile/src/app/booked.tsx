@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { router } from 'expo-router';
 import { formatPKR } from '@azadmove/i18n';
-import { Button, Card, ContourField, Icon, Text, radius, spacing, useLocale, useTheme } from '@azadmove/ui';
+import { Button, Card, Backdrop, Icon, Text, radius, spacing, useLocale, useTheme } from '@azadmove/ui';
 import { bookingId, DriverCard } from '@/components/Bits';
 import { useRide } from '@/state/ride';
 
@@ -15,7 +15,6 @@ import { useRide } from '@/state/ride';
 export default function BookedScreen() {
   const { t, lang } = useLocale();
   const { colors } = useTheme();
-  const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { ride, restoring } = useRide();
 
@@ -26,7 +25,7 @@ export default function BookedScreen() {
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top + spacing.xxl, paddingBottom: insets.bottom + spacing.xl }]}>
-      <ContourField width={width} height={height} seed={44} opacity={0.07} />
+      <Backdrop height={520 + insets.top} />
       <View style={styles.body} accessibilityLiveRegion="polite">
         <Animated.View entering={FadeIn.duration(320)} style={[styles.check, { backgroundColor: colors.accent }]}>
           <Icon name="check" size={36} tint={colors.textOnPrimary} strokeWidth={2.5} />

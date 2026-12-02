@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Button, Icon, PressableScale, Text, radius, spacing, useLocale, useTheme, type IconName } from '@azadmove/ui';
+import { Backdrop, Button, Icon, PressableScale, Text, radius, spacing, useLocale, useTheme, type IconName } from '@azadmove/ui';
 import type { Mode } from '@/services';
 import { setChosenMode } from '@/state/mode';
 
@@ -31,6 +31,7 @@ export default function RoleScreen() {
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background, paddingTop: insets.top + spacing.xxxl, paddingBottom: insets.bottom + spacing.xl }]}>
+      <Backdrop height={520 + insets.top} />
       <Animated.View entering={FadeInDown.duration(320)} style={styles.body}>
         <Text variant="display">{t('mode.chooseTitle')}</Text>
         <Text color="textMuted" style={{ fontSize: 17 }}>

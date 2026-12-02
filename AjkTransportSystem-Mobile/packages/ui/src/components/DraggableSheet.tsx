@@ -20,6 +20,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { useLocale, useTheme } from '../providers';
 import { motion, radius, spacing } from '../tokens';
 import { RidgeHandle } from './BottomSheet';
+import { SheetPhoto } from '../brand/Backdrop';
 
 const settle = Easing.bezier(...motion.easing);
 const SNAP_VELOCITY = 700;
@@ -111,6 +112,7 @@ export function DraggableSheet({
         sheetStyle,
       ]}
     >
+      <SheetPhoto />
       <GestureDetector gesture={pan}>
         <Pressable
           onPress={() => snap(!collapsed)}
