@@ -3,12 +3,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { router } from 'expo-router';
 import type { MessageKey } from '@azadmove/i18n';
-import { Button, Emblem, Landscape, Text, Wordmark, spacing, useLocale, useTheme } from '@azadmove/ui';
+import { Button, Emblem, HeroPhoto, Text, Wordmark, spacing, useLocale, useTheme } from '@azadmove/ui';
 
 const FEATURES: MessageKey[] = ['brand.localRides', 'brand.realRoutes', 'brand.safe'];
 
 /**
- * Welcome: an illustrated Kashmir valley (day or night with the theme), the
+ * Welcome: a photograph of the Muzaffarabad valley, the
  * AZAD MOVE emblem and wordmark, and the two ways in.
  */
 export default function WelcomeScreen() {
@@ -23,7 +23,7 @@ export default function WelcomeScreen() {
 
   return (
     <View style={[styles.fill, { backgroundColor: colors.background }]}>
-      <Landscape width={width} height={artH + insets.top} />
+      <HeroPhoto width={width} height={artH + insets.top} />
 
       <View style={[styles.body, { marginTop: -spacing.xxxl - spacing.sm }]}>
         <Animated.View entering={FadeInDown.duration(420)} style={{ alignItems: 'center', gap: spacing.md }}>

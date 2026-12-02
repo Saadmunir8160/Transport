@@ -1,19 +1,24 @@
-import { View } from 'react-native';
+import { Image, View } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { radius, useTheme } from '@azadmove/ui';
+import { cityPhotos } from './cityPhotos';
 
 /**
- * Small original illustration for a city card. Each city has an artwork key
- * set by the admin (valley, river, lake, pines, plains, capital, heritage);
- * every variant is drawn here from simple vector shapes - no photos.
+ * The picture on a city card: the city's real photograph when we have a
+ * licensed one (see cityPhotos), else a small drawn illustration chosen by
+ * the artwork key the admin set (valley, river, lake, pines, plains,
+ * capital, heritage).
  */
 export function CityArt({
   kind,
+  city,
   size = 56,
   muted,
   square,
 }: {
   kind: string;
+  /** the city id; picks its photograph when there is one */
+  city?: string;
   size?: number;
   muted?: boolean;
   /** a wide picture with square corners, for the top of a city tile */
@@ -21,6 +26,18 @@ export function CityArt({
 }) {
   const h = square ? Math.round(size * 0.72) : size;
   const { colors, name } = useTheme();
+  const photo = city ? cityPhotos[city] : undefined;
+  if (photo) {
+    return (
+      <Image
+        source={photo.source}
+        resizeMode="cover"
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={{ width: size, height: h, borderRadius: square ? 0 : radius.md, opacity: muted ? 0.5 : 1 }}
+      />
+    );
+  }
   const night = name === 'dark';
   const sky = night ? '#0E2034' : '#DCEFF2';
   const far = night ? '#1B2F49' : '#B8CFC6';

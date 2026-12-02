@@ -191,6 +191,7 @@ export const en = {
     notificationsEmpty: 'Ride updates will appear here.',
     help: 'Help & support',
     helpBody: 'For a problem with a ride, open it from Your rides and describe what happened. Our team replies within one working day.',
+    photoCredits: 'Photo credits',
     signOut: 'Sign out',
     signOutConfirm: 'Sign out of AJK Transport on this phone?',
     savedOk: 'Saved',
