@@ -44,3 +44,7 @@ AjkTransportSystem.API/appsettings.Development.json
 
 # private uploads (driver document photos) - never commit
 AjkTransportSystem.API/App_Data/
+
+# Editor and AI-tool folders
+.agents/
+AjkTransportSystem.API/.vscode/
