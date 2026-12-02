@@ -346,7 +346,7 @@
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  background: #0D1628 !important;
+  background: #0B2219 !important;
 }
 
 .profile-card {
@@ -846,7 +846,7 @@
   .data-table td::before {
     content: attr(data-label);
     font-weight: 600;
-    color: #2d3748;
+    color: #2F3D37;
     display: block;
     margin-bottom: 0.5rem;
   }
