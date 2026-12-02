@@ -69,6 +69,18 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "googleMaps": false,
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "293462f3-9b65-4bf9-aa7f-6f070340bc2e"
+      }
+    },
+    "owner": "jamshed0212"
   }
 }
