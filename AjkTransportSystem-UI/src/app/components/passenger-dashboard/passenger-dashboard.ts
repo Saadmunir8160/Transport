@@ -950,7 +950,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
 
       const endIcon = L.divIcon({
         className: "custom-map-pin end-pin",
-        html: '<div style="background:#DC2626;color:white;padding:5px 10px;border-radius:12px;font-weight: 600;font-size:11px;border:2px solid white;box-shadow:0 3px 8px rgba(0,0,0,0.3);">End: ' + (this.selectedTrip?.endPoint || "Destination") + '</div>',
+        html: '<div style="background:#C2412D;color:white;padding:5px 10px;border-radius:12px;font-weight: 600;font-size:11px;border:2px solid white;box-shadow:0 3px 8px rgba(0,0,0,0.3);">End: ' + (this.selectedTrip?.endPoint || "Destination") + '</div>',
         iconSize: [120, 30],
         iconAnchor: [60, 15]
       });

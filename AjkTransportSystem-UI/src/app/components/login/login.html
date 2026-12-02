@@ -200,7 +200,7 @@
             <input type="text" [(ngModel)]="otp" name="otp" maxlength="6" placeholder="------" class="input-pill" style="text-align: center; letter-spacing: normal; font-size: 1.25rem;" required autocomplete="one-time-code">
           </div>
 
-          <div style="text-align: center; margin-bottom: 1.5rem; font-weight: 500;" [ngStyle]="{'color': timer < 60 ? '#ef4444' : '#22A06B'}">
+          <div style="text-align: center; margin-bottom: 1.5rem; font-weight: 500;" [ngStyle]="{'color': timer < 60 ? '#C2412D' : '#22A06B'}">
             {{ timer > 0 ? formattedTimer : 'Code expired' }}
           </div>
 
