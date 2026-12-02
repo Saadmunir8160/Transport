@@ -78,7 +78,7 @@
 }
 
 .route-header {
-  background: linear-gradient(135deg, var(--navy-dark) 0%, #1E293B 100%);
+  background: linear-gradient(135deg, var(--navy-dark) 0%, #0F4D34 100%);
   color: #FFFFFF;
   padding: 2rem 2.5rem;
   display: flex;
@@ -92,7 +92,7 @@
   height: 50px;
   border-radius: var(--radius-lg);
   background: rgba(13, 118, 110, 0.25);
-  color: #5EEAD4;
+  color: #7CCBA6;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -108,7 +108,7 @@
 
 .route-header-text p {
   font-size: 0.85rem;
-  color: #94A3B8;
+  color: #8A968F;
 }
 
 form {
@@ -229,14 +229,14 @@ form {
   background: var(--primary) !important;
   color: #FFFFFF !important;
   border-color: var(--primary) !important;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 3px rgba(15, 45, 32, 0.08);
   transform: translateY(-2px);
 }
 
 .seat-btn.booked, .seat-btn:disabled {
-  background: #E2E8F0 !important;
-  color: #94A3B8 !important;
-  border-color: #CBD5E1 !important;
+  background: #E2EAE5 !important;
+  color: #8A968F !important;
+  border-color: #C9D6CF !important;
   cursor: not-allowed;
   box-shadow: none;
   opacity: 0.85;
@@ -276,7 +276,7 @@ form {
 }
 
 .dot-booked {
-  background: #CBD5E1;
+  background: #C9D6CF;
 }
 
 /* Fare Summary Panel */

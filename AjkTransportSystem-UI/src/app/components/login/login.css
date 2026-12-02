@@ -6,20 +6,20 @@
 
 body {
   font-family: 'Inter', 'Segoe UI', sans-serif;
-  background: #0b0f19; /* Fallback */
+  background: #F3F8F5; /* Fallback */
 }
 
 .split-container {
-  --bg-main: #0F172A;
-  --bg-surface: #1E293B;
-  --primary: #0F172A;
-  --primary-hover: #1E293B;
-  --accent: #FFFFFF;
-  --text-main: #F8FAFC;
-  --text-muted: #94A3B8;
-  --border-color: #334155;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.5);
-  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.5);
+  --bg-main: #F3F8F5;
+  --bg-surface: #FFFFFF;
+  --primary: #125C3F;
+  --primary-hover: #0F4D34;
+  --accent: #125C3F;
+  --text-main: #14201B;
+  --text-muted: #5E6B65;
+  --border-color: #E2EAE5;
+  --shadow-sm: 0 1px 2px rgba(15, 45, 32, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(15, 45, 32, 0.10);
 
   display: flex;
   min-height: 100vh;
@@ -31,8 +31,8 @@ body {
 
 .split-left {
   flex: 1;
-  background: #0F172A;
-  border-right: 1px solid #334155;
+  background: #0E2A20;
+  border-right: 1px solid #0E2A20;
   border-radius: 24px 0 0 24px;
   position: relative;
   overflow: hidden;
@@ -87,7 +87,7 @@ body {
 
 .location-badge {
   background: transparent;
-  color: #93c5fd;
+  color: #7CCBA6;
   border: 1px solid rgba(147, 197, 253, 0.3);
   border-radius: 20px;
 }
@@ -103,7 +103,7 @@ body {
 
 .welcome-subtitle {
   font-size: 1rem;
-  color: #bfdbfe;
+  color: #CFE0D6;
   margin-bottom: 2.5rem;
   line-height: 1.5;
 }
@@ -130,12 +130,12 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: #93c5fd;
+  color: #7CCBA6;
 }
 
 .feature-text {
   font-size: 0.95rem;
-  color: #e2e8f0;
+  color: #E2EAE5;
   line-height: 1.4;
 }
 
@@ -182,14 +182,14 @@ body {
 
 .stat-label {
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: #A9BDB2;
   text-transform: none;
   letter-spacing: normal;
   transition: color 0.3s ease;
 }
 
 .stat-box:hover .stat-label {
-  color: #e2e8f0;
+  color: #E2EAE5;
 }
 
 @keyframes fadeUp {
@@ -275,7 +275,7 @@ body {
   display: block;
   font-size: 0.85rem;
   font-weight: 500;
-  color: #cbd5e1;
+  color: #46534D;
   margin-bottom: 0.45rem;
   letter-spacing: normal;
 }
@@ -290,13 +290,13 @@ body {
 .input-icon {
   position: absolute;
   left: 1rem;
-  color: #64748b;
+  color: #5E6B65;
   pointer-events: none;
   transition: color 0.2s ease;
 }
 
 .input-wrapper:focus-within .input-icon {
-  color: #5EEAD4;
+  color: #17704D;
 }
 
 .input-pill {
@@ -324,7 +324,7 @@ body {
   right: 0.75rem;
   background: transparent;
   border: none;
-  color: #94a3b8;
+  color: #5E6B65;
   cursor: pointer;
   padding: 0.35rem;
   display: inline-flex;
@@ -335,13 +335,13 @@ body {
 }
 
 .password-toggle-btn:hover {
-  color: #5EEAD4;
-  background-color: rgba(255, 255, 255, 0.06);
+  color: #17704D;
+  background-color: #EAF2EE;
 }
 
 .password-toggle-btn:focus {
   outline: none;
-  color: #5EEAD4;
+  color: #17704D;
 }
 
 .input-pill::placeholder {
@@ -360,7 +360,7 @@ body {
 
 .input-pill:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 0 0 3px rgba(15, 45, 32, 0.12);
 }
 
 .forgot-password {
@@ -400,12 +400,12 @@ body {
 
 .btn-pill:hover {
   transform: translateY(-2px);
-  background: #0F766E;
+  background: #0F4D34;
   box-shadow: var(--shadow-md);
 }
 
 .btn-google {
-  background: var(--bg-main);
+  background: #FFFFFF;
   color: var(--text-main);
   border: 1px solid var(--border-color);
   margin-top: 1rem;
@@ -413,7 +413,7 @@ body {
 }
 
 .btn-google:hover {
-  background: var(--border-color);
+  background: #EAF2EE;
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
@@ -492,4 +492,4 @@ body {
   }
 }
 
-.login-kicker { font-size: 0.875rem; color: #CBD5E1; margin-bottom: 16px; }
+.login-kicker { font-size: 0.875rem; color: #CFE0D6; margin-bottom: 16px; }

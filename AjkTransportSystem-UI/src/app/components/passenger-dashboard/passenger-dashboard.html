@@ -119,7 +119,7 @@
         <button class="nav-item" [class.active]="activeTab === 'ticket'" (click)="setActiveTab('ticket')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <span class="item-label">My ticket</span>
-          <span class="nav-badge" style="background:#64748B;">offline</span>
+          <span class="nav-badge" style="background:#5E6B65;">offline</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'cancel-booking'" (click)="setActiveTab('cancel-booking')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
@@ -128,7 +128,7 @@
         <button class="nav-item" [class.active]="activeTab === 'track-bus'" (click)="setActiveTab('track-bus')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
           <span class="item-label">Track my bus</span>
-          <span class="nav-badge" style="background:#0F172A;">live</span>
+          <span class="nav-badge" style="background:#125C3F;">live</span>
         </button>
       </div>
 
@@ -151,12 +151,12 @@
         <button class="nav-item" [class.active]="activeTab === 'cargo-tracking'" (click)="setActiveTab('cargo-tracking')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
           <span class="item-label">Cargo / luggage</span>
-          <span class="nav-badge" style="background:#0F172A;">Express</span>
+          <span class="nav-badge" style="background:#125C3F;">Express</span>
         </button>
         <button class="nav-item" [class.active]="activeTab === 'weather-advisories'" (click)="setActiveTab('weather-advisories')">
           <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
           <span class="item-label">Mountain weather</span>
-          <span class="nav-badge" style="background:#0F172A;">Live</span>
+          <span class="nav-badge" style="background:#125C3F;">Live</span>
         </button>
       </div>
 
@@ -245,16 +245,16 @@
       <div *ngIf="activeTab === 'home'" class="p-home-wrapper">
         
         <!-- 1. Road Advisory Top Alert Banner -->
-        <div class="p-advisory-banner">
+        <div class="p-advisory-banner" *ngIf="activeAdvisory">
           <div class="advisory-icon-wrapper">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
               <line x1="12" y1="9" x2="12" y2="13"/>
               <line x1="12" y1="17" x2="12.01" y2="17"/>
             </svg>
           </div>
           <span class="advisory-text">
-            Road advisory on a booked route: Landslide reported near Muzaffarabad. Expect 30 mins delay.
+            Road advisory: {{ activeAdvisory }}
           </span>
         </div>
         
@@ -321,7 +321,7 @@
           <div class="p-recent-grid">
             <div class="p-recent-card" *ngFor="let route of recentRoutes" (click)="searchFrom = route.startPoint; searchTo = route.endPoint; setActiveTab('search'); searchRoutes()">
               <div class="recent-clock-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#46534D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="10"/>
                   <polyline points="12 6 12 12 16 14"/>
                 </svg>
@@ -380,15 +380,15 @@
               <label class="p-field-label">Passengers</label>
               <div class="p-input-container" (click)="toggleCustomDropdown('passengerCount', $event)" style="cursor: pointer;">
                 <span class="p-input-pin"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-                <div style="flex: 1; font-size: 0.95rem; font-weight: 600; color: #0F172A; user-select: none;">
+                <div style="flex: 1; font-size: 0.95rem; font-weight: 600; color: #14201B; user-select: none;">
                   {{ passengerCount }} {{ passengerCount === 1 ? 'Passenger' : 'Passengers' }}
                 </div>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5" style="margin-right: 4px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2.5" style="margin-right: 4px;">
                   <polyline points="6 9 12 15 18 9"/>
                 </svg>
               </div>
               <div *ngIf="activeCustomDropdown === 'passengerCount'"
-                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #125C3F; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
                 <div class="custom-dd-item" [class.selected]="passengerCount === 1" (click)="selectPassengerCount(1)">1 passenger</div>
                 <div class="custom-dd-item" [class.selected]="passengerCount === 2" (click)="selectPassengerCount(2)">2 passengers</div>
                 <div class="custom-dd-item" [class.selected]="passengerCount === 3" (click)="selectPassengerCount(3)">3 passengers</div>
@@ -410,16 +410,16 @@
             <div class="p-filter-item" style="position: relative;">
               <label>Departure time</label>
               <button type="button" (click)="toggleCustomDropdown('filterTimeRange', $event)"
-                style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: left;">
+                style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #C9D6CF; background: #FFFFFF; color: #14201B; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: left;">
                 <span>
                   {{ filterTimeRange === 'morning' ? 'Morning (6 AM - 12 PM)' : 
                      filterTimeRange === 'afternoon' ? 'Afternoon (12 PM - 6 PM)' : 
                      filterTimeRange === 'evening' ? 'Evening (6 PM - 10 PM)' : 'Any Time' }}
                 </span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
               <div *ngIf="activeCustomDropdown === 'filterTimeRange'"
-                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; min-width: 200px; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; min-width: 200px; background: #FFFFFF; border: 1px solid #125C3F; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
                 <div class="custom-dd-item" [class.selected]="filterTimeRange === 'all'" (click)="selectFilterTimeRange('all')">Any time</div>
                 <div class="custom-dd-item" [class.selected]="filterTimeRange === 'morning'" (click)="selectFilterTimeRange('morning')">Morning (6 am - 12 pm)</div>
                 <div class="custom-dd-item" [class.selected]="filterTimeRange === 'afternoon'" (click)="selectFilterTimeRange('afternoon')">Afternoon (12 pm - 6 pm)</div>
@@ -430,12 +430,12 @@
             <div class="p-filter-item" style="position: relative;">
               <label>Vehicle type</label>
               <button type="button" (click)="toggleCustomDropdown('filterVehicleType', $event)"
-                style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: left;">
+                style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; border-radius: 8px; border: 1px solid #C9D6CF; background: #FFFFFF; color: #14201B; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: left;">
                 <span>{{ filterVehicleType === 'all' ? 'Any Vehicle' : filterVehicleType }}</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
               <div *ngIf="activeCustomDropdown === 'filterVehicleType'"
-                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; min-width: 160px; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; min-width: 160px; background: #FFFFFF; border: 1px solid #125C3F; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
                 <div class="custom-dd-item" [class.selected]="filterVehicleType === 'all'" (click)="selectFilterVehicleType('all')">Any vehicle</div>
                 <div class="custom-dd-item" [class.selected]="filterVehicleType === 'Bus'" (click)="selectFilterVehicleType('Bus')">Bus</div>
                 <div class="custom-dd-item" [class.selected]="filterVehicleType === 'Minibus'" (click)="selectFilterVehicleType('Minibus')">Minibus</div>
@@ -474,25 +474,25 @@
           <!-- Sort & Filter Chips -->
           <div class="sort-filter-bar" style="overflow: visible !important;">
             <div class="sort-dropdown" style="position: relative; overflow: visible !important;">
-              <div class="sort-icon-box" style="color: #0F172A;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <div class="sort-icon-box" style="color: #14201B;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="m7 15 5 5 5-5"/>
                   <path d="m7 9 5-5 5-5"/>
                   <path d="M12 4v16"/>
                 </svg>
               </div>
               <div class="sort-select-wrapper" (click)="toggleCustomDropdown('sortOption', $event)" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-width: 170px;">
-                <span style="font-size: 0.85rem; font-weight: 600; color: #0F172A; user-select: none;">
+                <span style="font-size: 0.85rem; font-weight: 600; color: #14201B; user-select: none;">
                   {{ sortOption === 'lowest_fare' ? 'Lowest fare' :
                      sortOption === 'most_seats' ? 'Most seats available' :
                      sortOption === 'shortest' ? 'Shortest duration' : 'Earliest departure' }}
                 </span>
-                <svg class="dropdown-chevron" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="dropdown-chevron" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="m6 9 6 6 6-6"/>
                 </svg>
               </div>
               <div *ngIf="activeCustomDropdown === 'sortOption'"
-                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; min-width: 190px; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; min-width: 190px; background: #FFFFFF; border: 1px solid #125C3F; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
                 <div class="custom-dd-item" [class.selected]="sortOption === 'earliest'" (click)="selectSortOption('earliest')">Earliest departure</div>
                 <div class="custom-dd-item" [class.selected]="sortOption === 'lowest_fare'" (click)="selectSortOption('lowest_fare')">Lowest fare</div>
                 <div class="custom-dd-item" [class.selected]="sortOption === 'most_seats'" (click)="selectSortOption('most_seats')">Most seats available</div>
@@ -762,7 +762,7 @@
             <div *ngIf="bookingStep === 1">
               <div class="tk-mid-header">
                 <div class="tk-chair-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/>
                     <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v5Z"/>
                     <path d="M5 18v3"/>
@@ -779,7 +779,7 @@
                 <!-- Driver Bar -->
                 <div class="ss-driver-row">
                   <div class="ss-driver-badge">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#46534D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                       <circle cx="12" cy="12" r="10"/>
                       <path d="m4.93 4.93 4.24 4.24"/>
                       <path d="m14.83 9.17 4.24-4.24"/>
@@ -839,7 +839,7 @@
             <div *ngIf="bookingStep === 2">
               <div class="tk-mid-header">
                 <div class="tk-chair-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
                   </svg>
                 </div>
@@ -849,7 +849,7 @@
                 </div>
               </div>
 
-              <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px;">
+              <div style="background: #F3F8F5; border: 1px solid #E2EAE5; border-radius: 12px; padding: 20px;">
                 <div class="co-form-row-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
                   <div class="co-field-group">
                     <label class="co-field-label">Full name <span style="color: #EF4444;">*</span></label>
@@ -862,15 +862,15 @@
                   </div>
 
                   <div class="co-field-group" style="grid-column: span 2;">
-                    <label class="co-field-label">Govt ID / CNIC <span style="font-weight: 400; color: #94A3B8;">(Optional)</span></label>
+                    <label class="co-field-label">Govt ID / CNIC <span style="font-weight: 400; color: #8A968F;">(Optional)</span></label>
                     <input type="text" [(ngModel)]="passengerId" placeholder="CNIC or Passport Number" class="co-input">
                   </div>
                 </div>
 
-                <div style="margin-top: 18px; padding: 12px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px;">
-                  <div style="font-size: 0.8rem; font-weight: 600; color: #0F172A; margin-bottom: 4px;">Assigned seats:</div>
+                <div style="margin-top: 18px; padding: 12px; background: #FFFFFF; border: 1px solid #C9D6CF; border-radius: 8px;">
+                  <div style="font-size: 0.8rem; font-weight: 600; color: #14201B; margin-bottom: 4px;">Assigned seats:</div>
                   <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <span *ngFor="let s of selectedSeats" style="background: #0F172A; color: #FFFFFF; padding: 3px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
+                    <span *ngFor="let s of selectedSeats" style="background: #125C3F; color: #FFFFFF; padding: 3px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
                       Seat {{ s.id }}
                     </span>
                   </div>
@@ -882,7 +882,7 @@
             <div *ngIf="bookingStep === 3">
               <div class="tk-mid-header">
                 <div class="tk-chair-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>
                   </svg>
                 </div>
@@ -1027,7 +1027,7 @@
               <button 
                 type="button" 
                 (click)="goToStep(1)"
-                style="background: transparent; border: 1px solid #CBD5E1; color: #0F172A; padding: 8px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer;"
+                style="background: transparent; border: 1px solid #C9D6CF; color: #14201B; padding: 8px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer;"
               >
                 ← Back to Seats
               </button>
@@ -1044,14 +1044,14 @@
               <button 
                 type="button" 
                 (click)="goToStep(2)"
-                style="background: transparent; border: 1px solid #CBD5E1; color: #0F172A; padding: 8px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer;"
+                style="background: transparent; border: 1px solid #C9D6CF; color: #14201B; padding: 8px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer;"
               >
                 ← Back to Details
               </button>
             </div>
 
             <div class="tk-timer-notice" style="margin-top: 10px;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5E6B65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"/>
                 <polyline points="12 6 12 12 16 14"/>
               </svg>
@@ -1078,7 +1078,7 @@
                   <span class="co-step-badge">1</span>
                   <h3 class="co-card-title">Passenger information</h3>
                 </div>
-                <span class="co-edit-link" style="color: #64748B;">Contact info for ticket</span>
+                <span class="co-edit-link" style="color: #5E6B65;">Contact info for ticket</span>
               </div>
               
               <div class="co-form-row-grid">
@@ -1093,7 +1093,7 @@
                 </div>
 
                 <div class="co-field-group" style="grid-column: span 2;">
-                  <label class="co-field-label">Govt ID / CNIC <span style="font-weight: 400; color: #94A3B8;">(Optional)</span></label>
+                  <label class="co-field-label">Govt ID / CNIC <span style="font-weight: 400; color: #8A968F;">(Optional)</span></label>
                   <input type="text" [(ngModel)]="passengerId" placeholder="CNIC or Passport Number" class="co-input">
                 </div>
               </div>
@@ -1109,7 +1109,7 @@
                   <span class="co-step-badge">2</span>
                   <h3 class="co-card-title">Payment method</h3>
                 </div>
-                <span style="font-size: 0.75rem; color: #0F172A; font-weight: 600; display: flex; align-items: center; gap: 4px;">
+                <span style="font-size: 0.75rem; color: #14201B; font-weight: 600; display: flex; align-items: center; gap: 4px;">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                   Instant verification
                 </span>
@@ -1196,7 +1196,7 @@
               
               <!-- Seats Held Timer Pill -->
               <div class="co-timer-pill">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="10"/>
                   <polyline points="12 6 12 12 16 14"/>
                 </svg>
@@ -1316,7 +1316,7 @@
         <div class="ticket-actions">
           <div class="primary-actions">
             <button class="btn-wa" (click)="shareTicketViaWhatsApp()">
-              <span class="icon">&#128172;</span> Share on WhatsApp
+              <span class="icon">&#178A5B;</span> Share on WhatsApp
             </button>
             <button class="btn-eta" (click)="shareETAAlert()">
               <span class="icon">&#9201;&#65039;</span> Send ETA alert
@@ -1336,8 +1336,8 @@
             <!-- Bookings Tab -->
       <div *ngIf="activeTab === 'bookings'" class="bookings-container">
         <div class="content-header" style="margin-bottom: 2rem;">
-          <h2 style="font-size: 2rem; font-weight: 600; color: #1E293B;">My bookings</h2>
-          <p style="color: #64748B;">View your past, active, and upcoming trips.</p>
+          <h2 style="font-size: 2rem; font-weight: 600; color: #14201B;">My bookings</h2>
+          <p style="color: #5E6B65;">View your past, active, and upcoming trips.</p>
         </div>
 
         <div class="bookings-tabs">
@@ -1384,7 +1384,7 @@
                     </div>
                   </div>
                   
-                  <div *ngIf="b.status === 'completed'" style="margin-top: 1.5rem; color: #0F172A; font-weight: 600; font-size: 0.9rem;">
+                  <div *ngIf="b.status === 'completed'" style="margin-top: 1.5rem; color: #14201B; font-weight: 600; font-size: 0.9rem;">
                     ? Arrived at {{ b.arrivalTime }} ({{ b.delay }})
                   </div>
                 </div>
@@ -1501,19 +1501,19 @@
       <div *ngIf="activeTab === 'ticket' && selectedTrip" class="booking-confirmed-container">
         
         <div class="content-header" style="margin-bottom: 1.5rem; text-align: center;">
-          <h2 style="font-size: 1.75rem; font-weight: 600; color: #1E293B; margin: 0 0 0.25rem 0;">My ticket</h2>
-          <p style="color: #64748B; margin: 0; font-size: 0.9rem;">Digital Boarding Pass &mdash; <span style="color: #0F172A; font-weight:600;">Available offline</span></p>
+          <h2 style="font-size: 1.75rem; font-weight: 600; color: #14201B; margin: 0 0 0.25rem 0;">My ticket</h2>
+          <p style="color: #5E6B65; margin: 0; font-size: 0.9rem;">Digital Boarding Pass &mdash; <span style="color: #14201B; font-weight:600;">Available offline</span></p>
         </div>
 
         <div class="ticket-wrapper">
           <div class="ticket-card">
             <!-- Offline / Org Header -->
-            <div style="background: #F8FAFC; padding: 1rem 1.75rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2E8F0;">
-              <div style="font-weight: 600; color: #0F172A; font-size: 1.1rem; display: flex; align-items: center; gap: 0.6rem;">
-                <div style="width: 28px; height: 28px; background: #0F172A; border-radius: 50%; display: flex; align-items:center; justify-content:center; color:white; font-size: 0.85rem;">&#128652;</div>
+            <div style="background: #F3F8F5; padding: 1rem 1.75rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #E2EAE5;">
+              <div style="font-weight: 600; color: #14201B; font-size: 1.1rem; display: flex; align-items: center; gap: 0.6rem;">
+                <div style="width: 28px; height: 28px; background: #125C3F; border-radius: 50%; display: flex; align-items:center; justify-content:center; color:white; font-size: 0.85rem;">&#128652;</div>
                 AJK Transport
               </div>
-              <span class="bc-status active" style="font-size: 0.78rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 12px; background: #F1F5F9; color: #0F172A; border: 1px solid #E2E8F0;">{{ (selectedTrip.status || 'SCHEDULED') | uppercase }}</span>
+              <span class="bc-status active" style="font-size: 0.78rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 12px; background: #EAF2EE; color: #14201B; border: 1px solid #E2EAE5;">{{ (selectedTrip.status || 'SCHEDULED') | uppercase }}</span>
             </div>
 
             <!-- Top Section -->
@@ -1551,7 +1551,7 @@
                 </div>
                 <div class="t-item">
                   <span class="label">Seat(s)</span>
-                  <span class="value" style="color: #0F172A;">
+                  <span class="value" style="color: #14201B;">
                     <ng-container *ngIf="selectedSeats && selectedSeats.length > 0; else defaultTicketSeat">
                       <span *ngFor="let s of selectedSeats; let last = last">{{ s.id }}{{ !last ? ', ' : '' }}</span>
                     </ng-container>
@@ -1562,9 +1562,9 @@
                   <span class="label">Vehicle</span>
                     <span class="value">{{ selectedTrip.registration || '—' }}</span>
                 </div>
-                <div class="t-item" style="grid-column: span 2; border-top: 1px dashed #E2E8F0; padding-top: 0.75rem;">
+                <div class="t-item" style="grid-column: span 2; border-top: 1px dashed #E2EAE5; padding-top: 0.75rem;">
                   <span class="label">Fare</span>
-                  <span class="value" style="color: #0F172A; font-size: 1.15rem; font-weight: 600;">Rs. {{ (selectedTrip.fare * (selectedSeats.length || 1)) }}</span>
+                  <span class="value" style="color: #14201B; font-size: 1.15rem; font-weight: 600;">Rs. {{ (selectedTrip.fare * (selectedSeats.length || 1)) }}</span>
                 </div>
               </div>
 
@@ -1582,7 +1582,7 @@
           <div class="secondary-actions">
             <button class="action-chip" (click)="printTicketReceipt()">&#128424;&#65039; Print / Download Ticket</button>
             <button class="action-chip" (click)="saveTicketToGallery()">&#128247; Save to Gallery</button>
-            <button class="action-chip" (click)="shareTicketViaWhatsApp()">&#128172; Share Ticket</button>
+            <button class="action-chip" (click)="shareTicketViaWhatsApp()">&#178A5B; Share Ticket</button>
           </div>
         </div>
       </div>
@@ -1602,37 +1602,37 @@
         <div style="margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
           
           <!-- Safar Ki Dua Action Pill -->
-          <div style="background: #FFFFFF; border: 1.5px solid #0F172A; border-radius: 12px; padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
+          <div style="background: #FFFFFF; border: 1.5px solid #125C3F; border-radius: 12px; padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
             <div style="display: flex; align-items: center; gap: 12px;">
               <span style="font-size: 1.5rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4Z"/></svg></span>
               <div>
-                <h4 style="margin: 0; font-size: 1rem; font-weight: 600; color: #0F172A;">دعائے سفر (Safar ki Dua)</h4>
-                <p style="margin: 2px 0 0 0; font-size: 0.85rem; color: #64748B;">Safar shuru karne se pehle Safar ki Masnoon Dua parhein ya sunein.</p>
+                <h4 style="margin: 0; font-size: 1rem; font-weight: 600; color: #14201B;">دعائے سفر (Safar ki Dua)</h4>
+                <p style="margin: 2px 0 0 0; font-size: 0.85rem; color: #5E6B65;">Safar shuru karne se pehle Safar ki Masnoon Dua parhein ya sunein.</p>
               </div>
             </div>
-            <button (click)="openPassengerDua()" style="background: #0F172A; color: #FFFFFF; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 0.88rem;">
+            <button (click)="openPassengerDua()" style="background: #125C3F; color: #FFFFFF; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 0.88rem;">
               Safar ki Dua parhein / sunein
             </button>
           </div>
 
           <!-- Live Break Stoppage Alert Banner (Appears when Driver stops for Namaz or Meal) -->
-          <div *ngIf="activeBusBreak" style="background: #0F172A; color: #FFFFFF; border-radius: 12px; padding: 1.2rem 1.4rem; border: 2px solid #334155; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; animation: none;">
+          <div *ngIf="activeBusBreak" style="background: #125C3F; color: #FFFFFF; border-radius: 12px; padding: 1.2rem 1.4rem; border: 2px solid #C9D6CF; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; animation: none;">
             <div style="display: flex; align-items: center; gap: 14px;">
               <span style="font-size: 2rem;">{{ activeBusBreak.type === 'namaz' ? '' : '' }}</span>
               <div>
-                <div style="font-size: 0.8rem; text-transform: none; letter-spacing: normal; color: #94A3B8;">
+                <div style="font-size: 0.8rem; text-transform: none; letter-spacing: normal; color: #8A968F;">
                   Gari {{ activeBusBreak.type === 'namaz' ? 'Namaz' : 'Khana Peena' }} ke liye ruki hui hai
                 </div>
                 <h3 style="margin: 2px 0 4px 0; font-size: 1.2rem; font-weight: 600; color: #FFFFFF;">
                   {{ activeBusBreak.type === 'namaz' ? 'Namaz Break: ' + activeBusBreak.prayerName : 'Meal & Refreshment Stop' }}
                 </h3>
-                <div style="font-size: 0.88rem; color: #E2E8F0;">
+                <div style="font-size: 0.88rem; color: #E2EAE5;">
                   Location: <strong>{{ activeBusBreak.hotelName }}</strong> &middot; Duration: <strong>{{ activeBusBreak.totalMinutes }} Mins</strong>
                 </div>
               </div>
             </div>
-            <div style="text-align: right; background: #1E293B; padding: 0.6rem 1.2rem; border-radius: 8px; border: 1px solid #475569;">
-              <div style="font-size: 0.75rem; color: #94A3B8; text-transform: none;">Expected departure</div>
+            <div style="text-align: right; background: #0F4D34; padding: 0.6rem 1.2rem; border-radius: 8px; border: 1px solid #C9D6CF;">
+              <div style="font-size: 0.75rem; color: #8A968F; text-transform: none;">Expected departure</div>
               <div style="font-size: 1.3rem; font-weight: 600; color: #FFFFFF;">{{ activeBusBreak.expectedResumeTime }}</div>
             </div>
           </div>
@@ -1802,10 +1802,10 @@
 
 
       <!-- Register Tab (Modern Split-Suite Card Design) -->
-      <div *ngIf="activeTab === 'register'" class="reg-suite-wrapper" style="max-width: 960px; margin: 1.5rem auto 3rem; background: #FFFFFF; border-radius: 16px; border: 1px solid #E2E8F0; box-shadow: 0 4px 24px rgba(15,23,42,0.06); overflow: hidden; display: grid; grid-template-columns: 1fr 1.35fr;">
+      <div *ngIf="activeTab === 'register'" class="reg-suite-wrapper" style="max-width: 960px; margin: 1.5rem auto 3rem; background: #FFFFFF; border-radius: 16px; border: 1px solid #E2EAE5; box-shadow: 0 4px 24px rgba(15, 45, 32,0.06); overflow: hidden; display: grid; grid-template-columns: 1fr 1.35fr;">
         
         <!-- Left Hero / Benefits Column (Solid Black Monochrome Theme) -->
-        <div style="background: #0F172A; padding: 2.5rem 2rem; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="background: #125C3F; padding: 2.5rem 2rem; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); margin-bottom: 1.25rem;">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1813,7 +1813,7 @@
               </svg>
             </div>
             <h3 style="font-size: 1.4rem; font-weight: 600; color: #FFFFFF; margin: 0 0 0.5rem 0;">Join AJK Transport</h3>
-            <p style="font-size: 0.85rem; color: #94A3B8; margin: 0 0 2rem 0; line-height: 1.5;">Create your official digital passenger account to unlock express booking and mobile e-tickets.</p>
+            <p style="font-size: 0.85rem; color: #8A968F; margin: 0 0 2rem 0; line-height: 1.5;">Create your official digital passenger account to unlock express booking and mobile e-tickets.</p>
             
             <!-- Features List -->
             <div style="display: flex; flex-direction: column; gap: 1rem;">
@@ -1821,7 +1821,7 @@
                 <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.15); color: #FFFFFF; font-size: 0.75rem; flex-shrink: 0; margin-top: 1px;">✓</span>
                 <div>
                   <div style="font-size: 0.85rem; font-weight: 600; color: #FFFFFF;">Instant SMS &amp; Digital Boarding Pass</div>
-                  <div style="font-size: 0.75rem; color: #94A3B8;">Get real-time seat confirmations directly on your phone.</div>
+                  <div style="font-size: 0.75rem; color: #8A968F;">Get real-time seat confirmations directly on your phone.</div>
                 </div>
               </div>
 
@@ -1829,7 +1829,7 @@
                 <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.15); color: #FFFFFF; font-size: 0.75rem; flex-shrink: 0; margin-top: 1px;">✓</span>
                 <div>
                   <div style="font-size: 0.85rem; font-weight: 600; color: #FFFFFF;">Pay at the counter</div>
-                  <div style="font-size: 0.75rem; color: #94A3B8;">Online payment is not available yet.</div>
+                  <div style="font-size: 0.75rem; color: #8A968F;">Online payment is not available yet.</div>
                 </div>
               </div>
 
@@ -1837,25 +1837,25 @@
                 <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.15); color: #FFFFFF; font-size: 0.75rem; flex-shrink: 0; margin-top: 1px;">✓</span>
                 <div>
                   <div style="font-size: 0.85rem; font-weight: 600; color: #FFFFFF;">Trip Tracking &amp; Mountain Route Alerts</div>
-                  <div style="font-size: 0.75rem; color: #94A3B8;">Monitor bus delays and mountain highway weather live.</div>
+                  <div style="font-size: 0.75rem; color: #8A968F;">Monitor bus delays and mountain highway weather live.</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1.25rem; font-size: 0.75rem; color: #94A3B8;">
+          <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1.25rem; font-size: 0.75rem; color: #8A968F;">
             Already have an account? <a (click)="setActiveTab('home')" style="color: #FFFFFF; font-weight: 600; cursor: pointer; text-decoration: underline;">Sign In here</a>
           </div>
         </div>
 
         <!-- Right Form Column: Clean Structured Sections -->
         <div style="padding: 2.25rem 2.5rem; background: #FFFFFF;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid #F1F5F9;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid #EAF2EE;">
             <div>
-              <h2 style="margin: 0; font-size: 1.35rem; font-weight: 600; color: #0F172A;">Create passenger account</h2>
-              <p style="margin: 3px 0 0 0; font-size: 0.8rem; color: #64748B;">Enter your personal details to begin registration</p>
+              <h2 style="margin: 0; font-size: 1.35rem; font-weight: 600; color: #14201B;">Create passenger account</h2>
+              <p style="margin: 3px 0 0 0; font-size: 0.8rem; color: #5E6B65;">Enter your personal details to begin registration</p>
             </div>
-            <span style="font-size: 0.75rem; background: #F1F5F9; color: #0F172A; padding: 4px 10px; border-radius: 6px; font-weight: 600;">Step 1 of 2</span>
+            <span style="font-size: 0.75rem; background: #EAF2EE; color: #14201B; padding: 4px 10px; border-radius: 6px; font-weight: 600;">Step 1 of 2</span>
           </div>
           
           <div *ngIf="regStep === 'details'">
@@ -1864,15 +1864,15 @@
               <!-- Section 1: Personal Details Grid -->
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
                 <div class="form-group">
-                  <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 600; font-size: 0.8rem;">Full name <span style="color: #EF4444;">*</span></label>
-                  <input type="text" [(ngModel)]="regName" name="regName" class="form-control" placeholder="e.g. Tariq Mehmood" required style="width: 100%; height: 42px; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.875rem; color: #0F172A; box-sizing: border-box;">
+                  <label style="display: block; margin-bottom: 5px; color: #2F3D37; font-weight: 600; font-size: 0.8rem;">Full name <span style="color: #EF4444;">*</span></label>
+                  <input type="text" [(ngModel)]="regName" name="regName" class="form-control" placeholder="e.g. Tariq Mehmood" required style="width: 100%; height: 42px; padding: 0 0.85rem; border: 1px solid #C9D6CF; border-radius: 8px; font-size: 0.875rem; color: #14201B; box-sizing: border-box;">
                 </div>
 
                 <div class="form-group">
-                  <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 600; font-size: 0.8rem;">Phone number <span style="color: #EF4444;">*</span></label>
+                  <label style="display: block; margin-bottom: 5px; color: #2F3D37; font-weight: 600; font-size: 0.8rem;">Phone number <span style="color: #EF4444;">*</span></label>
                   <div style="display: flex; gap: 0.4rem;">
-                    <span style="display: flex; align-items: center; justify-content: center; height: 42px; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; background: #F8FAFC; color: #475569; font-weight: 600; font-size: 0.85rem;">+92</span>
-                    <input type="tel" [(ngModel)]="regPhone" name="regPhone" class="form-control" placeholder="3XX XXXXXXX" required style="flex: 1; height: 42px; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.875rem; color: #0F172A; box-sizing: border-box;">
+                    <span style="display: flex; align-items: center; justify-content: center; height: 42px; padding: 0 0.85rem; border: 1px solid #C9D6CF; border-radius: 8px; background: #F3F8F5; color: #46534D; font-weight: 600; font-size: 0.85rem;">+92</span>
+                    <input type="tel" [(ngModel)]="regPhone" name="regPhone" class="form-control" placeholder="3XX XXXXXXX" required style="flex: 1; height: 42px; padding: 0 0.85rem; border: 1px solid #C9D6CF; border-radius: 8px; font-size: 0.875rem; color: #14201B; box-sizing: border-box;">
                   </div>
                 </div>
               </div>
@@ -1880,26 +1880,26 @@
               <!-- Section 2: Account Credentials Grid -->
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
                 <div class="form-group">
-                  <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 600; font-size: 0.8rem;">Email address <span style="font-weight: 400; color: #94A3B8;">(Optional)</span></label>
-                  <input type="email" [(ngModel)]="regEmail" name="regEmail" class="form-control" placeholder="passenger@ajk.com" style="width: 100%; height: 42px; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.875rem; color: #0F172A; box-sizing: border-box;">
+                  <label style="display: block; margin-bottom: 5px; color: #2F3D37; font-weight: 600; font-size: 0.8rem;">Email address <span style="font-weight: 400; color: #8A968F;">(Optional)</span></label>
+                  <input type="email" [(ngModel)]="regEmail" name="regEmail" class="form-control" placeholder="passenger@ajk.com" style="width: 100%; height: 42px; padding: 0 0.85rem; border: 1px solid #C9D6CF; border-radius: 8px; font-size: 0.875rem; color: #14201B; box-sizing: border-box;">
                 </div>
 
                 <div class="form-group">
-                  <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 600; font-size: 0.8rem;">Password <span style="color: #EF4444;">*</span></label>
-                  <input type="password" [(ngModel)]="regPassword" name="regPassword" class="form-control" placeholder="Min 8 characters" minlength="8" required style="width: 100%; height: 42px; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.875rem; color: #0F172A; box-sizing: border-box;">
+                  <label style="display: block; margin-bottom: 5px; color: #2F3D37; font-weight: 600; font-size: 0.8rem;">Password <span style="color: #EF4444;">*</span></label>
+                  <input type="password" [(ngModel)]="regPassword" name="regPassword" class="form-control" placeholder="Min 8 characters" minlength="8" required style="width: 100%; height: 42px; padding: 0 0.85rem; border: 1px solid #C9D6CF; border-radius: 8px; font-size: 0.875rem; color: #14201B; box-sizing: border-box;">
                 </div>
               </div>
 
               <!-- Section 3: Preferences -->
               <div class="form-group" style="margin-bottom: 1.5rem; position: relative;">
-                <label style="display: block; margin-bottom: 5px; color: #334155; font-weight: 600; font-size: 0.8rem;">Language preference</label>
+                <label style="display: block; margin-bottom: 5px; color: #2F3D37; font-weight: 600; font-size: 0.8rem;">Language preference</label>
                 <button type="button" (click)="toggleCustomDropdown('regLanguage', $event)"
-                  style="width: 100%; height: 42px; display: flex; justify-content: space-between; align-items: center; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; background: white; font-size: 0.875rem; color: #0F172A; font-weight: 600; cursor: pointer; text-align: left;">
+                  style="width: 100%; height: 42px; display: flex; justify-content: space-between; align-items: center; padding: 0 0.85rem; border: 1px solid #C9D6CF; border-radius: 8px; background: white; font-size: 0.875rem; color: #14201B; font-weight: 600; cursor: pointer; text-align: left;">
                   <span>{{ regLanguage === 'Urdu' ? 'Urdu (اردو)' : (regLanguage === 'Hindi' ? 'Hindi (हिंदी)' : 'English') }}</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div *ngIf="activeCustomDropdown === 'regLanguage'"
-                  style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                  style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #125C3F; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
                   <div class="custom-dd-item" [class.selected]="regLanguage === 'English'" (click)="selectRegLanguage('English')">English</div>
                   <div class="custom-dd-item" [class.selected]="regLanguage === 'Urdu'" (click)="selectRegLanguage('Urdu')">Urdu (اردو)</div>
                   <div class="custom-dd-item" [class.selected]="regLanguage === 'Hindi'" (click)="selectRegLanguage('Hindi')">Hindi (हिंदी)</div>
@@ -1907,7 +1907,7 @@
               </div>
 
               <!-- Submit Button -->
-              <button type="submit" class="primary-btn" [disabled]="regLoading" style="width: 100%; height: 44px; background: #0F172A; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px;">
+              <button type="submit" class="primary-btn" [disabled]="regLoading" style="width: 100%; height: 44px; background: #125C3F; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, transform 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px;">
                 <span *ngIf="!regLoading">Send OTP verification code →</span>
                 <span *ngIf="regLoading">Sending secure OTP...</span>
               </button>
@@ -1918,30 +1918,30 @@
           <!-- OTP Step -->
           <div *ngIf="regStep === 'otp'" style="padding: 1rem 0;">
             <div style="text-align: center; margin-bottom: 1.75rem;">
-              <div style="width: 48px; height: 48px; background: #F1F5F9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.75rem auto;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <div style="width: 48px; height: 48px; background: #EAF2EE; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.75rem auto;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
                 </svg>
               </div>
-              <h3 style="margin: 0 0 0.35rem 0; font-size: 1.25rem; font-weight: 600; color: #0F172A;">Verify phone number</h3>
-              <p style="color: #64748B; font-size: 0.85rem; margin: 0;">Enter the 6-digit verification code sent to <strong>+92 {{ regPhone }}</strong></p>
+              <h3 style="margin: 0 0 0.35rem 0; font-size: 1.25rem; font-weight: 600; color: #14201B;">Verify phone number</h3>
+              <p style="color: #5E6B65; font-size: 0.85rem; margin: 0;">Enter the 6-digit verification code sent to <strong>+92 {{ regPhone }}</strong></p>
             </div>
 
             <form (ngSubmit)="verifyOtp()">
               <div class="form-group" style="margin-bottom: 1.5rem;">
-                <input type="text" [(ngModel)]="regOtp" name="regOtp" maxlength="6" placeholder="• • • • • •" style="width: 100%; height: 50px; text-align: center; letter-spacing: normal; font-size: 1.5rem; font-weight: 600; border: 2px solid #CBD5E1; border-radius: 8px; color: #0F172A; box-sizing: border-box;" required>
+                <input type="text" [(ngModel)]="regOtp" name="regOtp" maxlength="6" placeholder="• • • • • •" style="width: 100%; height: 50px; text-align: center; letter-spacing: normal; font-size: 1.5rem; font-weight: 600; border: 2px solid #C9D6CF; border-radius: 8px; color: #14201B; box-sizing: border-box;" required>
               </div>
 
               <div style="text-align: center; margin-bottom: 1.5rem; font-weight: 600; font-size: 0.85rem;" [style.color]="regTimer < 60 ? '#EF4444' : '#16A34A'">
                 {{ regTimer > 0 ? 'Code expires in: ' + getFormattedTimer() : 'Code expired' }}
               </div>
 
-              <button type="submit" class="primary-btn" [disabled]="regLoading || regTimer <= 0" style="width: 100%; height: 44px; background: #0F172A; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 0.92rem; cursor: pointer;">
+              <button type="submit" class="primary-btn" [disabled]="regLoading || regTimer <= 0" style="width: 100%; height: 44px; background: #125C3F; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 0.92rem; cursor: pointer;">
                 <span *ngIf="!regLoading">Verify &amp; Create Account</span>
                 <span *ngIf="regLoading">Verifying code...</span>
               </button>
               
-              <button type="button" (click)="regStep = 'details'" style="width: 100%; height: 40px; background: transparent; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; margin-top: 0.75rem;">
+              <button type="button" (click)="regStep = 'details'" style="width: 100%; height: 40px; background: transparent; color: #14201B; border: 1px solid #C9D6CF; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; margin-top: 0.75rem;">
                 ← edit details
               </button>
               
@@ -2043,12 +2043,12 @@
                   <div class="pform-group" style="position: relative;">
                     <label>Preferred language</label>
                     <button type="button" (click)="toggleCustomDropdown('prefLanguage', $event)"
-                      style="width: 100%; height: 42px; display: flex; justify-content: space-between; align-items: center; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; background: white; font-size: 0.875rem; color: #0F172A; font-weight: 600; cursor: pointer; text-align: left;">
+                      style="width: 100%; height: 42px; display: flex; justify-content: space-between; align-items: center; padding: 0 0.85rem; border: 1px solid #C9D6CF; border-radius: 8px; background: white; font-size: 0.875rem; color: #14201B; font-weight: 600; cursor: pointer; text-align: left;">
                       <span>{{ prefLanguage === 'ur' ? 'Urdu (اردو)' : 'English (Default)' }}</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
                     </button>
                     <div *ngIf="activeCustomDropdown === 'prefLanguage'"
-                      style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                      style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #125C3F; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
                       <div class="custom-dd-item" [class.selected]="prefLanguage === 'en'" (click)="selectPrefLanguage('en')">English (default)</div>
                       <div class="custom-dd-item" [class.selected]="prefLanguage === 'ur'" (click)="selectPrefLanguage('ur')">Urdu (اردو)</div>
                     </div>
@@ -2056,12 +2056,12 @@
                   <div class="pform-group" style="position: relative;">
                     <label>Preferred seat type</label>
                     <button type="button" (click)="toggleCustomDropdown('prefSeatType', $event)"
-                      style="width: 100%; height: 42px; display: flex; justify-content: space-between; align-items: center; padding: 0 0.85rem; border: 1px solid #CBD5E1; border-radius: 8px; background: white; font-size: 0.875rem; color: #0F172A; font-weight: 600; cursor: pointer; text-align: left;">
+                      style="width: 100%; height: 42px; display: flex; justify-content: space-between; align-items: center; padding: 0 0.85rem; border: 1px solid #C9D6CF; border-radius: 8px; background: white; font-size: 0.875rem; color: #14201B; font-weight: 600; cursor: pointer; text-align: left;">
                       <span>{{ prefSeatType === 'aisle' ? 'Aisle Seat' : (prefSeatType === 'any' ? 'Any Seat (First Available)' : 'Window Seat') }}</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
                     </button>
                     <div *ngIf="activeCustomDropdown === 'prefSeatType'"
-                      style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                      style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #125C3F; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
                       <div class="custom-dd-item" [class.selected]="prefSeatType === 'window'" (click)="selectPrefSeatType('window')">Window seat</div>
                       <div class="custom-dd-item" [class.selected]="prefSeatType === 'aisle'" (click)="selectPrefSeatType('aisle')">Aisle seat</div>
                       <div class="custom-dd-item" [class.selected]="prefSeatType === 'any'" (click)="selectPrefSeatType('any')">Any seat (first available)</div>
@@ -2208,10 +2208,10 @@
                      newComplaint.category === 'payment issue' ? 'Payment / Overcharge Query' :
                      newComplaint.category === 'other' ? 'Other Inquiry' : '-- Select Category --' }}
                 </span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
               <div *ngIf="activeCustomDropdown === 'complaintCategory'"
-                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #125C3F; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
                 <div class="custom-dd-item" [class.selected]="newComplaint.category === ''" (click)="selectComplaintCategory('')">-- select category --</div>
                 <div class="custom-dd-item" [class.selected]="newComplaint.category === 'driver behaviour'" (click)="selectComplaintCategory('driver behaviour')">Driver behaviour / misconduct</div>
                 <div class="custom-dd-item" [class.selected]="newComplaint.category === 'vehicle condition'" (click)="selectComplaintCategory('vehicle condition')">Vehicle condition / AC failure</div>
@@ -2241,10 +2241,10 @@
                      newComplaint.resolution === 'apology' ? 'Official Apology & Driver Reprimand' :
                      newComplaint.resolution === 'other' ? 'Follow-up Call / Inspection' : '-- Select Preferred Resolution --' }}
                 </span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
               <div *ngIf="activeCustomDropdown === 'complaintResolution'"
-                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #125C3F; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
                 <div class="custom-dd-item" [class.selected]="newComplaint.resolution === ''" (click)="selectComplaintResolution('')">-- select preferred resolution --</div>
                 <div class="custom-dd-item" [class.selected]="newComplaint.resolution === 'refund'" (click)="selectComplaintResolution('refund')">Fare refund / credit</div>
                 <div class="custom-dd-item" [class.selected]="newComplaint.resolution === 'apology'" (click)="selectComplaintResolution('apology')">Official Apology &amp; Driver Reprimand</div>
@@ -2345,7 +2345,7 @@
               </div>
               <p class="notif-desc-text">Your trip <strong>BKG-784321</strong> from Muzaffarabad has been cancelled due to road maintenance. A full refund of <strong>Rs. 3050</strong> has been initiated.</p>
               <div class="notif-chips-row">
-                <span class="n-chip sms">&#128172; SMS Delivered</span>
+                <span class="n-chip sms">&#178A5B; SMS Delivered</span>
                 <span class="n-chip critical">&#9888;&#65039; Critical</span>
               </div>
             </div>
@@ -2383,7 +2383,7 @@
               <p class="notif-desc-text">Your booking <strong>BKG-784321</strong> has been confirmed. Digital boarding pass is cached and ready offline.</p>
               <div class="notif-chips-row">
                 <span class="n-chip read-chip">&#128231; Email Sent</span>
-                <span class="n-chip read-chip">&#128172; SMS Delivered</span>
+                <span class="n-chip read-chip">&#178A5B; SMS Delivered</span>
               </div>
             </div>
           </div>
@@ -2393,18 +2393,18 @@
 
       <!-- SECURE PAYMENT GATEWAY INTERACTIVE MODAL  -->
       <!-- ========================================== -->
-      <div *ngIf="showPaymentModal" class="payment-modal-backdrop" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; animation: fadeIn 0.2s ease-out; padding: 1rem;">
+      <div *ngIf="showPaymentModal" class="payment-modal-backdrop" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 45, 32, 0.75); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; animation: fadeIn 0.2s ease-out; padding: 1rem;">
         
-        <div class="payment-modal-card" style="background: white; width: 100%; max-width: 480px; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); overflow: hidden; border: 1px solid #E2E8F0; position: relative;">
+        <div class="payment-modal-card" style="background: white; width: 100%; max-width: 480px; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); overflow: hidden; border: 1px solid #E2EAE5; position: relative;">
           
           <!-- Modal Header -->
-          <div style="background: #0F172A; color: white; padding: 1.8rem 2rem; position: relative;">
+          <div style="background: #125C3F; color: white; padding: 1.8rem 2rem; position: relative;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <div style="display:flex; align-items:center; gap: 10px;">
                 <span style="font-size: 1.5rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
                 <div>
                   <h3 style="margin: 0; font-size: 1.25rem; font-weight: 600; color: white;">AJK gateway checkout</h3>
-                  <div style="font-size: 0.8rem; color: #94A3B8;">Encrypted 256-bit SSL sandbox</div>
+                  <div style="font-size: 0.8rem; color: #8A968F;">Encrypted 256-bit SSL sandbox</div>
                 </div>
               </div>
               <button (click)="closePaymentModal()" style="background: rgba(255,255,255,0.15); border: none; color: white; width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;">✕</button>
@@ -2427,81 +2427,81 @@
           <div *ngIf="paymentMethod === 'Easypaisa' || paymentMethod === 'JazzCash'" style="padding: 2rem;">
             
             <div *ngIf="!paymentOtpSent && !paymentSuccess">
-              <label style="display: block; font-weight: 600; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">
+              <label style="display: block; font-weight: 600; color: #2F3D37; font-size: 0.9rem; margin-bottom: 0.5rem;">
                 {{ paymentMethod }} Registered Mobile Number
               </label>
               <div style="position: relative;">
-                <span style="position: absolute; left: 14px; top: 12px; font-weight: 600; color: #64748B;">+92</span>
-                <input type="text" [(ngModel)]="paymentAccountNo" placeholder="300 1234567" style="width: 100%; padding: 0.85rem 1rem 0.85rem 4.5rem; border: 2px solid #CBD5E1; border-radius: 12px; font-size: 1.05rem; font-weight: 600; outline: none; box-sizing: border-box;">
+                <span style="position: absolute; left: 14px; top: 12px; font-weight: 600; color: #5E6B65;">+92</span>
+                <input type="text" [(ngModel)]="paymentAccountNo" placeholder="300 1234567" style="width: 100%; padding: 0.85rem 1rem 0.85rem 4.5rem; border: 2px solid #C9D6CF; border-radius: 12px; font-size: 1.05rem; font-weight: 600; outline: none; box-sizing: border-box;">
               </div>
-              <p style="font-size: 0.8rem; color: #64748B; margin-top: 0.6rem;">A secure one-time authorization push prompt will be dispatched to this mobile number.</p>
+              <p style="font-size: 0.8rem; color: #5E6B65; margin-top: 0.6rem;">A secure one-time authorization push prompt will be dispatched to this mobile number.</p>
 
-              <button [disabled]="paymentProcessing" (click)="sendPaymentOtp()" style="margin-top: 1.5rem; width: 100%; background: #0F172A; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s; box-shadow: 0 4px 14px rgba(15,23,42,0.25);">
+              <button [disabled]="paymentProcessing" (click)="sendPaymentOtp()" style="margin-top: 1.5rem; width: 100%; background: #125C3F; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s; box-shadow: 0 4px 14px rgba(15, 45, 32,0.25);">
                 {{ paymentProcessing ? 'Contacting ' + paymentMethod + '...' : 'Send Approval Prompt' }}
               </button>
             </div>
 
             <!-- OTP Verification Step -->
             <div *ngIf="paymentOtpSent && !paymentSuccess">
-              <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; display: flex; gap: 12px; align-items: center;">
+              <div style="background: #F3F8F5; border: 1px solid #E2EAE5; border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; display: flex; gap: 12px; align-items: center;">
                 <span style="font-size: 1.5rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
-                <div style="font-size: 0.85rem; color: #0F172A;">
+                <div style="font-size: 0.85rem; color: #14201B;">
                   Approval request sent to <strong>0{{ paymentAccountNo }}</strong>. Enter test authorization code:
                 </div>
               </div>
 
-              <label style="display: block; font-weight: 600; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">
+              <label style="display: block; font-weight: 600; color: #2F3D37; font-size: 0.9rem; margin-bottom: 0.5rem;">
                 Enter mpin / OTP code
               </label>
-              <input type="password" [(ngModel)]="paymentOtp" maxlength="4" placeholder="••••" style="width: 100%; padding: 0.85rem; border: 2px solid #0F172A; border-radius: 12px; font-size: 1.5rem; letter-spacing: normal; text-align: center; font-weight: 600; outline: none; box-sizing: border-box;">
+              <input type="password" [(ngModel)]="paymentOtp" maxlength="4" placeholder="••••" style="width: 100%; padding: 0.85rem; border: 2px solid #125C3F; border-radius: 12px; font-size: 1.5rem; letter-spacing: normal; text-align: center; font-weight: 600; outline: none; box-sizing: border-box;">
 
-              <button [disabled]="paymentProcessing" (click)="processGatewayPayment()" style="margin-top: 1.5rem; width: 100%; background: #0F172A; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s; box-shadow: 0 4px 14px rgba(15,23,42,0.25);">
+              <button [disabled]="paymentProcessing" (click)="processGatewayPayment()" style="margin-top: 1.5rem; width: 100%; background: #125C3F; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s; box-shadow: 0 4px 14px rgba(15, 45, 32,0.25);">
                 {{ paymentProcessing ? 'Verifying & Debiting...' : 'Authorize Payment' }}
               </button>
             </div>
 
             <!-- Payment Success State -->
             <div *ngIf="paymentSuccess" style="text-align: center; padding: 1.5rem 0;">
-              <div style="width: 72px; height: 72px; background: #0F172A; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.2rem auto;">✓</div>
-              <h3 style="margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #0F172A; font-weight: 600;">Payment successful</h3>
-              <p style="color: #64748B; font-size: 0.9rem; margin-bottom: 1rem;">Transaction ID: <strong style="color: #0F172A;">{{ paymentTxnId }}</strong></p>
-              <div style="font-size: 0.85rem; color: #0F172A; font-weight: 600;">Generating official digital boarding pass...</div>
+              <div style="width: 72px; height: 72px; background: #125C3F; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.2rem auto;">✓</div>
+              <h3 style="margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #14201B; font-weight: 600;">Payment successful</h3>
+              <p style="color: #5E6B65; font-size: 0.9rem; margin-bottom: 1rem;">Transaction ID: <strong style="color: #14201B;">{{ paymentTxnId }}</strong></p>
+              <div style="font-size: 0.85rem; color: #14201B; font-weight: 600;">Generating official digital boarding pass...</div>
             </div>
           </div>
 
           <!-- Modal Body: Card Flow -->
           <div *ngIf="paymentMethod === 'Card'" style="padding: 2rem;">
             <div *ngIf="!paymentSuccess">
-              <label style="display: block; font-weight: 600; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">Card number</label>
-              <input type="text" [(ngModel)]="paymentCardNo" placeholder="4242 4242 4242 4242" style="width: 100%; padding: 0.85rem; border: 2px solid #CBD5E1; border-radius: 12px; font-size: 1rem; font-weight: 600; outline: none; box-sizing: border-box; margin-bottom: 1rem;">
+              <label style="display: block; font-weight: 600; color: #2F3D37; font-size: 0.9rem; margin-bottom: 0.5rem;">Card number</label>
+              <input type="text" [(ngModel)]="paymentCardNo" placeholder="4242 4242 4242 4242" style="width: 100%; padding: 0.85rem; border: 2px solid #C9D6CF; border-radius: 12px; font-size: 1rem; font-weight: 600; outline: none; box-sizing: border-box; margin-bottom: 1rem;">
 
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
                 <div>
-                  <label style="display: block; font-weight: 600; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">Expiry date</label>
-                  <input type="text" [(ngModel)]="paymentCardExpiry" placeholder="MM/YY" style="width: 100%; padding: 0.85rem; border: 2px solid #CBD5E1; border-radius: 12px; font-size: 1rem; font-weight: 600; outline: none; box-sizing: border-box;">
+                  <label style="display: block; font-weight: 600; color: #2F3D37; font-size: 0.9rem; margin-bottom: 0.5rem;">Expiry date</label>
+                  <input type="text" [(ngModel)]="paymentCardExpiry" placeholder="MM/YY" style="width: 100%; padding: 0.85rem; border: 2px solid #C9D6CF; border-radius: 12px; font-size: 1rem; font-weight: 600; outline: none; box-sizing: border-box;">
                 </div>
                 <div>
-                  <label style="display: block; font-weight: 600; color: #334155; font-size: 0.9rem; margin-bottom: 0.5rem;">CVV / CVC</label>
-                  <input type="password" maxlength="4" [(ngModel)]="paymentCardCvc" placeholder="•••" style="width: 100%; padding: 0.85rem; border: 2px solid #CBD5E1; border-radius: 12px; font-size: 1rem; font-weight: 600; outline: none; box-sizing: border-box;">
+                  <label style="display: block; font-weight: 600; color: #2F3D37; font-size: 0.9rem; margin-bottom: 0.5rem;">CVV / CVC</label>
+                  <input type="password" maxlength="4" [(ngModel)]="paymentCardCvc" placeholder="•••" style="width: 100%; padding: 0.85rem; border: 2px solid #C9D6CF; border-radius: 12px; font-size: 1rem; font-weight: 600; outline: none; box-sizing: border-box;">
                 </div>
               </div>
 
-              <button [disabled]="paymentProcessing" (click)="processGatewayPayment()" style="width: 100%; background: #0F172A; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);">
+              <button [disabled]="paymentProcessing" (click)="processGatewayPayment()" style="width: 100%; background: #125C3F; color: white; padding: 1rem; border: none; border-radius: 14px; font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s; box-shadow: 0 1px 3px rgba(15, 45, 32, 0.08);">
                 {{ paymentProcessing ? 'Processing 3DS Bank Token...' : 'Pay Rs. ' + ((selectedTrip.fare * selectedSeats.length)) }}
               </button>
             </div>
 
             <!-- Card Success State -->
             <div *ngIf="paymentSuccess" style="text-align: center; padding: 1.5rem 0;">
-              <div style="width: 72px; height: 72px; background: #0F172A; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.2rem auto;">✓</div>
-              <h3 style="margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #0F172A; font-weight: 600;">Card payment verified</h3>
-              <p style="color: #64748B; font-size: 0.9rem; margin-bottom: 1rem;">Transaction ref: <strong style="color: #0F172A;">{{ paymentTxnId }}</strong></p>
-              <div style="font-size: 0.85rem; color: #0F172A; font-weight: 600;">Issuing electronic ticket...</div>
+              <div style="width: 72px; height: 72px; background: #125C3F; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.2rem auto;">✓</div>
+              <h3 style="margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #14201B; font-weight: 600;">Card payment verified</h3>
+              <p style="color: #5E6B65; font-size: 0.9rem; margin-bottom: 1rem;">Transaction ref: <strong style="color: #14201B;">{{ paymentTxnId }}</strong></p>
+              <div style="font-size: 0.85rem; color: #14201B; font-weight: 600;">Issuing electronic ticket...</div>
             </div>
           </div>
 
           <!-- Modal Footer Badges -->
-          <div style="background: #F8FAFC; padding: 0.8rem 1.5rem; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-around; align-items: center; font-size: 0.75rem; color: #64748B;">
+          <div style="background: #F3F8F5; padding: 0.8rem 1.5rem; border-top: 1px solid #E2EAE5; display: flex; justify-content: space-around; align-items: center; font-size: 0.75rem; color: #5E6B65;">
             <span>SBP compliant</span>
             <span>PCI-DSS certified</span>
             <span>Instant settlement</span>
@@ -2512,21 +2512,21 @@
       <!-- Cargo / Luggage Tracking Tab -->
       <div *ngIf="activeTab === 'cargo-tracking'" class="cargo-container" style="padding: 1.5rem 0;">
         <div class="content-header" style="margin-bottom: 2rem;">
-          <h2 style="font-size: 2rem; font-weight: 600; color: #1E293B; display: flex; align-items: center; gap: 10px;">
+          <h2 style="font-size: 2rem; font-weight: 600; color: #14201B; display: flex; align-items: center; gap: 10px;">
             Kashmir cargo & luggage tracking
           </h2>
-          <p style="color: #64748B;">Track parcels, luggage bags, and regional Kashmiri goods transported across AJK bus routes.</p>
+          <p style="color: #5E6B65;">Track parcels, luggage bags, and regional Kashmiri goods transported across AJK bus routes.</p>
         </div>
 
-        <div style="background: white; border-radius: 18px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #E2E8F0; margin-bottom: 2rem;">
-          <label style="display: block; font-weight: 600; color: #1E293B; margin-bottom: 0.5rem; font-size: 0.95rem;">
+        <div style="background: white; border-radius: 18px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #E2EAE5; margin-bottom: 2rem;">
+          <label style="display: block; font-weight: 600; color: #14201B; margin-bottom: 0.5rem; font-size: 0.95rem;">
             Enter luggage waybill / consignment tracking number
           </label>
           <div style="display: flex; gap: 12px; flex-wrap: wrap;">
             <input type="text" [(ngModel)]="cargoTrackingQuery" placeholder="Tracking number on your receipt"
-              style="flex: 1; min-width: 260px; padding: 0.9rem 1.2rem; border: 2px solid #CBD5E1; border-radius: 12px; font-size: 1.05rem; font-weight: 600; outline: none;">
+              style="flex: 1; min-width: 260px; padding: 0.9rem 1.2rem; border: 2px solid #C9D6CF; border-radius: 12px; font-size: 1.05rem; font-weight: 600; outline: none;">
             <button class="btn-primary" (click)="trackCargoShipment()" [disabled]="cargoLoading"
-              style="padding: 0.9rem 2rem; background: #0F172A; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; color: white; border: none;">
+              style="padding: 0.9rem 2rem; background: #125C3F; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; color: white; border: none;">
               {{ cargoLoading ? 'Searching Transit Network...' : 'Track Parcel' }}
             </button>
           </div>
@@ -2536,53 +2536,53 @@
         </div>
 
         <!-- Cargo Shipment Card Result -->
-        <div *ngIf="activeCargoShipment" style="background: white; border-radius: 18px; border: 1px solid #E2E8F0; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04); overflow: hidden; margin-bottom: 2rem;">
-          <div style="background: #0F172A; color: white; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #1E293B;">
+        <div *ngIf="activeCargoShipment" style="background: white; border-radius: 18px; border: 1px solid #E2EAE5; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04); overflow: hidden; margin-bottom: 2rem;">
+          <div style="background: #125C3F; color: white; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #0F4D34;">
             <div>
-              <span style="font-size: 0.75rem; color: #94A3B8; text-transform: none; letter-spacing: normal; font-weight: 600;">Official AJK consignment</span>
+              <span style="font-size: 0.75rem; color: #8A968F; text-transform: none; letter-spacing: normal; font-weight: 600;">Official AJK consignment</span>
               <h3 style="margin: 0.2rem 0 0 0; font-size: 1.5rem; font-weight: 600; color: #FFFFFF; font-family: monospace;">Waybill # {{ activeCargoShipment.trackingNumber }}</h3>
             </div>
-            <div style="background: #1E293B; border: 1px solid #334155; color: #F8FAFC; padding: 6px 16px; border-radius: 20px; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 8px;">
+            <div style="background: #0F4D34; border: 1px solid #C9D6CF; color: #F3F8F5; padding: 6px 16px; border-radius: 20px; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 8px;">
               <span style="width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF; display: inline-block;"></span>
               {{ activeCargoShipment.status }}
             </div>
           </div>
 
           <div style="padding: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;">
-            <div style="background: #F8FAFC; padding: 1.25rem; border-radius: 12px; border: 1px solid #E2E8F0;">
-              <span style="font-size: 0.72rem; text-transform: none; color: #64748B; font-weight: 600; letter-spacing: normal;">Transit route</span>
-              <div style="font-size: 1.15rem; font-weight: 600; color: #0F172A; margin-top: 4px;">
+            <div style="background: #F3F8F5; padding: 1.25rem; border-radius: 12px; border: 1px solid #E2EAE5;">
+              <span style="font-size: 0.72rem; text-transform: none; color: #5E6B65; font-weight: 600; letter-spacing: normal;">Transit route</span>
+              <div style="font-size: 1.15rem; font-weight: 600; color: #14201B; margin-top: 4px;">
                 {{ activeCargoShipment.originCity }} <span class="route-sep" aria-hidden="true"></span><span class="sr-only">to</span> {{ activeCargoShipment.destinationCity }}
               </div>
-              <div style="font-size: 0.85rem; color: #0F172A; font-weight: 600; margin-top: 6px;">
+              <div style="font-size: 0.85rem; color: #14201B; font-weight: 600; margin-top: 6px;">
                 Current: {{ activeCargoShipment.currentLocation }}
               </div>
             </div>
 
-            <div style="background: #F8FAFC; padding: 1.25rem; border-radius: 12px; border: 1px solid #E2E8F0;">
-              <span style="font-size: 0.72rem; text-transform: none; color: #64748B; font-weight: 600; letter-spacing: normal;">Package &amp; Cargo</span>
-              <div style="font-size: 1.1rem; font-weight: 600; color: #0F172A; margin-top: 4px;">
+            <div style="background: #F3F8F5; padding: 1.25rem; border-radius: 12px; border: 1px solid #E2EAE5;">
+              <span style="font-size: 0.72rem; text-transform: none; color: #5E6B65; font-weight: 600; letter-spacing: normal;">Package &amp; Cargo</span>
+              <div style="font-size: 1.1rem; font-weight: 600; color: #14201B; margin-top: 4px;">
                 {{ activeCargoShipment.packageType }} ({{ activeCargoShipment.weightKg }} kg)
               </div>
-              <div style="font-size: 0.85rem; color: #64748B; margin-top: 4px;">{{ activeCargoShipment.itemDescription }}</div>
+              <div style="font-size: 0.85rem; color: #5E6B65; margin-top: 4px;">{{ activeCargoShipment.itemDescription }}</div>
             </div>
 
-            <div style="background: #F8FAFC; padding: 1.25rem; border-radius: 12px; border: 1px solid #E2E8F0;">
-              <span style="font-size: 0.72rem; text-transform: none; color: #64748B; font-weight: 600; letter-spacing: normal;">Bus &amp; Driver Details</span>
-              <div style="font-size: 1.1rem; font-weight: 600; color: #0F172A; margin-top: 4px;">
+            <div style="background: #F3F8F5; padding: 1.25rem; border-radius: 12px; border: 1px solid #E2EAE5;">
+              <span style="font-size: 0.72rem; text-transform: none; color: #5E6B65; font-weight: 600; letter-spacing: normal;">Bus &amp; Driver Details</span>
+              <div style="font-size: 1.1rem; font-weight: 600; color: #14201B; margin-top: 4px;">
                 Bus: {{ activeCargoShipment.assignedVehicleNo }}
               </div>
-              <div style="font-size: 0.85rem; color: #334155; margin-top: 4px;">
+              <div style="font-size: 0.85rem; color: #2F3D37; margin-top: 4px;">
                 Captain: <strong>{{ activeCargoShipment.driverName }}</strong> ({{ activeCargoShipment.driverPhone }})
               </div>
             </div>
 
-            <div style="background: #F8FAFC; padding: 1.25rem; border-radius: 12px; border: 1px solid #E2E8F0;">
-              <span style="font-size: 0.72rem; text-transform: none; color: #64748B; font-weight: 600; letter-spacing: normal;">Parties (sender / receiver)</span>
-              <div style="font-size: 0.85rem; color: #0F172A; margin-top: 4px;">
+            <div style="background: #F3F8F5; padding: 1.25rem; border-radius: 12px; border: 1px solid #E2EAE5;">
+              <span style="font-size: 0.72rem; text-transform: none; color: #5E6B65; font-weight: 600; letter-spacing: normal;">Parties (sender / receiver)</span>
+              <div style="font-size: 0.85rem; color: #14201B; margin-top: 4px;">
                 From: <strong>{{ activeCargoShipment.senderName }}</strong> ({{ activeCargoShipment.senderPhone }})
               </div>
-              <div style="font-size: 0.85rem; color: #0F172A; margin-top: 4px;">
+              <div style="font-size: 0.85rem; color: #14201B; margin-top: 4px;">
                 To: <strong>{{ activeCargoShipment.receiverName }}</strong> ({{ activeCargoShipment.receiverPhone }})
               </div>
             </div>
@@ -2667,7 +2667,7 @@
         </button>
       </div>
       <!-- Emergency SOS Modal Dialog -->
-      <div *ngIf="showSosModal" class="modal-backdrop" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 1rem;">
+      <div *ngIf="showSosModal" class="modal-backdrop" style="position: fixed; inset: 0; background: rgba(15, 45, 32, 0.75); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 1rem;">
         <div style="background: white; border-radius: 20px; max-width: 520px; width: 100%; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
           <!-- SOS Modal Header -->
           <div style="background: #DC2626; color: white; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center;">
@@ -2684,19 +2684,19 @@
           <!-- SOS Modal Content -->
           <div style="padding: 2rem;">
             <div *ngIf="!sosSentSuccess">
-              <p style="color: #475569; font-size: 0.95rem; margin-top: 0; line-height: 1.5;">
+              <p style="color: #46534D; font-size: 0.95rem; margin-top: 0; line-height: 1.5;">
                 In case of accident, landslide blockage, medical emergency, or vehicle breakdown in the Kashmir mountains, trigger this alarm to dispatch coordinates to Rescue 1122.
               </p>
 
               <div style="margin-bottom: 1.2rem; position: relative;">
-                <label style="display: block; font-weight: 600; color: #1E293B; font-size: 0.85rem; margin-bottom: 0.4rem;">Type of Emergency</label>
+                <label style="display: block; font-weight: 600; color: #14201B; font-size: 0.85rem; margin-bottom: 0.4rem;">Type of Emergency</label>
                 <button type="button" (click)="toggleCustomDropdown('sosEmergencyType', $event)"
-                  style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.85rem; border: 2px solid #CBD5E1; border-radius: 12px; font-weight: 600; font-size: 0.95rem; background: #FFFFFF; color: #0F172A; cursor: pointer; text-align: left;">
+                  style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0.85rem; border: 2px solid #C9D6CF; border-radius: 12px; font-weight: 600; font-size: 0.95rem; background: #FFFFFF; color: #14201B; cursor: pointer; text-align: left;">
                   <span>{{ sosEmergencyType || 'Breakdown / Landslide Trap' }}</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14201B" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div *ngIf="activeCustomDropdown === 'sosEmergencyType'"
-                  style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #0F172A; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
+                  style="position: absolute; top: calc(100% + 4px); left: 0; width: 100%; background: #FFFFFF; border: 1px solid #125C3F; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.18); z-index: 1000; overflow: hidden;">
                   <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Breakdown / Landslide Trap'" (click)="selectSosEmergencyType('Breakdown / Landslide Trap')">Breakdown / landslide trap</div>
                   <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Accident / Collision'" (click)="selectSosEmergencyType('Accident / Collision')">Accident / collision</div>
                   <div class="custom-dd-item" [class.selected]="sosEmergencyType === 'Medical Emergency / First Aid'" (click)="selectSosEmergencyType('Medical Emergency / First Aid')">Medical emergency / first aid</div>
@@ -2717,19 +2717,19 @@
               </div>
 
               <button (click)="dispatchEmergencySOS()" [disabled]="sosSending"
-                style="width: 100%; background: #DC2626; color: white; padding: 1.1rem; border: none; border-radius: 14px; font-weight: 600; font-size: 1.1rem; cursor: pointer; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;">
+                style="width: 100%; background: #DC2626; color: white; padding: 1.1rem; border: none; border-radius: 14px; font-weight: 600; font-size: 1.1rem; cursor: pointer; box-shadow: 0 1px 3px rgba(15, 45, 32, 0.08); transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s;">
                 {{ sosSending ? 'Sending…' : 'Send alert to the transport office' }}
               </button>
             </div>
 
             <!-- SOS Success State -->
             <div *ngIf="sosSentSuccess" style="text-align: center; padding: 1rem 0;">
-              <div style="width: 72px; height: 72px; background: #0F172A; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.2rem auto;">✓</div>
-              <h3 style="margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #0F172A; font-weight: 600;">Alert saved</h3>
-          <p style="color: #475569; font-size: 0.95rem; line-height: 1.5;">
+              <div style="width: 72px; height: 72px; background: #125C3F; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.2rem auto;">✓</div>
+              <h3 style="margin: 0 0 0.5rem 0; font-size: 1.4rem; color: #14201B; font-weight: 600;">Alert saved</h3>
+          <p style="color: #46534D; font-size: 0.95rem; line-height: 1.5;">
             The transport office can see your alert. It does not call Rescue 1122: if you are in danger, call 1122 (Rescue) or 15 (Police) now.
           </p>
-              <button (click)="closeSosModal()" style="margin-top: 1rem; background: #0F172A; color: white; padding: 0.8rem 1.8rem; border: none; border-radius: 12px; font-weight: 600; cursor: pointer;">
+              <button (click)="closeSosModal()" style="margin-top: 1rem; background: #125C3F; color: white; padding: 0.8rem 1.8rem; border: none; border-radius: 12px; font-weight: 600; cursor: pointer;">
                 Close window
               </button>
             </div>
@@ -2740,40 +2740,40 @@
       <!-- ============================================== -->
       <!-- PASSENGER SAFAR DUA MODAL (BLACK & WHITE)      -->
       <!-- ============================================== -->
-      <div *ngIf="showPassengerDuaModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 1rem;">
-        <div style="background: #FFFFFF; width: 100%; max-width: 520px; border-radius: 16px; border: 2px solid #0F172A; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden;">
+      <div *ngIf="showPassengerDuaModal" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 45, 32, 0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 1rem;">
+        <div style="background: #FFFFFF; width: 100%; max-width: 520px; border-radius: 16px; border: 2px solid #125C3F; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden;">
           
-          <div style="background: #0F172A; color: #FFFFFF; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+          <div style="background: #125C3F; color: #FFFFFF; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 10px;">
               <span style="font-size: 1.4rem;"><svg class="ui-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4Z"/></svg></span>
               <div>
                 <h3 style="margin: 0; font-size: 1.15rem; font-weight: 600; color: #FFFFFF;">دعائے سفر (Safar ki Dua)</h3>
-                <div style="font-size: 0.8rem; color: #94A3B8;">AJK Transport safe travel protocol</div>
+                <div style="font-size: 0.8rem; color: #8A968F;">AJK Transport safe travel protocol</div>
               </div>
             </div>
             <button (click)="closePassengerDua()" style="background: transparent; border: none; color: #FFFFFF; font-size: 1.25rem; cursor: pointer;">✕</button>
           </div>
 
           <div style="padding: 1.75rem 1.5rem; text-align: center;">
-            <div style="font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 1.55rem; line-height: 2.3rem; color: #0F172A; font-weight: 600; margin-bottom: 1.25rem; direction: rtl;">
+            <div style="font-family: 'Amiri', 'Traditional Arabic', serif; font-size: 1.55rem; line-height: 2.3rem; color: #14201B; font-weight: 600; margin-bottom: 1.25rem; direction: rtl;">
               {{ duaTextArabic }}
             </div>
             
-            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 1rem; color: #334155; font-size: 0.95rem; line-height: 1.6rem; text-align: right; direction: rtl; margin-bottom: 1.5rem;">
+            <div style="background: #F3F8F5; border: 1px solid #E2EAE5; border-radius: 8px; padding: 1rem; color: #2F3D37; font-size: 0.95rem; line-height: 1.6rem; text-align: right; direction: rtl; margin-bottom: 1.5rem;">
               <strong>ترجمہ: </strong> {{ duaTextUrdu }}
             </div>
 
             <div style="display: flex; gap: 0.75rem; justify-content: center;">
-              <button (click)="isPassengerDuaAudioPlaying ? stopPassengerDuaAudio() : playPassengerDuaAudio()" style="background: #0F172A; color: #FFFFFF; border: none; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.95rem;">
+              <button (click)="isPassengerDuaAudioPlaying ? stopPassengerDuaAudio() : playPassengerDuaAudio()" style="background: #125C3F; color: #FFFFFF; border: none; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 0.95rem;">
                 <span>{{ isPassengerDuaAudioPlaying ? '⏹️ Stop Recitation' : 'Play Audio Recitation' }}</span>
               </button>
-              <button (click)="closePassengerDua()" style="background: #FFFFFF; color: #0F172A; border: 1px solid #0F172A; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem;">
+              <button (click)="closePassengerDua()" style="background: #FFFFFF; color: #14201B; border: 1px solid #125C3F; padding: 0.8rem 1.4rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem;">
                 Ameen / close
               </button>
             </div>
           </div>
 
-          <div style="background: #F1F5F9; padding: 0.75rem 1.5rem; text-align: center; font-size: 0.8rem; color: #64748B; border-top: 1px solid #E2E8F0;">
+          <div style="background: #EAF2EE; padding: 0.75rem 1.5rem; text-align: center; font-size: 0.8rem; color: #5E6B65; border-top: 1px solid #E2EAE5;">
             اللہ تعالیٰ آپ کے سفر کو مبارک اور محفوظ فرمائے!
           </div>
 

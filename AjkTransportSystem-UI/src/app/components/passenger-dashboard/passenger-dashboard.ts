@@ -11,6 +11,7 @@ import { FeedbackService } from '../../services/feedback';
 import { AuthGuardService } from '../../services/auth-guard';
 import { PassengerService } from '../../services/passenger.service';
 import { RealtimeTrackingService } from '../../services/realtime-tracking.service';
+import { AdvisoryService } from '../../services/advisory';
 import { CargoEmergencyService, CargoShipment } from '../../services/cargo-emergency.service';
 
 @Component({
@@ -210,7 +211,8 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     private passengerService: PassengerService,
     private authGuard: AuthGuardService, 
     private realtimeService: RealtimeTrackingService,
-    private cargoEmergencyService: CargoEmergencyService
+    private cargoEmergencyService: CargoEmergencyService,
+    private advisoryService: AdvisoryService
   ) {}
 
   
@@ -287,6 +289,22 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
 
   isGuest: boolean = false;
 
+  /** Newest active road advisory from the transport offices (none: no banner) */
+  activeAdvisory: string | null = null;
+  loadActiveAdvisory() {
+    this.advisoryService.getAll().subscribe({
+      next: (rows: any[]) => {
+        const active = (rows || [])
+          .filter((a: any) => String(a.status ?? a.Status ?? '').toLowerCase() === 'active')
+          .sort((a: any, b: any) => new Date(b.startedAt ?? b.StartedAt).getTime() - new Date(a.startedAt ?? a.StartedAt).getTime())[0];
+        this.activeAdvisory = active
+          ? `${active.roadOrSegment ?? active.RoadOrSegment}: ${active.reason ?? active.Reason}`
+          : null;
+      },
+      error: () => this.activeAdvisory = null
+    });
+  }
+
   ngOnInit() {
     this.checkLiveBusBreak();
     this.breakCheckInterval = setInterval(() => this.checkLiveBusBreak(), 2500);
@@ -309,6 +327,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     this.loadRecommendations();
     this.loadMyBookings();
     this.loadMyComplaints();
+    this.loadActiveAdvisory();
     this.loadDistrictWeather('Muzaffarabad');
   }
 
@@ -546,7 +565,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     ctx.fillText('' + travelDate + '    ' + travelTime, 30, 140);
 
     // Body Info Grid
-    ctx.fillStyle = '#94A3B8';
+    ctx.fillStyle = '#8A968F';
     ctx.font = 'bold 12px sans-serif';
     ctx.fillText('PASSENGER', 30, 220);
     ctx.fillText('BOARDING STOP', 30, 280);
@@ -555,20 +574,20 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     ctx.fillText('VEHICLE & DRIVER', 30, 460);
     ctx.fillText('TOTAL PAID', 30, 520);
 
-    ctx.fillStyle = '#1E293B';
+    ctx.fillStyle = '#0F4D34';
     ctx.font = 'bold 18px sans-serif';
     ctx.fillText(this.userName || 'Ahmed', 30, 245);
     ctx.fillText(start + ' Terminal', 30, 305);
     ctx.fillText(end + ' Stop', 30, 365);
 
     const seatsText = this.selectedSeats && this.selectedSeats.length > 0 ? this.selectedSeats.map(s => s.id).join(', ') : '1A';
-    ctx.fillStyle = '#0D766E';
+    ctx.fillStyle = '#17704D';
     ctx.fillText(seatsText, 30, 425);
 
-    ctx.fillStyle = '#1E293B';
+    ctx.fillStyle = '#0F4D34';
     ctx.fillText((this.selectedTrip?.registration || ''), 30, 485);
 
-    ctx.fillStyle = '#10B981';
+    ctx.fillStyle = '#22A06B';
     ctx.font = 'bold 22px sans-serif';
     const totalFare = ((this.selectedTrip?.fare || 1500) * (this.selectedSeats?.length || 1)) + 50;
     ctx.fillText('Rs. ' + totalFare + ' (Paid)', 30, 550);
@@ -578,18 +597,18 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
     qrImg.crossOrigin = 'anonymous';
     qrImg.onload = () => {
       ctx.drawImage(qrImg, 380, 220, 180, 180);
-      ctx.fillStyle = '#64748B';
+      ctx.fillStyle = '#5E6B65';
       ctx.font = '14px sans-serif';
       ctx.fillText('Scan to board', 425, 425);
 
       // Footer line
-      ctx.strokeStyle = '#E2E8F0';
+      ctx.strokeStyle = '#E2EAE5';
       ctx.beginPath();
       ctx.moveTo(30, 600);
       ctx.lineTo(570, 600);
       ctx.stroke();
 
-      ctx.fillStyle = '#64748B';
+      ctx.fillStyle = '#5E6B65';
       ctx.font = '13px sans-serif';
       ctx.fillText('AJK Transport · Travel pass', 140, 640);
 
@@ -924,7 +943,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
 
       const startIcon = L.divIcon({
         className: "custom-map-pin start-pin",
-        html: '<div style="background:#0F766E;color:white;padding:5px 10px;border-radius:12px;font-weight: 600;font-size:11px;border:2px solid white;box-shadow:0 3px 8px rgba(0,0,0,0.3);">Start: ' + (this.selectedTrip?.startPoint || "Origin") + '</div>',
+        html: '<div style="background:#17704D;color:white;padding:5px 10px;border-radius:12px;font-weight: 600;font-size:11px;border:2px solid white;box-shadow:0 3px 8px rgba(0,0,0,0.3);">Start: ' + (this.selectedTrip?.startPoint || "Origin") + '</div>',
         iconSize: [120, 30],
         iconAnchor: [60, 15]
       });
@@ -942,7 +961,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
       const routePoints: L.LatLngTuple[] = [startCoord, endCoord];
 
       this.routePolyline = L.polyline(routePoints, {
-        color: "#0D766E",
+        color: "#17704D",
         weight: 5,
         opacity: 0.85,
         dashArray: "8, 8"
@@ -966,7 +985,7 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
       const pos: L.LatLngTuple = [p.latitude, p.longitude];
       const icon = L.divIcon({
         className: 'custom-bus-marker',
-        html: '<div style="background:#0F172A;color:#FFFFFF;padding:6px 12px;border-radius:20px;font-weight:500;font-size:12px;border:2px solid #FFFFFF;box-shadow:0 1px 3px rgba(15,23,42,0.2);">' + (this.selectedTrip?.registration || 'Bus') + '</div>',
+        html: '<div style="background:#125C3F;color:#FFFFFF;padding:6px 12px;border-radius:20px;font-weight:500;font-size:12px;border:2px solid #FFFFFF;box-shadow:0 1px 3px rgba(15, 45, 32,0.2);">' + (this.selectedTrip?.registration || 'Bus') + '</div>',
         iconSize: [120, 32],
         iconAnchor: [60, 16]
       });

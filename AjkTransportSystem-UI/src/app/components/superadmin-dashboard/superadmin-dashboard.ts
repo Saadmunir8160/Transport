@@ -749,13 +749,13 @@ export class SuperAdminDashboardComponent implements OnInit {
           datasets: [{
             label: 'New Organizations',
             data: data.organizationsPerMonth.map((d: any) => d.count !== undefined ? d.count : d.Count),
-            borderColor: '#0F172A',
+            borderColor: '#125C3F',
             borderWidth: 2,
             pointRadius: 2,
             pointHoverRadius: 4,
             tension: 0.3,
             fill: true,
-            backgroundColor: 'rgba(15, 23, 42, 0.06)'
+            backgroundColor: 'rgba(15, 45, 32, 0.06)'
           }]
         },
         options: {
@@ -783,7 +783,7 @@ export class SuperAdminDashboardComponent implements OnInit {
           datasets: [{
             label: 'Total Trips',
             data: data.tripsPerOrganization.map((d: any) => d.count !== undefined ? d.count : d.Count),
-            backgroundColor: '#0F172A',
+            backgroundColor: '#125C3F',
             borderRadius: 4
           }]
         },
@@ -811,7 +811,7 @@ export class SuperAdminDashboardComponent implements OnInit {
           labels: data.bookingsPerOrganization.map((d: any) => d.organization || d.Organization),
           datasets: [{
             data: data.bookingsPerOrganization.map((d: any) => d.count !== undefined ? d.count : d.Count),
-            backgroundColor: ['#0F172A', '#334155', '#64748B', '#94A3B8', '#CBD5E1'],
+            backgroundColor: ['#125C3F', '#17402F', '#5E6B65', '#8A968F', '#C9D6CF'],
             borderWidth: 1.5,
             borderColor: '#FFFFFF'
           }]
@@ -857,12 +857,12 @@ export class SuperAdminDashboardComponent implements OnInit {
           {
             label: activeLabel,
             data: activeData,
-            borderColor: '#0F172A',
-            backgroundColor: 'rgba(15, 23, 42, 0.08)',
+            borderColor: '#125C3F',
+            backgroundColor: 'rgba(15, 45, 32, 0.08)',
             borderWidth: 2.5,
             tension: 0.35,
             fill: true,
-            pointBackgroundColor: '#0F172A',
+            pointBackgroundColor: '#125C3F',
             pointRadius: 3,
             pointHoverRadius: 6
           }
@@ -887,7 +887,7 @@ export class SuperAdminDashboardComponent implements OnInit {
         scales: {
           y: {
             beginAtZero: true,
-            grid: { color: '#F1F5F9' },
+            grid: { color: '#EAF2EE' },
             ticks: {
               font: { size: 11, weight: 'normal' }
             }
@@ -2063,21 +2063,21 @@ export class SuperAdminDashboardComponent implements OnInit {
     if (!ctx) return;
 
     // Background
-    ctx.fillStyle = '#0F172A';
+    ctx.fillStyle = '#125C3F';
     ctx.fillRect(0, 0, 600, 360);
 
     // Inner Card
-    ctx.fillStyle = '#1E293B';
+    ctx.fillStyle = '#0F4D34';
     ctx.roundRect ? ctx.roundRect(20, 20, 560, 320, 12) : ctx.fillRect(20, 20, 560, 320);
     ctx.fill();
 
     // Border
-    ctx.strokeStyle = '#334155';
+    ctx.strokeStyle = '#17402F';
     ctx.lineWidth = 2;
     ctx.stroke();
 
     // Header badge
-    ctx.fillStyle = '#10B981';
+    ctx.fillStyle = '#22A06B';
     ctx.beginPath();
     ctx.arc(60, 60, 8, 0, Math.PI * 2);
     ctx.fill();
@@ -2087,11 +2087,11 @@ export class SuperAdminDashboardComponent implements OnInit {
     ctx.fillText(this.myProfile?.name || 'Super Admin', 80, 68);
 
     ctx.font = '14px system-ui, -apple-system, sans-serif';
-    ctx.fillStyle = '#94A3B8';
+    ctx.fillStyle = '#8A968F';
     ctx.fillText('Role: System Administrator • Platform Head', 80, 95);
 
     // Separator line
-    ctx.strokeStyle = '#334155';
+    ctx.strokeStyle = '#17402F';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(40, 125);
@@ -2100,36 +2100,36 @@ export class SuperAdminDashboardComponent implements OnInit {
 
     // Profile Details
     ctx.font = 'bold 13px system-ui, -apple-system, sans-serif';
-    ctx.fillStyle = '#64748B';
+    ctx.fillStyle = '#5E6B65';
     ctx.fillText('EMAIL ADDRESS', 40, 160);
     ctx.font = '15px system-ui, -apple-system, sans-serif';
-    ctx.fillStyle = '#F8FAFC';
+    ctx.fillStyle = '#F3F8F5';
     ctx.fillText(this.myProfile?.email || 'superadmin@ajk.gov', 40, 185);
 
     ctx.font = 'bold 13px system-ui, -apple-system, sans-serif';
-    ctx.fillStyle = '#64748B';
+    ctx.fillStyle = '#5E6B65';
     ctx.fillText('PHONE NUMBER', 340, 160);
     ctx.font = '15px system-ui, -apple-system, sans-serif';
-    ctx.fillStyle = '#F8FAFC';
+    ctx.fillStyle = '#F3F8F5';
     ctx.fillText(this.myProfile?.phone || '+92 5822 920000', 340, 185);
 
     ctx.font = 'bold 13px system-ui, -apple-system, sans-serif';
-    ctx.fillStyle = '#64748B';
+    ctx.fillStyle = '#5E6B65';
     ctx.fillText('STATUS', 40, 235);
     ctx.font = 'bold 14px system-ui, -apple-system, sans-serif';
-    ctx.fillStyle = '#10B981';
+    ctx.fillStyle = '#22A06B';
     ctx.fillText('ACTIVE & VERIFIED (2FA PROTECTED)', 40, 260);
 
     ctx.font = 'bold 13px system-ui, -apple-system, sans-serif';
-    ctx.fillStyle = '#64748B';
+    ctx.fillStyle = '#5E6B65';
     ctx.fillText('SAVED ON', 340, 235);
     ctx.font = '14px system-ui, -apple-system, sans-serif';
-    ctx.fillStyle = '#CBD5E1';
+    ctx.fillStyle = '#C9D6CF';
     ctx.fillText(new Date().toLocaleString(), 340, 260);
 
     // Watermark
     ctx.font = '12px system-ui, -apple-system, sans-serif';
-    ctx.fillStyle = '#64748B';
+    ctx.fillStyle = '#5E6B65';
     ctx.fillText('AJK Transport · Staff ID card', 40, 315);
 
     // Save image to gallery / downloads
@@ -2346,7 +2346,7 @@ export class SuperAdminDashboardComponent implements OnInit {
     
     if (diffDays < 0) return '#ef4444'; // Red for expired
     if (diffDays <= 30) return '#f59e0b'; // Orange for expiring soon
-    return '#10b981'; // Green for valid
+    return '#22A06B'; // Green for valid
   }
 
   exportDrivers() {

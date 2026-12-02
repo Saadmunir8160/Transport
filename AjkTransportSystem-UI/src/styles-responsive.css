@@ -34,7 +34,7 @@ table {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(15, 45, 32, 0.65);
   backdrop-filter: blur(4px);
   z-index: 998;
 }
@@ -98,7 +98,7 @@ h1, h2, h3, h4, h5, h6, p, span, div, label {
   .tk-mid-wing {
     padding: 16px 14px !important;
     border-right: none !important;
-    border-bottom: 1px dashed #CBD5E1 !important;
+    border-bottom: 1px dashed #C9D6CF !important;
   }
   .tk-summary-wing {
     padding: 18px 16px !important;
