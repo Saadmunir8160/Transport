@@ -94,10 +94,33 @@ export function SheetPhoto({ height = 170 }: { height?: number }) {
  * the top, washed with the page colour so the title stays readable, fading
  * into the plain page below. Decorative only.
  */
-export function Backdrop({ height = 280 }: { height?: number }) {
+export function Backdrop({ height = 280, band = false }: { height?: number; band?: boolean }) {
   const { colors, name } = useTheme();
   const { width } = useWindowDimensions();
   const night = name === 'dark';
+  // band: a short, clear strip behind a screen's title only; the content below sits on the plain page
+  const stops: [number, number][] = band
+    ? [
+        [0, night ? 0.42 : 0.22],
+        [0.45, night ? 0.5 : 0.36],
+        [0.66, night ? 0.68 : 0.6],
+        [0.8, 0.84],
+        [0.9, 0.95],
+        [0.95, 1],
+        [1, 1],
+      ]
+    : [
+        [0, night ? 0.5 : 0.34],
+        [0.12, night ? 0.58 : 0.46],
+        [0.26, night ? 0.74 : 0.7],
+        [0.4, night ? 0.82 : 0.8],
+        [0.55, night ? 0.88 : 0.87],
+        [0.7, 0.93],
+        [0.82, 0.97],
+        [0.92, 1],
+        [1, 1],
+      ];
+  const id = band ? 'bd-band' : 'bd-wash';
 
   return (
     <View
@@ -108,21 +131,15 @@ export function Backdrop({ height = 280 }: { height?: number }) {
       <Image source={VALLEY} style={{ width, height: Math.round(height * 0.96) }} resizeMode="cover" />
       <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
         <Defs>
-          <LinearGradient id="bd-wash" x1="0" y1="0" x2="0" y2="1">
-            {/* the photo shows clearly in the top strip; where body text sits the wash is
-                strong enough for small grey text, then it eases out with no seam */}
-            <Stop offset="0" stopColor={colors.background} stopOpacity={night ? 0.5 : 0.34} />
-            <Stop offset="0.12" stopColor={colors.background} stopOpacity={night ? 0.58 : 0.46} />
-            <Stop offset="0.26" stopColor={colors.background} stopOpacity={night ? 0.74 : 0.7} />
-            <Stop offset="0.4" stopColor={colors.background} stopOpacity={night ? 0.82 : 0.8} />
-            <Stop offset="0.55" stopColor={colors.background} stopOpacity={night ? 0.88 : 0.87} />
-            <Stop offset="0.7" stopColor={colors.background} stopOpacity={0.93} />
-            <Stop offset="0.82" stopColor={colors.background} stopOpacity={0.97} />
-            <Stop offset="0.92" stopColor={colors.background} stopOpacity={1} />
-            <Stop offset="1" stopColor={colors.background} stopOpacity={1} />
+          {/* page: the photo shows clearly in the top strip; where body text sits the wash is
+              strong enough for small grey text, then it eases out with no seam */}
+          <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+            {stops.map(([offset, opacity]) => (
+              <Stop key={offset} offset={offset} stopColor={colors.background} stopOpacity={opacity} />
+            ))}
           </LinearGradient>
         </Defs>
-        <Rect x={0} y={0} width={width} height={height} fill="url(#bd-wash)" />
+        <Rect x={0} y={0} width={width} height={height} fill={`url(#${id})`} />
       </Svg>
     </View>
   );
