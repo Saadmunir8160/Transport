@@ -5068,6 +5068,11 @@ details[open] .td-summary-link .td-arrow {
   flex-direction: column;
 }
 
+.co-left-col > .co-card,
+.co-right-col > .co-card {
+  flex: 1;
+}
+
 .co-card {
   background: #FFFFFF;
   border: 1px solid #E2EAE5;
