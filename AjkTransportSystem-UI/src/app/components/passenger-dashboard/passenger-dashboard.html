@@ -2598,7 +2598,7 @@
       </div>
 
       <!-- Cargo / Luggage Tracking Tab -->
-      <div *ngIf="activeTab === 'cargo-tracking'" class="cargo-container" style="padding: 1.5rem 0;">
+      <div *ngIf="activeTab === 'cargo-tracking'" class="cargo-container" style="padding: 2rem; max-width: 1100px; margin: 0 auto;">
         <div class="content-header" style="margin-bottom: 2rem;">
           <h2 style="font-size: 2rem; font-weight: 600; color: #14201B; display: flex; align-items: center; gap: 10px;">
             Kashmir cargo & luggage tracking
@@ -2620,6 +2620,22 @@
           </div>
           <div *ngIf="cargoError" style="color: #C2412D; font-weight: 600; font-size: 0.9rem; margin-top: 1rem;">
             {{ cargoError }}
+          </div>
+        </div>
+
+        <!-- Cargo Info Cards (shown before search) -->
+        <div *ngIf="!activeCargoShipment" class="p-home-routes-grid" style="margin-bottom: 2rem;">
+          <div class="p-home-action-card" style="cursor: default;">
+            <span class="p-home-action-title">Express Terminals</span>
+            <span class="p-home-action-sub">Muzaffarabad, Mirpur, Kotli, Rawalakot, Bagh &amp; Bhimber addas</span>
+          </div>
+          <div class="p-home-action-card" style="cursor: default;">
+            <span class="p-home-action-title">Weight &amp; Allowance</span>
+            <span class="p-home-action-sub">25kg hold luggage included with bus tickets; extra parcels billed per kg</span>
+          </div>
+          <div class="p-home-action-card" style="cursor: default;">
+            <span class="p-home-action-title">How to Track</span>
+            <span class="p-home-action-sub">Enter the waybill number printed on your terminal receipt above</span>
           </div>
         </div>
 
