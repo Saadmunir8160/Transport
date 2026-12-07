@@ -528,6 +528,60 @@
             Search trips
           </button>
         </div>
+
+        <!-- Popular AJK Corridors -->
+        <div class="p-home-section">
+          <h3 class="recent-heading">Popular AJK corridors</h3>
+          <div class="p-home-routes-grid">
+            <button type="button" class="p-home-route-card" (click)="searchFrom = 'Muzaffarabad'; searchTo = 'Mirpur'; setActiveTab('results'); searchRoutes()">
+              <div class="p-home-route-top">
+                <span class="p-home-route-name">Muzaffarabad &rarr; Mirpur</span>
+                <span class="p-home-route-fare">Rs. 1,450</span>
+              </div>
+              <span class="p-home-route-meta">Est. 4h 30m &bull; Daily coaches</span>
+            </button>
+            <button type="button" class="p-home-route-card" (click)="searchFrom = 'Muzaffarabad'; searchTo = 'Rawalpindi'; setActiveTab('results'); searchRoutes()">
+              <div class="p-home-route-top">
+                <span class="p-home-route-name">Muzaffarabad &rarr; Rawalpindi</span>
+                <span class="p-home-route-fare">Rs. 1,100</span>
+              </div>
+              <span class="p-home-route-meta">Est. 3h 15m &bull; Express service</span>
+            </button>
+            <button type="button" class="p-home-route-card" (click)="searchFrom = 'Mirpur'; searchTo = 'Rawalakot'; setActiveTab('results'); searchRoutes()">
+              <div class="p-home-route-top">
+                <span class="p-home-route-name">Mirpur &rarr; Rawalakot</span>
+                <span class="p-home-route-fare">Rs. 1,250</span>
+              </div>
+              <span class="p-home-route-meta">Est. 3h 45m &bull; Mountain route</span>
+            </button>
+            <button type="button" class="p-home-route-card" (click)="searchFrom = 'Kotli'; searchTo = 'Bhimber'; setActiveTab('results'); searchRoutes()">
+              <div class="p-home-route-top">
+                <span class="p-home-route-name">Kotli &rarr; Bhimber</span>
+                <span class="p-home-route-fare">Rs. 850</span>
+              </div>
+              <span class="p-home-route-meta">Est. 2h 10m &bull; Frequent departures</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Travel & Booking Tips -->
+        <div class="p-home-section">
+          <h3 class="recent-heading">Before you book</h3>
+          <div class="p-home-actions-grid">
+            <div class="p-home-action-card" style="cursor: default;">
+              <span class="p-home-action-title">Live seat map</span>
+              <span class="p-home-action-sub">Pick your exact window or aisle seat on the coach layout</span>
+            </div>
+            <div class="p-home-action-card" style="cursor: default;">
+              <span class="p-home-action-title">Flexible payment</span>
+              <span class="p-home-action-sub">Pay at the terminal counter or via Easypaisa &amp; JazzCash</span>
+            </div>
+            <div class="p-home-action-card" style="cursor: default;">
+              <span class="p-home-action-title">Road advisories</span>
+              <span class="p-home-action-sub">Snow and landslide alerts appear automatically on affected routes</span>
+            </div>
+          </div>
+        </div>
       </div>
       <!-- Trip Results Tab -->
       <div *ngIf="activeTab === 'results'" class="results-tab-container">
