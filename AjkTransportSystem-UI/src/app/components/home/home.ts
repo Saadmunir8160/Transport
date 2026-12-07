@@ -3,6 +3,8 @@ import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 interface Operator { name: string; division: string; }
+interface PopularRoute { from: string; to: string; duration: string; fare: number; }
+interface DistrictWeather { district: string; temp: string; condition: string; roadStatus: 'Clear' | 'Advisory'; }
 
 @Component({
   selector: 'app-home',
@@ -36,6 +38,20 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     { name: 'Bhimber Transport', division: 'Mirpur Division' }
   ];
 
+  readonly popularRoutes: PopularRoute[] = [
+    { from: 'Muzaffarabad', to: 'Mirpur', duration: '4h 30m', fare: 1450 },
+    { from: 'Muzaffarabad', to: 'Rawalpindi', duration: '3h 15m', fare: 1100 },
+    { from: 'Mirpur', to: 'Rawalakot', duration: '3h 45m', fare: 1250 },
+    { from: 'Kotli', to: 'Bhimber', duration: '2h 10m', fare: 850 }
+  ];
+
+  readonly districtWeather: DistrictWeather[] = [
+    { district: 'Muzaffarabad', temp: '19°C', condition: 'Clear Skies', roadStatus: 'Clear' },
+    { district: 'Mirpur', temp: '24°C', condition: 'Sunny', roadStatus: 'Clear' },
+    { district: 'Rawalakot', temp: '14°C', condition: 'Light Breeze', roadStatus: 'Clear' },
+    { district: 'Neelum Valley', temp: '11°C', condition: 'Mountain Mist', roadStatus: 'Advisory' }
+  ];
+
   /** Seat map for the 2+2 coach shown in the seats section: 0 free, 1 held, 2 booked. */
   readonly seatRows: number[][] = [
     [2, 2, 0, 2], [2, 0, 0, 2], [0, 0, 1, 1], [2, 2, 0, 0],
@@ -67,6 +83,12 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.router.navigate(['/passenger'], {
       queryParams: { from: this.from, to: this.to, date: this.date, seats: this.seats }
     });
+  }
+
+  bookPopularRoute(from: string, to: string): void {
+    this.from = from;
+    this.to = to;
+    this.searchBuses();
   }
 
   goToSearch(event: Event): void {

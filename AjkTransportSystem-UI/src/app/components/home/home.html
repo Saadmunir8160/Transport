@@ -210,6 +210,101 @@
         </ul>
       </div>
     </section>
+
+    <!-- QUICK SERVICES: Ride-Hailing & Active Trip Lookup -->
+    <section class="sec" id="services">
+      <div class="wrap">
+        <div class="head">
+          <h2>More ways to travel across AJK</h2>
+          <p>Book a local ride, check your active ticket, or get 24/7 roadside support.</p>
+        </div>
+
+        <div class="grid2">
+          <article class="card">
+            <span class="badge-tag">New Feature</span>
+            <h3>Local Ride-Hailing (Car &amp; Bike)</h3>
+            <p>Need a quick ride inside Muzaffarabad, Mirpur, or Kotli? Request a verified local driver with live fare estimates.</p>
+            <a class="link link--arrow" routerLink="/passenger">Open Ride-Hailing</a>
+          </article>
+
+          <article class="card">
+            <span class="badge-tag">Quick Access</span>
+            <h3>My Active Trip &amp; QR Ticket</h3>
+            <p>View your upcoming bus seat, live coach location, and offline-ready QR boarding pass in one place.</p>
+            <a class="link link--arrow" routerLink="/my-bookings">View my bookings</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR ROUTES & FARES -->
+    <section class="sec sec--calm" id="popular-routes">
+      <div class="wrap">
+        <div class="head head--row">
+          <h2>Popular routes &amp; starting fares</h2>
+          <p>Tap any route to jump straight to available buses and seat maps.</p>
+        </div>
+
+        <div class="routes-grid">
+          @for (r of popularRoutes; track r.from + r.to) {
+            <button type="button" class="route-card" (click)="bookPopularRoute(r.from, r.to)">
+              <div class="route-card__top">
+                <span class="route-card__cities">{{ r.from }} → {{ r.to }}</span>
+                <span class="route-card__fare">Rs. {{ r.fare }}</span>
+              </div>
+              <div class="route-card__meta">
+                <span>Est. {{ r.duration }}</span>
+                <span class="route-card__cta">Select seats →</span>
+              </div>
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE WEATHER & ROAD STATUS -->
+    <section class="sec" id="weather">
+      <div class="wrap">
+        <div class="head head--row">
+          <h2>District weather &amp; road status</h2>
+          <p>Mountain transit conditions across Azad Kashmir's main corridors.</p>
+        </div>
+
+        <div class="weather-strip">
+          @for (w of districtWeather; track w.district) {
+            <div class="weather-tile">
+              <div class="weather-tile__head">
+                <strong>{{ w.district }}</strong>
+                <span class="status-pill" [class.status-pill--warn]="w.roadStatus === 'Advisory'">{{ w.roadStatus }}</span>
+              </div>
+              <div class="weather-tile__temp">{{ w.temp }}</div>
+              <div class="weather-tile__cond">{{ w.condition }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- EMERGENCY SOS & ANDROID APP BANNER -->
+    <section class="sec sec--calm" id="support-app">
+      <div class="wrap">
+        <div class="grid2">
+          <article class="card card--sos">
+            <span class="badge-tag badge-tag--warn">24/7 Helpline</span>
+            <h3>Emergency SOS &amp; Dispatch</h3>
+            <p>Facing a breakdown, roadblock, or safety issue? Reach AJK Transport Emergency Dispatch or Rescue 1122 immediately.</p>
+            <a class="link link--arrow" routerLink="/help">Open emergency help</a>
+          </article>
+
+          <article class="card">
+            <span class="badge-tag">Android App</span>
+            <h3>AJK Transport Mobile App</h3>
+            <p>Book intercity seats, hail local rides, and track your driver on Google Maps right from your Android phone.</p>
+            <a class="link link--arrow" routerLink="/register">Get started on mobile</a>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="closing" id="contact">

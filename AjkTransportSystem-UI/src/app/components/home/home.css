@@ -457,3 +457,122 @@ a:hover { text-decoration: none; }
   [data-enter] .hero__text > *, [data-enter] .frame { animation: none; }
   .btn, .actionbar { transition: none; }
 }
+
+/* ---------- New Passenger Home Sections ---------- */
+.badge-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(18, 92, 63, 0.1);
+  color: #125C3F;
+  margin-bottom: 12px;
+}
+
+.badge-tag--warn {
+  background: rgba(180, 83, 9, 0.12);
+  color: #9A3412;
+}
+
+.routes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.route-card {
+  text-align: left;
+  background: var(--p-card, #ffffff);
+  border: 1px solid rgba(20, 32, 27, 0.1);
+  border-radius: var(--r-md, 14px);
+  padding: 20px;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  font: inherit;
+  color: inherit;
+}
+
+.route-card:hover {
+  transform: translateY(-2px);
+  border-color: #125C3F;
+  box-shadow: 0 10px 24px rgba(14, 42, 32, 0.08);
+}
+
+.route-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.route-card__cities {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.route-card__fare {
+  font-weight: 700;
+  color: #125C3F;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.route-card__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  opacity: 0.78;
+}
+
+.route-card__cta {
+  font-weight: 600;
+  color: #125C3F;
+}
+
+.weather-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.weather-tile {
+  background: var(--p-card, #ffffff);
+  border: 1px solid rgba(20, 32, 27, 0.1);
+  border-radius: var(--r-md, 14px);
+  padding: 18px 20px;
+}
+
+.weather-tile__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.weather-tile__temp {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.weather-tile__cond {
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.status-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(18, 92, 63, 0.12);
+  color: #125C3F;
+}
+
+.status-pill--warn {
+  background: rgba(180, 83, 9, 0.12);
+  color: #9A3412;
+}
