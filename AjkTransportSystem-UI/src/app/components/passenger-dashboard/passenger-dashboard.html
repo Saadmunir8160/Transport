@@ -332,6 +332,78 @@
           </div>
         </div>
 
+        <!-- 5. Quick Portal Shortcuts -->
+        <div class="p-home-section">
+          <h3 class="recent-heading">Quick access</h3>
+          <div class="p-home-actions-grid">
+            <button type="button" class="p-home-action-card" (click)="setActiveTab('bookings')">
+              <span class="p-home-action-title">My bookings</span>
+              <span class="p-home-action-sub">View upcoming &amp; past trips</span>
+            </button>
+            <button type="button" class="p-home-action-card" (click)="setActiveTab('ticket')">
+              <span class="p-home-action-title">My QR ticket</span>
+              <span class="p-home-action-sub">Offline-ready boarding pass</span>
+            </button>
+            <button type="button" class="p-home-action-card" (click)="setActiveTab('tracking')">
+              <span class="p-home-action-title">Track my bus</span>
+              <span class="p-home-action-sub">Live GPS coach location</span>
+            </button>
+            <button type="button" class="p-home-action-card" (click)="setActiveTab('weather')">
+              <span class="p-home-action-title">Mountain weather</span>
+              <span class="p-home-action-sub">AJK road &amp; pass advisories</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. Popular AJK Routes -->
+        <div class="p-home-section">
+          <h3 class="recent-heading">Popular AJK routes</h3>
+          <div class="p-home-routes-grid">
+            <button type="button" class="p-home-route-card" (click)="searchFrom = 'Muzaffarabad'; searchTo = 'Mirpur'; setActiveTab('search'); searchRoutes()">
+              <div class="p-home-route-top">
+                <span class="p-home-route-name">Muzaffarabad &rarr; Mirpur</span>
+                <span class="p-home-route-fare">Rs. 1,450</span>
+              </div>
+              <span class="p-home-route-meta">Est. 4h 30m &bull; Tap to search</span>
+            </button>
+            <button type="button" class="p-home-route-card" (click)="searchFrom = 'Muzaffarabad'; searchTo = 'Rawalpindi'; setActiveTab('search'); searchRoutes()">
+              <div class="p-home-route-top">
+                <span class="p-home-route-name">Muzaffarabad &rarr; Rawalpindi</span>
+                <span class="p-home-route-fare">Rs. 1,100</span>
+              </div>
+              <span class="p-home-route-meta">Est. 3h 15m &bull; Tap to search</span>
+            </button>
+            <button type="button" class="p-home-route-card" (click)="searchFrom = 'Mirpur'; searchTo = 'Rawalakot'; setActiveTab('search'); searchRoutes()">
+              <div class="p-home-route-top">
+                <span class="p-home-route-name">Mirpur &rarr; Rawalakot</span>
+                <span class="p-home-route-fare">Rs. 1,250</span>
+              </div>
+              <span class="p-home-route-meta">Est. 3h 45m &bull; Tap to search</span>
+            </button>
+            <button type="button" class="p-home-route-card" (click)="searchFrom = 'Kotli'; searchTo = 'Bhimber'; setActiveTab('search'); searchRoutes()">
+              <div class="p-home-route-top">
+                <span class="p-home-route-name">Kotli &rarr; Bhimber</span>
+                <span class="p-home-route-fare">Rs. 850</span>
+              </div>
+              <span class="p-home-route-meta">Est. 2h 10m &bull; Tap to search</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 7. Cargo & Emergency Support -->
+        <div class="p-home-section">
+          <div class="p-home-support-grid">
+            <button type="button" class="p-home-support-card" (click)="setActiveTab('cargo')">
+              <span class="p-home-action-title">Cargo &amp; luggage express</span>
+              <span class="p-home-action-sub">Send parcels across AJK terminals</span>
+            </button>
+            <button type="button" class="p-home-support-card p-home-support-card--sos" (click)="openSosModal()">
+              <span class="p-home-action-title">Emergency SOS dispatch</span>
+              <span class="p-home-action-sub">24/7 roadside &amp; safety helpline</span>
+            </button>
+          </div>
+        </div>
+
       </div>
             <!-- Search Routes Tab (Compact & Professional Redesign) -->
       <div *ngIf="activeTab === 'search'" class="p-search-container">
