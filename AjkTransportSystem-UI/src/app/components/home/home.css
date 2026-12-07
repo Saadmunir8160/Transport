@@ -459,6 +459,21 @@ a:hover { text-decoration: none; }
 }
 
 /* ---------- New Passenger Home Sections ---------- */
+#services,
+#popular-routes,
+#weather,
+#support-app {
+  padding: 48px 0;
+}
+
+#services .grid2,
+#support-app .grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
 .badge-tag {
   display: inline-block;
   padding: 4px 10px;
@@ -477,11 +492,18 @@ a:hover { text-decoration: none; }
 
 .routes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 16px;
+  width: 100%;
 }
 
 .route-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
   text-align: left;
   background: var(--p-card, #ffffff);
   border: 1px solid rgba(20, 32, 27, 0.1);
@@ -491,6 +513,7 @@ a:hover { text-decoration: none; }
   transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
   font: inherit;
   color: inherit;
+  overflow: hidden;
 }
 
 .route-card:hover {
@@ -501,10 +524,11 @@ a:hover { text-decoration: none; }
 
 .route-card__top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
-  margin-bottom: 12px;
+  width: 100%;
 }
 
 .route-card__cities {
@@ -521,7 +545,10 @@ a:hover { text-decoration: none; }
 
 .route-card__meta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 8px;
+  width: 100%;
   font-size: 13px;
   opacity: 0.78;
 }
