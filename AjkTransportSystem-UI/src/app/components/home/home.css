@@ -368,7 +368,7 @@ a:hover { text-decoration: none; }
 .close {
   min-height: calc(100vh - 260px);
   display: flex; flex-direction: column; justify-content: center; gap: 16px;
-  padding: 120px 0 96px;
+  padding: 64px 0 56px;
 }
 .close h2 { color: var(--p-inv-ink); font-size: clamp(40px, 5vw, 72px); line-height: 1.02; letter-spacing: -0.035em; max-width: 14ch; }
 .close p { color: var(--p-inv-muted); font-size: 20px; line-height: 30px; }

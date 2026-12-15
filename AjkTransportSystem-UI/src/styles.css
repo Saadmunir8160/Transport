@@ -598,3 +598,16 @@ table.data-table tbody tr:last-child td {
   color: #ffffff !important;
   font-weight: 600 !important;
 }
+
+/* ---------- Global Text-Wrapping Protection ---------- */
+.card h3,
+.card p,
+.p-home-action-title,
+.p-home-action-sub,
+.p-home-route-name,
+.p-home-route-meta,
+.td-kpi-main,
+.td-kpi-meta {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
