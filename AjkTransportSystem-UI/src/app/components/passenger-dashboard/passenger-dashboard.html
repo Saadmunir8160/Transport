@@ -561,6 +561,20 @@
               </div>
               <span class="p-home-route-meta">Est. 2h 10m &bull; Frequent departures</span>
             </button>
+            <button type="button" class="p-home-route-card" (click)="searchFrom = 'Bagh'; searchTo = 'Rawalakot'; setActiveTab('results'); searchRoutes()">
+              <div class="p-home-route-top">
+                <span class="p-home-route-name">Bagh &rarr; Rawalakot</span>
+                <span class="p-home-route-fare">Rs. 950</span>
+              </div>
+              <span class="p-home-route-meta">Est. 2h 30m &bull; Scenic valley</span>
+            </button>
+            <button type="button" class="p-home-route-card" (click)="searchFrom = 'Muzaffarabad'; searchTo = 'Kotli'; setActiveTab('results'); searchRoutes()">
+              <div class="p-home-route-top">
+                <span class="p-home-route-name">Muzaffarabad &rarr; Kotli</span>
+                <span class="p-home-route-fare">Rs. 1,350</span>
+              </div>
+              <span class="p-home-route-meta">Est. 4h 00m &bull; Express coach</span>
+            </button>
           </div>
         </div>
 
@@ -583,6 +597,14 @@
             <div class="p-home-action-card" style="cursor: default;">
               <span class="p-home-action-title">Verified operators</span>
               <span class="p-home-action-sub">All six AJK transport divisions with live GPS &amp; QR tickets</span>
+            </div>
+            <div class="p-home-action-card" style="cursor: default;">
+              <span class="p-home-action-title">Offline QR ticket</span>
+              <span class="p-home-action-sub">Download your boarding pass for zero-signal mountain areas</span>
+            </div>
+            <div class="p-home-action-card" style="cursor: default;">
+              <span class="p-home-action-title">24/7 SOS helpline</span>
+              <span class="p-home-action-sub">Instant roadside &amp; emergency dispatch support anytime</span>
             </div>
           </div>
         </div>
