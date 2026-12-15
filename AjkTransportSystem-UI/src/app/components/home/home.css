@@ -144,8 +144,10 @@ a:hover { text-decoration: none; }
               url('/images/kashmir-bg.jpg') center 72% / cover no-repeat;
   padding: 32px 32px 0;
   display: flex; justify-content: center; align-items: flex-start;
-  -webkit-mask-image: linear-gradient(#000 82%, transparent);
-  mask-image: linear-gradient(#000 82%, transparent);
+  -webkit-mask-image: none;
+  mask-image: none;
+  border-radius: var(--r-lg);
+  padding-bottom: 32px;
   min-height: 460px;
 }
 
