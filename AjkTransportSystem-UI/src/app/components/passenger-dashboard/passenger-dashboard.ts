@@ -109,11 +109,6 @@ export class PassengerDashboardComponent implements OnInit, OnDestroy {
   paymentReceiptDate = '';
   smartSearchQuery = '';
   sidebarActive = false;
-  sidebarCollapsed = false;
-
-  toggleSidebarCollapse(): void {
-    this.sidebarCollapsed = !this.sidebarCollapsed;
-  }
   feedbackMessage = '';
   feedbackRating = 0;
   hoveredRating = 0;
