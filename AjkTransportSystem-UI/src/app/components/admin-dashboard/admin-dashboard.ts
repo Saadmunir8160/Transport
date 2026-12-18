@@ -37,16 +37,19 @@ export class AdminDashboardComponent implements OnInit {
   
   expandedGroups: { [key: string]: boolean } = {
     'Overview': true,
-    'Fleet and people': false,
-    'Network': false,
-    'Operations': false,
-    'Insights': false,
-    'Settings': false
+    'Fleet and people': true,
+    'Network': true,
+    'Operations': true,
+    'Insights': true,
+    'Settings': true
   };
 
   toggleSidebar() {
     this.sidebarCollapsed = !this.sidebarCollapsed;
     this.sidebarActive = !this.sidebarActive;
+    if (!this.sidebarCollapsed || this.sidebarActive) {
+      Object.keys(this.expandedGroups).forEach(k => (this.expandedGroups[k] = true));
+    }
   }
 
   toggleGroup(group: string) {
